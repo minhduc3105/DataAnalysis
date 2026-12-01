@@ -5,7 +5,7 @@ import requests
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, ConfigDict, Field
 
-from . import embedding, slm_extract
+from . import embedding, slm_answer, slm_extract
 from .model_contract import SCHEMA_VERSION
 from .slm import OLLAMA
 
@@ -22,6 +22,21 @@ class ExtractRequest(BaseModel):
     document_id: str = Field(min_length=1)
     schema_version: Literal["vn-music-radar.v1"]
     text: str = Field(min_length=1)
+
+
+class Source(BaseModel):
+    model_config = ConfigDict(extra="allow")
+    source_id: str = Field(min_length=1)
+    text: str = Field(min_length=1)
+    url: str = ""
+    title: str = ""
+
+
+class AnswerRequest(BaseModel):
+    model_config = ConfigDict(extra="allow")
+    schema_version: Literal["vn-music-radar.v1"]
+    question: str = Field(min_length=1)
+    context: list[Source]
 
 
 class EmbedRequest(BaseModel):
@@ -65,6 +80,7 @@ def health() -> dict:
         "status": "ok" if {EXTRACT_MODEL, embedding.EMBED_MODEL} <= models else "missing_model",
         "schema_version": SCHEMA_VERSION,
         "extract_model_version": slm_extract.model_version(EXTRACT_MODEL),
+        "answer_model_version": slm_answer.model_version(),
         "embed_model_version": embedding.EMBED_MODEL,
         "dimensions": embedding.DIMENSIONS,
         "models_ready": {EXTRACT_MODEL: EXTRACT_MODEL in models, embedding.EMBED_MODEL: embedding.EMBED_MODEL in models},
@@ -94,3 +110,14 @@ def extract(req: ExtractRequest) -> dict:
     if transient:
         raise HTTPException(503, f"{len(transient)} câu lỗi khi gọi Ollama ({transient[0]['reason'][:80]}); gọi lại sau")
     return result
+
+
+@app.post("/answer")
+def answer(req: AnswerRequest) -> dict:
+    """Trả lời chỉ từ context Đức truy xuất; thiếu bằng chứng thì status=insufficient_evidence và source_ids rỗng."""
+    if req.context:
+        _require_model(slm_answer.MODEL)
+    try:
+        return slm_answer.answer(req.question, [c.model_dump() for c in req.context])
+    except requests.RequestException as exc:
+        raise HTTPException(503, f"Ollama lỗi khi trả lời: {type(exc).__name__}; gọi lại sau") from exc
