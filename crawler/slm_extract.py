@@ -10,9 +10,9 @@ import requests
 
 from .common import normalize_name
 from .gold import SEED
-from .model_contract import SCHEMA_VERSION, validate_extraction
+from .model_contract import SCHEMA_VERSION, fits_signature, validate_extraction
 from .preprocess import OUT_DIR as PREP_DIR, load_articles, load_dictionary, preprocess_document
-from .slm import NUM_CTX, PROMPT_VERSION, adhoc_groups, chat, validate
+from .slm import LOOPED, NUM_CTX, PROMPT_VERSION, adhoc_groups, chat, validate
 
 MODEL = os.getenv("SLM_MODEL", "qwen3:8b")
 OUT_DIR = PREP_DIR.parent
@@ -20,6 +20,7 @@ OUT_DIR = PREP_DIR.parent
 CONFIDENCE_VERBATIM, CONFIDENCE_REPAIRED = 0.9, 0.6
 REVIEW_ENTITY_DOCS, REVIEW_RELATIONS = 5, 50
 RETRIES, RETRY_WAIT = 2, 5
+LOOP_REASON = {"length": "SLM lặp, chạm giới hạn token đầu ra", "repeat": "SLM lặp một token, Ollama tự ngắt"}
 
 
 def model_version(model: str = MODEL) -> str:
@@ -29,13 +30,18 @@ def model_version(model: str = MODEL) -> str:
 class SentenceCache:
     """Kết quả SLM theo từng câu, ghi ngay sau mỗi câu: dừng ngang rồi chạy lại sẽ không gọi lại câu đã xong."""
 
-    def __init__(self, model: str = MODEL):
+    def __init__(self, model: str = MODEL, suffix: str = ""):
         self.model = model
-        self.path = OUT_DIR / f"slm_cache_{model.replace(':', '_')}_{PROMPT_VERSION}.jsonl"
+        stem = f"slm_cache_{model.replace(':', '_')}_{PROMPT_VERSION}"
+        self.path = OUT_DIR / f"{stem}{suffix}.jsonl"
+        self.runtime = os.getenv("SLM_RUNTIME", "local")
         self.data = {}
-        if self.path.exists():
-            # Chạm num_predict là lỗi tất định (temperature 0) nên giữ lại; JSON lỗi vì lý do khác thì lần sau gọi lại.
-            self.data = {d["key"]: d for d in map(json.loads, self.path.read_text(encoding="utf-8").splitlines()) if d.get("valid") or d.get("done_reason") == "length"}
+        # Đọc mọi phần cache (máy Huy + các shard Kaggle) nhưng chỉ ghi vào file của mình, tránh hai tiến trình ghi chung một file.
+        for path in sorted(OUT_DIR.glob(f"{stem}*.jsonl")):
+            for d in map(json.loads, path.read_text(encoding="utf-8").splitlines()):
+                # SLM lặp là lỗi tất định (temperature 0) nên giữ lại; JSON lỗi vì lý do khác thì lần sau gọi lại.
+                if d.get("valid") or d.get("done_reason") in LOOPED:
+                    self.data.setdefault(d["key"], d)
         self.calls = 0
         self.lock = threading.Lock()
 
@@ -46,11 +52,11 @@ class SentenceCache:
                 return self.data[key]
             for attempt in range(RETRIES + 1):
                 try:
-                    out = {"key": key, "sentence": sentence, **chat(self.model, sentence, num_ctx=NUM_CTX)}
+                    out = {"key": key, "sentence": sentence, "runtime": self.runtime, **chat(self.model, sentence, num_ctx=NUM_CTX)}
                     break
                 except requests.RequestException as exc:
                     if attempt == RETRIES:
-                        return {"parsed": {"entities": [], "relations": []}, "valid": False, "error": f"{type(exc).__name__}: {exc}"[:200]}
+                        return {"parsed": {"entities": [], "relations": []}, "valid": False, "error": f"{type(exc).__name__}: {exc}"[:400]}
                     time.sleep(RETRY_WAIT * (attempt + 1))
             self.calls += 1
             with self.path.open("a", encoding="utf-8") as f:
@@ -72,11 +78,11 @@ def locate(sentence: str, name: str) -> tuple[int, int] | None:
 def extract_document(document_id: str, text: str, ctx: tuple, cache: SentenceCache) -> tuple[dict, list[dict]]:
     vocab, reject, allow_lower = ctx
     sentences, _ = preprocess_document(document_id, text, vocab, reject, allow_lower)
-    entities, relations, log = [], [], []
+    entities, relations, log, types = [], [], [], {}
     for s in (x for x in sentences if x["is_candidate"]):
         out = cache.get(s["sentence"])
         if not out["valid"]:
-            reason = out.get("error") or ("SLM lặp, chạm giới hạn token đầu ra" if out.get("done_reason") == "length" else "JSON lỗi")
+            reason = out.get("error") or (LOOP_REASON[out["done_reason"]] if out.get("done_reason") in LOOPED else "JSON lỗi")
             log.append({"document_id": document_id, "sentence_id": s["sentence_id"], "kind": "sentence", "item": s["sentence"][:120], "reason": reason, "retryable": bool(out.get("error"))})
             continue
         parsed = out["parsed"]
@@ -97,6 +103,7 @@ def extract_document(document_id: str, text: str, ctx: tuple, cache: SentenceCac
             mid = f"m{len(entities) + 1:04d}"
             entities.append({"mention_id": mid, "text": text[start:end], "type": e["type"], "start": start, "end": end})
             local[key] = mid
+            types[mid] = e["type"]
         kept = validate(parsed, s["sentence"])
         kept_keys = {(k["head"], k["type"], k["tail"]) for k in kept}
         for x in parsed.get("relations", []):
@@ -106,6 +113,10 @@ def extract_document(document_id: str, text: str, ctx: tuple, cache: SentenceCac
             head, tail = local.get(normalize_name(r["head"])), local.get(normalize_name(r["tail"]))
             if not head or not tail:
                 log.append({"document_id": document_id, "sentence_id": s["sentence_id"], "kind": "relation", "item": f"{r['head']}|{r['type']}|{r['tail']}", "reason": "head/tail không khớp mention nào"})
+                continue
+            # SLM có thể ghi một tên hai lần với hai kiểu; mention giữ kiểu lần đầu nên phải kiểm lại theo kiểu đó.
+            if not fits_signature(r["type"], types[head], types[tail]):
+                log.append({"document_id": document_id, "sentence_id": s["sentence_id"], "kind": "relation", "item": f"{r['head']}|{r['type']}|{r['tail']}", "reason": "một tên bị gán hai kiểu trong câu, kiểu của mention không hợp quan hệ"})
                 continue
             relations.append({
                 "head_mention_id": head, "type": r["type"], "tail_mention_id": tail, "evidence": r["evidence"],

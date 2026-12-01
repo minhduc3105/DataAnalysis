@@ -33,6 +33,11 @@ RELATION_SIGNATURES = {
 UNDIRECTED = {"COLLABORATED_WITH", "DISPUTED_WITH"}
 
 
+def fits_signature(rtype: str, head_type: str | None, tail_type: str | None) -> bool:
+    heads, tails = RELATION_SIGNATURES[rtype]
+    return (head_type in heads and tail_type in tails) or (rtype in UNDIRECTED and tail_type in heads and head_type in tails)
+
+
 class ModelServiceError(RuntimeError):
     pass
 
@@ -85,12 +90,10 @@ def validate_extraction(row: dict[str, Any], documents: dict[str, str]) -> list[
         if not head or not tail:
             errors.append(f"relations[{i}] tham chiếu mention không tồn tại")
             continue
-        signature = RELATION_SIGNATURES.get(str(rtype))
-        if not signature:
+        if str(rtype) not in RELATION_SIGNATURES:
             errors.append(f"relations[{i}] có relation type không hợp lệ")
-        elif head.get("type") not in signature[0] or tail.get("type") not in signature[1]:
-            if rtype not in UNDIRECTED or tail.get("type") not in signature[0] or head.get("type") not in signature[1]:
-                errors.append(f"relations[{i}] sai hướng hoặc kiểu thực thể cho {rtype}")
+        elif not fits_signature(rtype, head.get("type"), tail.get("type")):
+            errors.append(f"relations[{i}] sai hướng hoặc kiểu thực thể cho {rtype}")
         if not evidence or evidence.casefold() not in content.casefold():
             errors.append(f"relations[{i}] câu bằng chứng không có trong văn bản")
         if not isinstance(confidence, (int, float)) or not 0 <= confidence <= 1:

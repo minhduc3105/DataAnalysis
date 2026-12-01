@@ -65,6 +65,7 @@ PROMPT_VERSION = "v2"
 NUM_CTX = 4096
 # Benchmark dài nhất 1.104 token; vượt mức này là SLM lặp vô tận (đã gặp một câu treo > 300 s).
 NUM_PREDICT = 1536
+LOOPED = ("length", "repeat")
 ADHOC_BEFORE = re.compile(r"(?:^|\s)(?:team|đội)\s*$", re.IGNORECASE)
 
 FEW_SHOT = [
@@ -129,7 +130,12 @@ def chat(model: str, sentence: str, timeout: int = 300, num_ctx: int = NUM_CTX) 
     body = {"model": model, "messages": messages, "format": SCHEMA, "stream": False, "think": False, "options": {"temperature": 0, "num_ctx": num_ctx, "num_predict": NUM_PREDICT}}
     t0 = time.time()
     r = requests.post(f"{OLLAMA}/api/chat", json=body, timeout=timeout)
-    r.raise_for_status()
+    if r.status_code == 500 and "token repeat limit" in r.text:
+        # Ollama tự ngắt khi SLM lặp một token: tất định ở temperature 0, xếp chung loại với chạm num_predict.
+        return {"raw": "", "parsed": {"entities": [], "relations": []}, "valid": False, "done_reason": "repeat", "seconds": round(time.time() - t0, 2), "tokens_per_second": 0.0, "prompt_tokens": 0, "output_tokens": 0, "ctx_overflow": False}
+    if not r.ok:
+        # raise_for_status() bỏ mất thân phản hồi, mà Ollama ghi lý do lỗi thật ở đó.
+        raise requests.HTTPError(f"{r.status_code} sau {time.time() - t0:.0f}s: {r.text[:300]}", response=r)
     data = r.json()
     raw = data["message"]["content"]
     try:
