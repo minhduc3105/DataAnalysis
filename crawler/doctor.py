@@ -5,6 +5,7 @@ from __future__ import annotations
 import importlib
 import os
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -40,7 +41,8 @@ def run(connect_neo4j: bool = False, check_model: bool = False) -> bool:
     node_ok, node_detail = _run("Node.js", ["node", "--version"])
     match = re.search(r"v?(\d+)", node_detail)
     checks.append(("Node.js >= 20", bool(node_ok and match and int(match.group(1)) >= 20), node_detail))
-    npm_ok, npm_detail = _run("npm", ["npm", "--version"])
+    # Windows chỉ có npm.cmd, subprocess không tự tìm đuôi .cmd.
+    npm_ok, npm_detail = _run("npm", [shutil.which("npm") or "npm", "--version"])
     checks.append(("npm available", npm_ok, npm_detail))
     checks.append(("frontend lockfile", (ROOT / "app/web/package-lock.json").exists(), "app/web/package-lock.json"))
     if connect_neo4j:

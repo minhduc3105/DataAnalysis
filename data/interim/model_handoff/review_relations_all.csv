@@ -1,51 +1,51 @@
 ﻿document_id,head,head_type,type,tail,tail_type,evidence,confidence,label_huy,correct_type,note
-DOC_WEB_a11e87adf3d75e5f4c8f,Hoàng Hải,Person,COLLABORATED_WITH,Thùy Chi,Person,"hát một bản hòa âm nào đó nói về người đẹp và quái vật hay mang màu sắc bán cổ điển, rock giao hưởng",0.9,,,
-DOC_WEB_4d04dd9deb7b7f02471c,Orange,Person,COLLABORATED_WITH,Hoàng Dũng,Person,Orange đã mời Hoàng Dũng hát chung,0.9,,,
-DOC_WEB_b007c72b840ab0ff88a7,MCK,Person,CONTESTANT_ON,Rap Viá»t,Show,"TrÆ°á»c Äó, MCK và tlinh ÄÆ°á»£c xem là cáº·p Äôi vàng cá»§a làng rap khi chuyá»n tình cáº£ hai ná»i Äình Äám tá»« thá»i cùng thi Rap Viá»t.",0.6,,,
-DOC_WEB_70f4e9bf6f38c595a3a8,Vương Bình,Person,COLLABORATED_WITH,Thùy Chi,Person,Thông điệp “thanh tân” được kể bằng âm nhạc cùng Vương Bình và Thùy Chi,0.9,,,
-DOC_WEB_59f456317e16f702e66b,tlinh,Person,COLLABORATED_WITH,Wren Evans,Person,tlinh - Wren Evans,0.9,,,
-DOC_WEB_2fbff06ab1e362cf380b,Dương Domic,Person,COLLABORATED_WITH,Pháp Kiều,Person,Cùng sự hỗ trợ của Dương Domic và Pháp Kiều,0.9,,,
-DOC_WEB_accb4f97bcaac038d59c,Hứa Kim Tuyền,Person,COMPOSED,trái tim khán giả như quặn thắt lại,Song,Trúc Nhân khiến trái tim khán giả như quặn thắt lại trong ca khúc mới của Hứa Kim Tuyền,0.9,,,
-DOC_WEB_b904945ead86f10389a4,Masew,Person,PERFORMED,Bắc Bling,Song,giúp Hòa Minzy hoàn thiện ca khúc Bắc Bling,0.9,,,
-DOC_WEB_15698b9ba295483f6634,Hoàng Dũng,Person,COLLABORATED_WITH,Orange,Person,"sự thân thiết của Hoàng Dũng, Suni Hạ Linh, Orange, GREY D",0.9,,,
-DOC_WEB_c92832d4878cc5435ecc,Orange,Group,PERFORMED,Tình Nhân Ơi,Song,"được khán giả biết đến qua loạt hit Người Lạ Ơi, Tình Nhân Ơi, Chân Ái",0.9,,,
-DOC_WEB_6b8ac1a0593dd879cbea,Dương Cầm,Person,COMPOSED,Em về tinh khôi,Song,Em về tinh khôi của nhạc sĩ Quốc Bảo được nhạc sĩ Dương Cầm làm mới,0.9,,,
-DOC_WEB_e52bdc9e39983e5a7e58,Lệ Quyên,Person,PERFORMED_AT,La Vie En Rose - Cuộc sống màu hồng,Event,sự tham gia của của Đàm Vĩnh Hưng - Hồ Ngọc Hà - Lệ Quyên,0.9,,,
-DOC_WEB_7ba02ce007ea7e97d979,Juky San,Person,CONTESTANT_ON,The Voice 2019,Show,Juky San từng tham gia cuộc thi The Voice 2019,0.9,,,
-DOC_WEB_8f8223c234bdd5852cd9,Vũ Cát Tường,Person,CONTESTANT_ON,Giọng hát Việt 2018,Show,"đối đầu cùng các cặp HLV khác như cặp đôi Hồ Hoài Anh – Lưu Hương Giang, Soobin Hoàng Sơn - Vũ Cát Tường",0.9,,,
-DOC_WEB_42c3094343c14d80a8ca,K-ICM,Person,COMPOSED,SÓNG GIÓ,Song,SÓNG GIÓ | K-ICM x JACK,0.9,,,
-DOC_WEB_d8b33998b338bcc1b145,Hồ Ngọc Hà,Person,COLLABORATED_WITH,Phương Uyên,Person,"Hồ Ngọc Hà chỉ toàn làm việc cùng những nhạc sĩ - nhà sản xuất âm nhạc đình đám nhất: Huy Tuấn, Đức Trí, Phương Uyên, Nguyễn Hồng Thuận, Hoài Sa…",0.9,,,
-DOC_WEB_c21d5d5f4178815f73ba,Trâm Anh,Person,CONTESTANT_ON,Đồ Rê Mí,Show,"các bé học trò đầu tiên của tôi khi tham gia trong album được yêu thích và nổi tiếng hơn qua các chương trình như Đồ Rê Mí, The Voice Kids và Gương mặt thân quen nhí như Bảo An, Ju Uyên Nhi, Trang Thư, Trâm Anh...",0.9,,,
-DOC_WEB_fc26afa7966eb1e5e39f,Hoàng Lê Vi,Person,CONTESTANT_ON,Sài Gòn Đêm Thứ 7,Show,"Bên cạnh Hồ Quang Hiếu, chương trình ca nhạc thời trang Sài Gòn Đêm Thứ 7 còn có sự góp mặt của danh ca Thái Châu, Họa Mi, Sơn Tuyền và các ca sĩ Hoàng Bách, Như Ý, Hoàng Lê Vi, Lều Phương Anh, Nathan Lee.",0.9,,,
-DOC_WEB_0674db3ad5c3e6f332fd,Hồ Ngọc Hà,Person,PERFORMED_AT,Linh Cảm,Show,Hồ Ngọc Hà đã thể hiện loạt ca khúc quen thuộc,0.9,,,
-DOC_WEB_7548a82785c3a6aa4978,Nguyễn Văn Chung,Person,DISPUTED_WITH,Vương Anh Tú,Person,Nhạc sĩ Nguyễn Văn Chung hứa sẽ “mua bài hát” từ Vương Anh Tú,0.9,,,
-DOC_WEB_4a6a1119b3ab3b26a1f5,Nhật Tinh Anh,Person,PERFORMED,Vầng trăng khóc,Song,Vầng trăng khóc (Nhật Tinh Anh - Khánh Ngọc),0.9,,,
-DOC_WEB_d1db4e9ed2f9e9c9197c,NGỌC TRINH,Person,COLLABORATED_WITH,MINH HẰNG,Person,NGỌC TRINH TÁT MINH HẰNG TRÊN DƯỚI 10 LẦN KHI ĐÓNG CHỊ CHỊ EM EM 2,0.9,,,
-DOC_WEB_c2ac1c3d1da8d455ff65,Văn Minh,Person,PERFORMED,Rắc rối làm gì,Song,dành cho cậu bé Văn Minh,0.9,,,
-DOC_WEB_2d2d620ce24b664da0e2,Karik,Person,COLLABORATED_WITH,Thái VG,Person,mời Thái VG tham gia dự án lần này mà cụ thể là Nhật Ký Vào Đời,0.9,,,
-DOC_WEB_89e66074560eadd7eb42,Trung Quân,Person,PERFORMED,Buồn Không Thể Buông,Song,"Dù lộ mặt đầy tiếc nuối tại Ca Sĩ Mặt Nạ, ""Bướm Mặt Trăng"" Trung Quân cũng đã kịp gây thương nhớ với màn trình diễn ca khúc Buồn Không Thể Buông vô cùng sâu lắng, khắc khoải với những nốt cao thương hiệu làm người nghe như cảm nhận được câu chuyện của chính mình trong bài hát.",0.6,,,
-DOC_WEB_c5c54579a3628f88e773,Châu Đăng Khoa,Person,DISPUTED_WITH,Orange,Person,Ồn ào giữa Châu Đăng Khoa và Orange trở thành tâm điểm của nhạc Việt những ngày qua,0.9,,,
-DOC_WEB_9716567ddae907a9a36a,Nguyễn Minh Kha,Person,CONTESTANT_ON,The Next Gentleman 2022,Show,giành được vị trí Á quân tại cuộc thi The Next Gentleman 2022,0.9,,,
-DOC_WEB_01ceb321988ac963e1f2,TEZ,Person,PERFORMED_AT,Live Stage 3,Event,"Khép lại Live Stage 3 là màn chia tay đầy cảm xúc của 5 Anh Trai KHOI VU, Bùi Duy Ngọc, Otis, TEZ và Nhâm Phương Nam",0.9,,,
-DOC_WEB_8ba6ca7c17e4ff8c23c6,Nguyễn Cát Tiên,Person,CONTESTANT_ON,Đo ván,Show,của đội Hồ Hoài Anh sau vòng Đo ván,0.9,,,
-DOC_WEB_f466a215637d0151e70c,Hoàng Touliver,Person,PERFORMED_AT,Yamaha Countdown 2015,Event,"tham gia các sự kiện âm nhạc lớn như Prisma Run, Monsoon Festival 2014, Yamaha Countdown 2015…",0.9,,,
-DOC_WEB_7fc25c586aba9c9e1b9e,tlinh,Person,MEMBER_OF,2pillz,Group,"tlinh góp mặt trong cả thảy ba ca khúc khác thuộc album PILLZCASSO, thể hiện vai trò người đồng hành lâu dài chứ không chỉ là khách qua đường trong thế giới âm nhạc mà 2pillz đang xây dựng",0.9,,,
-DOC_WEB_5e509a965e91dcc529f0,Đức Phúc,Person,COLLABORATED_WITH,Tóc Tiên,Person,Đức Phúc cùng Tóc Tiên,0.9,,,
-DOC_WEB_12cf5c9deff73ee54808,Hương Giang,Person,CONTESTANT_ON,Miss Universe 2025,Show,Hoa hậu Hương Giang (Nguyễn Hương Giang) đại diện Việt Nam tham dự Miss Universe 2025 tại Thái Lan,0.9,,,
-DOC_WEB_23216d0a64abb8efdc6c,Hồ Ngọc Hà,Person,JUDGE_ON,Giọng hát Việt,Show,"Hồ Ngọc Hà làm huấn luyện viên các chương trình Giọng hát Việt, X-Factor, The Face, The New Mentor",0.9,,,
-DOC_WEB_f57cacbfc41a0ea376c0,Khắc Việt,Person,COLLABORATED_WITH,Khắc Hưng,Person,màn kết hợp giữa Khắc Việt và em trai - nhạc sĩ Khắc Hưng,0.9,,,
-DOC_WEB_eeb573085fa3cac1d9c1,Karik,Person,JUDGE_ON,Mùa một,Show,"Binz, Karik, Suboi, Wowy là huấn luyện viên",0.9,,,
-DOC_WEB_44f3e1ed55218251e1ae,Lê Thúy,Person,PERFORMED_AT,The New Mentor,Show,"Sự kiện có sự góp mặt của diễn viên Kim Lý, người mẫu Lê Thúy, Mai Ngô, Chúng Huyền Thanh và các học trò của nữ ca sĩ trong chương trình The New Mentor",0.9,,,
-DOC_WEB_b904945ead86f10389a4,Hòa Minzy,Person,COLLABORATED_WITH,Xuân Hinh,Person,"Cái tên Masew xuất hiện trên tiêu đề MV ""Bắc Bling""",0.9,,,
-DOC_WEB_c3b377703632fc304fdd,Huy Tuấn,Person,COMPOSED,Một ngày mới,Song,"bài ""Một ngày mới"" của nhạc sĩ Huy Tuấn",0.9,,,
-DOC_WEB_b9d3a407ae13d0765d5b,Khắc Hưng,Person,COMPOSED,Tình xưa nghĩa cũ,Song,Khắc Hưng viết xong,0.9,,,
-DOC_WEB_4119d5ea587f4938d814,A Flying Andrew,Person,PRODUCED,Gái Độc Thân,Song,"Nói đến Gái Độc Thân, không thể không kể đến đạo diễn A Flying Andrew, đạo diễn sáng tạo Zean Vo, biên đạo nhảy Mỹ Anh cùng đội nhảy Last Fire, nhà sản xuất âm nhạc Phạm Phú Nguyên, stylish Trần Thế Thiên và nhà thiết kế móng Đặng Quỳnh Anh.",0.6,,,
-DOC_WEB_84aaba640cea02060c04,Trung Quân Idol,Person,PERFORMED,Thiên đường gọi tên,Song,"Bùi Anh Tuấn và Trung Quân Idol mang đến 3 ca khúc với giai điệu vui tươi gồm Thanh xuân của chúng ta, I Do và Thiên đường gọi tên",0.9,,,
-DOC_WEB_1ebaeff7ed3450e961bc,Linh Hương,Person,CONTESTANT_ON,Mái ấm gia đình Việt,Show,diễn viên Nguyễn Anh Tú và diễn viên Linh Hương cùng hợp sức,0.9,,,
-DOC_WEB_bc710b4d1db413482a5d,Ali Hoàng Dương,Person,COLLABORATED_WITH,Mỹ Linh,Person,Ali Hoàng Dương – Mỹ Linh,0.9,,,
-DOC_WEB_3f77b867603174c86467,Thanh Hằng,Person,PERFORMED_AT,Ngôi sao của năm,Event,"Trên sân khấu, Thanh Hằng catwalk cùng với Hoa hậu H'Hen Niê, Chi Pu và Minh Tú",0.9,,,
-DOC_WEB_028736eb3fcb650d80e9,B Ray,Person,COLLABORATED_WITH,Karik,Person,"B Ray và Karik thực sự rất ""hợp cạ"" với nhau về âm nhạc cũng như tính cách",0.9,,,
-DOC_WEB_7a7b5e37c9c251e1c619,Hứa Kim Tuyền,Person,COMPOSED,Hai mươi hai,Song,các ca khúc do Hứa Kim Tuyền sáng tác,0.9,,,
-DOC_WEB_b12afb20e16c4df1d10e,Đàm Vĩnh Hưng,Person,COLLABORATED_WITH,Trung Quân,Person,để cổ vũ Trung Quân,0.9,,,
-DOC_WEB_341313d50ca89bb0d39f,Orange,Group,PERFORMED,Người lạ ơi,Song,Nhiều bài hát có sự tham gia của Karik đều trở thành hit,0.9,,,
-DOC_WEB_0b672d81c8dacbfe8fa9,Vương Anh Tú,Person,COMPOSED,Tin người không đáng tin,Song,ca khúc “Tin người không đáng tin”,0.9,,,
+DOC_WEB_a11e87adf3d75e5f4c8f,Hoàng Hải,Person,COLLABORATED_WITH,Thùy Chi,Person,"hát một bản hòa âm nào đó nói về người đẹp và quái vật hay mang màu sắc bán cổ điển, rock giao hưởng",0.9,sai,NONE,"khong_co_quan_he: chỉ là mong muốn song ca, chưa có sản phẩm"
+DOC_WEB_4d04dd9deb7b7f02471c,Orange,Person,COLLABORATED_WITH,Hoàng Dũng,Person,Orange đã mời Hoàng Dũng hát chung,0.9,đúng,,
+DOC_WEB_b007c72b840ab0ff88a7,MCK,Person,CONTESTANT_ON,Rap Viá»t,Show,"TrÆ°á»c Äó, MCK và tlinh ÄÆ°á»£c xem là cáº·p Äôi vàng cá»§a làng rap khi chuyá»n tình cáº£ hai ná»i Äình Äám tá»« thá»i cùng thi Rap Viá»t.",0.6,sai,CONTESTANT_ON,ten_rac: văn bản gốc lỗi mã hóa (Rap Viá»t); quan hệ đúng nếu sửa tên
+DOC_WEB_70f4e9bf6f38c595a3a8,Vương Bình,Person,COLLABORATED_WITH,Thùy Chi,Person,Thông điệp “thanh tân” được kể bằng âm nhạc cùng Vương Bình và Thùy Chi,0.9,đúng,,
+DOC_WEB_59f456317e16f702e66b,tlinh,Person,COLLABORATED_WITH,Wren Evans,Person,tlinh - Wren Evans,0.9,đúng,,
+DOC_WEB_2fbff06ab1e362cf380b,Dương Domic,Person,COLLABORATED_WITH,Pháp Kiều,Person,Cùng sự hỗ trợ của Dương Domic và Pháp Kiều,0.9,không rõ,,cùng hỗ trợ tiết mục của Shayda; không rõ hai người có hát chung
+DOC_WEB_accb4f97bcaac038d59c,Hứa Kim Tuyền,Person,COMPOSED,trái tim khán giả như quặn thắt lại,Song,Trúc Nhân khiến trái tim khán giả như quặn thắt lại trong ca khúc mới của Hứa Kim Tuyền,0.9,sai,NONE,ten_rac: 'trái tim khán giả như quặn thắt lại' không phải tên bài
+DOC_WEB_b904945ead86f10389a4,Masew,Person,PERFORMED,Bắc Bling,Song,giúp Hòa Minzy hoàn thiện ca khúc Bắc Bling,0.9,sai,PRODUCED,sai_loai: Masew là producer của Bắc Bling
+DOC_WEB_15698b9ba295483f6634,Hoàng Dũng,Person,COLLABORATED_WITH,Orange,Person,"sự thân thiết của Hoàng Dũng, Suni Hạ Linh, Orange, GREY D",0.9,sai,NONE,"khong_co_quan_he: thân thiết trong chuyến đi của show, không nêu sản phẩm"
+DOC_WEB_c92832d4878cc5435ecc,Orange,Group,PERFORMED,Tình Nhân Ơi,Song,"được khán giả biết đến qua loạt hit Người Lạ Ơi, Tình Nhân Ơi, Chân Ái",0.9,đúng,,head gán nhầm Group (Orange là Person); autolink đã sửa khi liên kết
+DOC_WEB_6b8ac1a0593dd879cbea,Dương Cầm,Person,COMPOSED,Em về tinh khôi,Song,Em về tinh khôi của nhạc sĩ Quốc Bảo được nhạc sĩ Dương Cầm làm mới,0.9,sai,PRODUCED,"sai_loai: Quốc Bảo sáng tác, Dương Cầm phối lại"
+DOC_WEB_e52bdc9e39983e5a7e58,Lệ Quyên,Person,PERFORMED_AT,La Vie En Rose - Cuộc sống màu hồng,Event,sự tham gia của của Đàm Vĩnh Hưng - Hồ Ngọc Hà - Lệ Quyên,0.9,đúng,,
+DOC_WEB_7ba02ce007ea7e97d979,Juky San,Person,CONTESTANT_ON,The Voice 2019,Show,Juky San từng tham gia cuộc thi The Voice 2019,0.9,đúng,,
+DOC_WEB_8f8223c234bdd5852cd9,Vũ Cát Tường,Person,CONTESTANT_ON,Giọng hát Việt 2018,Show,"đối đầu cùng các cặp HLV khác như cặp đôi Hồ Hoài Anh – Lưu Hương Giang, Soobin Hoàng Sơn - Vũ Cát Tường",0.9,sai,JUDGE_ON,sai_loai: Vũ Cát Tường là HLV Giọng hát Việt nhí 2018
+DOC_WEB_42c3094343c14d80a8ca,K-ICM,Person,COMPOSED,SÓNG GIÓ,Song,SÓNG GIÓ | K-ICM x JACK,0.9,không rõ,,"tiêu đề video cover, câu không nói ai sáng tác"
+DOC_WEB_d8b33998b338bcc1b145,Hồ Ngọc Hà,Person,COLLABORATED_WITH,Phương Uyên,Person,"Hồ Ngọc Hà chỉ toàn làm việc cùng những nhạc sĩ - nhà sản xuất âm nhạc đình đám nhất: Huy Tuấn, Đức Trí, Phương Uyên, Nguyễn Hồng Thuận, Hoài Sa…",0.9,sai,NONE,"khong_co_quan_he: làm việc chung chung, không nêu sản phẩm cụ thể"
+DOC_WEB_c21d5d5f4178815f73ba,Trâm Anh,Person,CONTESTANT_ON,Đồ Rê Mí,Show,"các bé học trò đầu tiên của tôi khi tham gia trong album được yêu thích và nổi tiếng hơn qua các chương trình như Đồ Rê Mí, The Voice Kids và Gương mặt thân quen nhí như Bảo An, Ju Uyên Nhi, Trang Thư, Trâm Anh...",0.9,không rõ,,"liệt kê nhiều chương trình và nhiều bé, không rõ Trâm Anh thi chương trình nào"
+DOC_WEB_fc26afa7966eb1e5e39f,Hoàng Lê Vi,Person,CONTESTANT_ON,Sài Gòn Đêm Thứ 7,Show,"Bên cạnh Hồ Quang Hiếu, chương trình ca nhạc thời trang Sài Gòn Đêm Thứ 7 còn có sự góp mặt của danh ca Thái Châu, Họa Mi, Sơn Tuyền và các ca sĩ Hoàng Bách, Như Ý, Hoàng Lê Vi, Lều Phương Anh, Nathan Lee.",0.9,sai,PERFORMED_AT,"sai_loai: chương trình ca nhạc, không phải cuộc thi"
+DOC_WEB_0674db3ad5c3e6f332fd,Hồ Ngọc Hà,Person,PERFORMED_AT,Linh Cảm,Show,Hồ Ngọc Hà đã thể hiện loạt ca khúc quen thuộc,0.9,đúng,,
+DOC_WEB_7548a82785c3a6aa4978,Nguyễn Văn Chung,Person,DISPUTED_WITH,Vương Anh Tú,Person,Nhạc sĩ Nguyễn Văn Chung hứa sẽ “mua bài hát” từ Vương Anh Tú,0.9,sai,NONE,"khong_co_quan_he: lời đùa mua bài hát, không phải tranh chấp"
+DOC_WEB_4a6a1119b3ab3b26a1f5,Nhật Tinh Anh,Person,PERFORMED,Vầng trăng khóc,Song,Vầng trăng khóc (Nhật Tinh Anh - Khánh Ngọc),0.9,đúng,,
+DOC_WEB_d1db4e9ed2f9e9c9197c,NGỌC TRINH,Person,COLLABORATED_WITH,MINH HẰNG,Person,NGỌC TRINH TÁT MINH HẰNG TRÊN DƯỚI 10 LẦN KHI ĐÓNG CHỊ CHỊ EM EM 2,0.9,sai,NONE,khong_co_quan_he: đóng phim chung
+DOC_WEB_c2ac1c3d1da8d455ff65,Văn Minh,Person,PERFORMED,Rắc rối làm gì,Song,dành cho cậu bé Văn Minh,0.9,đúng,,
+DOC_WEB_2d2d620ce24b664da0e2,Karik,Person,COLLABORATED_WITH,Thái VG,Person,mời Thái VG tham gia dự án lần này mà cụ thể là Nhật Ký Vào Đời,0.9,đúng,,
+DOC_WEB_89e66074560eadd7eb42,Trung Quân,Person,PERFORMED,Buồn Không Thể Buông,Song,"Dù lộ mặt đầy tiếc nuối tại Ca Sĩ Mặt Nạ, ""Bướm Mặt Trăng"" Trung Quân cũng đã kịp gây thương nhớ với màn trình diễn ca khúc Buồn Không Thể Buông vô cùng sâu lắng, khắc khoải với những nốt cao thương hiệu làm người nghe như cảm nhận được câu chuyện của chính mình trong bài hát.",0.6,đúng,,
+DOC_WEB_c5c54579a3628f88e773,Châu Đăng Khoa,Person,DISPUTED_WITH,Orange,Person,Ồn ào giữa Châu Đăng Khoa và Orange trở thành tâm điểm của nhạc Việt những ngày qua,0.9,đúng,,
+DOC_WEB_9716567ddae907a9a36a,Nguyễn Minh Kha,Person,CONTESTANT_ON,The Next Gentleman 2022,Show,giành được vị trí Á quân tại cuộc thi The Next Gentleman 2022,0.9,sai,NONE,ngoai_pham_vi: cuộc thi người mẫu nam (quy tắc 02/12)
+DOC_WEB_01ceb321988ac963e1f2,TEZ,Person,PERFORMED_AT,Live Stage 3,Event,"Khép lại Live Stage 3 là màn chia tay đầy cảm xúc của 5 Anh Trai KHOI VU, Bùi Duy Ngọc, Otis, TEZ và Nhâm Phương Nam",0.9,sai,CONTESTANT_ON,"ten_rac: Live Stage 3 là vòng thi, không phải sự kiện"
+DOC_WEB_8ba6ca7c17e4ff8c23c6,Nguyễn Cát Tiên,Person,CONTESTANT_ON,Đo ván,Show,của đội Hồ Hoài Anh sau vòng Đo ván,0.9,sai,NONE,"ten_rac: 'Đo ván' là tên vòng thi, không phải chương trình"
+DOC_WEB_f466a215637d0151e70c,Hoàng Touliver,Person,PERFORMED_AT,Yamaha Countdown 2015,Event,"tham gia các sự kiện âm nhạc lớn như Prisma Run, Monsoon Festival 2014, Yamaha Countdown 2015…",0.9,đúng,,
+DOC_WEB_7fc25c586aba9c9e1b9e,tlinh,Person,MEMBER_OF,2pillz,Group,"tlinh góp mặt trong cả thảy ba ca khúc khác thuộc album PILLZCASSO, thể hiện vai trò người đồng hành lâu dài chứ không chỉ là khách qua đường trong thế giới âm nhạc mà 2pillz đang xây dựng",0.9,sai,COLLABORATED_WITH,"sai_loai: 2pillz là producer, tlinh là khách mời trong album"
+DOC_WEB_5e509a965e91dcc529f0,Đức Phúc,Person,COLLABORATED_WITH,Tóc Tiên,Person,Đức Phúc cùng Tóc Tiên,0.9,sai,NONE,khong_co_quan_he: cùng ngồi ghế cố vấn đoán danh tính
+DOC_WEB_12cf5c9deff73ee54808,Hương Giang,Person,CONTESTANT_ON,Miss Universe 2025,Show,Hoa hậu Hương Giang (Nguyễn Hương Giang) đại diện Việt Nam tham dự Miss Universe 2025 tại Thái Lan,0.9,sai,NONE,ngoai_pham_vi: thi hoa hậu (quy tắc 02/12)
+DOC_WEB_23216d0a64abb8efdc6c,Hồ Ngọc Hà,Person,JUDGE_ON,Giọng hát Việt,Show,"Hồ Ngọc Hà làm huấn luyện viên các chương trình Giọng hát Việt, X-Factor, The Face, The New Mentor",0.9,đúng,,
+DOC_WEB_f57cacbfc41a0ea376c0,Khắc Việt,Person,COLLABORATED_WITH,Khắc Hưng,Person,màn kết hợp giữa Khắc Việt và em trai - nhạc sĩ Khắc Hưng,0.9,đúng,,
+DOC_WEB_eeb573085fa3cac1d9c1,Karik,Person,JUDGE_ON,Mùa một,Show,"Binz, Karik, Suboi, Wowy là huấn luyện viên",0.9,sai,JUDGE_ON,ten_rac: 'Mùa một' phải là Rap Việt mùa 1
+DOC_WEB_44f3e1ed55218251e1ae,Lê Thúy,Person,PERFORMED_AT,The New Mentor,Show,"Sự kiện có sự góp mặt của diễn viên Kim Lý, người mẫu Lê Thúy, Mai Ngô, Chúng Huyền Thanh và các học trò của nữ ca sĩ trong chương trình The New Mentor",0.9,sai,NONE,"khong_co_quan_he: dự buổi ra mắt MV, không biểu diễn"
+DOC_WEB_b904945ead86f10389a4,Hòa Minzy,Person,COLLABORATED_WITH,Xuân Hinh,Person,"Cái tên Masew xuất hiện trên tiêu đề MV ""Bắc Bling""",0.9,đúng,,"bằng chứng bị cắt thiếu, cả câu có Hòa Minzy, Xuân Hinh cùng MV Bắc Bling"
+DOC_WEB_c3b377703632fc304fdd,Huy Tuấn,Person,COMPOSED,Một ngày mới,Song,"bài ""Một ngày mới"" của nhạc sĩ Huy Tuấn",0.9,đúng,,
+DOC_WEB_b9d3a407ae13d0765d5b,Khắc Hưng,Person,COMPOSED,Tình xưa nghĩa cũ,Song,Khắc Hưng viết xong,0.9,sai,NONE,sai_bai: Khắc Hưng viết bài Cay; Tình xưa nghĩa cũ là bài của Jimmii Nguyễn
+DOC_WEB_4119d5ea587f4938d814,A Flying Andrew,Person,PRODUCED,Gái Độc Thân,Song,"Nói đến Gái Độc Thân, không thể không kể đến đạo diễn A Flying Andrew, đạo diễn sáng tạo Zean Vo, biên đạo nhảy Mỹ Anh cùng đội nhảy Last Fire, nhà sản xuất âm nhạc Phạm Phú Nguyên, stylish Trần Thế Thiên và nhà thiết kế móng Đặng Quỳnh Anh.",0.6,sai,NONE,"sai_loai: đạo diễn MV, nhà sản xuất âm nhạc là Phạm Phú Nguyên"
+DOC_WEB_84aaba640cea02060c04,Trung Quân Idol,Person,PERFORMED,Thiên đường gọi tên,Song,"Bùi Anh Tuấn và Trung Quân Idol mang đến 3 ca khúc với giai điệu vui tươi gồm Thanh xuân của chúng ta, I Do và Thiên đường gọi tên",0.9,đúng,,
+DOC_WEB_1ebaeff7ed3450e961bc,Linh Hương,Person,CONTESTANT_ON,Mái ấm gia đình Việt,Show,diễn viên Nguyễn Anh Tú và diễn viên Linh Hương cùng hợp sức,0.9,đúng,,người chơi gameshow → CONTESTANT_ON (quy tắc 02/12)
+DOC_WEB_bc710b4d1db413482a5d,Ali Hoàng Dương,Person,COLLABORATED_WITH,Mỹ Linh,Person,Ali Hoàng Dương – Mỹ Linh,0.9,không rõ,,"cặp đội khách mời gameshow, không rõ có hát chung"
+DOC_WEB_3f77b867603174c86467,Thanh Hằng,Person,PERFORMED_AT,Ngôi sao của năm,Event,"Trên sân khấu, Thanh Hằng catwalk cùng với Hoa hậu H'Hen Niê, Chi Pu và Minh Tú",0.9,đúng,,
+DOC_WEB_028736eb3fcb650d80e9,B Ray,Person,COLLABORATED_WITH,Karik,Person,"B Ray và Karik thực sự rất ""hợp cạ"" với nhau về âm nhạc cũng như tính cách",0.9,sai,NONE,"khong_co_quan_he: hợp cạ chung chung, không nêu sản phẩm"
+DOC_WEB_7a7b5e37c9c251e1c619,Hứa Kim Tuyền,Person,COMPOSED,Hai mươi hai,Song,các ca khúc do Hứa Kim Tuyền sáng tác,0.9,đúng,,
+DOC_WEB_b12afb20e16c4df1d10e,Đàm Vĩnh Hưng,Person,COLLABORATED_WITH,Trung Quân,Person,để cổ vũ Trung Quân,0.9,sai,NONE,khong_co_quan_he: đến cổ vũ live show
+DOC_WEB_341313d50ca89bb0d39f,Orange,Group,PERFORMED,Người lạ ơi,Song,Nhiều bài hát có sự tham gia của Karik đều trở thành hit,0.9,đúng,,head gán nhầm Group (Orange là Person); autolink đã sửa khi liên kết
+DOC_WEB_0b672d81c8dacbfe8fa9,Vương Anh Tú,Person,COMPOSED,Tin người không đáng tin,Song,ca khúc “Tin người không đáng tin”,0.9,đúng,,
