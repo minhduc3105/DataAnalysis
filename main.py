@@ -183,6 +183,13 @@ def cmd_slm(args) -> None:
 
         slm_extract.run(None if args.all else args.docs, model=(args.models or [slm_extract.MODEL])[0], recent=args.recent)
         return
+    if args.action == "summarize":
+        from pathlib import Path
+
+        from crawler import slm_summarize
+
+        slm_summarize.run(Path(args.input) if args.input else slm_summarize.PACKAGE, model=(args.models or [slm_summarize.MODEL])[0], limit=args.limit)
+        return
     from crawler import slm
 
     slm.bench(args.models or ["qwen3:4b", "qwen3:8b"], args.split, args.num_ctx)
@@ -349,7 +356,9 @@ def main() -> None:
     gd.add_argument("--count", type=int, default=15, help="Số câu hỏi ứng viên 2–3 bước, tối đa 100")
     gd.set_defaults(func=cmd_gold)
     sl = sub.add_parser("slm", help="bench: benchmark SLM trên gold_sentences.csv; extract: trích thực thể + quan hệ theo hợp đồng vn-music-radar.v1")
-    sl.add_argument("action", choices=["bench", "extract"])
+    sl.add_argument("action", choices=["bench", "extract", "summarize"])
+    sl.add_argument("--input", help="summarize: đường dẫn communities_for_summary.json (mặc định trong model_handoff)")
+    sl.add_argument("--limit", type=int, help="summarize: chỉ chạy N cộng đồng đầu để thử")
     sl.add_argument("--models", nargs="+", help="bench mặc định qwen3:4b qwen3:8b; extract dùng mô hình đầu tiên, mặc định qwen3:8b")
     sl.add_argument("--docs", type=int, default=20, help="extract: số bài lấy ngẫu nhiên (seed 42, cùng 20 bài với prep run)")
     sl.add_argument("--recent", type=int, help="extract: lấy N bài có ngày đăng mới nhất thay cho mẫu ngẫu nhiên")

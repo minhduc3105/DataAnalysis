@@ -68,6 +68,7 @@ def unsupported_names(answer: str, question: str, sources_text: str) -> list[str
     haystack = (question + " " + sources_text).casefold()
     names, run = [], []
     for tok in re.findall(r"[\w'’-]+|[^\w\s]", answer) + ["."]:
+        tok = tok.strip("'’") or "."
         if tok[0].isupper():
             run.append(tok)
             continue
