@@ -41,3 +41,21 @@ Mỗi người chỉ gán các dòng có `annotator` là tên mình hoặc `Cả
 | DISPUTED_WITH | Person/Group/Company ↔ Person/Group/Company | Tranh chấp, kiện tụng, cáo buộc công khai (tin đồn không tính) |
 
 Ví dụ: “Được biết, ca khúc thuộc album đầu tay Colours … Hứa Kim Tuyền dành tặng AMEE” → thực thể `Colours|Album; Hứa Kim Tuyền|Person; AMEE|Person`, quan hệ `NONE` (câu không nói rõ ai sáng tác hay trình bày bài nào).
+
+## Quy tắc đã chốt khi gán (25/11 và phân xử tự kiểm 02/12)
+
+| Trường hợp | Nhãn |
+|---|---|
+| Arranger, phối khí | `PRODUCED` |
+| Khách ft. trong bài | `FEATURED_ON`, không phải `PERFORMED` (bộ ba ghi `PERFORMED` cho khách ft. là `sai`) |
+| Khách ft. trong show | `PERFORMED_AT`, không phải `CONTESTANT_ON` |
+| Nhà phân phối số (distributed by, Believe) | không phải `RELEASED_BY` (mã `phan_phoi`); "exclusively licensed to" thì là `RELEASED_BY` |
+| Bản mashup/remix có label phát hành | vẫn là `RELEASED_BY` |
+| "(Tên nhóm)" sau tên người | `MEMBER_OF` |
+| Người chơi chính của gameshow, chương trình thực tế (vd Gia đình Haha) | `CONTESTANT_ON` |
+| Song ca | `PERFORMED` cho từng người + `COLLABORATED_WITH` cho cặp |
+| Cùng đứng tên một sản phẩm cụ thể nhưng câu không nêu tên bài | `COLLABORATED_WITH` |
+| "Muốn làm chung", quan hệ đồng nghiệp chung chung, đóng MV/phim chung | `NONE` |
+| Mâu thuẫn công khai do người trong cuộc kể | `DISPUTED_WITH` |
+| Cuộc thi hoa hậu, người mẫu | không ghi thành `Event`/`Show` (ngoài phạm vi âm nhạc); người đẹp vẫn ghi `Person` |
+| Câu liệt kê dài (danh sách bài trong album, danh sách người chơi) | ghi **đủ từng mục**; đây là chỗ dễ bỏ sót nhất khi tự kiểm |
