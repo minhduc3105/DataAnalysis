@@ -224,6 +224,9 @@ def cmd_stage2(args) -> None:
             raise SystemExit("Có lỗi hợp đồng; xem model_handoff/validation_errors.json")
     elif args.action == "link":
         stage2.link(use_embeddings=args.embeddings)
+    elif args.action == "autolink":
+        from crawler import link_assist
+        link_assist.run(dry_run=args.dry_run)
     elif args.action == "communities-export":
         from crawler import retrieval
         retrieval.export_communities()
@@ -381,7 +384,7 @@ def main() -> None:
     pp.set_defaults(func=cmd_prep)
 
     st = sub.add_parser("stage2", help="Snapshot dữ liệu, gói bàn giao Huy, kiểm tra và nhập kết quả làm giàu")
-    st.add_argument("action", choices=["freeze", "export-huy", "validate", "link", "import", "communities-export", "communities-import"])
+    st.add_argument("action", choices=["freeze", "export-huy", "validate", "link", "autolink", "import", "communities-export", "communities-import"])
     st.add_argument("--snapshot", help="Tên snapshot cụ thể cho export-huy")
     st.add_argument("--dry-run", action="store_true", help="Kiểm tra nhập tăng dần nhưng chưa ghi Neo4j")
     st.add_argument("--embeddings", action="store_true", help="Dùng API /embed để xếp hạng ứng viên liên kết mơ hồ; cần MODEL_API_BASE_URL đang chạy")
