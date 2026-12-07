@@ -34,11 +34,13 @@ FULL_EDGES = "MATCH (a:Entity)-[r]->(b:Entity) RETURN a.entity_id AS a, b.entity
 
 # Mạng hợp tác (Bước 12.2): nút nghệ sĩ/nhóm, cạnh COLLABORATED_WITH vô hướng, trọng số = số bài chung.
 PROJECT_COLLAB = """
-MATCH (a:Entity)-[r:COLLABORATED_WITH]->(b:Entity)
-WHERE (a:Person OR a:Group) AND (b:Person OR b:Group)
+MATCH (a:Entity)-[r:COLLABORATED_WITH]-(b:Entity)
+WHERE (a:Person OR a:Group) AND (b:Person OR b:Group) AND a.entity_id < b.entity_id
   AND ($include_show OR NOT coalesce(r.show_only, false))
   AND r.first_year >= $y0 AND r.first_year <= $y1
-WITH gds.graph.project($name, a, b, {relationshipProperties: r {.weight}}, {undirectedRelationshipTypes: ['*']}) AS g
+// Cạnh stage2 (báo chí) không có weight = số bài chung: tính 1; cặp có cả cạnh YouTube lẫn báo chí gộp lấy max để không đếm hai lần.
+WITH a, b, max(coalesce(r.weight, 1)) AS weight
+WITH gds.graph.project($name, a, b, {relationshipProperties: {weight: weight}}, {undirectedRelationshipTypes: ['*']}) AS g
 RETURN g.nodeCount AS nodes, g.relationshipCount / 2 AS edges
 """
 
@@ -592,7 +594,7 @@ def companies_stats(session) -> None:
 def gephi(session) -> None:
     print("Xuất cho Gephi (Import Spreadsheet)")
     nodes = _df(session, "MATCH (a:Entity) WHERE a.community IS NOT NULL RETURN a.entity_id AS Id, a.name AS Label, [l IN labels(a) WHERE l <> 'Entity'][0] AS type, a.genre_group AS genre_group, a.community AS community, a.leiden AS leiden, a.core AS core, a.pagerank AS pagerank, a.betweenness AS betweenness, a.collab_degree AS degree")
-    edges = _df(session, "MATCH (a:Entity)-[r:COLLABORATED_WITH]->(b:Entity) WHERE a.community IS NOT NULL AND b.community IS NOT NULL RETURN a.entity_id AS Source, b.entity_id AS Target, 'Undirected' AS Type, r.weight AS Weight, r.show_only AS show_only, r.first_year AS first_year")
+    edges = _df(session, "MATCH (a:Entity)-[r:COLLABORATED_WITH]->(b:Entity) WHERE a.community IS NOT NULL AND b.community IS NOT NULL RETURN a.entity_id AS Source, b.entity_id AS Target, 'Undirected' AS Type, coalesce(r.weight, 1) AS Weight, r.show_only AS show_only, r.first_year AS first_year")
     _save(nodes, "gephi_nodes.csv")
     _save(edges, "gephi_edges.csv")
 

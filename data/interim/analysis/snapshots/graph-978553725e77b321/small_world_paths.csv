@@ -1,0 +1,11 @@
+﻿from,from_genre,to,to_genre,hops,path,analysis_run_id,graph_version
+NGUYỄN VĂN CHUNG,V-pop/Nhạc trẻ,Karik,Rap/Hip-hop,2,NGUYỄN VĂN CHUNG → Bùi Công Nam → Karik,analysis-978553725e77b321-20261207100745,978553725e77b321
+NGUYỄN VĂN CHUNG,V-pop/Nhạc trẻ,MASEW,EDM/Electronic,2,NGUYỄN VĂN CHUNG → Hòa Minzy → MASEW,analysis-978553725e77b321-20261207100745,978553725e77b321
+NGUYỄN VĂN CHUNG,V-pop/Nhạc trẻ,Wren Evans,Indie/Alternative,2,NGUYỄN VĂN CHUNG → Bùi Công Nam → Wren Evans,analysis-978553725e77b321-20261207100745,978553725e77b321
+NGUYỄN VĂN CHUNG,V-pop/Nhạc trẻ,PHƯƠNG MỸ CHI,Dân gian đương đại/Bolero/Trữ tình,2,NGUYỄN VĂN CHUNG → Lâm Bảo Ngọc → PHƯƠNG MỸ CHI,analysis-978553725e77b321-20261207100745,978553725e77b321
+Karik,Rap/Hip-hop,MASEW,EDM/Electronic,2,Karik → Orange → MASEW,analysis-978553725e77b321-20261207100745,978553725e77b321
+Karik,Rap/Hip-hop,Wren Evans,Indie/Alternative,2,Karik → HIEUTHUHAI → Wren Evans,analysis-978553725e77b321-20261207100745,978553725e77b321
+Karik,Rap/Hip-hop,PHƯƠNG MỸ CHI,Dân gian đương đại/Bolero/Trữ tình,2,Karik → DTAP → PHƯƠNG MỸ CHI,analysis-978553725e77b321-20261207100745,978553725e77b321
+MASEW,EDM/Electronic,Wren Evans,Indie/Alternative,2,MASEW → Orange → Wren Evans,analysis-978553725e77b321-20261207100745,978553725e77b321
+MASEW,EDM/Electronic,PHƯƠNG MỸ CHI,Dân gian đương đại/Bolero/Trữ tình,2,MASEW → Orange → PHƯƠNG MỸ CHI,analysis-978553725e77b321-20261207100745,978553725e77b321
+Wren Evans,Indie/Alternative,PHƯƠNG MỸ CHI,Dân gian đương đại/Bolero/Trữ tình,1,Wren Evans → PHƯƠNG MỸ CHI,analysis-978553725e77b321-20261207100745,978553725e77b321

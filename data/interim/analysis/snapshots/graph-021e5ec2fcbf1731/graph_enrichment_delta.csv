@@ -1,3 +1,6 @@
 ﻿metric,baseline,current,change,note,analysis_run_id,graph_version
-Entity count,,12436,,Chạy lại analyze trước khi nhập model để ghi nhận baseline có phiên bản.,analysis-021e5ec2fcbf1731-20261125114225,021e5ec2fcbf1731
-Relation count,,35096,,Baseline phân tích chưa được lưu.,analysis-021e5ec2fcbf1731-20261125114225,021e5ec2fcbf1731
+Entity count,12436,12436.0,0.0,Neo4j nodes :Entity,analysis-021e5ec2fcbf1731-20261202112727,021e5ec2fcbf1731
+Relation count,35096,35096.0,0.0,Business relationships,analysis-021e5ec2fcbf1731-20261202112727,021e5ec2fcbf1731
+Top 20 PageRank overlap,20,20.0,0.0,Entity IDs xuất hiện ở cả hai danh sách,analysis-021e5ec2fcbf1731-20261202112727,021e5ec2fcbf1731
+New entities in current,0,0.0,0.0,Entity chưa có trong baseline,analysis-021e5ec2fcbf1731-20261202112727,021e5ec2fcbf1731
+NMI community,baseline vs current,0.8357,,So sánh trên các entity ID chung,analysis-021e5ec2fcbf1731-20261202112727,021e5ec2fcbf1731
