@@ -8,7 +8,7 @@ import requests
 import yt_dlp
 
 from .common import JsonlStore, in_period, log_run, merge_candidates, normalize_name, now_iso, parse_date, polite_sleep, read_seeds, today_iso
-from .config import INTERIM_DIR, PERIOD_END, PERIOD_START, RAW_DIR, ROOT, VN_TZ
+from .config import INTERIM_DIR, PERIOD_START, RAW_DIR, ROOT, VN_TZ, social_period_end
 from .net import QuotaExceeded, get_json
 from .scope import SHORT_REASON, Scope
 
@@ -24,7 +24,7 @@ def _period_status(d) -> str:
         return "unknown"
     if d < PERIOD_START:
         return "before"
-    if d > PERIOD_END:
+    if d > social_period_end():
         return "after"
     return "in"
 
@@ -208,12 +208,13 @@ def crawl_ytdlp(seed: dict, max_videos: int, scope: Scope, stop_after_old: int =
     print(f"  {seed['name']}: +{new} video, lọc {filtered}, bỏ qua {skipped}, lỗi {errors}")
 
 
-def crawl_api(seed: dict, api_key: str, max_videos: int, session: requests.Session, scope: Scope, after_only: bool = False) -> None:
+def crawl_api(seed: dict, api_key: str, max_videos: int, session: requests.Session, scope: Scope, after_only: bool = False, stop_after_known: int | None = None) -> int:
     cid = seed["youtube_channel_id"]
     store = JsonlStore(RAW_YT / f"{cid}.jsonl", "video_id")
     pending: list[str] = []
     page_token = None
     seen = 0
+    known_streak = 0
     reached_old = False
     while not reached_old and seen < max_videos:
         params = {"part": "contentDetails", "playlistId": "UU" + cid[2:], "maxResults": 50, "key": api_key}
@@ -227,7 +228,15 @@ def crawl_api(seed: dict, api_key: str, max_videos: int, session: requests.Sessi
             if d and d < PERIOD_START:
                 reached_old = True
                 break
-            if vid not in store and (d is None or d >= PERIOD_START) and (not after_only or _period_status(d) == "after"):
+            if vid in store:
+                known_streak += 1
+                # Uploads playlist xếp mới → cũ: gặp liên tiếp video đã có nghĩa là phần còn lại đã thu.
+                if stop_after_known and known_streak >= stop_after_known:
+                    reached_old = True
+                    break
+                continue
+            known_streak = 0
+            if (d is None or d >= PERIOD_START) and (not after_only or _period_status(d) == "after"):
                 pending.append(vid)
         page_token = data.get("nextPageToken")
         if not page_token:
@@ -274,6 +283,7 @@ def crawl_api(seed: dict, api_key: str, max_videos: int, session: requests.Sessi
             new += 1
     log_run("youtube", seed["seed_id"], cid, "ok", new, seen - len(pending), f"backend=api; filtered={filtered}; after_only={after_only}")
     print(f"  {seed['name']}: +{new} video, lọc {filtered} (quét {seen})")
+    return new
 
 
 CHANNEL_ID = re.compile(r"^UC[0-9A-Za-z_-]{22}$")

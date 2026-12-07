@@ -2,7 +2,7 @@ import csv
 from collections import Counter
 
 from .common import iter_jsonl, now_iso
-from .config import INTERIM_DIR, RAW_DIR, PERIOD_END
+from .config import INTERIM_DIR, RAW_DIR, social_period_end
 from .scope import Scope
 from .shows import read_shows
 
@@ -59,7 +59,7 @@ def _youtube_docs(verified_channels: dict[str, str], seed_ids: set[str], show_id
         if verified is None and verified_channels.get(r.get("channel_id")) in {"có", "thủ công"}:
             account_verified = "có"
         description = (r.get("description") or "").strip()
-        lane = "live" if r.get("period_status") == "after" else "research"
+        lane = "live" if (r.get("published_at") or "")[:10] > social_period_end().isoformat() else "research"
         docs[vid] = {
             "document_id": f"DOC_YT_{vid}",
             "url": r["url"],
@@ -122,7 +122,7 @@ def _spotify_docs() -> dict[str, dict]:
             "account_verified": "",
             "exclude_reason": "",
             "platform": "spotify",
-            "research_lane": "live" if (r.get("release_date") or "")[:10] > PERIOD_END.isoformat() else "research",
+            "research_lane": "live" if (r.get("release_date") or "")[:10] > social_period_end().isoformat() else "research",
             "platform_item_id": aid,
             "seed_ids": {r["seed_id"]},
             "entity_ids": "",
@@ -174,7 +174,7 @@ def build_live(seeds: list[dict]) -> int:
     show_ids = {s["show_id"] for s in read_shows()}
     live = [d for d in _youtube_docs(verified_channels, {s["seed_id"] for s in seeds}, show_ids).values() if d.get("research_lane") == "live"]
     for row in _spotify_docs().values():
-        if (row.get("published_at") or "")[:10] > PERIOD_END.isoformat():
+        if (row.get("published_at") or "")[:10] > social_period_end().isoformat():
             row["research_lane"] = "live"
             row["content_tag"] = "release"
             row["document_status"] = PENDING

@@ -228,6 +228,9 @@ Album,ha nhiet live set,ALB_0226
 Album,xuan ha thu dong roi lai xuan tap 5 6,ALB_0227
 Album,gala nhac viet tet 2025,ALB_0228
 Album,all gas no brakes a purpose driven,ALB_0229
+Album,trai cay chin,ALB_0230
+Album,dadoi,ALB_0231
+Album,tinh trang tinh tan,ALB_0232
 Brand,mirinda,BRA_0001
 Brand,bitis,BRA_0002
 Brand,lazada,BRA_0003
@@ -272,6 +275,7 @@ Brand,unilever,BRA_0041
 Brand,meiji,BRA_0042
 Brand,bitas,BRA_0043
 Brand,voiluatchoimoi,BRA_0044
+Brand,jollibee,BRA_0045
 Company,greatentertainment,COM_0001
 Company,sonymusicentertainmentvietnam,COM_0002
 Company,warnermusicvietnam,COM_0003
@@ -68747,6 +68751,850 @@ Evidence,REL_040563|DOC_YT_xyTtW_6oGXc|tiêu đề,EVD_068213
 Evidence,REL_040561|DOC_YT_6VteLJvBeG8|tiêu đề,EVD_068214
 Evidence,REL_040562|DOC_YT_6VteLJvBeG8|tiêu đề,EVD_068215
 Evidence,REL_040563|DOC_YT_6VteLJvBeG8|tiêu đề,EVD_068216
+Evidence,REL_040564|DOC_YT_3hx8Zh1KIVw|tiêu đề,EVD_068217
+Evidence,REL_040565|DOC_YT_3hx8Zh1KIVw|mô tả dòng 3,EVD_068218
+Evidence,REL_040566|DOC_YT_3hx8Zh1KIVw|mô tả dòng 3,EVD_068219
+Evidence,REL_040567|DOC_YT_3hx8Zh1KIVw|mô tả dòng 4,EVD_068220
+Evidence,REL_040568|DOC_YT_AXsbZi51RHY|tiêu đề,EVD_068221
+Evidence,REL_040568|DOC_YT_AXsbZi51RHY|mô tả dòng 5,EVD_068222
+Evidence,REL_040569|DOC_YT_AXsbZi51RHY|mô tả dòng 6,EVD_068223
+Evidence,REL_040570|DOC_YT_AXsbZi51RHY|mô tả dòng 7,EVD_068224
+Evidence,REL_040571|DOC_YT_AXsbZi51RHY|mô tả dòng 36,EVD_068225
+Evidence,REL_040571|DOC_YT_AXsbZi51RHY|mô tả dòng 42,EVD_068226
+Evidence,REL_040572|DOC_YT_GZBuf1dZPnE|tiêu đề,EVD_068227
+Evidence,REL_040573|DOC_YT_GZBuf1dZPnE|tiêu đề,EVD_068228
+Evidence,REL_040572|DOC_YT_GZBuf1dZPnE|mô tả dòng 5,EVD_068229
+Evidence,REL_040574|DOC_YT_GZBuf1dZPnE|mô tả dòng 7,EVD_068230
+Evidence,REL_040575|DOC_YT_GZBuf1dZPnE|mô tả dòng 8,EVD_068231
+Evidence,REL_040576|DOC_YT_GZBuf1dZPnE|mô tả dòng 37,EVD_068232
+Evidence,REL_040576|DOC_YT_GZBuf1dZPnE|mô tả dòng 43,EVD_068233
+Evidence,REL_023156|DOC_YT_GZBuf1dZPnE|tiêu đề,EVD_068234
+Evidence,REL_040577|DOC_YT_VFbW4SovayA|tiêu đề,EVD_068235
+Evidence,REL_040577|DOC_YT_VFbW4SovayA|mô tả dòng 5,EVD_068236
+Evidence,REL_040578|DOC_YT_VFbW4SovayA|mô tả dòng 6,EVD_068237
+Evidence,REL_040579|DOC_YT_VFbW4SovayA|mô tả dòng 7,EVD_068238
+Evidence,REL_040580|DOC_YT_VFbW4SovayA|mô tả dòng 36,EVD_068239
+Evidence,REL_040580|DOC_YT_VFbW4SovayA|mô tả dòng 42,EVD_068240
+Evidence,REL_040581|DOC_YT_1VoLohWqWzk|tiêu đề,EVD_068241
+Evidence,REL_040581|DOC_YT_1VoLohWqWzk|mô tả dòng 5,EVD_068242
+Evidence,REL_040582|DOC_YT_1VoLohWqWzk|mô tả dòng 6,EVD_068243
+Evidence,REL_040583|DOC_YT_1VoLohWqWzk|mô tả dòng 7,EVD_068244
+Evidence,REL_040584|DOC_YT_1VoLohWqWzk|mô tả dòng 36,EVD_068245
+Evidence,REL_040584|DOC_YT_1VoLohWqWzk|mô tả dòng 42,EVD_068246
+Evidence,REL_040585|DOC_YT_pjCzK_-dm-c|tiêu đề,EVD_068247
+Evidence,REL_040586|DOC_YT_pjCzK_-dm-c|tiêu đề,EVD_068248
+Evidence,REL_040587|DOC_YT_pjCzK_-dm-c|tiêu đề,EVD_068249
+Evidence,REL_040588|DOC_YT_MjFPHflSmGg|tiêu đề,EVD_068250
+Evidence,REL_040589|DOC_YT_zzPfKy_gQ6I|tiêu đề,EVD_068251
+Evidence,REL_040590|DOC_YT_zzPfKy_gQ6I|tiêu đề,EVD_068252
+Evidence,REL_040591|DOC_YT_zzPfKy_gQ6I|mô tả dòng 2,EVD_068253
+Evidence,REL_040592|DOC_YT_zzPfKy_gQ6I|tiêu đề,EVD_068254
+Evidence,REL_040593|DOC_YT_IPgepCT6Bhk|mô tả dòng 7,EVD_068255
+Evidence,REL_040594|DOC_YT_IPgepCT6Bhk|mô tả dòng 8,EVD_068256
+Evidence,REL_040595|DOC_YT_RJpkylqLQ_4|tiêu đề,EVD_068257
+Evidence,REL_040596|DOC_YT_Q30Ii-mkSVQ|tiêu đề,EVD_068258
+Evidence,REL_040597|DOC_YT_Q30Ii-mkSVQ|tiêu đề,EVD_068259
+Evidence,REL_040598|DOC_YT_Q30Ii-mkSVQ|tiêu đề,EVD_068260
+Evidence,REL_040599|DOC_YT_Q30Ii-mkSVQ|mô tả dòng 10,EVD_068261
+Evidence,REL_040597|DOC_YT_Q30Ii-mkSVQ|mô tả dòng 11,EVD_068262
+Evidence,REL_040598|DOC_YT_Q30Ii-mkSVQ|mô tả dòng 11,EVD_068263
+Evidence,REL_003488|DOC_YT_P0JEU4HIVlo|tiêu đề,EVD_068264
+Evidence,REL_003490|DOC_YT_P0JEU4HIVlo|mô tả dòng 12,EVD_068265
+Evidence,REL_003489|DOC_YT_P0JEU4HIVlo|mô tả dòng 13,EVD_068266
+Evidence,REL_003491|DOC_YT_P0JEU4HIVlo|mô tả dòng 18,EVD_068267
+Evidence,REL_004019|DOC_YT_9PBnpNRXLOo|tiêu đề,EVD_068268
+Evidence,REL_004019|DOC_YT_9PBnpNRXLOo|mô tả dòng 4,EVD_068269
+Evidence,REL_004020|DOC_YT_9PBnpNRXLOo|mô tả dòng 5,EVD_068270
+Evidence,REL_040600|DOC_YT_9PBnpNRXLOo|mô tả dòng 16,EVD_068271
+Evidence,REL_004019|DOC_YT_9PBnpNRXLOo|mô tả dòng 32,EVD_068272
+Evidence,REL_004140|DOC_YT_yQhwD-DbxyU|mô tả dòng 14,EVD_068273
+Evidence,REL_040601|DOC_YT_yQhwD-DbxyU|tiêu đề,EVD_068274
+Evidence,REL_040601|DOC_YT_yQhwD-DbxyU|mô tả dòng 6,EVD_068275
+Evidence,REL_040602|DOC_YT_yQhwD-DbxyU|mô tả dòng 8,EVD_068276
+Evidence,REL_040603|DOC_YT_yQhwD-DbxyU|mô tả dòng 9,EVD_068277
+Evidence,REL_040604|DOC_YT_yQhwD-DbxyU|mô tả dòng 9,EVD_068278
+Evidence,REL_040605|DOC_YT_yQhwD-DbxyU|mô tả dòng 9,EVD_068279
+Evidence,REL_040603|DOC_YT_yQhwD-DbxyU|mô tả dòng 10,EVD_068280
+Evidence,REL_040604|DOC_YT_yQhwD-DbxyU|mô tả dòng 10,EVD_068281
+Evidence,REL_040605|DOC_YT_yQhwD-DbxyU|mô tả dòng 10,EVD_068282
+Evidence,REL_040606|DOC_YT_yQhwD-DbxyU|mô tả dòng 14,EVD_068283
+Evidence,REL_040607|DOC_YT_yQhwD-DbxyU|mô tả dòng 1,EVD_068284
+Evidence,REL_040607|DOC_YT_yQhwD-DbxyU|mô tả dòng 27,EVD_068285
+Evidence,REL_004140|DOC_YT_cnMX-Z3UkZ4|mô tả dòng 12,EVD_068286
+Evidence,REL_040608|DOC_YT_cnMX-Z3UkZ4|tiêu đề,EVD_068287
+Evidence,REL_040609|DOC_YT_cnMX-Z3UkZ4|tiêu đề,EVD_068288
+Evidence,REL_040608|DOC_YT_cnMX-Z3UkZ4|mô tả dòng 5,EVD_068289
+Evidence,REL_040610|DOC_YT_cnMX-Z3UkZ4|mô tả dòng 5,EVD_068290
+Evidence,REL_040611|DOC_YT_cnMX-Z3UkZ4|mô tả dòng 7,EVD_068291
+Evidence,REL_040612|DOC_YT_cnMX-Z3UkZ4|mô tả dòng 8,EVD_068292
+Evidence,REL_040613|DOC_YT_cnMX-Z3UkZ4|mô tả dòng 8,EVD_068293
+Evidence,REL_040614|DOC_YT_cnMX-Z3UkZ4|mô tả dòng 8,EVD_068294
+Evidence,REL_040615|DOC_YT_cnMX-Z3UkZ4|mô tả dòng 8,EVD_068295
+Evidence,REL_040616|DOC_YT_cnMX-Z3UkZ4|mô tả dòng 8,EVD_068296
+Evidence,REL_040617|DOC_YT_cnMX-Z3UkZ4|mô tả dòng 8,EVD_068297
+Evidence,REL_040612|DOC_YT_cnMX-Z3UkZ4|mô tả dòng 9,EVD_068298
+Evidence,REL_040613|DOC_YT_cnMX-Z3UkZ4|mô tả dòng 9,EVD_068299
+Evidence,REL_040614|DOC_YT_cnMX-Z3UkZ4|mô tả dòng 9,EVD_068300
+Evidence,REL_040615|DOC_YT_cnMX-Z3UkZ4|mô tả dòng 9,EVD_068301
+Evidence,REL_040618|DOC_YT_cnMX-Z3UkZ4|mô tả dòng 12,EVD_068302
+Evidence,REL_040619|DOC_YT_cnMX-Z3UkZ4|mô tả dòng 1,EVD_068303
+Evidence,REL_040619|DOC_YT_cnMX-Z3UkZ4|mô tả dòng 27,EVD_068304
+Evidence,REL_026472|DOC_YT_cnMX-Z3UkZ4|tiêu đề,EVD_068305
+Evidence,REL_026472|DOC_YT_cnMX-Z3UkZ4|mô tả dòng 5,EVD_068306
+Evidence,REL_004140|DOC_YT_gz51FqIN7GU|mô tả dòng 12,EVD_068307
+Evidence,REL_040620|DOC_YT_gz51FqIN7GU|tiêu đề,EVD_068308
+Evidence,REL_040620|DOC_YT_gz51FqIN7GU|mô tả dòng 5,EVD_068309
+Evidence,REL_040621|DOC_YT_gz51FqIN7GU|mô tả dòng 7,EVD_068310
+Evidence,REL_040622|DOC_YT_gz51FqIN7GU|mô tả dòng 8,EVD_068311
+Evidence,REL_040623|DOC_YT_gz51FqIN7GU|mô tả dòng 8,EVD_068312
+Evidence,REL_040624|DOC_YT_gz51FqIN7GU|mô tả dòng 8,EVD_068313
+Evidence,REL_040622|DOC_YT_gz51FqIN7GU|mô tả dòng 9,EVD_068314
+Evidence,REL_040623|DOC_YT_gz51FqIN7GU|mô tả dòng 9,EVD_068315
+Evidence,REL_040624|DOC_YT_gz51FqIN7GU|mô tả dòng 9,EVD_068316
+Evidence,REL_040625|DOC_YT_gz51FqIN7GU|mô tả dòng 12,EVD_068317
+Evidence,REL_040626|DOC_YT_gz51FqIN7GU|mô tả dòng 1,EVD_068318
+Evidence,REL_040626|DOC_YT_gz51FqIN7GU|mô tả dòng 25,EVD_068319
+Evidence,REL_004140|DOC_YT_W1WhjBokOrs|mô tả dòng 11,EVD_068320
+Evidence,REL_040627|DOC_YT_W1WhjBokOrs|tiêu đề,EVD_068321
+Evidence,REL_040627|DOC_YT_W1WhjBokOrs|mô tả dòng 5,EVD_068322
+Evidence,REL_040628|DOC_YT_W1WhjBokOrs|mô tả dòng 7,EVD_068323
+Evidence,REL_040629|DOC_YT_W1WhjBokOrs|mô tả dòng 8,EVD_068324
+Evidence,REL_040630|DOC_YT_W1WhjBokOrs|mô tả dòng 8,EVD_068325
+Evidence,REL_040631|DOC_YT_W1WhjBokOrs|mô tả dòng 8,EVD_068326
+Evidence,REL_040629|DOC_YT_W1WhjBokOrs|mô tả dòng 9,EVD_068327
+Evidence,REL_040630|DOC_YT_W1WhjBokOrs|mô tả dòng 9,EVD_068328
+Evidence,REL_040631|DOC_YT_W1WhjBokOrs|mô tả dòng 9,EVD_068329
+Evidence,REL_040632|DOC_YT_W1WhjBokOrs|mô tả dòng 11,EVD_068330
+Evidence,REL_040633|DOC_YT_W1WhjBokOrs|mô tả dòng 1,EVD_068331
+Evidence,REL_040633|DOC_YT_W1WhjBokOrs|mô tả dòng 24,EVD_068332
+Evidence,REL_004140|DOC_YT_ZrqUglenHzw|mô tả dòng 11,EVD_068333
+Evidence,REL_040634|DOC_YT_ZrqUglenHzw|tiêu đề,EVD_068334
+Evidence,REL_040634|DOC_YT_ZrqUglenHzw|mô tả dòng 5,EVD_068335
+Evidence,REL_040635|DOC_YT_ZrqUglenHzw|mô tả dòng 7,EVD_068336
+Evidence,REL_040636|DOC_YT_ZrqUglenHzw|mô tả dòng 8,EVD_068337
+Evidence,REL_040637|DOC_YT_ZrqUglenHzw|mô tả dòng 8,EVD_068338
+Evidence,REL_040638|DOC_YT_ZrqUglenHzw|mô tả dòng 8,EVD_068339
+Evidence,REL_040636|DOC_YT_ZrqUglenHzw|mô tả dòng 9,EVD_068340
+Evidence,REL_040637|DOC_YT_ZrqUglenHzw|mô tả dòng 9,EVD_068341
+Evidence,REL_040638|DOC_YT_ZrqUglenHzw|mô tả dòng 9,EVD_068342
+Evidence,REL_040639|DOC_YT_ZrqUglenHzw|mô tả dòng 10,EVD_068343
+Evidence,REL_040640|DOC_YT_ZrqUglenHzw|mô tả dòng 11,EVD_068344
+Evidence,REL_040641|DOC_YT_ZrqUglenHzw|mô tả dòng 1,EVD_068345
+Evidence,REL_040641|DOC_YT_ZrqUglenHzw|mô tả dòng 24,EVD_068346
+Evidence,REL_004140|DOC_YT_naywCWRQQXE|mô tả dòng 12,EVD_068347
+Evidence,REL_040642|DOC_YT_naywCWRQQXE|tiêu đề,EVD_068348
+Evidence,REL_040642|DOC_YT_naywCWRQQXE|mô tả dòng 5,EVD_068349
+Evidence,REL_040643|DOC_YT_naywCWRQQXE|mô tả dòng 7,EVD_068350
+Evidence,REL_040644|DOC_YT_naywCWRQQXE|mô tả dòng 8,EVD_068351
+Evidence,REL_040645|DOC_YT_naywCWRQQXE|mô tả dòng 8,EVD_068352
+Evidence,REL_040646|DOC_YT_naywCWRQQXE|mô tả dòng 8,EVD_068353
+Evidence,REL_040647|DOC_YT_naywCWRQQXE|mô tả dòng 8,EVD_068354
+Evidence,REL_040644|DOC_YT_naywCWRQQXE|mô tả dòng 9,EVD_068355
+Evidence,REL_040645|DOC_YT_naywCWRQQXE|mô tả dòng 9,EVD_068356
+Evidence,REL_040646|DOC_YT_naywCWRQQXE|mô tả dòng 9,EVD_068357
+Evidence,REL_040648|DOC_YT_naywCWRQQXE|mô tả dòng 12,EVD_068358
+Evidence,REL_040649|DOC_YT_naywCWRQQXE|mô tả dòng 1,EVD_068359
+Evidence,REL_040649|DOC_YT_naywCWRQQXE|mô tả dòng 25,EVD_068360
+Evidence,REL_004140|DOC_YT_-Ww_TxYfeLA|mô tả dòng 13,EVD_068361
+Evidence,REL_040650|DOC_YT_-Ww_TxYfeLA|tiêu đề,EVD_068362
+Evidence,REL_040651|DOC_YT_-Ww_TxYfeLA|tiêu đề,EVD_068363
+Evidence,REL_040650|DOC_YT_-Ww_TxYfeLA|mô tả dòng 5,EVD_068364
+Evidence,REL_040652|DOC_YT_-Ww_TxYfeLA|mô tả dòng 5,EVD_068365
+Evidence,REL_040653|DOC_YT_-Ww_TxYfeLA|mô tả dòng 7,EVD_068366
+Evidence,REL_040654|DOC_YT_-Ww_TxYfeLA|mô tả dòng 8,EVD_068367
+Evidence,REL_040655|DOC_YT_-Ww_TxYfeLA|mô tả dòng 8,EVD_068368
+Evidence,REL_040656|DOC_YT_-Ww_TxYfeLA|mô tả dòng 8,EVD_068369
+Evidence,REL_040657|DOC_YT_-Ww_TxYfeLA|mô tả dòng 8,EVD_068370
+Evidence,REL_040654|DOC_YT_-Ww_TxYfeLA|mô tả dòng 9,EVD_068371
+Evidence,REL_040655|DOC_YT_-Ww_TxYfeLA|mô tả dòng 9,EVD_068372
+Evidence,REL_040656|DOC_YT_-Ww_TxYfeLA|mô tả dòng 9,EVD_068373
+Evidence,REL_040657|DOC_YT_-Ww_TxYfeLA|mô tả dòng 9,EVD_068374
+Evidence,REL_040658|DOC_YT_-Ww_TxYfeLA|mô tả dòng 13,EVD_068375
+Evidence,REL_040659|DOC_YT_-Ww_TxYfeLA|mô tả dòng 1,EVD_068376
+Evidence,REL_040659|DOC_YT_-Ww_TxYfeLA|mô tả dòng 26,EVD_068377
+Evidence,REL_026471|DOC_YT_-Ww_TxYfeLA|tiêu đề,EVD_068378
+Evidence,REL_026471|DOC_YT_-Ww_TxYfeLA|mô tả dòng 5,EVD_068379
+Evidence,REL_004140|DOC_YT_0ZqaAjNG-pc|mô tả dòng 13,EVD_068380
+Evidence,REL_040660|DOC_YT_0ZqaAjNG-pc|tiêu đề,EVD_068381
+Evidence,REL_040660|DOC_YT_0ZqaAjNG-pc|mô tả dòng 5,EVD_068382
+Evidence,REL_040661|DOC_YT_0ZqaAjNG-pc|mô tả dòng 7,EVD_068383
+Evidence,REL_040662|DOC_YT_0ZqaAjNG-pc|mô tả dòng 8,EVD_068384
+Evidence,REL_040663|DOC_YT_0ZqaAjNG-pc|mô tả dòng 8,EVD_068385
+Evidence,REL_040664|DOC_YT_0ZqaAjNG-pc|mô tả dòng 8,EVD_068386
+Evidence,REL_040662|DOC_YT_0ZqaAjNG-pc|mô tả dòng 9,EVD_068387
+Evidence,REL_040663|DOC_YT_0ZqaAjNG-pc|mô tả dòng 9,EVD_068388
+Evidence,REL_040664|DOC_YT_0ZqaAjNG-pc|mô tả dòng 9,EVD_068389
+Evidence,REL_040665|DOC_YT_0ZqaAjNG-pc|mô tả dòng 13,EVD_068390
+Evidence,REL_040666|DOC_YT_0ZqaAjNG-pc|mô tả dòng 1,EVD_068391
+Evidence,REL_040666|DOC_YT_0ZqaAjNG-pc|mô tả dòng 26,EVD_068392
+Evidence,REL_004140|DOC_YT_FCvLCGkkhnk|mô tả dòng 12,EVD_068393
+Evidence,REL_040667|DOC_YT_FCvLCGkkhnk|tiêu đề,EVD_068394
+Evidence,REL_040668|DOC_YT_FCvLCGkkhnk|tiêu đề,EVD_068395
+Evidence,REL_040667|DOC_YT_FCvLCGkkhnk|mô tả dòng 5,EVD_068396
+Evidence,REL_040669|DOC_YT_FCvLCGkkhnk|mô tả dòng 5,EVD_068397
+Evidence,REL_040670|DOC_YT_FCvLCGkkhnk|mô tả dòng 7,EVD_068398
+Evidence,REL_040671|DOC_YT_FCvLCGkkhnk|mô tả dòng 8,EVD_068399
+Evidence,REL_040672|DOC_YT_FCvLCGkkhnk|mô tả dòng 8,EVD_068400
+Evidence,REL_040673|DOC_YT_FCvLCGkkhnk|mô tả dòng 8,EVD_068401
+Evidence,REL_040671|DOC_YT_FCvLCGkkhnk|mô tả dòng 9,EVD_068402
+Evidence,REL_040672|DOC_YT_FCvLCGkkhnk|mô tả dòng 9,EVD_068403
+Evidence,REL_040673|DOC_YT_FCvLCGkkhnk|mô tả dòng 9,EVD_068404
+Evidence,REL_040674|DOC_YT_FCvLCGkkhnk|mô tả dòng 12,EVD_068405
+Evidence,REL_040675|DOC_YT_FCvLCGkkhnk|mô tả dòng 1,EVD_068406
+Evidence,REL_040675|DOC_YT_FCvLCGkkhnk|mô tả dòng 25,EVD_068407
+Evidence,REL_025330|DOC_YT_FCvLCGkkhnk|tiêu đề,EVD_068408
+Evidence,REL_025330|DOC_YT_FCvLCGkkhnk|mô tả dòng 5,EVD_068409
+Evidence,REL_004140|DOC_YT_BDMUE1nftJc|mô tả dòng 12,EVD_068410
+Evidence,REL_040676|DOC_YT_BDMUE1nftJc|tiêu đề,EVD_068411
+Evidence,REL_040676|DOC_YT_BDMUE1nftJc|mô tả dòng 5,EVD_068412
+Evidence,REL_040677|DOC_YT_BDMUE1nftJc|mô tả dòng 7,EVD_068413
+Evidence,REL_040678|DOC_YT_BDMUE1nftJc|mô tả dòng 8,EVD_068414
+Evidence,REL_040679|DOC_YT_BDMUE1nftJc|mô tả dòng 8,EVD_068415
+Evidence,REL_040680|DOC_YT_BDMUE1nftJc|mô tả dòng 8,EVD_068416
+Evidence,REL_040678|DOC_YT_BDMUE1nftJc|mô tả dòng 9,EVD_068417
+Evidence,REL_040679|DOC_YT_BDMUE1nftJc|mô tả dòng 9,EVD_068418
+Evidence,REL_040680|DOC_YT_BDMUE1nftJc|mô tả dòng 9,EVD_068419
+Evidence,REL_040681|DOC_YT_BDMUE1nftJc|mô tả dòng 12,EVD_068420
+Evidence,REL_040682|DOC_YT_BDMUE1nftJc|mô tả dòng 1,EVD_068421
+Evidence,REL_040682|DOC_YT_BDMUE1nftJc|mô tả dòng 25,EVD_068422
+Evidence,REL_004140|DOC_YT_1mZRTuHIEhg|mô tả dòng 41,EVD_068423
+Evidence,REL_004140|DOC_YT_Riw7ULFf0JA|mô tả dòng 41,EVD_068424
+Evidence,REL_004140|DOC_YT_Q2SfQWBn4tc|mô tả dòng 38,EVD_068425
+Evidence,REL_004140|DOC_YT_P8oEIJ9kaqM|mô tả dòng 40,EVD_068426
+Evidence,REL_004140|DOC_YT_kaiKUZc-F_Y|mô tả dòng 40,EVD_068427
+Evidence,REL_004140|DOC_YT_EBa8q-YAt0o|mô tả dòng 40,EVD_068428
+Evidence,REL_004140|DOC_YT_cv8vJR8mwZQ|mô tả dòng 41,EVD_068429
+Evidence,REL_004140|DOC_YT_MWp0CfBH-ow|mô tả dòng 42,EVD_068430
+Evidence,REL_004140|DOC_YT_hdG28jrzjmU|mô tả dòng 42,EVD_068431
+Evidence,REL_004140|DOC_YT__DDdTphLxKI|mô tả dòng 43,EVD_068432
+Evidence,REL_040683|DOC_YT_1rK6HY5Lbeg|tiêu đề,EVD_068433
+Evidence,REL_040684|DOC_YT_1rK6HY5Lbeg|mô tả dòng 1,EVD_068434
+Evidence,REL_040685|DOC_YT_1rK6HY5Lbeg|tiêu đề,EVD_068435
+Evidence,REL_040686|DOC_YT_YjYltqPLgEw|tiêu đề,EVD_068436
+Evidence,REL_040687|DOC_YT_YjYltqPLgEw|tiêu đề,EVD_068437
+Evidence,REL_004708|DOC_YT_YjYltqPLgEw|tiêu đề,EVD_068438
+Evidence,REL_004990|DOC_YT_cVm7H5X7urg|tiêu đề,EVD_068439
+Evidence,REL_004995|DOC_YT_cVm7H5X7urg|mô tả dòng 7,EVD_068440
+Evidence,REL_004995|DOC_YT_cVm7H5X7urg|mô tả dòng 8,EVD_068441
+Evidence,REL_040688|DOC_YT_q4IDLoz6JiI|tiêu đề,EVD_068442
+Evidence,REL_040689|DOC_YT_q4IDLoz6JiI|tiêu đề,EVD_068443
+Evidence,REL_040690|DOC_YT_q4IDLoz6JiI|tiêu đề,EVD_068444
+Evidence,REL_040688|DOC_YT_q4IDLoz6JiI|mô tả dòng 6,EVD_068445
+Evidence,REL_040691|DOC_YT_q4IDLoz6JiI|mô tả dòng 7,EVD_068446
+Evidence,REL_040692|DOC_YT_q4IDLoz6JiI|mô tả dòng 9,EVD_068447
+Evidence,REL_005248|DOC_YT_q4IDLoz6JiI|tiêu đề,EVD_068448
+Evidence,REL_005247|DOC_YT_q4IDLoz6JiI|tiêu đề,EVD_068449
+Evidence,REL_005250|DOC_YT_q4IDLoz6JiI|tiêu đề,EVD_068450
+Evidence,REL_040693|DOC_YT_EaDDwnoDMGk|tiêu đề,EVD_068451
+Evidence,REL_040694|DOC_YT_EaDDwnoDMGk|tiêu đề,EVD_068452
+Evidence,REL_040695|DOC_YT_EaDDwnoDMGk|tiêu đề,EVD_068453
+Evidence,REL_040696|DOC_YT_EaDDwnoDMGk|tiêu đề,EVD_068454
+Evidence,REL_040697|DOC_YT_EaDDwnoDMGk|tiêu đề,EVD_068455
+Evidence,REL_040698|DOC_YT_LDhtqphMRg8|tiêu đề,EVD_068456
+Evidence,REL_040699|DOC_YT_9CNmY-gj_z0|tiêu đề,EVD_068457
+Evidence,REL_040700|DOC_YT_QSgANavC05U|tiêu đề,EVD_068458
+Evidence,REL_040701|DOC_YT_QSgANavC05U|mô tả dòng 5,EVD_068459
+Evidence,REL_040702|DOC_YT_QSgANavC05U|mô tả dòng 7,EVD_068460
+Evidence,REL_040703|DOC_YT_QSgANavC05U|mô tả dòng 11,EVD_068461
+Evidence,REL_040704|DOC_YT_dk-WzCBniRY|tiêu đề,EVD_068462
+Evidence,REL_040705|DOC_YT_dk-WzCBniRY|mô tả dòng 5,EVD_068463
+Evidence,REL_040704|DOC_YT_dk-WzCBniRY|mô tả dòng 6,EVD_068464
+Evidence,REL_040706|DOC_YT_h2K_hJibB_8|tiêu đề,EVD_068465
+Evidence,REL_040707|DOC_YT_h2K_hJibB_8|mô tả dòng 14,EVD_068466
+Evidence,REL_040708|DOC_YT_USoyXCnDJgs|tiêu đề,EVD_068467
+Evidence,REL_040709|DOC_YT_USoyXCnDJgs|mô tả dòng 15,EVD_068468
+Evidence,REL_040708|DOC_YT_USoyXCnDJgs|mô tả dòng 16,EVD_068469
+Evidence,REL_006770|DOC_YT_MgOZfEPh1vI|tiêu đề,EVD_068470
+Evidence,REL_006773|DOC_YT_MgOZfEPh1vI|mô tả dòng 3,EVD_068471
+Evidence,REL_006773|DOC_YT_MgOZfEPh1vI|mô tả dòng 4,EVD_068472
+Evidence,REL_006770|DOC_YT_OLaYISTt65E|tiêu đề,EVD_068473
+Evidence,REL_006771|DOC_YT_OLaYISTt65E|tiêu đề,EVD_068474
+Evidence,REL_006770|DOC_YT_OLaYISTt65E|mô tả dòng 7,EVD_068475
+Evidence,REL_006771|DOC_YT_OLaYISTt65E|mô tả dòng 8,EVD_068476
+Evidence,REL_006772|DOC_YT_OLaYISTt65E|mô tả dòng 9,EVD_068477
+Evidence,REL_040710|DOC_YT_OLaYISTt65E|mô tả dòng 25,EVD_068478
+Evidence,REL_006773|DOC_YT_OLaYISTt65E|mô tả dòng 3,EVD_068479
+Evidence,REL_006773|DOC_YT_OLaYISTt65E|mô tả dòng 4,EVD_068480
+Evidence,REL_040711|DOC_YT_2vnkzFYUIpU|tiêu đề,EVD_068481
+Evidence,REL_040711|DOC_YT_2vnkzFYUIpU|mô tả dòng 7,EVD_068482
+Evidence,REL_040712|DOC_YT_2vnkzFYUIpU|mô tả dòng 7,EVD_068483
+Evidence,REL_040713|DOC_YT_2vnkzFYUIpU|mô tả dòng 8,EVD_068484
+Evidence,REL_040714|DOC_YT_2vnkzFYUIpU|mô tả dòng 2,EVD_068485
+Evidence,REL_040714|DOC_YT_2vnkzFYUIpU|mô tả dòng 119,EVD_068486
+Evidence,REL_040715|DOC_YT_g9UFXqGTtuE|tiêu đề,EVD_068487
+Evidence,REL_040716|DOC_YT_A6z0jhq3az8|tiêu đề,EVD_068488
+Evidence,REL_040717|DOC_YT_A6z0jhq3az8|tiêu đề,EVD_068489
+Evidence,REL_040718|DOC_YT_A6z0jhq3az8|tiêu đề,EVD_068490
+Evidence,REL_007252|DOC_YT_A6z0jhq3az8|tiêu đề,EVD_068491
+Evidence,REL_040719|DOC_YT_A6z0jhq3az8|tiêu đề,EVD_068492
+Evidence,REL_040720|DOC_YT_A6z0jhq3az8|tiêu đề,EVD_068493
+Evidence,REL_040721|DOC_YT_HxhBMNBRQkY|tiêu đề,EVD_068494
+Evidence,REL_040722|DOC_YT_HxhBMNBRQkY|tiêu đề,EVD_068495
+Evidence,REL_040723|DOC_YT_HxhBMNBRQkY|tiêu đề,EVD_068496
+Evidence,REL_040724|DOC_YT_HxhBMNBRQkY|tiêu đề,EVD_068497
+Evidence,REL_040719|DOC_YT_HxhBMNBRQkY|tiêu đề,EVD_068498
+Evidence,REL_040725|DOC_YT_HxhBMNBRQkY|tiêu đề,EVD_068499
+Evidence,REL_007214|DOC_YT_fwoXzfiEsTw|tiêu đề,EVD_068500
+Evidence,REL_007215|DOC_YT_fwoXzfiEsTw|tiêu đề,EVD_068501
+Evidence,REL_007216|DOC_YT_fwoXzfiEsTw|tiêu đề,EVD_068502
+Evidence,REL_040726|DOC_YT_fC2XRYssPL8|tiêu đề,EVD_068503
+Evidence,REL_040727|DOC_YT_fC2XRYssPL8|tiêu đề,EVD_068504
+Evidence,REL_007216|DOC_YT_fC2XRYssPL8|tiêu đề,EVD_068505
+Evidence,REL_040728|DOC_YT_SMD5Y3WrS9A|tiêu đề,EVD_068506
+Evidence,REL_040729|DOC_YT_SMD5Y3WrS9A|mô tả dòng 4,EVD_068507
+Evidence,REL_040730|DOC_YT_SMD5Y3WrS9A|mô tả dòng 5,EVD_068508
+Evidence,REL_040729|DOC_YT_SMD5Y3WrS9A|mô tả dòng 6,EVD_068509
+Evidence,REL_007378|DOC_YT_G2wlZy4Q4sU|tiêu đề,EVD_068510
+Evidence,REL_040731|DOC_YT_G2wlZy4Q4sU|tiêu đề,EVD_068511
+Evidence,REL_007383|DOC_YT_G2wlZy4Q4sU|mô tả dòng 1,EVD_068512
+Evidence,REL_007383|DOC_YT_G2wlZy4Q4sU|mô tả dòng 4,EVD_068513
+Evidence,REL_040732|DOC_YT_G2wlZy4Q4sU|tiêu đề,EVD_068514
+Evidence,REL_040733|DOC_YT_W9HgWpnXAyU|tiêu đề,EVD_068515
+Evidence,REL_040734|DOC_YT_W9HgWpnXAyU|mô tả dòng 4,EVD_068516
+Evidence,REL_040733|DOC_YT_7DokoNmzAng|tiêu đề,EVD_068517
+Evidence,REL_040735|DOC_YT_7DokoNmzAng|tiêu đề,EVD_068518
+Evidence,REL_040733|DOC_YT_7DokoNmzAng|mô tả dòng 6,EVD_068519
+Evidence,REL_040735|DOC_YT_7DokoNmzAng|mô tả dòng 7,EVD_068520
+Evidence,REL_040736|DOC_YT_7DokoNmzAng|mô tả dòng 7,EVD_068521
+Evidence,REL_040737|DOC_YT_7DokoNmzAng|mô tả dòng 8,EVD_068522
+Evidence,REL_040735|DOC_YT_7DokoNmzAng|mô tả dòng 9,EVD_068523
+Evidence,REL_040738|DOC_YT_7DokoNmzAng|mô tả dòng 47,EVD_068524
+Evidence,REL_040734|DOC_YT_7DokoNmzAng|mô tả dòng 4,EVD_068525
+Evidence,REL_040739|DOC_YT_PGBUV-t5eu4|tiêu đề,EVD_068526
+Evidence,REL_040740|DOC_YT_PGBUV-t5eu4|tiêu đề,EVD_068527
+Evidence,REL_040739|DOC_YT_PGBUV-t5eu4|mô tả dòng 6,EVD_068528
+Evidence,REL_040740|DOC_YT_PGBUV-t5eu4|mô tả dòng 7,EVD_068529
+Evidence,REL_040741|DOC_YT_PGBUV-t5eu4|mô tả dòng 7,EVD_068530
+Evidence,REL_040742|DOC_YT_PGBUV-t5eu4|mô tả dòng 8,EVD_068531
+Evidence,REL_040740|DOC_YT_PGBUV-t5eu4|mô tả dòng 9,EVD_068532
+Evidence,REL_040743|DOC_YT_PGBUV-t5eu4|mô tả dòng 47,EVD_068533
+Evidence,REL_040744|DOC_YT_PGBUV-t5eu4|mô tả dòng 4,EVD_068534
+Evidence,REL_040745|DOC_YT_oXw2WldSJI0|mô tả dòng 11,EVD_068535
+Evidence,REL_040746|DOC_YT_8Fxy5-WZUEY|mô tả dòng 45,EVD_068536
+Evidence,REL_040746|DOC_YT_Wp2nFKlbFDc|mô tả dòng 67,EVD_068537
+Evidence,REL_040746|DOC_YT_TYk-Dj_8tvY|mô tả dòng 36,EVD_068538
+Evidence,REL_040747|DOC_YT_V_tHDF69TWA|tiêu đề,EVD_068539
+Evidence,REL_040748|DOC_YT_V_tHDF69TWA|mô tả dòng 13,EVD_068540
+Evidence,REL_040749|DOC_YT_z3jh6wy-79s|tiêu đề,EVD_068541
+Evidence,REL_040750|DOC_YT_z3jh6wy-79s|tiêu đề,EVD_068542
+Evidence,REL_040751|DOC_YT_z3jh6wy-79s|tiêu đề,EVD_068543
+Evidence,REL_040752|DOC_YT_GGz0FHuRBXU|mô tả dòng 10,EVD_068544
+Evidence,REL_040753|DOC_YT_ymlcOImIdLM|tiêu đề,EVD_068545
+Evidence,REL_040753|DOC_YT_ymlcOImIdLM|mô tả dòng 5,EVD_068546
+Evidence,REL_040754|DOC_YT_z2jUT3yP8Pg|tiêu đề,EVD_068547
+Evidence,REL_009286|DOC_YT_z2jUT3yP8Pg|tiêu đề,EVD_068548
+Evidence,REL_009288|DOC_YT_z2jUT3yP8Pg|mô tả dòng 3,EVD_068549
+Evidence,REL_040755|DOC_YT_z2jUT3yP8Pg|tiêu đề,EVD_068550
+Evidence,REL_010160|DOC_YT_t9gsj-kcsZo|tiêu đề,EVD_068551
+Evidence,REL_010160|DOC_YT_prTT5zjy_2w|tiêu đề,EVD_068552
+Evidence,REL_040756|DOC_YT_prTT5zjy_2w|tiêu đề,EVD_068553
+Evidence,REL_040757|DOC_YT_prTT5zjy_2w|tiêu đề,EVD_068554
+Evidence,REL_040758|DOC_YT_KIvToUOc2Tc|tiêu đề,EVD_068555
+Evidence,REL_040759|DOC_YT_KIvToUOc2Tc|mô tả dòng 1,EVD_068556
+Evidence,REL_040759|DOC_YT_KIvToUOc2Tc|mô tả dòng 15,EVD_068557
+Evidence,REL_040760|DOC_YT_-Zj8si-drac|tiêu đề,EVD_068558
+Evidence,REL_040761|DOC_YT_-Zj8si-drac|tiêu đề,EVD_068559
+Evidence,REL_040762|DOC_YT_-Zj8si-drac|tiêu đề,EVD_068560
+Evidence,REL_040763|DOC_YT_-Zj8si-drac|tiêu đề,EVD_068561
+Evidence,REL_040764|DOC_YT_-Zj8si-drac|tiêu đề,EVD_068562
+Evidence,REL_040765|DOC_YT_-Zj8si-drac|tiêu đề,EVD_068563
+Evidence,REL_040766|DOC_YT_eDvy0NaiW2w|tiêu đề,EVD_068564
+Evidence,REL_040767|DOC_YT_q4zljpr6ieE|tiêu đề,EVD_068565
+Evidence,REL_040768|DOC_YT_9pP28jc03BU|tiêu đề,EVD_068566
+Evidence,REL_040769|DOC_YT_9pP28jc03BU|mô tả dòng 6,EVD_068567
+Evidence,REL_040770|DOC_YT_GYrtRyPcDfk|tiêu đề,EVD_068568
+Evidence,REL_040771|DOC_YT_GYrtRyPcDfk|mô tả dòng 6,EVD_068569
+Evidence,REL_040772|DOC_YT_1cv7QUA_IMc|tiêu đề,EVD_068570
+Evidence,REL_040773|DOC_YT_1cv7QUA_IMc|tiêu đề,EVD_068571
+Evidence,REL_040774|DOC_YT_1cv7QUA_IMc|tiêu đề,EVD_068572
+Evidence,REL_040775|DOC_YT_Pfxu8vAyTQU|tiêu đề,EVD_068573
+Evidence,REL_040776|DOC_YT_Pfxu8vAyTQU|tiêu đề,EVD_068574
+Evidence,REL_040777|DOC_YT_Pfxu8vAyTQU|tiêu đề,EVD_068575
+Evidence,REL_040778|DOC_YT_Pfxu8vAyTQU|tiêu đề,EVD_068576
+Evidence,REL_040779|DOC_YT_Pfxu8vAyTQU|tiêu đề,EVD_068577
+Evidence,REL_040780|DOC_YT_Pfxu8vAyTQU|tiêu đề,EVD_068578
+Evidence,REL_040781|DOC_YT_VtghpAhWPDw|tiêu đề,EVD_068579
+Evidence,REL_040782|DOC_YT_VtghpAhWPDw|tiêu đề,EVD_068580
+Evidence,REL_040783|DOC_YT_VLXhNxdWfxI|tiêu đề,EVD_068581
+Evidence,REL_040784|DOC_YT_VLXhNxdWfxI|tiêu đề,EVD_068582
+Evidence,REL_040785|DOC_YT_VLXhNxdWfxI|tiêu đề,EVD_068583
+Evidence,REL_040786|DOC_YT_PyD6GCPx054|tiêu đề,EVD_068584
+Evidence,REL_040787|DOC_YT_PyD6GCPx054|tiêu đề,EVD_068585
+Evidence,REL_040788|DOC_YT_PyD6GCPx054|tiêu đề,EVD_068586
+Evidence,REL_040789|DOC_YT_rhBnDkw9ZWs|tiêu đề,EVD_068587
+Evidence,REL_040790|DOC_YT_rhBnDkw9ZWs|tiêu đề,EVD_068588
+Evidence,REL_040791|DOC_YT_rhBnDkw9ZWs|mô tả dòng 12,EVD_068589
+Evidence,REL_040792|DOC_YT_rhBnDkw9ZWs|tiêu đề,EVD_068590
+Evidence,REL_040775|DOC_YT_iZB1Cu6Y-ug|tiêu đề,EVD_068591
+Evidence,REL_040776|DOC_YT_iZB1Cu6Y-ug|tiêu đề,EVD_068592
+Evidence,REL_040777|DOC_YT_iZB1Cu6Y-ug|tiêu đề,EVD_068593
+Evidence,REL_040793|DOC_YT_iZB1Cu6Y-ug|tiêu đề,EVD_068594
+Evidence,REL_040794|DOC_YT_iZB1Cu6Y-ug|mô tả dòng 6,EVD_068595
+Evidence,REL_040795|DOC_YT_iZB1Cu6Y-ug|mô tả dòng 6,EVD_068596
+Evidence,REL_040796|DOC_YT_iZB1Cu6Y-ug|mô tả dòng 6,EVD_068597
+Evidence,REL_040778|DOC_YT_iZB1Cu6Y-ug|tiêu đề,EVD_068598
+Evidence,REL_040779|DOC_YT_iZB1Cu6Y-ug|tiêu đề,EVD_068599
+Evidence,REL_040780|DOC_YT_iZB1Cu6Y-ug|tiêu đề,EVD_068600
+Evidence,REL_040797|DOC_YT_wnp3jIFDguo|tiêu đề,EVD_068601
+Evidence,REL_040797|DOC_YT_KdCiDxs1vSg|tiêu đề,EVD_068602
+Evidence,REL_040797|DOC_YT_fdSFSfT8eck|tiêu đề,EVD_068603
+Evidence,REL_040797|DOC_YT_cYvZncrjZ9o|tiêu đề,EVD_068604
+Evidence,REL_040797|DOC_YT_sYcPvbZAM0c|tiêu đề,EVD_068605
+Evidence,REL_040797|DOC_YT_YKJ7y0TPBcI|tiêu đề,EVD_068606
+Evidence,REL_040798|DOC_YT_0mNX5t4ItDQ|tiêu đề,EVD_068607
+Evidence,REL_040799|DOC_YT_0mNX5t4ItDQ|mô tả dòng 23,EVD_068608
+Evidence,REL_040800|DOC_YT_0mNX5t4ItDQ|mô tả dòng 24,EVD_068609
+Evidence,REL_040801|DOC_YT_0mNX5t4ItDQ|mô tả dòng 25,EVD_068610
+Evidence,REL_040800|DOC_YT_0mNX5t4ItDQ|mô tả dòng 27,EVD_068611
+Evidence,REL_040802|DOC_YT_0mNX5t4ItDQ|mô tả dòng 36,EVD_068612
+Evidence,REL_040803|DOC_YT_3fQgrgYWk8w|tiêu đề,EVD_068613
+Evidence,REL_040804|DOC_YT_3fQgrgYWk8w|tiêu đề,EVD_068614
+Evidence,REL_040803|DOC_YT_3fQgrgYWk8w|mô tả dòng 4,EVD_068615
+Evidence,REL_040805|DOC_YT_3fQgrgYWk8w|mô tả dòng 5,EVD_068616
+Evidence,REL_040806|DOC_YT_3fQgrgYWk8w|mô tả dòng 6,EVD_068617
+Evidence,REL_040806|DOC_YT_3fQgrgYWk8w|mô tả dòng 7,EVD_068618
+Evidence,REL_040807|DOC_YT_3fQgrgYWk8w|mô tả dòng 8,EVD_068619
+Evidence,REL_040808|DOC_YT_3fQgrgYWk8w|mô tả dòng 36,EVD_068620
+Evidence,REL_040809|DOC_YT_3fQgrgYWk8w|mô tả dòng 55,EVD_068621
+Evidence,REL_040810|DOC_YT_3fQgrgYWk8w|mô tả dòng 123,EVD_068622
+Evidence,REL_013132|DOC_YT_9Qd6On9wQl4|tiêu đề,EVD_068623
+Evidence,REL_013133|DOC_YT_9Qd6On9wQl4|tiêu đề,EVD_068624
+Evidence,REL_040811|DOC_YT_9Qd6On9wQl4|tiêu đề,EVD_068625
+Evidence,REL_013132|DOC_YT_9Qd6On9wQl4|mô tả dòng 4,EVD_068626
+Evidence,REL_013133|DOC_YT_9Qd6On9wQl4|mô tả dòng 4,EVD_068627
+Evidence,REL_013134|DOC_YT_9Qd6On9wQl4|mô tả dòng 5,EVD_068628
+Evidence,REL_013135|DOC_YT_9Qd6On9wQl4|mô tả dòng 5,EVD_068629
+Evidence,REL_013136|DOC_YT_9Qd6On9wQl4|mô tả dòng 6,EVD_068630
+Evidence,REL_013136|DOC_YT_9Qd6On9wQl4|mô tả dòng 7,EVD_068631
+Evidence,REL_013137|DOC_YT_9Qd6On9wQl4|mô tả dòng 7,EVD_068632
+Evidence,REL_013136|DOC_YT_9Qd6On9wQl4|mô tả dòng 8,EVD_068633
+Evidence,REL_013137|DOC_YT_9Qd6On9wQl4|mô tả dòng 8,EVD_068634
+Evidence,REL_040812|DOC_YT_9Qd6On9wQl4|mô tả dòng 36,EVD_068635
+Evidence,REL_040813|DOC_YT_9Qd6On9wQl4|mô tả dòng 55,EVD_068636
+Evidence,REL_040814|DOC_YT_9Qd6On9wQl4|mô tả dòng 123,EVD_068637
+Evidence,REL_013140|DOC_YT_9Qd6On9wQl4|tiêu đề,EVD_068638
+Evidence,REL_013140|DOC_YT_9Qd6On9wQl4|mô tả dòng 4,EVD_068639
+Evidence,REL_040815|DOC_YT_OI9KfAChvbo|tiêu đề,EVD_068640
+Evidence,REL_040816|DOC_YT_OI9KfAChvbo|tiêu đề,EVD_068641
+Evidence,REL_040815|DOC_YT_OI9KfAChvbo|mô tả dòng 4,EVD_068642
+Evidence,REL_040817|DOC_YT_OI9KfAChvbo|mô tả dòng 5,EVD_068643
+Evidence,REL_040818|DOC_YT_OI9KfAChvbo|mô tả dòng 6,EVD_068644
+Evidence,REL_040819|DOC_YT_OI9KfAChvbo|mô tả dòng 6,EVD_068645
+Evidence,REL_040818|DOC_YT_OI9KfAChvbo|mô tả dòng 7,EVD_068646
+Evidence,REL_040819|DOC_YT_OI9KfAChvbo|mô tả dòng 7,EVD_068647
+Evidence,REL_040819|DOC_YT_OI9KfAChvbo|mô tả dòng 8,EVD_068648
+Evidence,REL_040818|DOC_YT_OI9KfAChvbo|mô tả dòng 8,EVD_068649
+Evidence,REL_040820|DOC_YT_OI9KfAChvbo|mô tả dòng 36,EVD_068650
+Evidence,REL_040821|DOC_YT_OI9KfAChvbo|mô tả dòng 55,EVD_068651
+Evidence,REL_040822|DOC_YT_OI9KfAChvbo|mô tả dòng 123,EVD_068652
+Evidence,REL_040823|DOC_YT_eDFX_Fu_LwE|tiêu đề,EVD_068653
+Evidence,REL_040824|DOC_YT_eDFX_Fu_LwE|tiêu đề,EVD_068654
+Evidence,REL_040823|DOC_YT_eDFX_Fu_LwE|mô tả dòng 4,EVD_068655
+Evidence,REL_040825|DOC_YT_eDFX_Fu_LwE|mô tả dòng 5,EVD_068656
+Evidence,REL_040826|DOC_YT_eDFX_Fu_LwE|mô tả dòng 6,EVD_068657
+Evidence,REL_040827|DOC_YT_eDFX_Fu_LwE|mô tả dòng 6,EVD_068658
+Evidence,REL_040826|DOC_YT_eDFX_Fu_LwE|mô tả dòng 7,EVD_068659
+Evidence,REL_040827|DOC_YT_eDFX_Fu_LwE|mô tả dòng 7,EVD_068660
+Evidence,REL_040826|DOC_YT_eDFX_Fu_LwE|mô tả dòng 8,EVD_068661
+Evidence,REL_040828|DOC_YT_eDFX_Fu_LwE|mô tả dòng 36,EVD_068662
+Evidence,REL_040829|DOC_YT_eDFX_Fu_LwE|mô tả dòng 55,EVD_068663
+Evidence,REL_040830|DOC_YT_eDFX_Fu_LwE|mô tả dòng 123,EVD_068664
+Evidence,REL_040831|DOC_YT_-G4NmgE48Ys|tiêu đề,EVD_068665
+Evidence,REL_040832|DOC_YT_-G4NmgE48Ys|tiêu đề,EVD_068666
+Evidence,REL_040831|DOC_YT_-G4NmgE48Ys|mô tả dòng 4,EVD_068667
+Evidence,REL_040833|DOC_YT_-G4NmgE48Ys|mô tả dòng 5,EVD_068668
+Evidence,REL_040834|DOC_YT_-G4NmgE48Ys|mô tả dòng 6,EVD_068669
+Evidence,REL_040834|DOC_YT_-G4NmgE48Ys|mô tả dòng 7,EVD_068670
+Evidence,REL_040834|DOC_YT_-G4NmgE48Ys|mô tả dòng 8,EVD_068671
+Evidence,REL_040835|DOC_YT_-G4NmgE48Ys|mô tả dòng 36,EVD_068672
+Evidence,REL_040836|DOC_YT_-G4NmgE48Ys|mô tả dòng 55,EVD_068673
+Evidence,REL_040837|DOC_YT_-G4NmgE48Ys|mô tả dòng 123,EVD_068674
+Evidence,REL_040838|DOC_YT_MoNF0wJ9nE0|tiêu đề,EVD_068675
+Evidence,REL_040839|DOC_YT_MoNF0wJ9nE0|tiêu đề,EVD_068676
+Evidence,REL_040838|DOC_YT_MoNF0wJ9nE0|mô tả dòng 4,EVD_068677
+Evidence,REL_040840|DOC_YT_MoNF0wJ9nE0|mô tả dòng 5,EVD_068678
+Evidence,REL_040841|DOC_YT_MoNF0wJ9nE0|mô tả dòng 6,EVD_068679
+Evidence,REL_040841|DOC_YT_MoNF0wJ9nE0|mô tả dòng 7,EVD_068680
+Evidence,REL_040841|DOC_YT_MoNF0wJ9nE0|mô tả dòng 8,EVD_068681
+Evidence,REL_040842|DOC_YT_MoNF0wJ9nE0|mô tả dòng 36,EVD_068682
+Evidence,REL_040843|DOC_YT_MoNF0wJ9nE0|mô tả dòng 55,EVD_068683
+Evidence,REL_040844|DOC_YT_MoNF0wJ9nE0|mô tả dòng 123,EVD_068684
+Evidence,REL_040845|DOC_YT__MFMjx6jwhM|tiêu đề,EVD_068685
+Evidence,REL_040846|DOC_YT__MFMjx6jwhM|tiêu đề,EVD_068686
+Evidence,REL_040845|DOC_YT__MFMjx6jwhM|mô tả dòng 4,EVD_068687
+Evidence,REL_040847|DOC_YT__MFMjx6jwhM|mô tả dòng 5,EVD_068688
+Evidence,REL_040848|DOC_YT__MFMjx6jwhM|mô tả dòng 6,EVD_068689
+Evidence,REL_040848|DOC_YT__MFMjx6jwhM|mô tả dòng 7,EVD_068690
+Evidence,REL_040849|DOC_YT__MFMjx6jwhM|mô tả dòng 8,EVD_068691
+Evidence,REL_040850|DOC_YT__MFMjx6jwhM|mô tả dòng 36,EVD_068692
+Evidence,REL_040851|DOC_YT__MFMjx6jwhM|mô tả dòng 55,EVD_068693
+Evidence,REL_040852|DOC_YT__MFMjx6jwhM|mô tả dòng 123,EVD_068694
+Evidence,REL_013118|DOC_YT_FVDh0-7fvhs|tiêu đề,EVD_068695
+Evidence,REL_013119|DOC_YT_FVDh0-7fvhs|tiêu đề,EVD_068696
+Evidence,REL_013120|DOC_YT_FVDh0-7fvhs|tiêu đề,EVD_068697
+Evidence,REL_040853|DOC_YT_FVDh0-7fvhs|tiêu đề,EVD_068698
+Evidence,REL_013118|DOC_YT_FVDh0-7fvhs|mô tả dòng 4,EVD_068699
+Evidence,REL_013119|DOC_YT_FVDh0-7fvhs|mô tả dòng 4,EVD_068700
+Evidence,REL_013120|DOC_YT_FVDh0-7fvhs|mô tả dòng 4,EVD_068701
+Evidence,REL_013121|DOC_YT_FVDh0-7fvhs|mô tả dòng 5,EVD_068702
+Evidence,REL_013122|DOC_YT_FVDh0-7fvhs|mô tả dòng 5,EVD_068703
+Evidence,REL_013123|DOC_YT_FVDh0-7fvhs|mô tả dòng 5,EVD_068704
+Evidence,REL_013124|DOC_YT_FVDh0-7fvhs|mô tả dòng 6,EVD_068705
+Evidence,REL_040854|DOC_YT_FVDh0-7fvhs|mô tả dòng 6,EVD_068706
+Evidence,REL_013124|DOC_YT_FVDh0-7fvhs|mô tả dòng 7,EVD_068707
+Evidence,REL_013124|DOC_YT_FVDh0-7fvhs|mô tả dòng 8,EVD_068708
+Evidence,REL_013125|DOC_YT_FVDh0-7fvhs|mô tả dòng 8,EVD_068709
+Evidence,REL_040855|DOC_YT_FVDh0-7fvhs|mô tả dòng 36,EVD_068710
+Evidence,REL_040856|DOC_YT_FVDh0-7fvhs|mô tả dòng 55,EVD_068711
+Evidence,REL_013128|DOC_YT_FVDh0-7fvhs|mô tả dòng 123,EVD_068712
+Evidence,REL_013129|DOC_YT_FVDh0-7fvhs|tiêu đề,EVD_068713
+Evidence,REL_013130|DOC_YT_FVDh0-7fvhs|tiêu đề,EVD_068714
+Evidence,REL_013131|DOC_YT_FVDh0-7fvhs|tiêu đề,EVD_068715
+Evidence,REL_013129|DOC_YT_FVDh0-7fvhs|mô tả dòng 4,EVD_068716
+Evidence,REL_013130|DOC_YT_FVDh0-7fvhs|mô tả dòng 4,EVD_068717
+Evidence,REL_013131|DOC_YT_FVDh0-7fvhs|mô tả dòng 4,EVD_068718
+Evidence,REL_040857|DOC_YT_jbxQ9_UWdjw|tiêu đề,EVD_068719
+Evidence,REL_040858|DOC_YT_jbxQ9_UWdjw|tiêu đề,EVD_068720
+Evidence,REL_040857|DOC_YT_jbxQ9_UWdjw|mô tả dòng 4,EVD_068721
+Evidence,REL_040859|DOC_YT_jbxQ9_UWdjw|mô tả dòng 5,EVD_068722
+Evidence,REL_040860|DOC_YT_jbxQ9_UWdjw|mô tả dòng 6,EVD_068723
+Evidence,REL_040861|DOC_YT_jbxQ9_UWdjw|mô tả dòng 6,EVD_068724
+Evidence,REL_040860|DOC_YT_jbxQ9_UWdjw|mô tả dòng 7,EVD_068725
+Evidence,REL_040861|DOC_YT_jbxQ9_UWdjw|mô tả dòng 7,EVD_068726
+Evidence,REL_040860|DOC_YT_jbxQ9_UWdjw|mô tả dòng 8,EVD_068727
+Evidence,REL_040862|DOC_YT_jbxQ9_UWdjw|mô tả dòng 36,EVD_068728
+Evidence,REL_040863|DOC_YT_jbxQ9_UWdjw|mô tả dòng 55,EVD_068729
+Evidence,REL_040864|DOC_YT_jbxQ9_UWdjw|mô tả dòng 123,EVD_068730
+Evidence,REL_040865|DOC_YT_pTLHVzx04zw|tiêu đề,EVD_068731
+Evidence,REL_040866|DOC_YT_pTLHVzx04zw|tiêu đề,EVD_068732
+Evidence,REL_040865|DOC_YT_pTLHVzx04zw|mô tả dòng 4,EVD_068733
+Evidence,REL_040867|DOC_YT_pTLHVzx04zw|mô tả dòng 5,EVD_068734
+Evidence,REL_040868|DOC_YT_pTLHVzx04zw|mô tả dòng 6,EVD_068735
+Evidence,REL_040869|DOC_YT_pTLHVzx04zw|mô tả dòng 6,EVD_068736
+Evidence,REL_040868|DOC_YT_pTLHVzx04zw|mô tả dòng 7,EVD_068737
+Evidence,REL_040869|DOC_YT_pTLHVzx04zw|mô tả dòng 7,EVD_068738
+Evidence,REL_040869|DOC_YT_pTLHVzx04zw|mô tả dòng 8,EVD_068739
+Evidence,REL_040870|DOC_YT_pTLHVzx04zw|mô tả dòng 36,EVD_068740
+Evidence,REL_040871|DOC_YT_pTLHVzx04zw|mô tả dòng 55,EVD_068741
+Evidence,REL_040872|DOC_YT_pTLHVzx04zw|mô tả dòng 123,EVD_068742
+Evidence,REL_040873|DOC_YT_oaS22UvQdss|tiêu đề,EVD_068743
+Evidence,REL_040874|DOC_YT_oaS22UvQdss|tiêu đề,EVD_068744
+Evidence,REL_040873|DOC_YT_oaS22UvQdss|mô tả dòng 2,EVD_068745
+Evidence,REL_040875|DOC_YT_oaS22UvQdss|mô tả dòng 3,EVD_068746
+Evidence,REL_040876|DOC_YT_oaS22UvQdss|mô tả dòng 4,EVD_068747
+Evidence,REL_040876|DOC_YT_oaS22UvQdss|mô tả dòng 5,EVD_068748
+Evidence,REL_040876|DOC_YT_oaS22UvQdss|mô tả dòng 6,EVD_068749
+Evidence,REL_040877|DOC_YT_oaS22UvQdss|mô tả dòng 34,EVD_068750
+Evidence,REL_040878|DOC_YT_oaS22UvQdss|mô tả dòng 53,EVD_068751
+Evidence,REL_040879|DOC_YT_kfupxWcFgmI|tiêu đề,EVD_068752
+Evidence,REL_040880|DOC_YT_kfupxWcFgmI|tiêu đề,EVD_068753
+Evidence,REL_040879|DOC_YT_kfupxWcFgmI|mô tả dòng 2,EVD_068754
+Evidence,REL_040881|DOC_YT_kfupxWcFgmI|mô tả dòng 3,EVD_068755
+Evidence,REL_040882|DOC_YT_kfupxWcFgmI|mô tả dòng 4,EVD_068756
+Evidence,REL_040882|DOC_YT_kfupxWcFgmI|mô tả dòng 5,EVD_068757
+Evidence,REL_040882|DOC_YT_kfupxWcFgmI|mô tả dòng 6,EVD_068758
+Evidence,REL_040883|DOC_YT_kfupxWcFgmI|mô tả dòng 34,EVD_068759
+Evidence,REL_040884|DOC_YT_kfupxWcFgmI|mô tả dòng 53,EVD_068760
+Evidence,REL_040885|DOC_YT_3fK0-qnCoes|tiêu đề,EVD_068761
+Evidence,REL_040886|DOC_YT_3fK0-qnCoes|tiêu đề,EVD_068762
+Evidence,REL_040885|DOC_YT_3fK0-qnCoes|mô tả dòng 2,EVD_068763
+Evidence,REL_040887|DOC_YT_3fK0-qnCoes|mô tả dòng 3,EVD_068764
+Evidence,REL_040888|DOC_YT_3fK0-qnCoes|mô tả dòng 4,EVD_068765
+Evidence,REL_040888|DOC_YT_3fK0-qnCoes|mô tả dòng 5,EVD_068766
+Evidence,REL_040889|DOC_YT_3fK0-qnCoes|mô tả dòng 5,EVD_068767
+Evidence,REL_040888|DOC_YT_3fK0-qnCoes|mô tả dòng 6,EVD_068768
+Evidence,REL_040890|DOC_YT_3fK0-qnCoes|mô tả dòng 34,EVD_068769
+Evidence,REL_040891|DOC_YT_3fK0-qnCoes|mô tả dòng 53,EVD_068770
+Evidence,REL_040892|DOC_YT_6_4OthXADos|tiêu đề,EVD_068771
+Evidence,REL_040893|DOC_YT_6_4OthXADos|tiêu đề,EVD_068772
+Evidence,REL_040892|DOC_YT_6_4OthXADos|mô tả dòng 2,EVD_068773
+Evidence,REL_040894|DOC_YT_6_4OthXADos|mô tả dòng 3,EVD_068774
+Evidence,REL_040895|DOC_YT_6_4OthXADos|mô tả dòng 4,EVD_068775
+Evidence,REL_040896|DOC_YT_6_4OthXADos|mô tả dòng 4,EVD_068776
+Evidence,REL_040895|DOC_YT_6_4OthXADos|mô tả dòng 5,EVD_068777
+Evidence,REL_040896|DOC_YT_6_4OthXADos|mô tả dòng 5,EVD_068778
+Evidence,REL_040895|DOC_YT_6_4OthXADos|mô tả dòng 6,EVD_068779
+Evidence,REL_040897|DOC_YT_6_4OthXADos|mô tả dòng 34,EVD_068780
+Evidence,REL_040898|DOC_YT_6_4OthXADos|mô tả dòng 53,EVD_068781
+Evidence,REL_040899|DOC_YT__sJ_JRY6ALU|tiêu đề,EVD_068782
+Evidence,REL_040900|DOC_YT__sJ_JRY6ALU|tiêu đề,EVD_068783
+Evidence,REL_040899|DOC_YT__sJ_JRY6ALU|mô tả dòng 2,EVD_068784
+Evidence,REL_040901|DOC_YT__sJ_JRY6ALU|mô tả dòng 3,EVD_068785
+Evidence,REL_040902|DOC_YT__sJ_JRY6ALU|mô tả dòng 4,EVD_068786
+Evidence,REL_040902|DOC_YT__sJ_JRY6ALU|mô tả dòng 5,EVD_068787
+Evidence,REL_040902|DOC_YT__sJ_JRY6ALU|mô tả dòng 6,EVD_068788
+Evidence,REL_040903|DOC_YT__sJ_JRY6ALU|mô tả dòng 34,EVD_068789
+Evidence,REL_040904|DOC_YT__sJ_JRY6ALU|mô tả dòng 53,EVD_068790
+Evidence,REL_040857|DOC_YT_8c7Sri3oOCw|tiêu đề,EVD_068791
+Evidence,REL_040857|DOC_YT_8c7Sri3oOCw|mô tả dòng 5,EVD_068792
+Evidence,REL_040859|DOC_YT_8c7Sri3oOCw|mô tả dòng 6,EVD_068793
+Evidence,REL_040860|DOC_YT_8c7Sri3oOCw|mô tả dòng 7,EVD_068794
+Evidence,REL_040861|DOC_YT_8c7Sri3oOCw|mô tả dòng 7,EVD_068795
+Evidence,REL_040859|DOC_YT_8c7Sri3oOCw|mô tả dòng 8,EVD_068796
+Evidence,REL_040860|DOC_YT_8c7Sri3oOCw|mô tả dòng 9,EVD_068797
+Evidence,REL_040861|DOC_YT_8c7Sri3oOCw|mô tả dòng 9,EVD_068798
+Evidence,REL_040860|DOC_YT_8c7Sri3oOCw|mô tả dòng 10,EVD_068799
+Evidence,REL_040861|DOC_YT_8c7Sri3oOCw|mô tả dòng 10,EVD_068800
+Evidence,REL_040863|DOC_YT_8c7Sri3oOCw|mô tả dòng 92,EVD_068801
+Evidence,REL_040864|DOC_YT_8c7Sri3oOCw|mô tả dòng 137,EVD_068802
+Evidence,REL_040905|DOC_YT_SpFVAu6Zv4A|tiêu đề,EVD_068803
+Evidence,REL_040906|DOC_YT_pO_YB8QpL3Y|tiêu đề,EVD_068804
+Evidence,REL_040906|DOC_YT_pO_YB8QpL3Y|mô tả dòng 7,EVD_068805
+Evidence,REL_040907|DOC_YT_pO_YB8QpL3Y|mô tả dòng 8,EVD_068806
+Evidence,REL_040908|DOC_YT_pO_YB8QpL3Y|mô tả dòng 9,EVD_068807
+Evidence,REL_040909|DOC_YT_pO_YB8QpL3Y|mô tả dòng 9,EVD_068808
+Evidence,REL_040909|DOC_YT_pO_YB8QpL3Y|mô tả dòng 10,EVD_068809
+Evidence,REL_040910|DOC_YT_pO_YB8QpL3Y|mô tả dòng 3,EVD_068810
+Evidence,REL_040745|DOC_YT_PhRPagCU-h8|mô tả dòng 11,EVD_068811
+Evidence,REL_040911|DOC_YT_T9Qompade74|tiêu đề,EVD_068812
+Evidence,REL_040911|DOC_YT_T9Qompade74|mô tả dòng 6,EVD_068813
+Evidence,REL_040912|DOC_YT_T9Qompade74|mô tả dòng 20,EVD_068814
+Evidence,REL_040913|DOC_YT_T9Qompade74|mô tả dòng 21,EVD_068815
+Evidence,REL_040912|DOC_YT_T9Qompade74|mô tả dòng 22,EVD_068816
+Evidence,REL_040914|DOC_YT_XRxMjWXTUi4|tiêu đề,EVD_068817
+Evidence,REL_040915|DOC_YT_QhOnexWnZj4|tiêu đề,EVD_068818
+Evidence,REL_040916|DOC_YT_uD0QILG0HYs|tiêu đề,EVD_068819
+Evidence,REL_040917|DOC_YT_-3IZIMO1axw|tiêu đề,EVD_068820
+Evidence,REL_040915|DOC_YT_b0cQ4ylNbpo|tiêu đề,EVD_068821
+Evidence,REL_040915|DOC_YT_b0cQ4ylNbpo|mô tả dòng 5,EVD_068822
+Evidence,REL_040918|DOC_YT_b0cQ4ylNbpo|mô tả dòng 36,EVD_068823
+Evidence,REL_040919|DOC_YT_b0cQ4ylNbpo|mô tả dòng 72,EVD_068824
+Evidence,REL_040920|DOC_YT_b0cQ4ylNbpo|mô tả dòng 75,EVD_068825
+Evidence,REL_040921|DOC_YT_b0cQ4ylNbpo|mô tả dòng 76,EVD_068826
+Evidence,REL_040922|DOC_YT_b0cQ4ylNbpo|mô tả dòng 77,EVD_068827
+Evidence,REL_040923|DOC_YT_b0cQ4ylNbpo|tiêu đề,EVD_068828
+Evidence,REL_040924|DOC_YT_b0cQ4ylNbpo|tiêu đề,EVD_068829
+Evidence,REL_040925|DOC_YT_b0cQ4ylNbpo|tiêu đề,EVD_068830
+Evidence,REL_040926|DOC_YT_b0cQ4ylNbpo|tiêu đề,EVD_068831
+Evidence,REL_040923|DOC_YT_b0cQ4ylNbpo|mô tả dòng 5,EVD_068832
+Evidence,REL_040924|DOC_YT_b0cQ4ylNbpo|mô tả dòng 5,EVD_068833
+Evidence,REL_040925|DOC_YT_b0cQ4ylNbpo|mô tả dòng 5,EVD_068834
+Evidence,REL_040926|DOC_YT_b0cQ4ylNbpo|mô tả dòng 5,EVD_068835
+Evidence,REL_040927|DOC_YT_b0cQ4ylNbpo|mô tả dòng 72,EVD_068836
+Evidence,REL_040928|DOC_YT_b0cQ4ylNbpo|mô tả dòng 72,EVD_068837
+Evidence,REL_040929|DOC_YT_b0cQ4ylNbpo|mô tả dòng 72,EVD_068838
+Evidence,REL_040930|DOC_YT_b0cQ4ylNbpo|mô tả dòng 75,EVD_068839
+Evidence,REL_040931|DOC_YT_b0cQ4ylNbpo|mô tả dòng 75,EVD_068840
+Evidence,REL_040932|DOC_YT_b0cQ4ylNbpo|mô tả dòng 76,EVD_068841
+Evidence,REL_015570|DOC_YT__aFpg0SePwI|tiêu đề,EVD_068842
+Evidence,REL_040933|DOC_YT__aFpg0SePwI|tiêu đề,EVD_068843
+Evidence,REL_015570|DOC_YT__aFpg0SePwI|mô tả dòng 7,EVD_068844
+Evidence,REL_040933|DOC_YT__aFpg0SePwI|mô tả dòng 7,EVD_068845
+Evidence,REL_040934|DOC_YT__aFpg0SePwI|mô tả dòng 8,EVD_068846
+Evidence,REL_040935|DOC_YT__aFpg0SePwI|mô tả dòng 9,EVD_068847
+Evidence,REL_040936|DOC_YT__aFpg0SePwI|mô tả dòng 9,EVD_068848
+Evidence,REL_040937|DOC_YT__aFpg0SePwI|mô tả dòng 11,EVD_068849
+Evidence,REL_040938|DOC_YT__aFpg0SePwI|tiêu đề,EVD_068850
+Evidence,REL_040938|DOC_YT__aFpg0SePwI|mô tả dòng 7,EVD_068851
+Evidence,REL_015570|DOC_YT_bnDHV5F_JAo|tiêu đề,EVD_068852
+Evidence,REL_040939|DOC_YT_bnDHV5F_JAo|tiêu đề,EVD_068853
+Evidence,REL_015570|DOC_YT_bnDHV5F_JAo|mô tả dòng 7,EVD_068854
+Evidence,REL_040939|DOC_YT_bnDHV5F_JAo|mô tả dòng 7,EVD_068855
+Evidence,REL_040934|DOC_YT_bnDHV5F_JAo|mô tả dòng 8,EVD_068856
+Evidence,REL_040935|DOC_YT_bnDHV5F_JAo|mô tả dòng 9,EVD_068857
+Evidence,REL_040936|DOC_YT_bnDHV5F_JAo|mô tả dòng 9,EVD_068858
+Evidence,REL_040937|DOC_YT_bnDHV5F_JAo|mô tả dòng 11,EVD_068859
+Evidence,REL_040940|DOC_YT_bnDHV5F_JAo|tiêu đề,EVD_068860
+Evidence,REL_040940|DOC_YT_bnDHV5F_JAo|mô tả dòng 7,EVD_068861
+Evidence,REL_015570|DOC_YT_5-cGHHpjgaw|tiêu đề,EVD_068862
+Evidence,REL_015570|DOC_YT_5-cGHHpjgaw|mô tả dòng 2,EVD_068863
+Evidence,REL_040934|DOC_YT_5-cGHHpjgaw|mô tả dòng 3,EVD_068864
+Evidence,REL_040941|DOC_YT_5-cGHHpjgaw|mô tả dòng 4,EVD_068865
+Evidence,REL_040942|DOC_YT_uIzrMhm4TG4|mô tả dòng 8,EVD_068866
+Evidence,REL_015888|DOC_YT_Rk4pDYwUmwg|tiêu đề,EVD_068867
+Evidence,REL_040943|DOC_YT_UYZxF7vqn7Y|tiêu đề,EVD_068868
+Evidence,REL_040944|DOC_YT_UYZxF7vqn7Y|tiêu đề,EVD_068869
+Evidence,REL_040945|DOC_YT_UYZxF7vqn7Y|mô tả dòng 4,EVD_068870
+Evidence,REL_040943|DOC_YT_UYZxF7vqn7Y|mô tả dòng 4,EVD_068871
+Evidence,REL_040943|DOC_YT_eq6CJs3FEvY|tiêu đề,EVD_068872
+Evidence,REL_040945|DOC_YT_eq6CJs3FEvY|mô tả dòng 5,EVD_068873
+Evidence,REL_040946|DOC_YT_eq6CJs3FEvY|mô tả dòng 6,EVD_068874
+Evidence,REL_016679|DOC_YT_x1lx4JqPltE|tiêu đề,EVD_068875
+Evidence,REL_040947|DOC_YT_x1lx4JqPltE|tiêu đề,EVD_068876
+Evidence,REL_016679|DOC_YT_x1lx4JqPltE|mô tả dòng 14,EVD_068877
+Evidence,REL_001359|DOC_YT_x1lx4JqPltE|mô tả dòng 15,EVD_068878
+Evidence,REL_016686|DOC_YT_5VNgqe4aTvU|tiêu đề,EVD_068879
+Evidence,REL_040948|DOC_YT_5VNgqe4aTvU|tiêu đề,EVD_068880
+Evidence,REL_016686|DOC_YT_5VNgqe4aTvU|mô tả dòng 10,EVD_068881
+Evidence,REL_000535|DOC_YT_5VNgqe4aTvU|mô tả dòng 11,EVD_068882
+Evidence,REL_040948|DOC_YT_5VNgqe4aTvU|mô tả dòng 12,EVD_068883
+Evidence,REL_040746|DOC_YT_tL71JiJYcFs|mô tả dòng 3,EVD_068884
+Evidence,REL_040949|DOC_YT_S2MznNp39EE|tiêu đề,EVD_068885
+Evidence,REL_040950|DOC_YT_S2MznNp39EE|tiêu đề,EVD_068886
+Evidence,REL_040951|DOC_YT_S2MznNp39EE|mô tả dòng 6,EVD_068887
+Evidence,REL_040952|DOC_YT_S2MznNp39EE|mô tả dòng 7,EVD_068888
+Evidence,REL_040953|DOC_YT_S2MznNp39EE|mô tả dòng 4,EVD_068889
+Evidence,REL_040954|DOC_YT_S2MznNp39EE|tiêu đề,EVD_068890
+Evidence,REL_040949|DOC_YT_1Pm1Z49ofS8|tiêu đề,EVD_068891
+Evidence,REL_040955|DOC_YT_1Pm1Z49ofS8|mô tả dòng 20,EVD_068892
+Evidence,REL_040951|DOC_YT_1Pm1Z49ofS8|mô tả dòng 21,EVD_068893
+Evidence,REL_040956|DOC_YT_1Pm1Z49ofS8|mô tả dòng 22,EVD_068894
+Evidence,REL_040953|DOC_YT_1Pm1Z49ofS8|mô tả dòng 4,EVD_068895
+Evidence,REL_040957|DOC_YT_H1I5sM6fdzA|tiêu đề,EVD_068896
+Evidence,REL_040958|DOC_YT_H1I5sM6fdzA|mô tả dòng 11,EVD_068897
+Evidence,REL_040959|DOC_YT_H1I5sM6fdzA|mô tả dòng 12,EVD_068898
+Evidence,REL_040960|DOC_YT_H1I5sM6fdzA|mô tả dòng 12,EVD_068899
+Evidence,REL_040961|DOC_YT_H1I5sM6fdzA|mô tả dòng 21,EVD_068900
+Evidence,REL_040962|DOC_YT_H1I5sM6fdzA|mô tả dòng 4,EVD_068901
+Evidence,REL_040963|DOC_YT_H1I5sM6fdzA|tiêu đề,EVD_068902
+Evidence,REL_040949|DOC_YT_TMaKvSRk_8Y|tiêu đề,EVD_068903
+Evidence,REL_040955|DOC_YT_TMaKvSRk_8Y|mô tả dòng 18,EVD_068904
+Evidence,REL_040951|DOC_YT_TMaKvSRk_8Y|mô tả dòng 19,EVD_068905
+Evidence,REL_040953|DOC_YT_TMaKvSRk_8Y|mô tả dòng 4,EVD_068906
+Evidence,REL_040949|DOC_YT_8nsV1giVLOQ|tiêu đề,EVD_068907
+Evidence,REL_040955|DOC_YT_8nsV1giVLOQ|mô tả dòng 20,EVD_068908
+Evidence,REL_040951|DOC_YT_8nsV1giVLOQ|mô tả dòng 21,EVD_068909
+Evidence,REL_040964|DOC_YT_8nsV1giVLOQ|mô tả dòng 49,EVD_068910
+Evidence,REL_040953|DOC_YT_8nsV1giVLOQ|mô tả dòng 2,EVD_068911
+Evidence,REL_040965|DOC_YT_ISJJcBGc2Fs|mô tả dòng 8,EVD_068912
+Evidence,REL_040966|DOC_YT_PC5WuTvebvs|tiêu đề,EVD_068913
+Evidence,REL_040967|DOC_YT_PC5WuTvebvs|tiêu đề,EVD_068914
+Evidence,REL_040968|DOC_YT_PC5WuTvebvs|tiêu đề,EVD_068915
+Evidence,REL_040969|DOC_YT_PC5WuTvebvs|tiêu đề,EVD_068916
+Evidence,REL_040970|DOC_YT_PC5WuTvebvs|tiêu đề,EVD_068917
+Evidence,REL_040971|DOC_YT_PC5WuTvebvs|tiêu đề,EVD_068918
+Evidence,REL_040972|DOC_YT_PC5WuTvebvs|tiêu đề,EVD_068919
+Evidence,REL_026461|DOC_YT_PC5WuTvebvs|tiêu đề,EVD_068920
+Evidence,REL_040973|DOC_YT_PC5WuTvebvs|tiêu đề,EVD_068921
+Evidence,REL_040974|DOC_YT_PC5WuTvebvs|tiêu đề,EVD_068922
+Evidence,REL_031868|DOC_YT_PC5WuTvebvs|tiêu đề,EVD_068923
+Evidence,REL_040975|DOC_YT_PC5WuTvebvs|tiêu đề,EVD_068924
+Evidence,REL_040976|DOC_YT_PC5WuTvebvs|tiêu đề,EVD_068925
+Evidence,REL_024358|DOC_YT_PC5WuTvebvs|tiêu đề,EVD_068926
+Evidence,REL_036261|DOC_YT_PC5WuTvebvs|tiêu đề,EVD_068927
+Evidence,REL_040977|DOC_YT_kIWJ2CDIoM4|tiêu đề,EVD_068928
+Evidence,REL_040978|DOC_YT_kIWJ2CDIoM4|tiêu đề,EVD_068929
+Evidence,REL_040972|DOC_YT_kIWJ2CDIoM4|tiêu đề,EVD_068930
+Evidence,REL_040979|DOC_YT_CfmDk2lEL1c|tiêu đề,EVD_068931
+Evidence,REL_040980|DOC_YT_CfmDk2lEL1c|tiêu đề,EVD_068932
+Evidence,REL_026461|DOC_YT_CfmDk2lEL1c|tiêu đề,EVD_068933
+Evidence,REL_017718|DOC_YT_GagIkWSa9Os|tiêu đề,EVD_068934
+Evidence,REL_040981|DOC_YT_GagIkWSa9Os|tiêu đề,EVD_068935
+Evidence,REL_040973|DOC_YT_GagIkWSa9Os|tiêu đề,EVD_068936
+Evidence,REL_017747|DOC_YT_7O6rKy0SNew|tiêu đề,EVD_068937
+Evidence,REL_040982|DOC_YT_7O6rKy0SNew|tiêu đề,EVD_068938
+Evidence,REL_040971|DOC_YT_7O6rKy0SNew|tiêu đề,EVD_068939
+Evidence,REL_040983|DOC_YT_OT0asUkyZCY|tiêu đề,EVD_068940
+Evidence,REL_040984|DOC_YT_OT0asUkyZCY|tiêu đề,EVD_068941
+Evidence,REL_040985|DOC_YT_QHcenqb_PSg|tiêu đề,EVD_068942
+Evidence,REL_040985|DOC_YT_QHcenqb_PSg|mô tả dòng 4,EVD_068943
+Evidence,REL_040986|DOC_YT_QHcenqb_PSg|mô tả dòng 5,EVD_068944
+Evidence,REL_040987|DOC_YT_QHcenqb_PSg|mô tả dòng 5,EVD_068945
+Evidence,REL_040986|DOC_YT_QHcenqb_PSg|mô tả dòng 6,EVD_068946
+Evidence,REL_040988|DOC_YT_QHcenqb_PSg|mô tả dòng 7,EVD_068947
+Evidence,REL_040989|DOC_YT_QHcenqb_PSg|mô tả dòng 7,EVD_068948
+Evidence,REL_040989|DOC_YT_QHcenqb_PSg|mô tả dòng 8,EVD_068949
+Evidence,REL_040988|DOC_YT_QHcenqb_PSg|mô tả dòng 9,EVD_068950
+Evidence,REL_040989|DOC_YT_QHcenqb_PSg|mô tả dòng 9,EVD_068951
+Evidence,REL_040990|DOC_YT_QHcenqb_PSg|mô tả dòng 20,EVD_068952
+Evidence,REL_040991|DOC_YT_QHcenqb_PSg|mô tả dòng 33,EVD_068953
+Evidence,REL_040992|DOC_YT_708MQ3zBUmM|tiêu đề,EVD_068954
+Evidence,REL_040992|DOC_YT_708MQ3zBUmM|mô tả dòng 5,EVD_068955
+Evidence,REL_040993|DOC_YT_708MQ3zBUmM|mô tả dòng 6,EVD_068956
+Evidence,REL_040994|DOC_YT_708MQ3zBUmM|mô tả dòng 6,EVD_068957
+Evidence,REL_040993|DOC_YT_708MQ3zBUmM|mô tả dòng 7,EVD_068958
+Evidence,REL_040994|DOC_YT_708MQ3zBUmM|mô tả dòng 7,EVD_068959
+Evidence,REL_040995|DOC_YT_708MQ3zBUmM|mô tả dòng 8,EVD_068960
+Evidence,REL_040996|DOC_YT_708MQ3zBUmM|mô tả dòng 8,EVD_068961
+Evidence,REL_040997|DOC_YT_708MQ3zBUmM|mô tả dòng 9,EVD_068962
+Evidence,REL_040995|DOC_YT_708MQ3zBUmM|mô tả dòng 9,EVD_068963
+Evidence,REL_040997|DOC_YT_708MQ3zBUmM|mô tả dòng 10,EVD_068964
+Evidence,REL_040996|DOC_YT_708MQ3zBUmM|mô tả dòng 10,EVD_068965
+Evidence,REL_040995|DOC_YT_708MQ3zBUmM|mô tả dòng 10,EVD_068966
+Evidence,REL_040998|DOC_YT_708MQ3zBUmM|mô tả dòng 22,EVD_068967
+Evidence,REL_040999|DOC_YT_708MQ3zBUmM|mô tả dòng 35,EVD_068968
+Evidence,REL_041000|DOC_YT_e16RGFywebs|tiêu đề,EVD_068969
+Evidence,REL_041000|DOC_YT_e16RGFywebs|mô tả dòng 4,EVD_068970
+Evidence,REL_041001|DOC_YT_e16RGFywebs|mô tả dòng 5,EVD_068971
+Evidence,REL_041001|DOC_YT_e16RGFywebs|mô tả dòng 6,EVD_068972
+Evidence,REL_041002|DOC_YT_e16RGFywebs|mô tả dòng 7,EVD_068973
+Evidence,REL_041003|DOC_YT_e16RGFywebs|mô tả dòng 8,EVD_068974
+Evidence,REL_041002|DOC_YT_e16RGFywebs|mô tả dòng 8,EVD_068975
+Evidence,REL_041003|DOC_YT_e16RGFywebs|mô tả dòng 9,EVD_068976
+Evidence,REL_041002|DOC_YT_e16RGFywebs|mô tả dòng 9,EVD_068977
+Evidence,REL_041004|DOC_YT_e16RGFywebs|mô tả dòng 20,EVD_068978
+Evidence,REL_041005|DOC_YT_e16RGFywebs|mô tả dòng 33,EVD_068979
+Evidence,REL_041006|DOC_YT_KbDoGG1rg5Q|tiêu đề,EVD_068980
+Evidence,REL_041006|DOC_YT_KbDoGG1rg5Q|mô tả dòng 4,EVD_068981
+Evidence,REL_041007|DOC_YT_KbDoGG1rg5Q|mô tả dòng 5,EVD_068982
+Evidence,REL_041008|DOC_YT_KbDoGG1rg5Q|mô tả dòng 5,EVD_068983
+Evidence,REL_041009|DOC_YT_KbDoGG1rg5Q|mô tả dòng 7,EVD_068984
+Evidence,REL_041010|DOC_YT_KbDoGG1rg5Q|mô tả dòng 8,EVD_068985
+Evidence,REL_041009|DOC_YT_KbDoGG1rg5Q|mô tả dòng 8,EVD_068986
+Evidence,REL_041010|DOC_YT_KbDoGG1rg5Q|mô tả dòng 9,EVD_068987
+Evidence,REL_041011|DOC_YT_KbDoGG1rg5Q|mô tả dòng 9,EVD_068988
+Evidence,REL_041009|DOC_YT_KbDoGG1rg5Q|mô tả dòng 9,EVD_068989
+Evidence,REL_041012|DOC_YT_KbDoGG1rg5Q|mô tả dòng 20,EVD_068990
+Evidence,REL_041013|DOC_YT_KbDoGG1rg5Q|mô tả dòng 33,EVD_068991
+Evidence,REL_041014|DOC_YT_QEqj7U72ZHU|tiêu đề,EVD_068992
+Evidence,REL_041015|DOC_YT_QEqj7U72ZHU|mô tả dòng 4,EVD_068993
+Evidence,REL_041016|DOC_YT_QEqj7U72ZHU|mô tả dòng 1,EVD_068994
+Evidence,REL_041017|DOC_YT_eP9wtgEQyRQ|tiêu đề,EVD_068995
+Evidence,REL_041018|DOC_YT_eP9wtgEQyRQ|tiêu đề,EVD_068996
+Evidence,REL_041017|DOC_YT_eP9wtgEQyRQ|mô tả dòng 2,EVD_068997
+Evidence,REL_041018|DOC_YT_eP9wtgEQyRQ|mô tả dòng 2,EVD_068998
+Evidence,REL_041019|DOC_YT_eP9wtgEQyRQ|mô tả dòng 7,EVD_068999
+Evidence,REL_041020|DOC_YT_eP9wtgEQyRQ|mô tả dòng 7,EVD_069000
+Evidence,REL_041021|DOC_YT_eP9wtgEQyRQ|mô tả dòng 8,EVD_069001
+Evidence,REL_041022|DOC_YT_eP9wtgEQyRQ|mô tả dòng 8,EVD_069002
+Evidence,REL_041021|DOC_YT_eP9wtgEQyRQ|mô tả dòng 9,EVD_069003
+Evidence,REL_041023|DOC_YT_eP9wtgEQyRQ|tiêu đề,EVD_069004
+Evidence,REL_041023|DOC_YT_eP9wtgEQyRQ|mô tả dòng 2,EVD_069005
+Evidence,REL_041024|DOC_YT__7DZQWlpXt8|tiêu đề,EVD_069006
+Evidence,REL_041025|DOC_YT__7DZQWlpXt8|tiêu đề,EVD_069007
+Evidence,REL_041025|DOC_YT__7DZQWlpXt8|mô tả dòng 14,EVD_069008
+Evidence,REL_041026|DOC_YT__7DZQWlpXt8|mô tả dòng 14,EVD_069009
+Evidence,REL_041027|DOC_YT__7DZQWlpXt8|mô tả dòng 15,EVD_069010
+Evidence,REL_041028|DOC_YT__7DZQWlpXt8|mô tả dòng 15,EVD_069011
+Evidence,REL_041029|DOC_YT__7DZQWlpXt8|mô tả dòng 15,EVD_069012
+Evidence,REL_041030|DOC_YT__7DZQWlpXt8|mô tả dòng 15,EVD_069013
+Evidence,REL_041031|DOC_YT__7DZQWlpXt8|mô tả dòng 15,EVD_069014
+Evidence,REL_041027|DOC_YT__7DZQWlpXt8|mô tả dòng 16,EVD_069015
+Evidence,REL_041029|DOC_YT__7DZQWlpXt8|mô tả dòng 16,EVD_069016
+Evidence,REL_041030|DOC_YT__7DZQWlpXt8|mô tả dòng 16,EVD_069017
+Evidence,REL_041025|DOC_YT__7DZQWlpXt8|mô tả dòng 17,EVD_069018
+Evidence,REL_041026|DOC_YT__7DZQWlpXt8|mô tả dòng 17,EVD_069019
+Evidence,REL_041032|DOC_YT__7DZQWlpXt8|mô tả dòng 17,EVD_069020
+Evidence,REL_041025|DOC_YT__7DZQWlpXt8|mô tả dòng 18,EVD_069021
+Evidence,REL_041033|DOC_YT__7DZQWlpXt8|mô tả dòng 43,EVD_069022
+Evidence,REL_041034|DOC_YT_B21uh_A6ThM|tiêu đề,EVD_069023
+Evidence,REL_020915|DOC_YT_HU_lWpJ0i08|tiêu đề,EVD_069024
+Evidence,REL_041035|DOC_YT_59KjlF5nnR8|tiêu đề,EVD_069025
+Evidence,REL_041036|DOC_YT_606YZNo1nwM|tiêu đề,EVD_069026
+Evidence,REL_041037|DOC_YT_Z96sOdfGYMk|tiêu đề,EVD_069027
+Evidence,REL_041038|DOC_YT_nFXURGHp2k8|tiêu đề,EVD_069028
+Evidence,REL_041039|DOC_YT_nFXURGHp2k8|tiêu đề,EVD_069029
+Evidence,REL_041040|DOC_YT_nFXURGHp2k8|tiêu đề,EVD_069030
+Evidence,REL_040965|DOC_YT_PVVjFMKzt6c|mô tả dòng 11,EVD_069031
+Evidence,REL_041041|DOC_YT_edzqj4Ro2Bk|tiêu đề,EVD_069032
+Evidence,REL_041042|DOC_YT_edzqj4Ro2Bk|tiêu đề,EVD_069033
+Evidence,REL_041041|DOC_YT_edzqj4Ro2Bk|mô tả dòng 5,EVD_069034
+Evidence,REL_041043|DOC_YT_edzqj4Ro2Bk|mô tả dòng 5,EVD_069035
+Evidence,REL_041044|DOC_YT_edzqj4Ro2Bk|mô tả dòng 6,EVD_069036
+Evidence,REL_041045|DOC_YT_edzqj4Ro2Bk|mô tả dòng 6,EVD_069037
+Evidence,REL_041046|DOC_YT_edzqj4Ro2Bk|mô tả dòng 7,EVD_069038
+Evidence,REL_041047|DOC_YT_edzqj4Ro2Bk|mô tả dòng 7,EVD_069039
+Evidence,REL_041046|DOC_YT_edzqj4Ro2Bk|mô tả dòng 8,EVD_069040
+Evidence,REL_041048|DOC_YT_edzqj4Ro2Bk|tiêu đề,EVD_069041
+Evidence,REL_041048|DOC_YT_edzqj4Ro2Bk|mô tả dòng 5,EVD_069042
+Evidence,REL_041049|DOC_YT__XxjYbmWOSU|tiêu đề,EVD_069043
+Evidence,REL_041050|DOC_YT__XxjYbmWOSU|tiêu đề,EVD_069044
+Evidence,REL_007719|DOC_YT__XxjYbmWOSU|tiêu đề,EVD_069045
+Evidence,REL_041051|DOC_YT_ceGkpG_HJ6Y|tiêu đề,EVD_069046
+Evidence,REL_041052|DOC_YT_ceGkpG_HJ6Y|mô tả dòng 9,EVD_069047
+Evidence,REL_041053|DOC_YT_ceGkpG_HJ6Y|mô tả dòng 10,EVD_069048
+Evidence,REL_041054|DOC_YT_ceGkpG_HJ6Y|mô tả dòng 10,EVD_069049
+Evidence,REL_041055|DOC_YT_ceGkpG_HJ6Y|mô tả dòng 5,EVD_069050
+Evidence,REL_041056|DOC_YT_9qEr0YtGtpE|tiêu đề,EVD_069051
+Evidence,REL_041057|DOC_YT_gFTblACuDR4|tiêu đề,EVD_069052
+Evidence,REL_022795|DOC_YT_ANRB5UWhJy0|tiêu đề,EVD_069053
+Evidence,REL_010295|DOC_YT_ANRB5UWhJy0|mô tả dòng 8,EVD_069054
+Evidence,REL_041058|DOC_SP_2e0SzlRVvHTrnc1NBsNryE|track 1,EVD_069055
+Evidence,REL_041059|DOC_SP_2e0SzlRVvHTrnc1NBsNryE|track 1,EVD_069056
+Evidence,REL_041060|DOC_SP_2e0SzlRVvHTrnc1NBsNryE|track 1,EVD_069057
+Evidence,REL_041058|DOC_SP_1YVMniyY6ZE2t3lVfaoL4d|track 1,EVD_069058
+Evidence,REL_041059|DOC_SP_1YVMniyY6ZE2t3lVfaoL4d|track 1,EVD_069059
+Evidence,REL_041061|DOC_SP_2W7RZzaaMGFeSQ0wVIgvHC|track 1,EVD_069060
 Event,SHOW_023,EVT_0001
 Event,SHOW_024,EVT_0002
 Event,SHOW_025,EVT_0003
@@ -73143,6 +73991,49 @@ Person,tran huyen diep,PER_4339
 Person,d cee,PER_4340
 Person,yun,PER_4341
 Person,ocean mob,PER_4342
+Person,vu duc bac,PER_4343
+Person,pham tran thanh duy,PER_4344
+Person,pham tran phuong,PER_4345
+Person,nb3 hoai bao,PER_4346
+Person,cha trikong suwan,PER_4347
+Person,huyletran,PER_4348
+Person,todo,PER_4349
+Person,xuan dinh k y,PER_4350
+Person,nhac tre 8x9x minh tuyet,PER_4351
+Person,chan caca,PER_4352
+Person,16 rehtona,PER_4353
+Person,tyo ly,PER_4354
+Person,dj long nhat,PER_4355
+Person,su phuong uyen,PER_4356
+Person,nik,PER_4357
+Person,chu duyen,PER_4358
+Person,tuki,PER_4359
+Person,anky,PER_4360
+Person,soul pham,PER_4361
+Person,midvz,PER_4362
+Person,tcain,PER_4363
+Person,uyn,PER_4364
+Person,tuan kiet edward,PER_4365
+Person,minh hy,PER_4366
+Person,quang minh,PER_4367
+Person,nhat du,PER_4368
+Person,william bao nguyen,PER_4369
+Person,tuu long,PER_4370
+Person,kado dillan,PER_4371
+Person,tuan duong,PER_4372
+Person,quoc truong,PER_4373
+Person,minh cuong,PER_4374
+Person,trung tai,PER_4375
+Person,tran hong vy,PER_4376
+Person,tu uyen,PER_4377
+Person,lead,PER_4378
+Person,yusei,PER_4379
+Person,marow,PER_4380
+Person,lan la,PER_4381
+Person,bach phan,PER_4382
+Person,yung ni99,PER_4383
+Person,tran thuy duong,PER_4384
+Person,truong thuy dang,PER_4385
 Relation,PER_0066|PERFORMED|SON_0001,REL_000001
 Relation,PER_0100|PERFORMED|SON_0001,REL_000002
 Relation,PER_0106|PERFORMED|SON_0001,REL_000003
@@ -113706,6 +114597,504 @@ Relation,PER_0014|PERFORMED_AT|SHO_0023,REL_040560
 Relation,GRO_0048|PERFORMED|SON_4282,REL_040561
 Relation,GRO_0048|COLLABORATED_WITH|PER_0047,REL_040562
 Relation,GRO_0048|COLLABORATED_WITH|PER_0059,REL_040563
+Relation,PER_0190|PERFORMED|SON_8864,REL_040564
+Relation,PER_0190|COMPOSED|SON_8864,REL_040565
+Relation,PER_4343|COMPOSED|SON_8864,REL_040566
+Relation,PER_0042|PRODUCED|SON_8864,REL_040567
+Relation,PER_0056|PERFORMED|SON_8865,REL_040568
+Relation,PER_4344|COMPOSED|SON_8865,REL_040569
+Relation,PER_0391|PRODUCED|SON_8865,REL_040570
+Relation,PER_3107|PRODUCED|SON_8865,REL_040571
+Relation,PER_0056|PERFORMED|SON_8866,REL_040572
+Relation,PER_0176|FEATURED_ON|SON_8866,REL_040573
+Relation,PER_4344|COMPOSED|SON_8866,REL_040574
+Relation,PER_0391|PRODUCED|SON_8866,REL_040575
+Relation,PER_3107|PRODUCED|SON_8866,REL_040576
+Relation,PER_0056|PERFORMED|SON_8867,REL_040577
+Relation,PER_4344|COMPOSED|SON_8867,REL_040578
+Relation,PER_0379|PRODUCED|SON_8867,REL_040579
+Relation,PER_3107|PRODUCED|SON_8867,REL_040580
+Relation,PER_0056|PERFORMED|SON_8868,REL_040581
+Relation,PER_4344|COMPOSED|SON_8868,REL_040582
+Relation,PER_0391|PRODUCED|SON_8868,REL_040583
+Relation,PER_3107|PRODUCED|SON_8868,REL_040584
+Relation,PER_0058|PERFORMED|SON_8869,REL_040585
+Relation,PER_4346|PERFORMED|SON_8869,REL_040586
+Relation,PER_0058|COLLABORATED_WITH|PER_4346,REL_040587
+Relation,PER_0091|PERFORMED|SON_8870,REL_040588
+Relation,PER_0156|PERFORMED|SON_8871,REL_040589
+Relation,PER_4275|FEATURED_ON|SON_8871,REL_040590
+Relation,SON_8871|RELEASED_BY|COM_0007,REL_040591
+Relation,PER_0156|COLLABORATED_WITH|PER_4275,REL_040592
+Relation,PER_0111|PRODUCED|SON_6201,REL_040593
+Relation,PER_0782|PRODUCED|SON_6201,REL_040594
+Relation,PER_0270|PERFORMED|SON_8872,REL_040595
+Relation,PER_0216|PERFORMED|SON_8873,REL_040596
+Relation,PER_1758|PRODUCED|SON_8873,REL_040597
+Relation,PER_0242|PRODUCED|SON_8873,REL_040598
+Relation,PER_0216|COMPOSED|SON_8873,REL_040599
+Relation,PER_4348|PRODUCED|SON_1331,REL_040600
+Relation,PER_0089|PERFORMED|SON_8874,REL_040601
+Relation,GRO_0001|PRODUCED|SON_8874,REL_040602
+Relation,GRO_0001|COMPOSED|SON_8874,REL_040603
+Relation,PER_0089|COMPOSED|SON_8874,REL_040604
+Relation,PER_4349|COMPOSED|SON_8874,REL_040605
+Relation,PER_0670|PRODUCED|SON_8874,REL_040606
+Relation,SON_8874|RELEASED_BY|COM_0010,REL_040607
+Relation,PER_0089|PERFORMED|SON_8875,REL_040608
+Relation,PER_0044|FEATURED_ON|SON_8875,REL_040609
+Relation,PER_0044|PERFORMED|SON_8875,REL_040610
+Relation,GRO_0001|PRODUCED|SON_8875,REL_040611
+Relation,GRO_0001|COMPOSED|SON_8875,REL_040612
+Relation,PER_0089|COMPOSED|SON_8875,REL_040613
+Relation,PER_4349|COMPOSED|SON_8875,REL_040614
+Relation,PER_0044|COMPOSED|SON_8875,REL_040615
+Relation,PER_4350|COMPOSED|SON_8875,REL_040616
+Relation,PER_0026|COMPOSED|SON_8875,REL_040617
+Relation,PER_0670|PRODUCED|SON_8875,REL_040618
+Relation,SON_8875|RELEASED_BY|COM_0010,REL_040619
+Relation,PER_0089|PERFORMED|SON_8876,REL_040620
+Relation,GRO_0001|PRODUCED|SON_8876,REL_040621
+Relation,GRO_0001|COMPOSED|SON_8876,REL_040622
+Relation,PER_0089|COMPOSED|SON_8876,REL_040623
+Relation,PER_4349|COMPOSED|SON_8876,REL_040624
+Relation,PER_0670|PRODUCED|SON_8876,REL_040625
+Relation,SON_8876|RELEASED_BY|COM_0010,REL_040626
+Relation,PER_0089|PERFORMED|SON_8877,REL_040627
+Relation,GRO_0001|PRODUCED|SON_8877,REL_040628
+Relation,GRO_0001|COMPOSED|SON_8877,REL_040629
+Relation,PER_0089|COMPOSED|SON_8877,REL_040630
+Relation,PER_4349|COMPOSED|SON_8877,REL_040631
+Relation,PER_0670|PRODUCED|SON_8877,REL_040632
+Relation,SON_8877|RELEASED_BY|COM_0010,REL_040633
+Relation,PER_0089|PERFORMED|SON_8878,REL_040634
+Relation,GRO_0001|PRODUCED|SON_8878,REL_040635
+Relation,GRO_0001|COMPOSED|SON_8878,REL_040636
+Relation,PER_0089|COMPOSED|SON_8878,REL_040637
+Relation,PER_4349|COMPOSED|SON_8878,REL_040638
+Relation,PER_1123|PRODUCED|SON_8878,REL_040639
+Relation,PER_0670|PRODUCED|SON_8878,REL_040640
+Relation,SON_8878|RELEASED_BY|COM_0010,REL_040641
+Relation,PER_0089|PERFORMED|SON_8879,REL_040642
+Relation,GRO_0001|PRODUCED|SON_8879,REL_040643
+Relation,GRO_0001|COMPOSED|SON_8879,REL_040644
+Relation,PER_0089|COMPOSED|SON_8879,REL_040645
+Relation,PER_4349|COMPOSED|SON_8879,REL_040646
+Relation,PER_4350|COMPOSED|SON_8879,REL_040647
+Relation,PER_0670|PRODUCED|SON_8879,REL_040648
+Relation,SON_8879|RELEASED_BY|COM_0010,REL_040649
+Relation,PER_0089|PERFORMED|SON_6917,REL_040650
+Relation,PER_0003|FEATURED_ON|SON_6917,REL_040651
+Relation,PER_0003|PERFORMED|SON_6917,REL_040652
+Relation,GRO_0001|PRODUCED|SON_6917,REL_040653
+Relation,GRO_0001|COMPOSED|SON_6917,REL_040654
+Relation,PER_0089|COMPOSED|SON_6917,REL_040655
+Relation,PER_4349|COMPOSED|SON_6917,REL_040656
+Relation,PER_0003|COMPOSED|SON_6917,REL_040657
+Relation,PER_0670|PRODUCED|SON_6917,REL_040658
+Relation,SON_6917|RELEASED_BY|COM_0010,REL_040659
+Relation,PER_0089|PERFORMED|SON_8880,REL_040660
+Relation,GRO_0001|PRODUCED|SON_8880,REL_040661
+Relation,GRO_0001|COMPOSED|SON_8880,REL_040662
+Relation,PER_0089|COMPOSED|SON_8880,REL_040663
+Relation,PER_4349|COMPOSED|SON_8880,REL_040664
+Relation,PER_0670|PRODUCED|SON_8880,REL_040665
+Relation,SON_8880|RELEASED_BY|COM_0010,REL_040666
+Relation,PER_0089|PERFORMED|SON_8881,REL_040667
+Relation,PER_0098|FEATURED_ON|SON_8881,REL_040668
+Relation,PER_0098|PERFORMED|SON_8881,REL_040669
+Relation,GRO_0001|PRODUCED|SON_8881,REL_040670
+Relation,PER_0089|COMPOSED|SON_8881,REL_040671
+Relation,PER_4349|COMPOSED|SON_8881,REL_040672
+Relation,GRO_0001|COMPOSED|SON_8881,REL_040673
+Relation,PER_0670|PRODUCED|SON_8881,REL_040674
+Relation,SON_8881|RELEASED_BY|COM_0010,REL_040675
+Relation,PER_0089|PERFORMED|SON_8882,REL_040676
+Relation,GRO_0001|PRODUCED|SON_8882,REL_040677
+Relation,GRO_0001|COMPOSED|SON_8882,REL_040678
+Relation,PER_0089|COMPOSED|SON_8882,REL_040679
+Relation,PER_4349|COMPOSED|SON_8882,REL_040680
+Relation,PER_0670|PRODUCED|SON_8882,REL_040681
+Relation,SON_8882|RELEASED_BY|COM_0010,REL_040682
+Relation,PER_4351|PERFORMED|SON_8883,REL_040683
+Relation,PER_0192|PERFORMED|SON_8883,REL_040684
+Relation,PER_0192|COLLABORATED_WITH|PER_4351,REL_040685
+Relation,PER_0141|PERFORMED|SON_8884,REL_040686
+Relation,PER_1221|FEATURED_ON|SON_8884,REL_040687
+Relation,PER_0297|PERFORMED|SON_8885,REL_040688
+Relation,PER_1300|PERFORMED|SON_8885,REL_040689
+Relation,PER_1303|PERFORMED|SON_8885,REL_040690
+Relation,PER_0297|COMPOSED|SON_8885,REL_040691
+Relation,PER_1300|PRODUCED|SON_8885,REL_040692
+Relation,PER_4350|PERFORMED|SON_1779,REL_040693
+Relation,PER_0022|COLLABORATED_WITH|PER_4350,REL_040694
+Relation,PER_0012|COLLABORATED_WITH|PER_4350,REL_040695
+Relation,PER_0207|COLLABORATED_WITH|PER_4350,REL_040696
+Relation,PER_1358|COLLABORATED_WITH|PER_4350,REL_040697
+Relation,PER_0093|PERFORMED|SON_5845,REL_040698
+Relation,PER_0093|PERFORMED|SON_4141,REL_040699
+Relation,PER_0084|PERFORMED|SON_8886,REL_040700
+Relation,PER_0084|COMPOSED|SON_8886,REL_040701
+Relation,PER_0084|PRODUCED|SON_8886,REL_040702
+Relation,PER_1394|PRODUCED|SON_8886,REL_040703
+Relation,PER_0084|PERFORMED|SON_8887,REL_040704
+Relation,PER_0215|COMPOSED|SON_8887,REL_040705
+Relation,PER_0115|PERFORMED|SON_8888,REL_040706
+Relation,PER_4352|COMPOSED|SON_8888,REL_040707
+Relation,PER_0115|PERFORMED|SON_8889,REL_040708
+Relation,PER_2118|COMPOSED|SON_8889,REL_040709
+Relation,PER_2664|PRODUCED|SON_2058,REL_040710
+Relation,PER_0009|PERFORMED|SON_8890,REL_040711
+Relation,PER_0009|COMPOSED|SON_8890,REL_040712
+Relation,PER_0258|PRODUCED|SON_8890,REL_040713
+Relation,SON_8890|RELEASED_BY|COM_0007,REL_040714
+Relation,PER_0061|PERFORMED|SON_8891,REL_040715
+Relation,PER_0250|PERFORMED|SON_0042,REL_040716
+Relation,PER_1347|FEATURED_ON|SON_0042,REL_040717
+Relation,PER_4353|FEATURED_ON|SON_0042,REL_040718
+Relation,PER_0250|COLLABORATED_WITH|PER_4353,REL_040719
+Relation,PER_1347|COLLABORATED_WITH|PER_4353,REL_040720
+Relation,PER_0250|PERFORMED|SON_8892,REL_040721
+Relation,PER_4354|FEATURED_ON|SON_8892,REL_040722
+Relation,PER_4353|FEATURED_ON|SON_8892,REL_040723
+Relation,PER_0250|COLLABORATED_WITH|PER_4354,REL_040724
+Relation,PER_4353|COLLABORATED_WITH|PER_4354,REL_040725
+Relation,PER_0250|PERFORMED|SON_8893,REL_040726
+Relation,PER_1649|FEATURED_ON|SON_8893,REL_040727
+Relation,PER_0246|PERFORMED|SON_1068,REL_040728
+Relation,PER_0246|PRODUCED|SON_1068,REL_040729
+Relation,PER_0246|COMPOSED|SON_1068,REL_040730
+Relation,PER_4355|FEATURED_ON|SON_2278,REL_040731
+Relation,PER_0086|COLLABORATED_WITH|PER_4355,REL_040732
+Relation,PER_0015|PERFORMED|SON_8894,REL_040733
+Relation,SON_8894|RELEASED_BY|COM_0010,REL_040734
+Relation,PER_0698|PRODUCED|SON_8894,REL_040735
+Relation,PER_0015|PRODUCED|SON_8894,REL_040736
+Relation,PER_0015|COMPOSED|SON_8894,REL_040737
+Relation,PER_0695|PRODUCED|SON_8894,REL_040738
+Relation,PER_0015|PERFORMED|SON_8895,REL_040739
+Relation,PER_0698|PRODUCED|SON_8895,REL_040740
+Relation,PER_0015|PRODUCED|SON_8895,REL_040741
+Relation,PER_0015|COMPOSED|SON_8895,REL_040742
+Relation,PER_0695|PRODUCED|SON_8895,REL_040743
+Relation,SON_8895|RELEASED_BY|COM_0010,REL_040744
+Relation,PER_4356|MEMBER_OF|GRO_0048,REL_040745
+Relation,PER_2846|MEMBER_OF|GRO_0048,REL_040746
+Relation,PER_0273|PERFORMED|SON_8896,REL_040747
+Relation,SON_8896|RELEASED_BY|COM_0065,REL_040748
+Relation,PER_0224|PERFORMED|SON_8897,REL_040749
+Relation,PER_2873|FEATURED_ON|SON_8897,REL_040750
+Relation,PER_0224|COLLABORATED_WITH|PER_2873,REL_040751
+Relation,PER_4357|MEMBER_OF|GRO_0048,REL_040752
+Relation,PER_0163|PERFORMED|SON_8898,REL_040753
+Relation,PER_4358|PERFORMED|SON_2769,REL_040754
+Relation,PER_0076|COLLABORATED_WITH|PER_4358,REL_040755
+Relation,PER_4359|PERFORMED|SON_3012,REL_040756
+Relation,PER_0252|COLLABORATED_WITH|PER_4359,REL_040757
+Relation,PER_0280|PERFORMED|SON_8899,REL_040758
+Relation,SON_8899|RELEASED_BY|COM_0007,REL_040759
+Relation,PER_0187|PERFORMED|SON_1188,REL_040760
+Relation,PER_0071|FEATURED_ON|SON_1188,REL_040761
+Relation,PER_4360|FEATURED_ON|SON_1188,REL_040762
+Relation,PER_0071|COLLABORATED_WITH|PER_0187,REL_040763
+Relation,PER_0187|COLLABORATED_WITH|PER_4360,REL_040764
+Relation,PER_0071|COLLABORATED_WITH|PER_4360,REL_040765
+Relation,PER_0187|PERFORMED|SON_8900,REL_040766
+Relation,PER_0187|PERFORMED|SON_8901,REL_040767
+Relation,PER_0267|PERFORMED|SON_8902,REL_040768
+Relation,PER_0267|COMPOSED|SON_8902,REL_040769
+Relation,PER_0267|PERFORMED|SON_6897,REL_040770
+Relation,PER_0267|COMPOSED|SON_6897,REL_040771
+Relation,PER_0225|PERFORMED|SON_8903,REL_040772
+Relation,PER_4361|PRODUCED|SON_8903,REL_040773
+Relation,PER_4362|PRODUCED|SON_8903,REL_040774
+Relation,PER_0225|PERFORMED|SON_8904,REL_040775
+Relation,PER_4363|FEATURED_ON|SON_8904,REL_040776
+Relation,PER_4364|FEATURED_ON|SON_8904,REL_040777
+Relation,PER_0225|COLLABORATED_WITH|PER_4363,REL_040778
+Relation,PER_0225|COLLABORATED_WITH|PER_4364,REL_040779
+Relation,PER_4363|COLLABORATED_WITH|PER_4364,REL_040780
+Relation,PER_0225|PERFORMED|SON_8905,REL_040781
+Relation,PER_4361|PRODUCED|SON_8905,REL_040782
+Relation,PER_0225|PERFORMED|SON_8906,REL_040783
+Relation,PER_0151|FEATURED_ON|SON_8906,REL_040784
+Relation,PER_0151|COLLABORATED_WITH|PER_0225,REL_040785
+Relation,PER_0225|PERFORMED|SON_8907,REL_040786
+Relation,PER_4363|PRODUCED|SON_8907,REL_040787
+Relation,PER_4362|PRODUCED|SON_8907,REL_040788
+Relation,PER_0225|PERFORMED|SON_8908,REL_040789
+Relation,PER_4361|FEATURED_ON|SON_8908,REL_040790
+Relation,PER_0225|COMPOSED|SON_8908,REL_040791
+Relation,PER_0225|COLLABORATED_WITH|PER_4361,REL_040792
+Relation,PER_4361|PRODUCED|SON_8904,REL_040793
+Relation,PER_0225|COMPOSED|SON_8904,REL_040794
+Relation,PER_4363|COMPOSED|SON_8904,REL_040795
+Relation,PER_4364|COMPOSED|SON_8904,REL_040796
+Relation,PER_0257|PERFORMED|SON_8909,REL_040797
+Relation,PER_0243|PERFORMED|SON_8910,REL_040798
+Relation,PER_2316|COMPOSED|SON_8910,REL_040799
+Relation,PER_2316|PRODUCED|SON_8910,REL_040800
+Relation,PER_0704|PRODUCED|SON_8910,REL_040801
+Relation,PER_4369|PRODUCED|SON_8910,REL_040802
+Relation,PER_0005|PERFORMED|SON_8911,REL_040803
+Relation,SON_8911|TRACK_OF|ALB_0231,REL_040804
+Relation,PER_0005|COMPOSED|SON_8911,REL_040805
+Relation,PER_0099|PRODUCED|SON_8911,REL_040806
+Relation,PER_0194|PRODUCED|SON_8911,REL_040807
+Relation,PER_2370|PRODUCED|SON_8911,REL_040808
+Relation,PER_1203|PRODUCED|SON_8911,REL_040809
+Relation,SON_8911|RELEASED_BY|COM_0044,REL_040810
+Relation,SON_3912|TRACK_OF|ALB_0231,REL_040811
+Relation,PER_2370|PRODUCED|SON_3912,REL_040812
+Relation,PER_1203|PRODUCED|SON_3912,REL_040813
+Relation,SON_3912|RELEASED_BY|COM_0044,REL_040814
+Relation,PER_0005|PERFORMED|SON_8912,REL_040815
+Relation,SON_8912|TRACK_OF|ALB_0231,REL_040816
+Relation,PER_0005|COMPOSED|SON_8912,REL_040817
+Relation,PER_0194|PRODUCED|SON_8912,REL_040818
+Relation,PER_0099|PRODUCED|SON_8912,REL_040819
+Relation,PER_2370|PRODUCED|SON_8912,REL_040820
+Relation,PER_1203|PRODUCED|SON_8912,REL_040821
+Relation,SON_8912|RELEASED_BY|COM_0044,REL_040822
+Relation,PER_0005|PERFORMED|SON_8913,REL_040823
+Relation,SON_8913|TRACK_OF|ALB_0231,REL_040824
+Relation,PER_0005|COMPOSED|SON_8913,REL_040825
+Relation,PER_0194|PRODUCED|SON_8913,REL_040826
+Relation,PER_0099|PRODUCED|SON_8913,REL_040827
+Relation,PER_2370|PRODUCED|SON_8913,REL_040828
+Relation,PER_1203|PRODUCED|SON_8913,REL_040829
+Relation,SON_8913|RELEASED_BY|COM_0044,REL_040830
+Relation,PER_0005|PERFORMED|SON_8914,REL_040831
+Relation,SON_8914|TRACK_OF|ALB_0231,REL_040832
+Relation,PER_0005|COMPOSED|SON_8914,REL_040833
+Relation,PER_0099|PRODUCED|SON_8914,REL_040834
+Relation,PER_2370|PRODUCED|SON_8914,REL_040835
+Relation,PER_1203|PRODUCED|SON_8914,REL_040836
+Relation,SON_8914|RELEASED_BY|COM_0044,REL_040837
+Relation,PER_0005|PERFORMED|SON_8915,REL_040838
+Relation,SON_8915|TRACK_OF|ALB_0231,REL_040839
+Relation,PER_0005|COMPOSED|SON_8915,REL_040840
+Relation,PER_0194|PRODUCED|SON_8915,REL_040841
+Relation,PER_2370|PRODUCED|SON_8915,REL_040842
+Relation,PER_1203|PRODUCED|SON_8915,REL_040843
+Relation,SON_8915|RELEASED_BY|COM_0044,REL_040844
+Relation,PER_0005|PERFORMED|SON_8916,REL_040845
+Relation,SON_8916|TRACK_OF|ALB_0231,REL_040846
+Relation,PER_0005|COMPOSED|SON_8916,REL_040847
+Relation,PER_0079|PRODUCED|SON_8916,REL_040848
+Relation,PER_0194|PRODUCED|SON_8916,REL_040849
+Relation,PER_2370|PRODUCED|SON_8916,REL_040850
+Relation,PER_1203|PRODUCED|SON_8916,REL_040851
+Relation,SON_8916|RELEASED_BY|COM_0044,REL_040852
+Relation,SON_3911|TRACK_OF|ALB_0231,REL_040853
+Relation,PER_0194|PRODUCED|SON_3911,REL_040854
+Relation,PER_2370|PRODUCED|SON_3911,REL_040855
+Relation,PER_1203|PRODUCED|SON_3911,REL_040856
+Relation,PER_0005|PERFORMED|SON_8917,REL_040857
+Relation,SON_8917|TRACK_OF|ALB_0231,REL_040858
+Relation,PER_0005|COMPOSED|SON_8917,REL_040859
+Relation,PER_0099|PRODUCED|SON_8917,REL_040860
+Relation,PER_0194|PRODUCED|SON_8917,REL_040861
+Relation,PER_2370|PRODUCED|SON_8917,REL_040862
+Relation,PER_1203|PRODUCED|SON_8917,REL_040863
+Relation,SON_8917|RELEASED_BY|COM_0044,REL_040864
+Relation,PER_0005|PERFORMED|SON_8918,REL_040865
+Relation,SON_8918|TRACK_OF|ALB_0231,REL_040866
+Relation,PER_0005|COMPOSED|SON_8918,REL_040867
+Relation,PER_0099|PRODUCED|SON_8918,REL_040868
+Relation,PER_0194|PRODUCED|SON_8918,REL_040869
+Relation,PER_2370|PRODUCED|SON_8918,REL_040870
+Relation,PER_1203|PRODUCED|SON_8918,REL_040871
+Relation,SON_8918|RELEASED_BY|COM_0044,REL_040872
+Relation,PER_0005|PERFORMED|SON_8919,REL_040873
+Relation,SON_8919|TRACK_OF|ALB_0231,REL_040874
+Relation,PER_0005|COMPOSED|SON_8919,REL_040875
+Relation,PER_0194|PRODUCED|SON_8919,REL_040876
+Relation,PER_2370|PRODUCED|SON_8919,REL_040877
+Relation,PER_1203|PRODUCED|SON_8919,REL_040878
+Relation,PER_0005|PERFORMED|SON_8920,REL_040879
+Relation,SON_8920|TRACK_OF|ALB_0231,REL_040880
+Relation,PER_0005|COMPOSED|SON_8920,REL_040881
+Relation,PER_0194|PRODUCED|SON_8920,REL_040882
+Relation,PER_2370|PRODUCED|SON_8920,REL_040883
+Relation,PER_1203|PRODUCED|SON_8920,REL_040884
+Relation,PER_0005|PERFORMED|SON_8921,REL_040885
+Relation,SON_8921|TRACK_OF|ALB_0231,REL_040886
+Relation,PER_0005|COMPOSED|SON_8921,REL_040887
+Relation,PER_0194|PRODUCED|SON_8921,REL_040888
+Relation,PER_0099|PRODUCED|SON_8921,REL_040889
+Relation,PER_2370|PRODUCED|SON_8921,REL_040890
+Relation,PER_1203|PRODUCED|SON_8921,REL_040891
+Relation,PER_0005|PERFORMED|SON_8922,REL_040892
+Relation,SON_8922|TRACK_OF|ALB_0231,REL_040893
+Relation,PER_0005|COMPOSED|SON_8922,REL_040894
+Relation,PER_0099|PRODUCED|SON_8922,REL_040895
+Relation,PER_0194|PRODUCED|SON_8922,REL_040896
+Relation,PER_2370|PRODUCED|SON_8922,REL_040897
+Relation,PER_1203|PRODUCED|SON_8922,REL_040898
+Relation,PER_0005|PERFORMED|SON_8923,REL_040899
+Relation,SON_8923|TRACK_OF|ALB_0231,REL_040900
+Relation,PER_0005|COMPOSED|SON_8923,REL_040901
+Relation,PER_0099|PRODUCED|SON_8923,REL_040902
+Relation,PER_2370|PRODUCED|SON_8923,REL_040903
+Relation,PER_1203|PRODUCED|SON_8923,REL_040904
+Relation,PER_4370|PERFORMED|SON_8924,REL_040905
+Relation,PER_0207|PERFORMED|SON_2057,REL_040906
+Relation,PER_0207|COMPOSED|SON_2057,REL_040907
+Relation,PER_0207|PRODUCED|SON_2057,REL_040908
+Relation,PER_2479|PRODUCED|SON_2057,REL_040909
+Relation,SON_2057|RELEASED_BY|COM_0010,REL_040910
+Relation,PER_0213|PERFORMED|SON_8925,REL_040911
+Relation,PER_4371|PRODUCED|SON_8925,REL_040912
+Relation,PER_0213|COMPOSED|SON_8925,REL_040913
+Relation,PER_0011|PERFORMED|SON_8926,REL_040914
+Relation,PER_0011|PERFORMED|SON_8927,REL_040915
+Relation,PER_0011|PERFORMED|SON_8928,REL_040916
+Relation,PER_0011|PERFORMED|SON_8929,REL_040917
+Relation,PER_0864|PRODUCED|SON_8927,REL_040918
+Relation,PER_0369|PERFORMED|SON_8927,REL_040919
+Relation,PER_4372|PERFORMED|SON_8927,REL_040920
+Relation,PER_2631|PERFORMED|SON_8927,REL_040921
+Relation,PER_4373|PERFORMED|SON_8927,REL_040922
+Relation,PER_0011|COLLABORATED_WITH|PER_0369,REL_040923
+Relation,PER_0011|COLLABORATED_WITH|PER_4372,REL_040924
+Relation,PER_0011|COLLABORATED_WITH|PER_2631,REL_040925
+Relation,PER_0011|COLLABORATED_WITH|PER_4373,REL_040926
+Relation,PER_0369|COLLABORATED_WITH|PER_4372,REL_040927
+Relation,PER_0369|COLLABORATED_WITH|PER_2631,REL_040928
+Relation,PER_0369|COLLABORATED_WITH|PER_4373,REL_040929
+Relation,PER_2631|COLLABORATED_WITH|PER_4372,REL_040930
+Relation,PER_4372|COLLABORATED_WITH|PER_4373,REL_040931
+Relation,PER_2631|COLLABORATED_WITH|PER_4373,REL_040932
+Relation,PER_0043|PERFORMED|SON_4518,REL_040933
+Relation,PER_1163|COMPOSED|SON_4518,REL_040934
+Relation,PER_0194|PRODUCED|SON_4518,REL_040935
+Relation,PER_0191|PRODUCED|SON_4518,REL_040936
+Relation,PER_1163|PRODUCED|SON_4518,REL_040937
+Relation,PER_0043|COLLABORATED_WITH|PER_0172,REL_040938
+Relation,PER_0010|PERFORMED|SON_4518,REL_040939
+Relation,PER_0010|COLLABORATED_WITH|PER_0172,REL_040940
+Relation,PER_3908|PRODUCED|SON_4518,REL_040941
+Relation,PER_4374|MEMBER_OF|GRO_0048,REL_040942
+Relation,PER_0164|PERFORMED|SON_8930,REL_040943
+Relation,PER_2787|PRODUCED|SON_8930,REL_040944
+Relation,PER_0164|COMPOSED|SON_8930,REL_040945
+Relation,PER_2795|PRODUCED|SON_8930,REL_040946
+Relation,PER_2117|PRODUCED|SON_0482,REL_040947
+Relation,PER_2117|PRODUCED|SON_0153,REL_040948
+Relation,PER_0006|PERFORMED|SON_8931,REL_040949
+Relation,PER_2527|PERFORMED|SON_8931,REL_040950
+Relation,PER_0006|COMPOSED|SON_8931,REL_040951
+Relation,PER_2527|PRODUCED|SON_8931,REL_040952
+Relation,SON_8931|RELEASED_BY|COM_0007,REL_040953
+Relation,PER_0006|COLLABORATED_WITH|PER_2527,REL_040954
+Relation,PER_0006|PRODUCED|SON_8931,REL_040955
+Relation,PER_3611|PRODUCED|SON_8931,REL_040956
+Relation,PER_0006|PERFORMED|SON_8932,REL_040957
+Relation,PER_0006|PRODUCED|SON_8932,REL_040958
+Relation,PER_0006|COMPOSED|SON_8932,REL_040959
+Relation,PER_1032|COMPOSED|SON_8932,REL_040960
+Relation,PER_4375|PRODUCED|SON_8932,REL_040961
+Relation,SON_8932|RELEASED_BY|COM_0007,REL_040962
+Relation,PER_0006|AMBASSADOR_OF|BRA_0045,REL_040963
+Relation,PER_4376|PRODUCED|SON_8931,REL_040964
+Relation,PER_4377|MEMBER_OF|GRO_0048,REL_040965
+Relation,PER_0249|PERFORMED|SON_8933,REL_040966
+Relation,PER_0104|FEATURED_ON|SON_8933,REL_040967
+Relation,PER_0060|FEATURED_ON|SON_8933,REL_040968
+Relation,PER_3653|FEATURED_ON|SON_8933,REL_040969
+Relation,PER_0184|FEATURED_ON|SON_8933,REL_040970
+Relation,PER_0104|COLLABORATED_WITH|PER_0249,REL_040971
+Relation,PER_0060|COLLABORATED_WITH|PER_0249,REL_040972
+Relation,PER_0184|COLLABORATED_WITH|PER_0249,REL_040973
+Relation,PER_0060|COLLABORATED_WITH|PER_0104,REL_040974
+Relation,PER_0104|COLLABORATED_WITH|PER_0184,REL_040975
+Relation,PER_0060|COLLABORATED_WITH|PER_3653,REL_040976
+Relation,PER_0249|PERFORMED|SON_8934,REL_040977
+Relation,PER_0060|FEATURED_ON|SON_8934,REL_040978
+Relation,PER_0249|PERFORMED|SON_4467,REL_040979
+Relation,PER_3653|FEATURED_ON|SON_4467,REL_040980
+Relation,PER_0184|FEATURED_ON|SON_5118,REL_040981
+Relation,PER_0104|FEATURED_ON|SON_5132,REL_040982
+Relation,PER_3004|FEATURED_ON|SON_8935,REL_040983
+Relation,PER_0129|PRODUCED|SON_8935,REL_040984
+Relation,PER_0134|PERFORMED|SON_8936,REL_040985
+Relation,PER_0134|COMPOSED|SON_8936,REL_040986
+Relation,PER_3162|COMPOSED|SON_8936,REL_040987
+Relation,PER_3162|PRODUCED|SON_8936,REL_040988
+Relation,PER_0134|PRODUCED|SON_8936,REL_040989
+Relation,PER_3163|PRODUCED|SON_8936,REL_040990
+Relation,PER_4381|PRODUCED|SON_8936,REL_040991
+Relation,PER_0134|PERFORMED|SON_8937,REL_040992
+Relation,PER_0134|COMPOSED|SON_8937,REL_040993
+Relation,PER_0750|COMPOSED|SON_8937,REL_040994
+Relation,PER_0134|PRODUCED|SON_8937,REL_040995
+Relation,PER_0750|PRODUCED|SON_8937,REL_040996
+Relation,PER_2952|PRODUCED|SON_8937,REL_040997
+Relation,PER_3163|PRODUCED|SON_8937,REL_040998
+Relation,PER_4381|PRODUCED|SON_8937,REL_040999
+Relation,PER_0134|PERFORMED|SON_8938,REL_041000
+Relation,PER_0134|COMPOSED|SON_8938,REL_041001
+Relation,PER_0134|PRODUCED|SON_8938,REL_041002
+Relation,PER_3162|PRODUCED|SON_8938,REL_041003
+Relation,PER_3163|PRODUCED|SON_8938,REL_041004
+Relation,PER_4381|PRODUCED|SON_8938,REL_041005
+Relation,PER_0134|PERFORMED|SON_8939,REL_041006
+Relation,PER_0134|COMPOSED|SON_8939,REL_041007
+Relation,PER_0750|COMPOSED|SON_8939,REL_041008
+Relation,PER_0134|PRODUCED|SON_8939,REL_041009
+Relation,PER_0660|PRODUCED|SON_8939,REL_041010
+Relation,PER_0750|PRODUCED|SON_8939,REL_041011
+Relation,PER_3163|PRODUCED|SON_8939,REL_041012
+Relation,PER_4381|PRODUCED|SON_8939,REL_041013
+Relation,PER_0227|PERFORMED|SON_8940,REL_041014
+Relation,PER_1790|PRODUCED|SON_8940,REL_041015
+Relation,SON_8940|RELEASED_BY|COM_0007,REL_041016
+Relation,PER_0110|PERFORMED|SON_8941,REL_041017
+Relation,PER_1163|PERFORMED|SON_8941,REL_041018
+Relation,PER_1163|COMPOSED|SON_8941,REL_041019
+Relation,PER_0110|COMPOSED|SON_8941,REL_041020
+Relation,PER_2905|PRODUCED|SON_8941,REL_041021
+Relation,PER_1163|PRODUCED|SON_8941,REL_041022
+Relation,PER_0110|COLLABORATED_WITH|PER_1163,REL_041023
+Relation,PER_0171|PERFORMED|SON_8942,REL_041024
+Relation,PER_0099|PRODUCED|SON_8942,REL_041025
+Relation,PER_0025|PRODUCED|SON_8942,REL_041026
+Relation,PER_1443|COMPOSED|SON_8942,REL_041027
+Relation,PER_0025|COMPOSED|SON_8942,REL_041028
+Relation,PER_0099|COMPOSED|SON_8942,REL_041029
+Relation,PER_2714|COMPOSED|SON_8942,REL_041030
+Relation,PER_4382|COMPOSED|SON_8942,REL_041031
+Relation,PER_4382|PRODUCED|SON_8942,REL_041032
+Relation,PER_2664|PRODUCED|SON_8942,REL_041033
+Relation,PER_0088|PERFORMED|SON_8943,REL_041034
+Relation,PER_0088|PERFORMED|SON_8944,REL_041035
+Relation,PER_0088|PERFORMED|SON_8945,REL_041036
+Relation,PER_0208|PERFORMED|SON_0306,REL_041037
+Relation,PER_4350|FEATURED_ON|SON_6130,REL_041038
+Relation,PER_0024|COLLABORATED_WITH|PER_4350,REL_041039
+Relation,PER_0014|COLLABORATED_WITH|PER_4350,REL_041040
+Relation,PER_0116|PERFORMED|SON_8946,REL_041041
+Relation,PER_4383|FEATURED_ON|SON_8946,REL_041042
+Relation,PER_4383|PERFORMED|SON_8946,REL_041043
+Relation,PER_4384|COMPOSED|SON_8946,REL_041044
+Relation,PER_2593|COMPOSED|SON_8946,REL_041045
+Relation,PER_0702|PRODUCED|SON_8946,REL_041046
+Relation,PER_4385|PRODUCED|SON_8946,REL_041047
+Relation,PER_0116|COLLABORATED_WITH|PER_4383,REL_041048
+Relation,GRO_0001|PERFORMED|SON_8947,REL_041049
+Relation,PER_0155|PERFORMED|SON_8947,REL_041050
+Relation,PER_0014|PERFORMED|SON_8948,REL_041051
+Relation,PER_0014|COMPOSED|SON_8948,REL_041052
+Relation,PER_0275|PRODUCED|SON_8948,REL_041053
+Relation,PER_0014|PRODUCED|SON_8948,REL_041054
+Relation,SON_8948|RELEASED_BY|COM_0010,REL_041055
+Relation,PER_0067|PERFORMED|SON_8949,REL_041056
+Relation,PER_0067|PERFORMED|SON_8950,REL_041057
+Relation,PER_4350|PERFORMED|SON_7083,REL_041058
+Relation,PER_0013|COLLABORATED_WITH|PER_4350,REL_041059
+Relation,PER_3913|COLLABORATED_WITH|PER_4350,REL_041060
+Relation,PER_4350|PERFORMED|SON_7114,REL_041061
 Show,SHOW_001,SHO_0001
 Show,SHOW_002,SHO_0002
 Show,SHOW_003,SHO_0003
@@ -122592,3 +123981,90 @@ Song,tình ca epic,SON_8860
 Song,yêu là đau,SON_8861
 Song,tội cho em,SON_8862
 Song,tuyet roi mua he,SON_8863
+Song,đông sang,SON_8864
+Song,tieng yeu de trao,SON_8865
+Song,van loi dam duoi,SON_8866
+Song,tinh yeu nhu trai cay chin,SON_8867
+Song,khong muon ai buon,SON_8868
+Song,uong nham anh mat,SON_8869
+Song,huyen thoai ho nui coc,SON_8870
+Song,phố không buồn,SON_8871
+Song,tykngvt,SON_8872
+Song,em da yeu anh qua nhieu,SON_8873
+Song,ngay lanh thang tot,SON_8874
+Song,vi anh qua dep trai,SON_8875
+Song,cao boi va con moi,SON_8876
+Song,di dem co ngay gap em,SON_8877
+Song,dong tinh luyen tiec,SON_8878
+Song,chia tay qua da,SON_8879
+Song,con dem la con thuong,SON_8880
+Song,chuyen tinh tu cu tu tu tinh,SON_8881
+Song,bi kip sinh ton cho trai tim tan vo,SON_8882
+Song,mot thuo yeu nguoi,SON_8883
+Song,baby it s cold outside,SON_8884
+Song,say dam trong tinh yeu nay,SON_8885
+Song,hen ho len lut,SON_8886
+Song,thành đô,SON_8887
+Song,hoa phan ai luu,SON_8888
+Song,khong mon dang ho doi,SON_8889
+Song,thu 7 mau hong,SON_8890
+Song,le bong tim lai nguoi yeu,SON_8891
+Song,birkin,SON_8892
+Song,thug luv,SON_8893
+Song,fine,SON_8894
+Song,one more night,SON_8895
+Song,ngu tren vai anh,SON_8896
+Song,di ta cung di,SON_8897
+Song,su menh cua anh,SON_8898
+Song,supercar,SON_8899
+Song,cá gỗ geng,SON_8900
+Song,nga 3 nghi loc,SON_8901
+Song,em van o day,SON_8902
+Song,nfne,SON_8903
+Song,kofankofen,SON_8904
+Song,follower,SON_8905
+Song,yêu lầm,SON_8906
+Song,paranoidise,SON_8907
+Song,chai sần,SON_8908
+Song,vai cau hoi la ky,SON_8909
+Song,ngay minh dep nhat,SON_8910
+Song,đã đời,SON_8911
+Song,leo dốc,SON_8912
+Song,di tren mai nha,SON_8913
+Song,co nguoi cho em,SON_8914
+Song,chẳng thèm giấu,SON_8915
+Song,bên trong em,SON_8916
+Song,co gai anh yeu,SON_8917
+Song,tinhyeuchettiet,SON_8918
+Song,bất trị,SON_8919
+Song,tỉnh táo,SON_8920
+Song,phải lớn rồi,SON_8921
+Song,giác hơi buồn,SON_8922
+Song,trị liệu,SON_8923
+Song,nhân gian tình,SON_8924
+Song,dnd track video,SON_8925
+Song,hạ màn,SON_8926
+Song,2 nam 1 khong,SON_8927
+Song,không ấy,SON_8928
+Song,bình minh,SON_8929
+Song,nguoi thuong anh gio thuong ai,SON_8930
+Song,ngoài dự tính,SON_8931
+Song,jolly christmas,SON_8932
+Song,nhung man song ca tai fancon tinh tu,SON_8933
+Song,so rang em biet anh con yeu em,SON_8934
+Song,dân bảy núi,SON_8935
+Song,bảo bình iu,SON_8936
+Song,bé hơn ba,SON_8937
+Song,bên em,SON_8938
+Song,bong bóng,SON_8939
+Song,ngựa con,SON_8940
+Song,tạm thương,SON_8941
+Song,nguoi xung dang ben em,SON_8942
+Song,giot nuoc mat ho,SON_8943
+Song,bất an,SON_8944
+Song,hóa điên,SON_8945
+Song,xinh nhat,SON_8946
+Song,rang ngoi van hoa viet nam,SON_8947
+Song,quá đủ rồi,SON_8948
+Song,một ngày,SON_8949
+Song,tiếng dương cầm,SON_8950

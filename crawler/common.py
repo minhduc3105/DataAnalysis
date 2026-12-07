@@ -1,13 +1,15 @@
 import csv
 import json
+import os
 import random
 import time
 import unicodedata
+from contextlib import contextmanager
 from datetime import date, datetime, timedelta
 from pathlib import Path
 from typing import Iterable, Iterator
 
-from .config import LOG_DIR, PERIOD_END, PERIOD_START, SEEDS_PATH, VN_TZ
+from .config import LOG_DIR, PERIOD_START, SEEDS_PATH, VN_TZ, social_period_end
 
 SEED_COLUMNS = [
     "seed_id",
@@ -58,7 +60,7 @@ def parse_date(value: str | None) -> date | None:
 
 
 def in_period(d: date | None) -> bool:
-    return d is not None and PERIOD_START <= d <= PERIOD_END
+    return d is not None and PERIOD_START <= d <= social_period_end()
 
 
 def release_in_period(value: str | None, precision: str | None) -> bool:
@@ -72,7 +74,41 @@ def release_in_period(value: str | None, precision: str | None) -> bool:
         end = (date(start.year + start.month // 12, start.month % 12 + 1, 1) - timedelta(days=1))
     else:
         end = start
-    return start >= PERIOD_START and end <= PERIOD_END
+    return start >= PERIOD_START and end <= social_period_end()
+
+
+@contextmanager
+def single_instance(path: Path):
+    """Khóa file không chặn, chạy được cả Windows lẫn Linux; yield False nếu tiến trình khác đang giữ."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("a+", encoding="utf-8") as handle:
+        if os.name == "nt":
+            import msvcrt
+
+            def lock() -> None:
+                handle.seek(0)
+                msvcrt.locking(handle.fileno(), msvcrt.LK_NBLCK, 1)
+
+            def unlock() -> None:
+                handle.seek(0)
+                msvcrt.locking(handle.fileno(), msvcrt.LK_UNLCK, 1)
+        else:
+            import fcntl
+
+            def lock() -> None:
+                fcntl.flock(handle.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+
+            def unlock() -> None:
+                fcntl.flock(handle.fileno(), fcntl.LOCK_UN)
+        try:
+            lock()
+        except OSError:
+            yield False
+            return
+        try:
+            yield True
+        finally:
+            unlock()
 
 
 APPROVE_YES = {"y", "yes", "có", "co", "x", "1", "ok"}

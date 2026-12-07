@@ -1,4 +1,4 @@
-from datetime import date, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -11,3 +11,8 @@ PERIOD_START = date(2016, 1, 1)
 PERIOD_END = date(2026, 10, 21)
 
 VN_TZ = timezone(timedelta(hours=7))
+
+
+def social_period_end() -> date:
+    # YouTube/Spotify mở rộng tới hôm nay; PERIOD_END chỉ còn khóa snapshot báo chí stage2.
+    return datetime.now(VN_TZ).date()

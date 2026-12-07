@@ -7,7 +7,7 @@ from dotenv import load_dotenv
 
 from crawler import analysis, documents, extract, gold, graph, graphdb, layer1_extract, layer2, shows, spotify, viewer, web, youtube, youtube_search, doctor
 from crawler.common import iter_jsonl, read_seeds, select_seeds, write_seeds
-from crawler.config import PERIOD_END, PERIOD_START, RAW_DIR
+from crawler.config import PERIOD_START, RAW_DIR, social_period_end
 
 ARTIST_TYPES = {"Person", "Group"}
 ALL_TYPES = {"Person", "Group", "Company", "Show"}
@@ -138,6 +138,8 @@ def cmd_view(_args) -> None:
 def cmd_neo4j(args) -> None:
     if args.action == "load":
         graphdb.load(reset=args.reset)
+    elif args.action == "sync":
+        print(json.dumps(graphdb.sync(dry_run=args.dry_run), ensure_ascii=False, indent=2))
     elif args.action == "indexes":
         from crawler import retrieval
         retrieval.ensure_indexes(args.dimensions)
@@ -251,6 +253,16 @@ def cmd_news(args) -> None:
         web_clean.clean(lane="live")
 
 
+def cmd_daily(args) -> None:
+    from crawler import daily
+    if args.action == "schedule":
+        daily.schedule(args.at)
+    elif args.action == "suggest":
+        print(json.dumps(daily.suggest_seeds(), ensure_ascii=False, indent=2))
+    else:
+        daily.run_once(skip_crawl=args.skip_crawl, dry_run=args.dry_run)
+
+
 def cmd_classify(args) -> None:
     from crawler import content_classification
     print(json.dumps(content_classification.classify_pending(args.limit), ensure_ascii=False, indent=2))
@@ -258,7 +270,7 @@ def cmd_classify(args) -> None:
 
 def cmd_stats(_args) -> None:
     yt = list(iter_jsonl((RAW_DIR / "youtube").glob("*.jsonl")))
-    print(f"Giai đoạn: {PERIOD_START} → {PERIOD_END}")
+    print(f"Giai đoạn: {PERIOD_START} → {social_period_end()} (YouTube/Spotify; báo chí khóa ở 2026-10-21)")
     print(f"YouTube: {len(yt)} video thô, theo giai đoạn: {dict(Counter(r.get('period_status') for r in yt))}")
     print(f"  Lọc ở tầng 1: {dict(Counter(r['crawl_skip_reason'] for r in yt if r.get('crawl_skip_reason')))}")
     albums = list(iter_jsonl((RAW_DIR / "spotify" / "albums").glob("*.jsonl")))
@@ -347,7 +359,8 @@ def main() -> None:
     sub.add_parser("graph", help="Dựng bảng Entity/Relation/Evidence từ mentions.csv").set_defaults(func=cmd_graph)
     sub.add_parser("view", help="Tạo trang HTML xem graph (data/interim/graph/viewer.html)").set_defaults(func=cmd_view)
     nj = sub.add_parser("neo4j", help="Nạp/kiểm tra graph hoặc tạo chỉ mục Neo4j")
-    nj.add_argument("action", choices=["load", "check", "indexes", "embed"])
+    nj.add_argument("action", choices=["load", "sync", "check", "indexes", "embed"])
+    nj.add_argument("--dry-run", action="store_true", help="sync: chỉ đếm phần sẽ thêm, không ghi database")
     nj.add_argument("--reset", action="store_true", help="Xóa toàn bộ database trước khi nạp baseline; chỉ dùng khi chủ động dựng lại")
     nj.add_argument("--dimensions", type=int, help="Số chiều embedding đã chốt; cần cho vector index")
     nj.set_defaults(func=cmd_neo4j)
@@ -402,6 +415,13 @@ def main() -> None:
     nw.add_argument("--limit", type=int, default=200)
     nw.add_argument("--search-limit", type=int, default=50)
     nw.set_defaults(func=cmd_news)
+
+    dy = sub.add_parser("daily", help="Cập nhật YouTube hằng ngày: crawl video mới → graph → nạp thêm Neo4j → đề xuất seed")
+    dy.add_argument("action", choices=["once", "schedule", "suggest"])
+    dy.add_argument("--dry-run", action="store_true", help="once: crawl và dựng lại CSV nhưng chưa ghi Neo4j")
+    dy.add_argument("--skip-crawl", action="store_true", help="once: bỏ bước gọi YouTube API, chỉ dựng lại từ dữ liệu thô")
+    dy.add_argument("--at", default="07:00", help="schedule: giờ chạy hằng ngày HH:MM (giờ VN)")
+    dy.set_defaults(func=cmd_daily)
 
     cl = sub.add_parser("classify", help="Phân loại có giới hạn chủ đề và sắc thái tài liệu luồng mới")
     cl.add_argument("--limit", type=int, help="Giới hạn số tài liệu gọi mô hình; mặc định CONTENT_CLASSIFICATION_DAILY_LIMIT hoặc 25")

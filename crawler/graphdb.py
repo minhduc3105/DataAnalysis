@@ -176,6 +176,79 @@ def load(reset: bool = False) -> None:
     driver.close()
 
 
+def _validate(entities: pd.DataFrame, relations: pd.DataFrame) -> None:
+    bad_types = set(entities.entity_type) - ENTITY_TYPES
+    if bad_types:
+        raise SystemExit(f"Loại thực thể lạ trong entities.csv: {bad_types}")
+    rel_types = sorted(set(relations.relation_type))
+    if any(not t.replace("_", "").isalpha() or not t.isupper() for t in rel_types):
+        raise SystemExit(f"Tên quan hệ không hợp lệ: {rel_types}")
+
+
+def sync(dry_run: bool = False) -> dict:
+    """Nạp phần mới của graph CSV vào database đang chạy; giữ nguyên embedding, PageRank, cộng đồng và dữ liệu stage2."""
+    data = prepare()
+    entities, relations, evidence, documents = data["entities"], data["relations"], data["evidence"], data["documents"]
+    _validate(entities, relations)
+    driver = connect()
+    try:
+        with driver.session() as session:
+            have_ent = {r["id"] for r in session.run("MATCH (n:Entity) RETURN n.entity_id AS id")}
+            have_rel = {r["id"] for r in session.run("MATCH (:Entity)-[r]->(:Entity) WHERE r.relation_id IS NOT NULL RETURN r.relation_id AS id")}
+            have_doc = {r["id"] for r in session.run("MATCH (d:Document) RETURN d.document_id AS id")}
+            have_ev = {r["id"] for r in session.run("MATCH (e:Evidence) RETURN e.evidence_id AS id")}
+            new_ent = entities[~entities.entity_id.isin(have_ent)]
+            new_rel = relations[~relations.relation_id.isin(have_rel)]
+            old_rel = relations[relations.relation_id.isin(have_rel)]
+            new_doc = documents[~documents.document_id.isin(have_doc)]
+            new_ev = evidence[~evidence.evidence_id.isin(have_ev)]
+            result = {
+                "new_entities": len(new_ent), "new_relations": len(new_rel), "new_documents": len(new_doc), "new_evidence": len(new_ev),
+                "new_entities_by_type": new_ent.entity_type.value_counts().to_dict(),
+                "new_relations_by_type": new_rel.relation_type.value_counts().to_dict(),
+                "new_entity_names": new_ent[new_ent.entity_type.isin(["Person", "Group", "Song", "Album"])].canonical_name.head(50).tolist(),
+                "dry_run": dry_run,
+            }
+            if dry_run:
+                return result
+
+            for etype, group in new_ent.groupby("entity_type"):
+                rows = [_entity_props(e) for e in group.to_dict("records")]
+                _run_batches(session, f"UNWIND $rows AS row MERGE (n:Entity {{entity_id: row.entity_id}}) ON CREATE SET n = row, n:{etype}", rows)
+            counts = [{"id": e["entity_id"], "n": _int(e["n_documents"])} for e in entities[entities.entity_id.isin(have_ent)].to_dict("records")]
+            _run_batches(session, "UNWIND $rows AS row MATCH (n:Entity {entity_id: row.id}) SET n.n_documents = row.n", counts)
+
+            missing = 0
+            for rtype, group in new_rel.groupby("relation_type"):
+                rows = [{"s": r["source_entity_id"], "t": r["target_entity_id"], "props": _relation_props(r)} for r in group.to_dict("records")]
+                q = f"UNWIND $rows AS row MATCH (a:Entity {{entity_id: row.s}}) MATCH (b:Entity {{entity_id: row.t}}) CREATE (a)-[r:{rtype}]->(b) SET r = row.props"
+                missing += len(rows) - _run_batches(session, q, rows)
+            for rtype, group in old_rel.groupby("relation_type"):
+                rows = [{"s": r["source_entity_id"], "id": r["relation_id"], "w": _int(r["weight"]), "y": _int(r["first_year"])} for r in group.to_dict("records")]
+                q = f"UNWIND $rows AS row MATCH (:Entity {{entity_id: row.s}})-[r:{rtype} {{relation_id: row.id}}]->() SET r.weight = coalesce(row.w, r.weight), r.first_year = CASE WHEN r.first_year IS NULL OR row.y < r.first_year THEN coalesce(row.y, r.first_year) ELSE r.first_year END"
+                _run_batches(session, q, rows)
+            result["relations_missing_endpoint"] = missing
+
+            doc_cols = ["document_id", "url", "source_name", "source_type", "title", "published_at", "collected_at", "collection_method", "document_status", "account_verified", "platform", "content_tag", "seed_ids"]
+            rows = [_clean(d) for d in new_doc[doc_cols].to_dict("records")]
+            _run_batches(session, "UNWIND $rows AS row MERGE (d:Document {document_id: row.document_id}) ON CREATE SET d = row", rows)
+
+            ev_cols = ["evidence_id", "relation_id", "quote", "sentence_location", "extraction_method", "review_status", "review_note", "confidence_score"]
+            rows = [{"doc": e["document_id"], "props": _clean({**{c: e[c] for c in ev_cols}, "confidence_score": float(e["confidence_score"]) if e["confidence_score"] else None})} for e in new_ev.to_dict("records")]
+            q = "UNWIND $rows AS row MATCH (d:Document {document_id: row.doc}) MERGE (e:Evidence {evidence_id: row.props.evidence_id}) ON CREATE SET e = row.props MERGE (e)-[:FROM_DOCUMENT]->(d)"
+            _run_batches(session, q, rows)
+            # Cùng cách đếm với stage2 import để không ghi đè số tài liệu báo chí đã cộng vào cạnh.
+            touched = relations[relations.relation_id.isin(set(new_ev.relation_id))]
+            rows = [{"s": r["source_entity_id"], "id": r["relation_id"]} for r in touched.to_dict("records")]
+            q = "UNWIND $rows AS row MATCH (:Entity {entity_id: row.s})-[r {relation_id: row.id}]->() MATCH (x:Evidence {relation_id: row.id})-[:FROM_DOCUMENT]->(d:Document) WITH r, count(DISTINCT d) AS n SET r.n_documents = n"
+            _run_batches(session, q, rows)
+            stage2_ids = {r["id"] for r in session.run("MATCH (n:Entity) WHERE n.stage2_created RETURN n.entity_id AS id")}
+            result["stale_entities"] = len(have_ent - set(entities.entity_id) - stage2_ids)
+    finally:
+        driver.close()
+    return result
+
+
 def check_tables(data: dict[str, pd.DataFrame]) -> None:
     ents, rels, ev, docs = data["entities"], data["relations"], data["evidence"], data["documents"]
     ids = set(ents.entity_id)

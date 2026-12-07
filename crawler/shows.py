@@ -33,7 +33,7 @@ def _ytdlp_playlist_ids(pid: str) -> list[str]:
     return [e["id"] for e in info.get("entries") or [] if e and e.get("id")]
 
 
-def crawl_show(show: dict, api_key: str, session: requests.Session) -> None:
+def crawl_show(show: dict, api_key: str, session: requests.Session) -> int:
     store = JsonlStore(RAW_SHOWS / f"{show['show_id']}.jsonl", "video_id")
     video_playlists: dict[str, list[str]] = {}
     for pid in playlist_ids(show):
@@ -103,6 +103,7 @@ def crawl_show(show: dict, api_key: str, session: requests.Session) -> None:
                 new += 1
     log_run("youtube_show", show["show_id"], show["show_name"], "ok", new, len(video_playlists) - len(pending), f"filtered={filtered}")
     print(f"  {show['show_id']} {show['show_name']} {show.get('season') or ''} ({show.get('year')}): +{new} video, lọc {filtered}, đã có {len(video_playlists) - len(pending)}")
+    return new
 
 
 def crawl(show_ids: list[str] | None) -> None:

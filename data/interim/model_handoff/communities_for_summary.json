@@ -1,0 +1,5150 @@
+{
+  "schema_version": "vn-music-radar.v1",
+  "graph_version": "725960bf04140838",
+  "generated_at": "2026-12-07T14:22:41+07:00",
+  "communities": [
+    {
+      "community": 34,
+      "size": 295,
+      "seeds": 50,
+      "top_members": "Orange; Trung Quân Idol; Hồ Ngọc Hà; Hứa Kim Tuyền; Lâm Bảo Ngọc; Văn Mai Hương; DTAP; LyLy",
+      "main_genre": "V-pop/Nhạc trẻ",
+      "main_genre_share": 0.83,
+      "genres": "V-pop/Nhạc trẻ (25); Dân gian đương đại/Bolero/Trữ tình (3); Indie/Alternative (1); Rap/Hip-hop (1)",
+      "internal_edges": 698,
+      "songs_performed": 2079,
+      "songs_composed_by_members": 629,
+      "songs_produced_by_members": 380,
+      "top_companies": "Yin Yang Media (98); Warner Music Vietnam (85); HÀ TRẦN PRODUCTIONS (73); Universal Music Vietnam (58); UMG Recordings (54)",
+      "top_composers": "Hứa Kim Tuyền (64); THANH HƯNG (41); Kata Trần (34); Orange (30); Khắc Hưng (25)",
+      "top_producers": "Hứa Kim Tuyền (43); Thịnh Kainz (38); 2PILLZ (25); CM1X (25); Hoài Sa (21)",
+      "analysis_run_id": "analysis-725960bf04140838-20261207141714",
+      "graph_version": "725960bf04140838",
+      "members": [
+        {
+          "entity_id": "PER_0005",
+          "name": "Orange",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0295",
+          "name": "Trung Quân Idol",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0257",
+          "name": "Hồ Ngọc Hà",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0019",
+          "name": "Hứa Kim Tuyền",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0052",
+          "name": "Lâm Bảo Ngọc",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0007",
+          "name": "Văn Mai Hương",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "GRO_0001",
+          "name": "DTAP",
+          "entity_type": "Group"
+        },
+        {
+          "entity_id": "PER_0020",
+          "name": "LyLy",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0155",
+          "name": "PHƯƠNG MỸ CHI",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0109",
+          "name": "BẢO ANH",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0057",
+          "name": "Vũ Thảo My",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0156",
+          "name": "Pháo",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0139",
+          "name": "Hà Trần",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0074",
+          "name": "Noo Phước Thịnh",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0147",
+          "name": "HAN SARA",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0089",
+          "name": "Trúc Nhân",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0058",
+          "name": "Lương Bích Hữu",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0097",
+          "name": "Đông Nhi",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0289",
+          "name": "Bùi Anh Tuấn",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0090",
+          "name": "Thu Minh",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0216",
+          "name": "Liu Grace",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_1075",
+          "name": "Lamoon",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0049",
+          "name": "Ngô Lan Hương",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0282",
+          "name": "Bích Phương",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0116",
+          "name": "Saabirose",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0061",
+          "name": "Hoàng Hải",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0150",
+          "name": "JUKY SAN",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0265",
+          "name": "MUỘIl",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0064",
+          "name": "Thanh Lam",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0144",
+          "name": "52HZ",
+          "entity_type": "Person"
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "EVD_068616",
+          "text": "Composer: Orange",
+          "title": "ORANGE - ĐÃ ĐỜI | ALBUM \"DADOI\" | OFFICIAL VISUALIZER",
+          "url": "https://www.youtube.com/watch?v=3fQgrgYWk8w",
+          "published_at": "2026-12-06"
+        },
+        {
+          "source_id": "EVD_068639",
+          "text": "Artist: Orange, Hoàng Dũng",
+          "title": "ORANGE x HOÀNG DŨNG - CỨ THẾ | ALBUM \"DADOI\" | OFFICIAL VISUALIZER",
+          "url": "https://www.youtube.com/watch?v=9Qd6On9wQl4",
+          "published_at": "2026-12-06"
+        },
+        {
+          "source_id": "EVD_068638",
+          "text": "ORANGE x HOÀNG DŨNG - CỨ THẾ | ALBUM \"DADOI\" | OFFICIAL VISUALIZER",
+          "title": "ORANGE x HOÀNG DŨNG - CỨ THẾ | ALBUM \"DADOI\" | OFFICIAL VISUALIZER",
+          "url": "https://www.youtube.com/watch?v=9Qd6On9wQl4",
+          "published_at": "2026-12-06"
+        },
+        {
+          "source_id": "EVD_068628",
+          "text": "Composer: Orange, Hoàng Dũng",
+          "title": "ORANGE x HOÀNG DŨNG - CỨ THẾ | ALBUM \"DADOI\" | OFFICIAL VISUALIZER",
+          "url": "https://www.youtube.com/watch?v=9Qd6On9wQl4",
+          "published_at": "2026-12-06"
+        },
+        {
+          "source_id": "EVD_068643",
+          "text": "Composer: Orange",
+          "title": "ORANGE - LEO DỐC | ALBUM \"DADOI\" | OFFICIAL VISUALIZER",
+          "url": "https://www.youtube.com/watch?v=OI9KfAChvbo",
+          "published_at": "2026-12-06"
+        }
+      ]
+    },
+    {
+      "community": 150,
+      "size": 243,
+      "seeds": 44,
+      "top_members": "Anh Tú; Erik; Quang Hùng MasterD; HIEUTHUHAI; Đức Phúc; HURRYKNG; Captain; RHYDER",
+      "main_genre": "V-pop/Nhạc trẻ",
+      "main_genre_share": 0.75,
+      "genres": "V-pop/Nhạc trẻ (12); Rap/Hip-hop (4)",
+      "internal_edges": 581,
+      "songs_performed": 1462,
+      "songs_composed_by_members": 369,
+      "songs_produced_by_members": 194,
+      "top_companies": "Warner Music Vietnam (162); M Music Records (113); Yin Yang Media (56); Universal Music Pte (48); Universal Music Vietnam (47)",
+      "top_composers": "Khắc Hưng (61); KAI ĐINH (24); Hứa Kim Tuyền (19); MỸ TÂM (19); HIEUTHUHAI (18)",
+      "top_producers": "KEWTIE (33); Khắc Hưng (33); CM1X (20); KAI ĐINH (15); Dũng D.x (14)",
+      "analysis_run_id": "analysis-725960bf04140838-20261207141714",
+      "graph_version": "725960bf04140838",
+      "members": [
+        {
+          "entity_id": "PER_0004",
+          "name": "Anh Tú",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0011",
+          "name": "Erik",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0013",
+          "name": "Quang Hùng MasterD",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0002",
+          "name": "HIEUTHUHAI",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0032",
+          "name": "Đức Phúc",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0022",
+          "name": "HURRYKNG",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0024",
+          "name": "Captain",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0001",
+          "name": "RHYDER",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0012",
+          "name": "Dương Domic",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0014",
+          "name": "CoolKid",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0033",
+          "name": "Hòa Minzy",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0098",
+          "name": "MIN",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0037",
+          "name": "WEAN",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0021",
+          "name": "Ali Hoàng Dương",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0017",
+          "name": "Khắc Hưng",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0009",
+          "name": "Pháp Kiều",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0023",
+          "name": "Jsol",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0028",
+          "name": "JustaTee",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0123",
+          "name": "Anh Tú Atus",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0039",
+          "name": "Song Luân",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0088",
+          "name": "Quân A.P",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0131",
+          "name": "Gin Tuấn Kiệt",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0091",
+          "name": "Phạm Anh Duy",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0055",
+          "name": "Isaac",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0179",
+          "name": "MANBO",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0218",
+          "name": "Hương Tràm",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0182",
+          "name": "Quang Trung",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0267",
+          "name": "MỸ TÂM",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0219",
+          "name": "Hải Đăng Doo",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0102",
+          "name": "Hùng Huỳnh",
+          "entity_type": "Person"
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "EVD_068566",
+          "text": "MỸ TÂM - EM VẪN Ở ĐÂY",
+          "title": "MỸ TÂM - EM VẪN Ở ĐÂY",
+          "url": "https://www.youtube.com/watch?v=9pP28jc03BU",
+          "published_at": "2026-12-04"
+        },
+        {
+          "source_id": "EVD_068567",
+          "text": "• Composer: MY TAM",
+          "title": "MỸ TÂM - EM VẪN Ở ĐÂY",
+          "url": "https://www.youtube.com/watch?v=9pP28jc03BU",
+          "published_at": "2026-12-04"
+        },
+        {
+          "source_id": "EVD_068805",
+          "text": "Artist: KIMLONG",
+          "title": "KIMLONG - Hết Yêu (Official Lyric Video)",
+          "url": "https://www.youtube.com/watch?v=pO_YB8QpL3Y",
+          "published_at": "2026-11-26"
+        },
+        {
+          "source_id": "EVD_068807",
+          "text": "Producer: KIMLONG, HOBA",
+          "title": "KIMLONG - Hết Yêu (Official Lyric Video)",
+          "url": "https://www.youtube.com/watch?v=pO_YB8QpL3Y",
+          "published_at": "2026-11-26"
+        },
+        {
+          "source_id": "EVD_068806",
+          "text": "Songwriter: KIMLONG",
+          "title": "KIMLONG - Hết Yêu (Official Lyric Video)",
+          "url": "https://www.youtube.com/watch?v=pO_YB8QpL3Y",
+          "published_at": "2026-11-26"
+        }
+      ]
+    },
+    {
+      "community": 15,
+      "size": 210,
+      "seeds": 34,
+      "top_members": "HOÀNG DŨNG; Wxrdie; TLINH; 2PILLZ; KAI ĐINH; GREY D; AMEE; Dangrangto",
+      "main_genre": "Rap/Hip-hop",
+      "main_genre_share": 0.53,
+      "genres": "Rap/Hip-hop (10); V-pop/Nhạc trẻ (6); Indie/Alternative (3)",
+      "internal_edges": 386,
+      "songs_performed": 1083,
+      "songs_composed_by_members": 423,
+      "songs_produced_by_members": 426,
+      "top_companies": "Universal Music Vietnam (92); Warner Music Vietnam (87); M Music Records (77); UMG Recordings (61); Yin Yang Media (44)",
+      "top_composers": "KAI ĐINH (48); HOÀNG DŨNG (37); Wxrdie (36); Phùng Khánh Linh (30); Hứa Kim Tuyền (28)",
+      "top_producers": "2PILLZ (47); KAI ĐINH (40); Bảo Xoăn (32); Sivan (25); Tyde (24)",
+      "analysis_run_id": "analysis-725960bf04140838-20261207141714",
+      "graph_version": "725960bf04140838",
+      "members": [
+        {
+          "entity_id": "PER_0010",
+          "name": "HOÀNG DŨNG",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0161",
+          "name": "Wxrdie",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0075",
+          "name": "TLINH",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0079",
+          "name": "2PILLZ",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0041",
+          "name": "KAI ĐINH",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0016",
+          "name": "GREY D",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0145",
+          "name": "AMEE",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0206",
+          "name": "Dangrangto",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0099",
+          "name": "WOKEUP",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0203",
+          "name": "SUNI HẠ LINH",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0200",
+          "name": "Coldzy",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0270",
+          "name": "Seachains",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0228",
+          "name": "Ricky Star",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0268",
+          "name": "Obito",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0304",
+          "name": "MCK",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0251",
+          "name": "ANDIEZ",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0225",
+          "name": "Lăng LD",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0187",
+          "name": "7dnight",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0212",
+          "name": "Andree Right Hand",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_1272",
+          "name": "KayC",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0134",
+          "name": "PIALINH",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_2714",
+          "name": "SIXTYUPTOWN",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0153",
+          "name": "MONO",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0242",
+          "name": "MinhLai",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0301",
+          "name": "Phùng Khánh Linh",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_3927",
+          "name": "anhtunglenpho",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0408",
+          "name": "T.R.I",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0230",
+          "name": "Thành Draw",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0348",
+          "name": "Blacka",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0234",
+          "name": "YoungPuppy",
+          "entity_type": "Person"
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "EVD_068624",
+          "text": "ORANGE x HOÀNG DŨNG - CỨ THẾ | ALBUM \"DADOI\" | OFFICIAL VISUALIZER",
+          "title": "ORANGE x HOÀNG DŨNG - CỨ THẾ | ALBUM \"DADOI\" | OFFICIAL VISUALIZER",
+          "url": "https://www.youtube.com/watch?v=9Qd6On9wQl4",
+          "published_at": "2026-12-06"
+        },
+        {
+          "source_id": "EVD_068638",
+          "text": "ORANGE x HOÀNG DŨNG - CỨ THẾ | ALBUM \"DADOI\" | OFFICIAL VISUALIZER",
+          "title": "ORANGE x HOÀNG DŨNG - CỨ THẾ | ALBUM \"DADOI\" | OFFICIAL VISUALIZER",
+          "url": "https://www.youtube.com/watch?v=9Qd6On9wQl4",
+          "published_at": "2026-12-06"
+        },
+        {
+          "source_id": "EVD_068639",
+          "text": "Artist: Orange, Hoàng Dũng",
+          "title": "ORANGE x HOÀNG DŨNG - CỨ THẾ | ALBUM \"DADOI\" | OFFICIAL VISUALIZER",
+          "url": "https://www.youtube.com/watch?v=9Qd6On9wQl4",
+          "published_at": "2026-12-06"
+        },
+        {
+          "source_id": "EVD_068629",
+          "text": "Composer: Orange, Hoàng Dũng",
+          "title": "ORANGE x HOÀNG DŨNG - CỨ THẾ | ALBUM \"DADOI\" | OFFICIAL VISUALIZER",
+          "url": "https://www.youtube.com/watch?v=9Qd6On9wQl4",
+          "published_at": "2026-12-06"
+        },
+        {
+          "source_id": "EVD_068627",
+          "text": "Artist: Orange, Hoàng Dũng",
+          "title": "ORANGE x HOÀNG DŨNG - CỨ THẾ | ALBUM \"DADOI\" | OFFICIAL VISUALIZER",
+          "url": "https://www.youtube.com/watch?v=9Qd6On9wQl4",
+          "published_at": "2026-12-06"
+        }
+      ]
+    },
+    {
+      "community": 381,
+      "size": 175,
+      "seeds": 37,
+      "top_members": "Bùi Công Nam; RHYMASTIC; BINZ; Tăng Phúc; JUN PHẠM; SOOBIN; THANH DUY; BB TRẦN",
+      "main_genre": "Rap/Hip-hop",
+      "main_genre_share": 0.58,
+      "genres": "Rap/Hip-hop (7); EDM/Electronic (3); V-pop/Nhạc trẻ (2)",
+      "internal_edges": 525,
+      "songs_performed": 1113,
+      "songs_composed_by_members": 262,
+      "songs_produced_by_members": 213,
+      "top_companies": "SpaceSpeakers Label (131); Warner Music Vietnam (101); 1Label (73); M Music Records (56); mixtape.so (35)",
+      "top_composers": "Bùi Công Nam (44); RHYMASTIC (20); CƯỜNG SEVEN (16); HUYR (15); Hứa Kim Tuyền (15)",
+      "top_producers": "SLIMV (48); KRISS NGO (20); CM1X (16); Bùi Công Nam (15); RHYMASTIC (15)",
+      "analysis_run_id": "analysis-725960bf04140838-20261207141714",
+      "graph_version": "725960bf04140838",
+      "members": [
+        {
+          "entity_id": "PER_0006",
+          "name": "Bùi Công Nam",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0003",
+          "name": "RHYMASTIC",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0059",
+          "name": "BINZ",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0286",
+          "name": "Tăng Phúc",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0063",
+          "name": "JUN PHẠM",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0103",
+          "name": "SOOBIN",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0056",
+          "name": "THANH DUY",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0092",
+          "name": "BB TRẦN",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0170",
+          "name": "QUỐC THIÊN",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0068",
+          "name": "KAY TRẦN",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0151",
+          "name": "LIL'WUYN",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0202",
+          "name": "HÀ LÊ",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0171",
+          "name": "S.T SƠN THẠCH",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_3984",
+          "name": "Duy Khánh 周周",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0118",
+          "name": "ĐINH TIẾN ĐẠT",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0190",
+          "name": "CƯỜNG SEVEN",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0173",
+          "name": "TIẾN LUẬT",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0117",
+          "name": "TUẤN HƯNG",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0127",
+          "name": "PHẠM KHÁNH HƯNG",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0210",
+          "name": "TRƯƠNG THẾ VINH",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0104",
+          "name": "NEKO LÊ",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_1657",
+          "name": "Kiên Ứng",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0224",
+          "name": "HUYR",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0188",
+          "name": "BẰNG KIỀU",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0096",
+          "name": "Ái Phương",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_3982",
+          "name": "(S)TRONG",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_3674",
+          "name": "Đỗ Hoàng Hiệp",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0260",
+          "name": "Kimmese",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0115",
+          "name": "PHAN ĐINH TÙNG",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0199",
+          "name": "TỰ LONG",
+          "entity_type": "Person"
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "EVD_068541",
+          "text": "Đi, Ta Cùng Đi - HuyR ft Bé Đậu",
+          "title": "Đi, Ta Cùng Đi - HuyR ft Bé Đậu",
+          "url": "https://www.youtube.com/watch?v=z3jh6wy-79s",
+          "published_at": "2026-12-04"
+        },
+        {
+          "source_id": "EVD_068543",
+          "text": "Đi, Ta Cùng Đi - HuyR ft Bé Đậu",
+          "title": "Đi, Ta Cùng Đi - HuyR ft Bé Đậu",
+          "url": "https://www.youtube.com/watch?v=z3jh6wy-79s",
+          "published_at": "2026-12-04"
+        },
+        {
+          "source_id": "EVD_068234",
+          "text": "thanh duy - vạn lời đắm đuối (ft. hoàng rob) | official visualizer",
+          "title": "thanh duy - vạn lời đắm đuối (ft. hoàng rob) | official visualizer",
+          "url": "https://www.youtube.com/watch?v=GZBuf1dZPnE",
+          "published_at": "2026-12-03"
+        },
+        {
+          "source_id": "EVD_068887",
+          "text": "Composer: Bùi Công Nam",
+          "title": "‘NGOÀI DỰ TÍNH’ - BÙI CÔNG NAM x PROD. GAZ (Drill Version)",
+          "url": "https://www.youtube.com/watch?v=S2MznNp39EE",
+          "published_at": "2026-12-03"
+        },
+        {
+          "source_id": "EVD_068890",
+          "text": "‘NGOÀI DỰ TÍNH’ - BÙI CÔNG NAM x PROD. GAZ (Drill Version)",
+          "title": "‘NGOÀI DỰ TÍNH’ - BÙI CÔNG NAM x PROD. GAZ (Drill Version)",
+          "url": "https://www.youtube.com/watch?v=S2MznNp39EE",
+          "published_at": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "community": 1005,
+      "size": 128,
+      "seeds": 10,
+      "top_members": "CM1X; Thái VG; Long Nón Lá; Suboi; TIÊU MINH PHỤNG; UMIE; Tọi; Trường Sơn",
+      "main_genre": "Rap/Hip-hop",
+      "main_genre_share": 1.0,
+      "genres": "Rap/Hip-hop (2)",
+      "internal_edges": 185,
+      "songs_performed": 420,
+      "songs_composed_by_members": 141,
+      "songs_produced_by_members": 175,
+      "top_companies": "Warner Music Vietnam (53); DAT VIET VAC (47); Viettel Media (20); Suboi Entertainment Music (19); VG Entertainment (17)",
+      "top_composers": "Long Nón Lá (30); UMIE (19); CM1X (12); Darki (9); Tùa (9)",
+      "top_producers": "CM1X (41); Billy Scher (9); Pat McCusker (9); Zach Golden (9); Dr.Brain (7)",
+      "analysis_run_id": "analysis-725960bf04140838-20261207141714",
+      "graph_version": "725960bf04140838",
+      "members": [
+        {
+          "entity_id": "PER_0129",
+          "name": "CM1X",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0053",
+          "name": "Thái VG",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0072",
+          "name": "Long Nón Lá",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0077",
+          "name": "Suboi",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0078",
+          "name": "TIÊU MINH PHỤNG",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0232",
+          "name": "UMIE",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0231",
+          "name": "Tọi",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_4125",
+          "name": "Trường Sơn",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_3968",
+          "name": "Hoàng LV",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_4340",
+          "name": "D'Cee",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_1295",
+          "name": "Lâm Vỹ Dạ",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_2969",
+          "name": "Tùa",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_4126",
+          "name": "Kim Thư",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_1088",
+          "name": "Evy",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0128",
+          "name": "Yuno BigBoi",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_1802",
+          "name": "DJ Feliks",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_3017",
+          "name": "Roki",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0208",
+          "name": "Mikelodic",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_3966",
+          "name": "Duzme",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_4314",
+          "name": "Nalo",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_3963",
+          "name": "Thanh Huyy",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_3967",
+          "name": "TB",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0247",
+          "name": "SnoopDee",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_1170",
+          "name": "VRT",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_3964",
+          "name": "CilTee",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_3965",
+          "name": "Nhựt Trường",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_2986",
+          "name": "Nghiia",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_4291",
+          "name": "MC 12",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_3011",
+          "name": "ImD",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_3012",
+          "name": "Phú Quí",
+          "entity_type": "Person"
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "EVD_068244",
+          "text": "Producer: Lý Anh Khoa",
+          "title": "thanh duy - không muốn ai buồn | official visualizer",
+          "url": "https://www.youtube.com/watch?v=1VoLohWqWzk",
+          "published_at": "2026-12-03"
+        },
+        {
+          "source_id": "EVD_068224",
+          "text": "Producer: Lý Anh Khoa",
+          "title": "thanh duy - tiếng yêu dễ trao | official visualizer",
+          "url": "https://www.youtube.com/watch?v=AXsbZi51RHY",
+          "published_at": "2026-12-03"
+        },
+        {
+          "source_id": "EVD_068231",
+          "text": "Producer: Lý Anh Khoa",
+          "title": "thanh duy - vạn lời đắm đuối (ft. hoàng rob) | official visualizer",
+          "url": "https://www.youtube.com/watch?v=GZBuf1dZPnE",
+          "published_at": "2026-12-03"
+        },
+        {
+          "source_id": "EVD_069027",
+          "text": "Lãng - Trôi (Audio)",
+          "title": "Lãng - Trôi (Audio)",
+          "url": "https://www.youtube.com/watch?v=Z96sOdfGYMk",
+          "published_at": "2026-11-23"
+        },
+        {
+          "source_id": "EVD_068941",
+          "text": "DÂN BẢY NÚI (CM1X REMIX) - FREAKY ft. QUỲNH GAI",
+          "title": "DÂN BẢY NÚI (CM1X REMIX) - FREAKY ft. QUỲNH GAI",
+          "url": "https://www.youtube.com/watch?v=OT0asUkyZCY",
+          "published_at": "2026-11-11"
+        }
+      ]
+    },
+    {
+      "community": 180,
+      "size": 122,
+      "seeds": 31,
+      "top_members": "Karik; B Ray; Negav; GILL; OgeNus; BigDaddy; Vương Bình; Jaysonlei",
+      "main_genre": "Rap/Hip-hop",
+      "main_genre_share": 0.64,
+      "genres": "Rap/Hip-hop (9); V-pop/Nhạc trẻ (5)",
+      "internal_edges": 354,
+      "songs_performed": 924,
+      "songs_composed_by_members": 239,
+      "songs_produced_by_members": 170,
+      "top_companies": "Warner Music Vietnam (69); Universal Music Vietnam (66); Great Entertainment (63); HQH Entertainment (56); Sony Music Entertainment Hong Kong (56)",
+      "top_composers": "Karik (40); Phạm Đình Thái Ngân (18); Vũ Cát Tường (18); GILL (17); B Ray (13)",
+      "top_producers": "MASEW (23); Hipz (21); ONLY C (17); Justin TechN9 (15); Tyde (15)",
+      "analysis_run_id": "analysis-725960bf04140838-20261207141714",
+      "graph_version": "725960bf04140838",
+      "members": [
+        {
+          "entity_id": "PER_0027",
+          "name": "Karik",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0008",
+          "name": "B Ray",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0015",
+          "name": "Negav",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0038",
+          "name": "GILL",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0035",
+          "name": "OgeNus",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0054",
+          "name": "BigDaddy",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0043",
+          "name": "Vương Bình",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0113",
+          "name": "Jaysonlei",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0125",
+          "name": "Phạm Đình Thái Ngân",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0226",
+          "name": "Ngô Kiến Huy",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0114",
+          "name": "Mason Nguyễn",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0110",
+          "name": "CONGB",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0070",
+          "name": "Sơn.K",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0018",
+          "name": "Vũ Cát Tường",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0065",
+          "name": "Cody Nam Võ",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0071",
+          "name": "24k.Right",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0240",
+          "name": "KHOI VU",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0120",
+          "name": "Tez",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0215",
+          "name": "Hải Nam",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0951",
+          "name": "buitruonglinh",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0105",
+          "name": "Robber",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0269",
+          "name": "Phúc Du",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0213",
+          "name": "DILLAN",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_4093",
+          "name": "Ryn Lee",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_1737",
+          "name": "Jey B",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_1884",
+          "name": "Lohan",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0244",
+          "name": "RIO",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_1885",
+          "name": "Đỗ Nam Sơn",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0243",
+          "name": "Nhâm Phương Nam",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_3206",
+          "name": "Bùi Duy Ngọc",
+          "entity_type": "Person"
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "EVD_068813",
+          "text": "Artist: DILLAN",
+          "title": "DILLAN ‘DND’ Track Video",
+          "url": "https://www.youtube.com/watch?v=T9Qompade74",
+          "published_at": "2026-12-05"
+        },
+        {
+          "source_id": "EVD_068812",
+          "text": "DILLAN ‘DND’ Track Video",
+          "title": "DILLAN ‘DND’ Track Video",
+          "url": "https://www.youtube.com/watch?v=T9Qompade74",
+          "published_at": "2026-12-05"
+        },
+        {
+          "source_id": "EVD_068815",
+          "text": "Songwriters: DILLAN",
+          "title": "DILLAN ‘DND’ Track Video",
+          "url": "https://www.youtube.com/watch?v=T9Qompade74",
+          "published_at": "2026-12-05"
+        },
+        {
+          "source_id": "EVD_068843",
+          "text": "tạnh mưa (extended) | THIỀU BẢO TRÂM & VƯƠNG BÌNH",
+          "title": "tạnh mưa (extended) | THIỀU BẢO TRÂM & VƯƠNG BÌNH",
+          "url": "https://www.youtube.com/watch?v=_aFpg0SePwI",
+          "published_at": "2026-12-01"
+        },
+        {
+          "source_id": "EVD_068850",
+          "text": "tạnh mưa (extended) | THIỀU BẢO TRÂM & VƯƠNG BÌNH",
+          "title": "tạnh mưa (extended) | THIỀU BẢO TRÂM & VƯƠNG BÌNH",
+          "url": "https://www.youtube.com/watch?v=_aFpg0SePwI",
+          "published_at": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "community": 865,
+      "size": 121,
+      "seeds": 9,
+      "top_members": "Hương Ly; LYNK LEE; Mỹ Linh; Mỹ Anh; PHƯƠNG VY; DABLO; TRANG PHÁP; Ninh Dương Lan Ngọc",
+      "main_genre": "Dân gian đương đại/Bolero/Trữ tình",
+      "main_genre_share": 0.6,
+      "genres": "Dân gian đương đại/Bolero/Trữ tình (3); V-pop/Nhạc trẻ (1); Indie/Alternative (1)",
+      "internal_edges": 190,
+      "songs_performed": 416,
+      "songs_composed_by_members": 96,
+      "songs_produced_by_members": 46,
+      "top_companies": "Universal Music Vietnam (28); T Production (14); Sony Music Entertainment Vietnam (13); The First Management (11); mixtape.so (11)",
+      "top_composers": "LYNK LEE (11); Trương Mỹ Anh (11); Lê Chí Trung (8); Mỹ Anh (8); TRANG PHÁP (8)",
+      "top_producers": "Eric Derwallis (9); Sinkra (9); Hứa Kim Tuyền (8); Giang Thảo (7); Nguyễn Nam Minh Thuỵ (6)",
+      "analysis_run_id": "analysis-725960bf04140838-20261207141714",
+      "graph_version": "725960bf04140838",
+      "members": [
+        {
+          "entity_id": "PER_0239",
+          "name": "Hương Ly",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0048",
+          "name": "LYNK LEE",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0067",
+          "name": "Mỹ Linh",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0209",
+          "name": "Mỹ Anh",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0141",
+          "name": "PHƯƠNG VY",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0138",
+          "name": "DABLO",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0046",
+          "name": "TRANG PHÁP",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_1296",
+          "name": "Ninh Dương Lan Ngọc",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0427",
+          "name": "Lê Chí Trung",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_3105",
+          "name": "Diệp Lâm Anh",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_1199",
+          "name": "Huyền Baby",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_4295",
+          "name": "H'Hen Niê",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_3993",
+          "name": "Thanh Ngoc",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_3940",
+          "name": "CNT Remix",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0256",
+          "name": "HỒNG NHUNG",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0516",
+          "name": "JOKES Bii",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_2772",
+          "name": "Tùng Xoài",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0466",
+          "name": "Sinike",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0472",
+          "name": "Jombie",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_2239",
+          "name": "Leon",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0890",
+          "name": "Nguyên Hà",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_ND5718CBE1452",
+          "name": "Khánh Vân",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0507",
+          "name": "X2x",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_4238",
+          "name": "Mlee",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_1948",
+          "name": "Thái Trinh",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_1612",
+          "name": "Hoàng Phương",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_4000",
+          "name": "Yến Trang",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_1886",
+          "name": "TRÚC ANH",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0261",
+          "name": "Lệ Quyên",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_4241",
+          "name": "Quynh Nga",
+          "entity_type": "Person"
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "EVD_069051",
+          "text": "Mỹ Linh - Một Ngày (Official Audio - từ Album \"Tóc Ngắn Acoustic: Một Ngày\")",
+          "title": "Mỹ Linh - Một Ngày (Official Audio - từ Album \"Tóc Ngắn Acoustic: Một Ngày\")",
+          "url": "https://www.youtube.com/watch?v=9qEr0YtGtpE",
+          "published_at": "2026-12-06"
+        },
+        {
+          "source_id": "EVD_069052",
+          "text": "Mỹ Linh - Tiếng Dương Cầm (Official Audio - từ Album \"Tóc Ngắn Acoustic: Một Ngày)",
+          "title": "Mỹ Linh - Tiếng Dương Cầm (Official Audio - từ Album \"Tóc Ngắn Acoustic: Một Ngày)",
+          "url": "https://www.youtube.com/watch?v=gFTblACuDR4",
+          "published_at": "2026-12-01"
+        },
+        {
+          "source_id": "EVD_069053",
+          "text": "Mỹ Linh - Hoa Cỏ Mùa Xuân (Official Audio - từ Album \"Tóc Ngắn\")",
+          "title": "Mỹ Linh - Hoa Cỏ Mùa Xuân (Official Audio - từ Album \"Tóc Ngắn\")",
+          "url": "https://www.youtube.com/watch?v=ANRB5UWhJy0",
+          "published_at": "2026-11-29"
+        },
+        {
+          "source_id": "EVD_068438",
+          "text": "BABY, IT'S COLD OUTSIDE | PHƯƠNG VY ft. SEAN TRACE",
+          "title": "BABY, IT'S COLD OUTSIDE | PHƯƠNG VY ft. SEAN TRACE",
+          "url": "https://www.youtube.com/watch?v=YjYltqPLgEw",
+          "published_at": "2026-11-27"
+        },
+        {
+          "source_id": "EVD_068436",
+          "text": "BABY, IT'S COLD OUTSIDE | PHƯƠNG VY ft. SEAN TRACE",
+          "title": "BABY, IT'S COLD OUTSIDE | PHƯƠNG VY ft. SEAN TRACE",
+          "url": "https://www.youtube.com/watch?v=YjYltqPLgEw",
+          "published_at": "2026-11-27"
+        }
+      ]
+    },
+    {
+      "community": 505,
+      "size": 120,
+      "seeds": 27,
+      "top_members": "HOÀNG TÔN; DUY KHÁNH; VƯƠNG ANH TÚ; OSAD; ĐÔNG HÙNG; HUỲNH LẬP; CHENG; WILL",
+      "main_genre": "V-pop/Nhạc trẻ",
+      "main_genre_share": 0.7,
+      "genres": "V-pop/Nhạc trẻ (7); EDM/Electronic (1); Dân gian đương đại/Bolero/Trữ tình (1); Rap/Hip-hop (1)",
+      "internal_edges": 277,
+      "songs_performed": 673,
+      "songs_composed_by_members": 248,
+      "songs_produced_by_members": 163,
+      "top_companies": "Sony Music Entertainment Hong Kong (26); SYE Holdings (22); Warner Music Vietnam (19); Làng Văn (17); M Music Records (14)",
+      "top_composers": "VƯƠNG ANH TÚ (52); OSAD (30); 14 CASPER (17); TRỊNH THĂNG BÌNH (15); ĐINH MẠNH NINH (12)",
+      "top_producers": "SLIMV (27); 14 CASPER (19); Onionn (12); CM1X (8); Darrys (8)",
+      "analysis_run_id": "analysis-725960bf04140838-20261207141714",
+      "graph_version": "725960bf04140838",
+      "members": [
+        {
+          "entity_id": "PER_0066",
+          "name": "HOÀNG TÔN",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0060",
+          "name": "DUY KHÁNH",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0249",
+          "name": "VƯƠNG ANH TÚ",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0100",
+          "name": "OSAD",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0174",
+          "name": "ĐÔNG HÙNG",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0177",
+          "name": "HUỲNH LẬP",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0040",
+          "name": "CHENG",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0184",
+          "name": "WILL",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0236",
+          "name": "GDucky",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0119",
+          "name": "TRỊNH THĂNG BÌNH",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0221",
+          "name": "14 CASPER",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0026",
+          "name": "MEW AMAZING",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0186",
+          "name": "ĐINH MẠNH NINH",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0176",
+          "name": "HOÀNG ROB",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0093",
+          "name": "HÀ AN HUY",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0196",
+          "name": "THUẬN NGUYỄN",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0106",
+          "name": "THÁI LÊ MINH HIẾU",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0299",
+          "name": "Onionn",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0062",
+          "name": "IT'S CHARLES",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0284",
+          "name": "Hari Won",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_3653",
+          "name": "Tùng Mint",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0042",
+          "name": "MONOTAPE",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0178",
+          "name": "K.O",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0112",
+          "name": "HỒ ĐÔNG QUAN",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_3652",
+          "name": "Toki Thành Thỏ",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_2699",
+          "name": "Bon Nghiêm",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_2027",
+          "name": "Táo",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_1218",
+          "name": "Lưu Hương Giang",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_1406",
+          "name": "JGKiD",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0802",
+          "name": "Puka",
+          "entity_type": "Person"
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "EVD_068228",
+          "text": "thanh duy - vạn lời đắm đuối (ft. hoàng rob) | official visualizer",
+          "title": "thanh duy - vạn lời đắm đuối (ft. hoàng rob) | official visualizer",
+          "url": "https://www.youtube.com/watch?v=GZBuf1dZPnE",
+          "published_at": "2026-12-03"
+        },
+        {
+          "source_id": "EVD_068234",
+          "text": "thanh duy - vạn lời đắm đuối (ft. hoàng rob) | official visualizer",
+          "title": "thanh duy - vạn lời đắm đuối (ft. hoàng rob) | official visualizer",
+          "url": "https://www.youtube.com/watch?v=GZBuf1dZPnE",
+          "published_at": "2026-12-03"
+        },
+        {
+          "source_id": "EVD_068915",
+          "text": "Những Màn Song Ca Tại Fancon Tinh Tú - Vương Anh Tú ft Neko Lê, Duy Khánh, Tùng Mint, Will",
+          "title": "Những Màn Song Ca Tại Fancon Tinh Tú - Vương Anh Tú ft Neko Lê, Duy Khánh, Tùng Mint, Will",
+          "url": "https://www.youtube.com/watch?v=PC5WuTvebvs",
+          "published_at": "2026-11-29"
+        },
+        {
+          "source_id": "EVD_068922",
+          "text": "Những Màn Song Ca Tại Fancon Tinh Tú - Vương Anh Tú ft Neko Lê, Duy Khánh, Tùng Mint, Will",
+          "title": "Những Màn Song Ca Tại Fancon Tinh Tú - Vương Anh Tú ft Neko Lê, Duy Khánh, Tùng Mint, Will",
+          "url": "https://www.youtube.com/watch?v=PC5WuTvebvs",
+          "published_at": "2026-11-29"
+        },
+        {
+          "source_id": "EVD_068926",
+          "text": "Những Màn Song Ca Tại Fancon Tinh Tú - Vương Anh Tú ft Neko Lê, Duy Khánh, Tùng Mint, Will",
+          "title": "Những Màn Song Ca Tại Fancon Tinh Tú - Vương Anh Tú ft Neko Lê, Duy Khánh, Tùng Mint, Will",
+          "url": "https://www.youtube.com/watch?v=PC5WuTvebvs",
+          "published_at": "2026-11-29"
+        }
+      ]
+    },
+    {
+      "community": 380,
+      "size": 98,
+      "seeds": 3,
+      "top_members": "NGUYỄN VĂN CHUNG; Thuỳ Chi; TÙNG DƯƠNG; Thanh Goll; Nguyễn Duyên Quỳnh; Trấn Thành; EM Wedding Acoustic; Nguyễn Thương",
+      "main_genre": "V-pop/Nhạc trẻ",
+      "main_genre_share": 0.67,
+      "genres": "V-pop/Nhạc trẻ (2); Dân gian đương đại/Bolero/Trữ tình (1)",
+      "internal_edges": 129,
+      "songs_performed": 341,
+      "songs_composed_by_members": 125,
+      "songs_produced_by_members": 7,
+      "top_companies": "T Production (10); HÀ TRẦN PRODUCTIONS (8); Warner Music Vietnam (6); Yin Yang Media (6); Cát Tiên Sa (5)",
+      "top_composers": "NGUYỄN VĂN CHUNG (75); Thuỳ Chi (10); Lê Tự Minh (5); Anh Tú (4); VirusS (4)",
+      "top_producers": "SLIMV (6); Ness (5); Hứa Kim Tuyền (4); Đức Tư (4); CM1X (3)",
+      "analysis_run_id": "analysis-725960bf04140838-20261207141714",
+      "graph_version": "725960bf04140838",
+      "members": [
+        {
+          "entity_id": "PER_0076",
+          "name": "NGUYỄN VĂN CHUNG",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0143",
+          "name": "Thuỳ Chi",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0159",
+          "name": "TÙNG DƯƠNG",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_1955",
+          "name": "Thanh Goll",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_1909",
+          "name": "Nguyễn Duyên Quỳnh",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_N32FF4D81F883",
+          "name": "Trấn Thành",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_1952",
+          "name": "EM Wedding Acoustic",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0319",
+          "name": "Nguyễn Thương",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_4087",
+          "name": "Nguyễn Phi Hùng",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_1921",
+          "name": "Tú Na",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_N5CF335C691B9",
+          "name": "Nam ca sĩ",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_1924",
+          "name": "Võ Hạ Trâm",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_3414",
+          "name": "Thanh Phương",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_1910",
+          "name": "Dewar",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_1912",
+          "name": "Phan Như Thùy",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_1939",
+          "name": "Khánh Ngọc",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_1918",
+          "name": "Kaisoul",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_1951",
+          "name": "KHẢ HÂN",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_1953",
+          "name": "ĐỖ HUY",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_3284",
+          "name": "Ngọc Linh",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_3402",
+          "name": "Quỳnh Hoa",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_4121",
+          "name": "Lê Minh",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_4122",
+          "name": "Quốc Đại",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_1862",
+          "name": "Trung Hiếu",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_1940",
+          "name": "Khởi My",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_3459",
+          "name": "M4U",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0519",
+          "name": "Minh Vương",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_4011",
+          "name": "Nguyên Vũ",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_4015",
+          "name": "Chí Thiện",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_1089",
+          "name": "Divo Tùng Dương",
+          "entity_type": "Person"
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "EVD_068547",
+          "text": "ngỡ như giấc mơ (openverse) - Chu Duyên x Nguyễn Văn Chung | DC Beats",
+          "title": "ngỡ như giấc mơ (openverse) - Chu Duyên x Nguyễn Văn Chung | DC Beats",
+          "url": "https://www.youtube.com/watch?v=z2jUT3yP8Pg",
+          "published_at": "2026-12-01"
+        },
+        {
+          "source_id": "EVD_068550",
+          "text": "ngỡ như giấc mơ (openverse) - Chu Duyên x Nguyễn Văn Chung | DC Beats",
+          "title": "ngỡ như giấc mơ (openverse) - Chu Duyên x Nguyễn Văn Chung | DC Beats",
+          "url": "https://www.youtube.com/watch?v=z2jUT3yP8Pg",
+          "published_at": "2026-12-01"
+        },
+        {
+          "source_id": "EVD_068549",
+          "text": "Sáng tác: Nguyễn Văn Chung",
+          "title": "ngỡ như giấc mơ (openverse) - Chu Duyên x Nguyễn Văn Chung | DC Beats",
+          "url": "https://www.youtube.com/watch?v=z2jUT3yP8Pg",
+          "published_at": "2026-12-01"
+        },
+        {
+          "source_id": "EVD_068548",
+          "text": "ngỡ như giấc mơ (openverse) - Chu Duyên x Nguyễn Văn Chung | DC Beats",
+          "title": "ngỡ như giấc mơ (openverse) - Chu Duyên x Nguyễn Văn Chung | DC Beats",
+          "url": "https://www.youtube.com/watch?v=z2jUT3yP8Pg",
+          "published_at": "2026-12-01"
+        },
+        {
+          "source_id": "EVD_068268",
+          "text": "HÀNG VẠN NĂM ÁNH SÁNG - TÙNG DƯƠNG | Official Music Video",
+          "title": "HÀNG VẠN NĂM ÁNH SÁNG - TÙNG DƯƠNG | Official Music Video",
+          "url": "https://www.youtube.com/watch?v=9PBnpNRXLOo",
+          "published_at": "2026-11-09"
+        }
+      ]
+    },
+    {
+      "community": 338,
+      "size": 98,
+      "seeds": 13,
+      "top_members": "MASEW; Wowy; Hoaprox; TUẤN CRY; Double2T; Đạt G; LD; Low G",
+      "main_genre": "V-pop/Nhạc trẻ",
+      "main_genre_share": 0.33,
+      "genres": "V-pop/Nhạc trẻ (4); Rap/Hip-hop (3); Indie/Alternative (3); EDM/Electronic (2)",
+      "internal_edges": 148,
+      "songs_performed": 438,
+      "songs_composed_by_members": 165,
+      "songs_produced_by_members": 146,
+      "top_companies": "Great Entertainment (29); Warner Music Vietnam (25); M Music Records (23); InQ International (22); Sony Music Entertainment Hong Kong (14)",
+      "top_composers": "TUẤN CRY (20); Đạt G (18); Double2T (13); Low G (13); MASEW (13)",
+      "top_producers": "MASEW (47); Lazii (15); Hoaprox (13); Hiên Mai Trương (11); Nguyễn Hoàng Duy (9)",
+      "analysis_run_id": "analysis-725960bf04140838-20261207141714",
+      "graph_version": "725960bf04140838",
+      "members": [
+        {
+          "entity_id": "PER_0263",
+          "name": "MASEW",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0233",
+          "name": "Wowy",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0307",
+          "name": "Hoaprox",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0272",
+          "name": "TUẤN CRY",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0122",
+          "name": "Double2T",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0294",
+          "name": "Đạt G",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0766",
+          "name": "LD",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0305",
+          "name": "Low G",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0300",
+          "name": "Vũ.",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0298",
+          "name": "K-ICM",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0280",
+          "name": "Sơn Tùng M-TP",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_2372",
+          "name": "Đặng Minh",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0302",
+          "name": "Madihu",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0771",
+          "name": "Baby Buzz",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_1850",
+          "name": "Tùng Viu",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0767",
+          "name": "Nah",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0750",
+          "name": "NÂN",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_1465",
+          "name": "Xesi",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0283",
+          "name": "Jack - J97",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_2374",
+          "name": "Duongg",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0326",
+          "name": "Khánh",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_3990",
+          "name": "Nau",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_4336",
+          "name": "W/N",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_2398",
+          "name": "Proxers",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0274",
+          "name": "Thịnh Suy",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0314",
+          "name": "Yanbi",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0775",
+          "name": "Rapsoul",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_2423",
+          "name": "Vlary",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0768",
+          "name": "Sol7",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0963",
+          "name": "RedT",
+          "entity_type": "Person"
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "EVD_068555",
+          "text": "SON TUNG M-TP | SUPERCAR | OFFICIAL MUSIC VIDEO",
+          "title": "SON TUNG M-TP | SUPERCAR | OFFICIAL MUSIC VIDEO",
+          "url": "https://www.youtube.com/watch?v=KIvToUOc2Tc",
+          "published_at": "2026-12-03"
+        },
+        {
+          "source_id": "EVD_068961",
+          "text": "Vocal Producer: PiaLinh, NÂN",
+          "title": "PIALINH - bé hơn ba (❤️)",
+          "url": "https://www.youtube.com/watch?v=708MQ3zBUmM",
+          "published_at": "2026-12-02"
+        },
+        {
+          "source_id": "EVD_068959",
+          "text": "Composers: PiaLinh, NÂN",
+          "title": "PIALINH - bé hơn ba (❤️)",
+          "url": "https://www.youtube.com/watch?v=708MQ3zBUmM",
+          "published_at": "2026-12-02"
+        },
+        {
+          "source_id": "EVD_068957",
+          "text": "Lyricists: PiaLinh, NÂN, chiayaa",
+          "title": "PIALINH - bé hơn ba (❤️)",
+          "url": "https://www.youtube.com/watch?v=708MQ3zBUmM",
+          "published_at": "2026-12-02"
+        },
+        {
+          "source_id": "EVD_068965",
+          "text": "Arrangers: Cheezebout (SUNDERLAB), NÂN, PiaLinh",
+          "title": "PIALINH - bé hơn ba (❤️)",
+          "url": "https://www.youtube.com/watch?v=708MQ3zBUmM",
+          "published_at": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "community": 1131,
+      "size": 88,
+      "seeds": 8,
+      "top_members": "Hồ Quang Hiếu; TĂNG DUY TÂN; Phan Mạnh Quỳnh; HUỲNH VĂN; Khải Đăng; DRUM7; VŨ PHỤNG TIÊN; Ribi Sachi",
+      "main_genre": "V-pop/Nhạc trẻ",
+      "main_genre_share": 1.0,
+      "genres": "V-pop/Nhạc trẻ (4)",
+      "internal_edges": 128,
+      "songs_performed": 336,
+      "songs_composed_by_members": 119,
+      "songs_produced_by_members": 109,
+      "top_companies": "HIN Productions (6); mixtape.so (6); Warner Music Vietnam (5); M Music Records (4); Cát Tiên Sa (3)",
+      "top_composers": "Phan Mạnh Quỳnh (27); TĂNG DUY TÂN (20); HUỲNH VĂN (6); Hoàng Rapper (6); Hồ Quang Hiếu (5)",
+      "top_producers": "DRUM7 (16); Dương Long (10); 2PILLZ (8); Long Rex (6); Phan Mạnh Quỳnh (5)",
+      "analysis_run_id": "analysis-725960bf04140838-20261207141714",
+      "graph_version": "725960bf04140838",
+      "members": [
+        {
+          "entity_id": "PER_0292",
+          "name": "Hồ Quang Hiếu",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0086",
+          "name": "TĂNG DUY TÂN",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0047",
+          "name": "Phan Mạnh Quỳnh",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0237",
+          "name": "HUỲNH VĂN",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0297",
+          "name": "Khải Đăng",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0222",
+          "name": "DRUM7",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0276",
+          "name": "VŨ PHỤNG TIÊN",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_1306",
+          "name": "Ribi Sachi",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_1300",
+          "name": "Long Rex",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_4104",
+          "name": "Ill Will",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_4008",
+          "name": "Hồ Bích Trâm",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_1483",
+          "name": "Thu Hằng",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_4005",
+          "name": "Kim Cương",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_4007",
+          "name": "Đàm Phương Linh",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_1661",
+          "name": "Phong Max",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0205",
+          "name": "DUONGK",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_1309",
+          "name": "T-SON",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_4006",
+          "name": "Lilly Nguyễn",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_4009",
+          "name": "Tùng Anh",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_4010",
+          "name": "Yoon Trần",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_1308",
+          "name": "JANG MI",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_1009",
+          "name": "Isaac Thái",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_2553",
+          "name": "Rayo",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_2103",
+          "name": "TUỆ NHƯ",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_4003",
+          "name": "Uyên Trang",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_4004",
+          "name": "Van Trang",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_1303",
+          "name": "Thắng Hoàng",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0554",
+          "name": "Nguyễn Hoàng Duy",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_1749",
+          "name": "Dj Future",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_2554",
+          "name": "Ari",
+          "entity_type": "Person"
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "EVD_068511",
+          "text": "CÔ BÉ ƠI REMIX - TĂNG DUY TÂN (ft. DJ LONG NHAT)",
+          "title": "CÔ BÉ ƠI REMIX - TĂNG DUY TÂN (ft. DJ LONG NHAT)",
+          "url": "https://www.youtube.com/watch?v=G2wlZy4Q4sU",
+          "published_at": "2026-11-26"
+        },
+        {
+          "source_id": "EVD_068510",
+          "text": "CÔ BÉ ƠI REMIX - TĂNG DUY TÂN (ft. DJ LONG NHAT)",
+          "title": "CÔ BÉ ƠI REMIX - TĂNG DUY TÂN (ft. DJ LONG NHAT)",
+          "url": "https://www.youtube.com/watch?v=G2wlZy4Q4sU",
+          "published_at": "2026-11-26"
+        },
+        {
+          "source_id": "EVD_068514",
+          "text": "CÔ BÉ ƠI REMIX - TĂNG DUY TÂN (ft. DJ LONG NHAT)",
+          "title": "CÔ BÉ ƠI REMIX - TĂNG DUY TÂN (ft. DJ LONG NHAT)",
+          "url": "https://www.youtube.com/watch?v=G2wlZy4Q4sU",
+          "published_at": "2026-11-26"
+        },
+        {
+          "source_id": "EVD_068448",
+          "text": "SAY ĐẮM TRONG TÌNH YÊU NÀY - KHẢI ĐĂNG x LONGREX x THẮNG HOÀNG  | OFFICIAL ANIMATED VIDEO",
+          "title": "SAY ĐẮM TRONG TÌNH YÊU NÀY - KHẢI ĐĂNG x LONGREX x THẮNG HOÀNG  | OFFICIAL ANIMATED VIDEO",
+          "url": "https://www.youtube.com/watch?v=q4IDLoz6JiI",
+          "published_at": "2026-11-20"
+        },
+        {
+          "source_id": "EVD_068446",
+          "text": "COMPOSER : KHẢI ĐĂNG",
+          "title": "SAY ĐẮM TRONG TÌNH YÊU NÀY - KHẢI ĐĂNG x LONGREX x THẮNG HOÀNG  | OFFICIAL ANIMATED VIDEO",
+          "url": "https://www.youtube.com/watch?v=q4IDLoz6JiI",
+          "published_at": "2026-11-20"
+        }
+      ]
+    },
+    {
+      "community": 633,
+      "size": 72,
+      "seeds": 5,
+      "top_members": "Khắc Việt; Phan Duy Anh; Dương Edward; Lê Bảo Bình; HOÀI LÂM; Phượng Vũ; Tuno; Yến Nhi",
+      "main_genre": "V-pop/Nhạc trẻ",
+      "main_genre_share": 0.67,
+      "genres": "V-pop/Nhạc trẻ (2); Dân gian đương đại/Bolero/Trữ tình (1)",
+      "internal_edges": 88,
+      "songs_performed": 295,
+      "songs_composed_by_members": 152,
+      "songs_produced_by_members": 81,
+      "top_companies": "KHẮC VIỆT ENTERTAINMENT (22); ACV Entertainment (20); VHD ENTERTAINMENT (14); LOOPS Music (9); Yin Yang Media (8)",
+      "top_composers": "Khắc Việt (42); Lê Bảo Bình (15); DC Tâm (10); NGUYỄN VĂN CHUNG (10); Nguyễn Minh Cường (10)",
+      "top_producers": "Minh Thụy (9); N Boro (9); Khắc Hưng (7); Nguyễn Nam Minh Thuỵ (7); Nguyễn Minh Cường (6)",
+      "analysis_run_id": "analysis-725960bf04140838-20261207141714",
+      "graph_version": "725960bf04140838",
+      "members": [
+        {
+          "entity_id": "PER_0259",
+          "name": "Khắc Việt",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0164",
+          "name": "Phan Duy Anh",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0163",
+          "name": "Dương Edward",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0293",
+          "name": "Lê Bảo Bình",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0254",
+          "name": "HOÀI LÂM",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_1545",
+          "name": "Phượng Vũ",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0621",
+          "name": "Tuno",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_2450",
+          "name": "Yến Nhi",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_2100",
+          "name": "DJ Việt Anh",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0594",
+          "name": "CAO THÁI SƠN",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_2719",
+          "name": "Lê Hữu Minh",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0624",
+          "name": "Phi Woài",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_1333",
+          "name": "Tùng Tic",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_1893",
+          "name": "Haozi",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_2785",
+          "name": "T.A",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0574",
+          "name": "Tú Dưa",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_N085EEDFE6278",
+          "name": "Hà Nhi",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_2099",
+          "name": "Phi Nguyễn",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0942",
+          "name": "Tama",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_3396",
+          "name": "Nathan Lee",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_1899",
+          "name": "Vũ Duy Khánh",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0366",
+          "name": "Tùng Acoustic",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_2093",
+          "name": "NAM PER",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_2094",
+          "name": "MINH NHẬT",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0555",
+          "name": "Nguyễn Thanh Bình",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0526",
+          "name": "Lê Cương",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_2795",
+          "name": "N Boro",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_2933",
+          "name": "Quang Hà",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_NC8F871BF8DB4",
+          "name": "Ưng Đại Vệ",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_2945",
+          "name": "Daddy Lee",
+          "entity_type": "Person"
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "EVD_068870",
+          "text": "Composer / Singer: Phan Duy Anh",
+          "title": "Người Thương Anh Giờ Thương Ai (Truzg Remix) | Phan Duy Anh | Nhạc Hot Trend TikTok 2026",
+          "url": "https://www.youtube.com/watch?v=UYZxF7vqn7Y",
+          "published_at": "2026-11-30"
+        },
+        {
+          "source_id": "EVD_068871",
+          "text": "Composer / Singer: Phan Duy Anh",
+          "title": "Người Thương Anh Giờ Thương Ai (Truzg Remix) | Phan Duy Anh | Nhạc Hot Trend TikTok 2026",
+          "url": "https://www.youtube.com/watch?v=UYZxF7vqn7Y",
+          "published_at": "2026-11-30"
+        },
+        {
+          "source_id": "EVD_068868",
+          "text": "Người Thương Anh Giờ Thương Ai (Truzg Remix) | Phan Duy Anh | Nhạc Hot Trend TikTok 2026",
+          "title": "Người Thương Anh Giờ Thương Ai (Truzg Remix) | Phan Duy Anh | Nhạc Hot Trend TikTok 2026",
+          "url": "https://www.youtube.com/watch?v=UYZxF7vqn7Y",
+          "published_at": "2026-11-30"
+        },
+        {
+          "source_id": "EVD_068873",
+          "text": "COMPOSER: PHAN DUY ANH",
+          "title": "NGƯỜI THƯƠNG ANH GIỜ THƯƠNG AI - PHAN DUY ANH | OFFICIAL MUSIC VIDEO",
+          "url": "https://www.youtube.com/watch?v=eq6CJs3FEvY",
+          "published_at": "2026-11-26"
+        },
+        {
+          "source_id": "EVD_068872",
+          "text": "NGƯỜI THƯƠNG ANH GIỜ THƯƠNG AI - PHAN DUY ANH | OFFICIAL MUSIC VIDEO",
+          "title": "NGƯỜI THƯƠNG ANH GIỜ THƯƠNG AI - PHAN DUY ANH | OFFICIAL MUSIC VIDEO",
+          "url": "https://www.youtube.com/watch?v=eq6CJs3FEvY",
+          "published_at": "2026-11-26"
+        }
+      ]
+    },
+    {
+      "community": 501,
+      "size": 68,
+      "seeds": 5,
+      "top_members": "RichChoi; THÁI SƠN BEATBOX; Nhật Hoàng; Thobeat; ICD; Droppy; Rocky CDE; Duy Andy",
+      "main_genre": "EDM/Electronic",
+      "main_genre_share": 1.0,
+      "genres": "EDM/Electronic (1)",
+      "internal_edges": 105,
+      "songs_performed": 186,
+      "songs_composed_by_members": 35,
+      "songs_produced_by_members": 39,
+      "top_companies": "Universal Music Pte (28); Cát Tiên Sa (25); Def Jam Recordings Vietnam (25); VIVI ENM (13); UMG Recordings (9)",
+      "top_composers": "RichChoi (13); Lê Anh Đức (11); Duy Andy (4); Nguyễn Hà Duy (4); Nhật Hoàng (4)",
+      "top_producers": "Slime7 (14); THÁI SƠN BEATBOX (13); Sativa Dâu (10); Thobeat (9); CM1X (3)",
+      "analysis_run_id": "analysis-725960bf04140838-20261207141714",
+      "graph_version": "725960bf04140838",
+      "members": [
+        {
+          "entity_id": "PER_0245",
+          "name": "RichChoi",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0142",
+          "name": "THÁI SƠN BEATBOX",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0045",
+          "name": "Nhật Hoàng",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_2188",
+          "name": "Thobeat",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_2690",
+          "name": "ICD",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_2189",
+          "name": "Droppy",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_2325",
+          "name": "Rocky CDE",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0235",
+          "name": "Duy Andy",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0504",
+          "name": "Rin9",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0252",
+          "name": "DJ MIE",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_2351",
+          "name": "Chị Cả",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_4335",
+          "name": "Mai Phương",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_4338",
+          "name": "Hành Or",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_2324",
+          "name": "Cậu Phát",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_2190",
+          "name": "ARTHUR",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_2192",
+          "name": "Dlow",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_4151",
+          "name": "Lona",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_2691",
+          "name": "Minh Tú",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_1515",
+          "name": "Lil Shady",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_3935",
+          "name": "MiiNa",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_2197",
+          "name": "Queen B",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_2037",
+          "name": "TIEN TUAN",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_2038",
+          "name": "THINH NGUYEN",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_2326",
+          "name": "Yello",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_2195",
+          "name": "KHÁNH JAYZ",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_2196",
+          "name": "HAI CƠ",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_2350",
+          "name": "HATRED",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0711",
+          "name": "Smokele",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_2346",
+          "name": "Huy Ngo",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_2335",
+          "name": "TReightE",
+          "entity_type": "Person"
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "EVD_068610",
+          "text": "Arranger: Datwee (Vũ Tuấn Đạt)",
+          "title": "NGÀY MÌNH ĐẸP NHẤT - NHÂM PHƯƠNG NAM | OFFICIAL MUSIC VIDEO",
+          "url": "https://www.youtube.com/watch?v=0mNX5t4ItDQ",
+          "published_at": "2026-11-26"
+        },
+        {
+          "source_id": "EVD_068551",
+          "text": "TIỆC TÀN AI CŨNG VỀ (REMIX) - DJ MIE | AEROBAR SKY PARK DA NANG | OFFICIAL 4K MV",
+          "title": "TIỆC TÀN AI CŨNG VỀ (REMIX) - DJ MIE | AEROBAR SKY PARK DA NANG | OFFICIAL 4K MV",
+          "url": "https://www.youtube.com/watch?v=t9gsj-kcsZo",
+          "published_at": "2026-11-14"
+        },
+        {
+          "source_id": "EVD_068552",
+          "text": "TIỆC TÀN AI CŨNG VỀ (REMIX) - DJ MIE x TUKI | ICON ROOFTOP DA NANG",
+          "title": "TIỆC TÀN AI CŨNG VỀ (REMIX) - DJ MIE x TUKI | ICON ROOFTOP DA NANG",
+          "url": "https://www.youtube.com/watch?v=prTT5zjy_2w",
+          "published_at": "2026-11-06"
+        },
+        {
+          "source_id": "EVD_068554",
+          "text": "TIỆC TÀN AI CŨNG VỀ (REMIX) - DJ MIE x TUKI | ICON ROOFTOP DA NANG",
+          "title": "TIỆC TÀN AI CŨNG VỀ (REMIX) - DJ MIE x TUKI | ICON ROOFTOP DA NANG",
+          "url": "https://www.youtube.com/watch?v=prTT5zjy_2w",
+          "published_at": "2026-11-06"
+        },
+        {
+          "source_id": "EVD_068553",
+          "text": "TIỆC TÀN AI CŨNG VỀ (REMIX) - DJ MIE x TUKI | ICON ROOFTOP DA NANG",
+          "title": "TIỆC TÀN AI CŨNG VỀ (REMIX) - DJ MIE x TUKI | ICON ROOFTOP DA NANG",
+          "url": "https://www.youtube.com/watch?v=prTT5zjy_2w",
+          "published_at": "2026-11-06"
+        }
+      ]
+    },
+    {
+      "community": 990,
+      "size": 60,
+      "seeds": 20,
+      "top_members": "DƯƠNG HOÀNG YẾN; TÓC TIÊN; PHƯƠNG THANH; BÙI LAN HƯƠNG; TUIMI; MINH HẰNG; THIỀU BẢO TRÂM; PHẠM QUỲNH ANH",
+      "main_genre": "V-pop/Nhạc trẻ",
+      "main_genre_share": 0.75,
+      "genres": "V-pop/Nhạc trẻ (3); Indie/Alternative (1)",
+      "internal_edges": 176,
+      "songs_performed": 427,
+      "songs_composed_by_members": 39,
+      "songs_produced_by_members": 53,
+      "top_companies": "Nguyên Hương Entertainment (37); UMG Recordings (16); M Music Records (14); Universal Music Vietnam (11); Warner Music Vietnam (10)",
+      "top_composers": "Hứa Kim Tuyền (22); BÙI LAN HƯƠNG (14); Khắc Hưng (13); Bùi Công Nam (7); Đức Trí (7)",
+      "top_producers": "Hứa Kim Tuyền (47); TUIMI (12); WOKEUP (9); HINO (8); Trần Việt Dương (8)",
+      "analysis_run_id": "analysis-725960bf04140838-20261207141714",
+      "graph_version": "725960bf04140838",
+      "members": [
+        {
+          "entity_id": "PER_0101",
+          "name": "DƯƠNG HOÀNG YẾN",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0069",
+          "name": "TÓC TIÊN",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0181",
+          "name": "PHƯƠNG THANH",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0175",
+          "name": "BÙI LAN HƯƠNG",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0108",
+          "name": "TUIMI",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0169",
+          "name": "MINH HẰNG",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0172",
+          "name": "THIỀU BẢO TRÂM",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0095",
+          "name": "PHẠM QUỲNH ANH",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0185",
+          "name": "XUÂN NGHI",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0192",
+          "name": "MINH TUYẾT",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0168",
+          "name": "HOÀNG YẾN CHIBI",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0165",
+          "name": "KIỀU ANH",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0195",
+          "name": "NGỌC THANH TÂM",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0166",
+          "name": "THẢO TRANG",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0180",
+          "name": "NGỌC PHƯỚC",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0193",
+          "name": "MISTHY",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_1452",
+          "name": "Đồng Ánh Quỳnh",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0201",
+          "name": "GIL LÊ",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_3106",
+          "name": "Hậu Hoàng",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0189",
+          "name": "CHÂU TUYẾT VÂN",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_3645",
+          "name": "Maitinhvi",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_2291",
+          "name": "MẠC VĂN KHOA",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0214",
+          "name": "HẠNH SINO",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_3701",
+          "name": "The Flob",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_2253",
+          "name": "Minh Quân",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_3806",
+          "name": "Vũ Ngọc Anh",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_2223",
+          "name": "Khoa",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0198",
+          "name": "STRONG TRỌNG HIẾU",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0524",
+          "name": "Trung Ngon",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_3141",
+          "name": "Mỹ Dung",
+          "entity_type": "Person"
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "EVD_068542",
+          "text": "Đi, Ta Cùng Đi - HuyR ft Bé Đậu",
+          "title": "Đi, Ta Cùng Đi - HuyR ft Bé Đậu",
+          "url": "https://www.youtube.com/watch?v=z3jh6wy-79s",
+          "published_at": "2026-12-04"
+        },
+        {
+          "source_id": "EVD_068543",
+          "text": "Đi, Ta Cùng Đi - HuyR ft Bé Đậu",
+          "title": "Đi, Ta Cùng Đi - HuyR ft Bé Đậu",
+          "url": "https://www.youtube.com/watch?v=z3jh6wy-79s",
+          "published_at": "2026-12-04"
+        },
+        {
+          "source_id": "EVD_068844",
+          "text": "ARTIST: THIEU BAO TRAM - VUONG BINH",
+          "title": "tạnh mưa (extended) | THIỀU BẢO TRÂM & VƯƠNG BÌNH",
+          "url": "https://www.youtube.com/watch?v=_aFpg0SePwI",
+          "published_at": "2026-12-01"
+        },
+        {
+          "source_id": "EVD_068850",
+          "text": "tạnh mưa (extended) | THIỀU BẢO TRÂM & VƯƠNG BÌNH",
+          "title": "tạnh mưa (extended) | THIỀU BẢO TRÂM & VƯƠNG BÌNH",
+          "url": "https://www.youtube.com/watch?v=_aFpg0SePwI",
+          "published_at": "2026-12-01"
+        },
+        {
+          "source_id": "EVD_068851",
+          "text": "ARTIST: THIEU BAO TRAM - VUONG BINH",
+          "title": "tạnh mưa (extended) | THIỀU BẢO TRÂM & VƯƠNG BÌNH",
+          "url": "https://www.youtube.com/watch?v=_aFpg0SePwI",
+          "published_at": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "community": 194,
+      "size": 25,
+      "seeds": 1,
+      "top_members": "Wren Evans; itsnk; Minh Nguyễn; Chiêu Dịp; LilThu; Trần Thanh Tín; KHÁNH LINH; Lim Feng",
+      "main_genre": "Indie/Alternative",
+      "main_genre_share": 1.0,
+      "genres": "Indie/Alternative (1)",
+      "internal_edges": 31,
+      "songs_performed": 75,
+      "songs_composed_by_members": 46,
+      "songs_produced_by_members": 34,
+      "top_companies": "UMG Recordings (15); mixtape.so (11); Hon-No Label (10); Universal Music Vietnam (10); Universal Music Pte (4)",
+      "top_composers": "Wren Evans (36); HOÀNG DŨNG (3); GREY D (2); KoQuet (2); MEW AMAZING (2)",
+      "top_producers": "Wren Evans (31); itsnk (4); Bình Hà (3); 2PILLZ (2); CM1X (2)",
+      "analysis_run_id": "analysis-725960bf04140838-20261207141714",
+      "graph_version": "725960bf04140838",
+      "members": [
+        {
+          "entity_id": "PER_0044",
+          "name": "Wren Evans",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_3721",
+          "name": "itsnk",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0325",
+          "name": "Minh Nguyễn",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_N596875C11E58",
+          "name": "Chiêu Dịp",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_NC6A1390707BD",
+          "name": "LilThu",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_NBDA681245BA5",
+          "name": "Trần Thanh Tín",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_3304",
+          "name": "KHÁNH LINH",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_NBAA9C80FE8E2",
+          "name": "Lim Feng",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "GRO_N8E02016383EB",
+          "name": "Gen Z",
+          "entity_type": "Group"
+        },
+        {
+          "entity_id": "PER_NF0C40E93FC2A",
+          "name": "Justin Bieber",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_NFDF309D8722A",
+          "name": "Quang Anh",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_NAB4A5F5F6A4F",
+          "name": "Mi Nga",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_N38E5A44CD801",
+          "name": "Loi Choi",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_2069",
+          "name": "Justin",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_N4D675900FD6D",
+          "name": "wokeupat4am",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_N5F4FBEAF9B24",
+          "name": "Lâm Đạo Đạo",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_N2AF138342476",
+          "name": "Hoàng Hà",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_NDE67EDDC1BF2",
+          "name": "Vương Gia Vệ",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "GRO_NF3797BDB5CB3",
+          "name": "Sài Gòn Tếu",
+          "entity_type": "Group"
+        },
+        {
+          "entity_id": "PER_NB1649BFA5C0B",
+          "name": "Phương Nam",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_N2AC0AEF7481F",
+          "name": "Uy Lê",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_NF50107E05AEC",
+          "name": "Nicky ST.319",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "GRO_N16C297410F6B",
+          "name": "Decao",
+          "entity_type": "Group"
+        },
+        {
+          "entity_id": "PER_ND5286364AEFF",
+          "name": "Simino",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_ND0FA357D2A9D",
+          "name": "Lucky Daye",
+          "entity_type": "Person"
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "EVD_068295",
+          "text": "Songwriters: DTAP, Trúc Nhân, TODO, Wren Evans, Xuân Định K.Y, Mew Amazing",
+          "title": "TRÚC NHÂN ft. WREN EVANS | VÌ ANH QUÁ ĐẸP TRAI | OFFICIAL VISUALIZER",
+          "url": "https://www.youtube.com/watch?v=cnMX-Z3UkZ4",
+          "published_at": "2026-11-17"
+        },
+        {
+          "source_id": "EVD_068288",
+          "text": "TRÚC NHÂN ft. WREN EVANS | VÌ ANH QUÁ ĐẸP TRAI | OFFICIAL VISUALIZER",
+          "title": "TRÚC NHÂN ft. WREN EVANS | VÌ ANH QUÁ ĐẸP TRAI | OFFICIAL VISUALIZER",
+          "url": "https://www.youtube.com/watch?v=cnMX-Z3UkZ4",
+          "published_at": "2026-11-17"
+        },
+        {
+          "source_id": "EVD_068306",
+          "text": "Artists: TRÚC NHÂN, WREN EVANS",
+          "title": "TRÚC NHÂN ft. WREN EVANS | VÌ ANH QUÁ ĐẸP TRAI | OFFICIAL VISUALIZER",
+          "url": "https://www.youtube.com/watch?v=cnMX-Z3UkZ4",
+          "published_at": "2026-11-17"
+        },
+        {
+          "source_id": "EVD_068305",
+          "text": "TRÚC NHÂN ft. WREN EVANS | VÌ ANH QUÁ ĐẸP TRAI | OFFICIAL VISUALIZER",
+          "title": "TRÚC NHÂN ft. WREN EVANS | VÌ ANH QUÁ ĐẸP TRAI | OFFICIAL VISUALIZER",
+          "url": "https://www.youtube.com/watch?v=cnMX-Z3UkZ4",
+          "published_at": "2026-11-17"
+        },
+        {
+          "source_id": "EVD_068301",
+          "text": "Lyricists : DTAP, Trúc Nhân, TODO, Wren Evans",
+          "title": "TRÚC NHÂN ft. WREN EVANS | VÌ ANH QUÁ ĐẸP TRAI | OFFICIAL VISUALIZER",
+          "url": "https://www.youtube.com/watch?v=cnMX-Z3UkZ4",
+          "published_at": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "community": 672,
+      "size": 22,
+      "seeds": 3,
+      "top_members": "Da LAB; EMCEE L; MINH TỐC; Linh Cáo; KraziNoyze; OnlyC Pro; Rabbit Run; Mel G",
+      "main_genre": "Indie/Alternative",
+      "main_genre_share": 1.0,
+      "genres": "Indie/Alternative (1)",
+      "internal_edges": 29,
+      "songs_performed": 92,
+      "songs_composed_by_members": 52,
+      "songs_produced_by_members": 64,
+      "top_companies": "Universal Music Vietnam (23); Sony Music Entertainment Vietnam (19); UMG Recordings (10); Warner Music Vietnam (4); POPS MUSIC (2)",
+      "top_composers": "MINH TỐC (11); EMCEE L (10); HOÀNG DŨNG (2); Linh Cáo (2); Antoine Lai (1)",
+      "top_producers": "Justin TechN9 (14); MINH TỐC (11); CM1X (7); EMCEE L (5); BeatThatHits (3)",
+      "analysis_run_id": "analysis-725960bf04140838-20261207141714",
+      "graph_version": "725960bf04140838",
+      "members": [
+        {
+          "entity_id": "GRO_0002",
+          "name": "Da LAB",
+          "entity_type": "Group"
+        },
+        {
+          "entity_id": "PER_0146",
+          "name": "EMCEE L",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0264",
+          "name": "MINH TỐC",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_1126",
+          "name": "Linh Cáo",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_1425",
+          "name": "KraziNoyze",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_1767",
+          "name": "OnlyC Pro",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_1417",
+          "name": "Rabbit Run",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_1430",
+          "name": "Mel G",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_1426",
+          "name": "Thỉm Small",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_3313",
+          "name": "Đăng.Kumo",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_1400",
+          "name": "TUNING THAILANGG",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_2624",
+          "name": "Pablo Yang",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_1454",
+          "name": "N.T.B",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0547",
+          "name": "Nhím Biển",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_1413",
+          "name": "Nguyễn Thế Vinh",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_1420",
+          "name": "Sunplay",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_1427",
+          "name": "Max Benderz",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_1434",
+          "name": "Kaang",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_1405",
+          "name": "MPaKK",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_3934",
+          "name": "MAYDAYs",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_1402",
+          "name": "Badbie",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_1409",
+          "name": "Badbies",
+          "entity_type": "Person"
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "E2_c6160d20c843825fe01c",
+          "text": "Những câu chuyện kể cùng Thiều Bảo Trâm, Vương Bình, Emcee L, Nguyễn Hùng và Kiey",
+          "title": "Thành phố sau mưa: Những câu chuyện kể cùng Thiều Bảo Trâm, Vương Bình, Emcee L, Nguyễn Hùng và Kiey",
+          "url": "https://voh.com.vn/radio/thuc-don-am-nhac/thanh-pho-sau-mua-nhung-cau-chuyen-ke-cung-thieu-bao-tram-vuong-binh-emcee-l-nguyen-hung-va-kiey-14261009000122585.html",
+          "published_at": "2026-10-10"
+        },
+        {
+          "source_id": "E2_df872c0215d74d2f01c9",
+          "text": "Những câu chuyện kể cùng Thiều Bảo Trâm, Vương Bình, Emcee L, Nguyễn Hùng và Kiey",
+          "title": "Thành phố sau mưa: Những câu chuyện kể cùng Thiều Bảo Trâm, Vương Bình, Emcee L, Nguyễn Hùng và Kiey",
+          "url": "https://voh.com.vn/radio/thuc-don-am-nhac/thanh-pho-sau-mua-nhung-cau-chuyen-ke-cung-thieu-bao-tram-vuong-binh-emcee-l-nguyen-hung-va-kiey-14261009000122585.html",
+          "published_at": "2026-10-10"
+        },
+        {
+          "source_id": "E2_04c47439c36eec11a73a",
+          "text": "Để Ta Bắt Đầu Lại - Emcee L, Kai Đinh - Emcee L ft.",
+          "title": "Thành phố sau mưa: Những câu chuyện kể cùng Thiều Bảo Trâm, Vương Bình, Emcee L, Nguyễn Hùng và Kiey",
+          "url": "https://voh.com.vn/radio/thuc-don-am-nhac/thanh-pho-sau-mua-nhung-cau-chuyen-ke-cung-thieu-bao-tram-vuong-binh-emcee-l-nguyen-hung-va-kiey-14261009000122585.html",
+          "published_at": "2026-10-10"
+        },
+        {
+          "source_id": "E2_7bbede62765694638645",
+          "text": "Những câu chuyện kể cùng Thiều Bảo Trâm, Vương Bình, Emcee L, Nguyễn Hùng và Kiey",
+          "title": "Thành phố sau mưa: Những câu chuyện kể cùng Thiều Bảo Trâm, Vương Bình, Emcee L, Nguyễn Hùng và Kiey",
+          "url": "https://voh.com.vn/radio/thuc-don-am-nhac/thanh-pho-sau-mua-nhung-cau-chuyen-ke-cung-thieu-bao-tram-vuong-binh-emcee-l-nguyen-hung-va-kiey-14261009000122585.html",
+          "published_at": "2026-10-10"
+        },
+        {
+          "source_id": "E2_f0314fa9bd2511feb7b1",
+          "text": "Quách Văn Thơm tên thật là Võ Việt Phương sinh năm 1989 là một trong những thành viên sáng lập và giọng ca chính của nhóm nhạc Da LAB",
+          "title": "Hoàng Dũng nói về Jun Phạm, Will, Hà An Huy ở Anh trai vượt ngàn chông gai",
+          "url": "https://laodong.vn/giai-tri/hoang-dung-noi-ve-jun-pham-will-ha-an-huy-o-anh-trai-vuot-ngan-chong-gai-1776536.ldo",
+          "published_at": "2026-10-06"
+        }
+      ]
+    },
+    {
+      "community": 1641,
+      "size": 9,
+      "seeds": 1,
+      "top_members": "Sóc Nâu; Phạm Nhật Quyên; Quyên; QT Beatz; Tina Trang; Hắc Tí; NGỌC NABI; Bee",
+      "main_genre": null,
+      "main_genre_share": null,
+      "genres": null,
+      "internal_edges": 10,
+      "songs_performed": 38,
+      "songs_composed_by_members": 25,
+      "songs_produced_by_members": 4,
+      "top_companies": "Cát Tiên Sa (2); Def Jam Recordings Vietnam (2); Universal Music Pte (2); Universal Music Vietnam (1)",
+      "top_composers": "Sóc Nâu (24); AMEE (1); Kawaii Tuấn Anh (1); Khắc Hưng (1); Nize (1)",
+      "top_producers": "CM1X (3); Luxofons (3); QT Beatz (2); 080beatz (1); Cường Lê (1)",
+      "analysis_run_id": "analysis-725960bf04140838-20261207141714",
+      "graph_version": "725960bf04140838",
+      "members": [
+        {
+          "entity_id": "PER_0248",
+          "name": "Sóc Nâu",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_2646",
+          "name": "Phạm Nhật Quyên",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_2652",
+          "name": "Quyên",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0490",
+          "name": "QT Beatz",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_2640",
+          "name": "Tina Trang",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_2650",
+          "name": "Hắc Tí",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_2656",
+          "name": "NGỌC NABI",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_2658",
+          "name": "Bee",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_2659",
+          "name": "Pew Pew",
+          "entity_type": "Person"
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "EVD_022716",
+          "text": "MY GOAT: CR7 - Sóc Nâu | Official Music Video",
+          "title": "MY GOAT: CR7 - Sóc Nâu | Official Music Video",
+          "url": "https://www.youtube.com/watch?v=gnIkt_pIgSM",
+          "published_at": "2026-06-24"
+        },
+        {
+          "source_id": "EVD_022717",
+          "text": "Composer: Sóc Nâu",
+          "title": "MY GOAT: CR7 - Sóc Nâu | Official Music Video",
+          "url": "https://www.youtube.com/watch?v=gnIkt_pIgSM",
+          "published_at": "2026-06-24"
+        },
+        {
+          "source_id": "EVD_022718",
+          "text": "Music producer: QT Beatz",
+          "title": "MY GOAT: CR7 - Sóc Nâu | Official Music Video",
+          "url": "https://www.youtube.com/watch?v=gnIkt_pIgSM",
+          "published_at": "2026-06-24"
+        },
+        {
+          "source_id": "EVD_022720",
+          "text": "Composer: Sóc Nâu",
+          "title": "KHÔNG THỂ QUÊN - Sóc Nâu | Official Lyric Video",
+          "url": "https://www.youtube.com/watch?v=4YUWlFJii-w",
+          "published_at": "2025-09-07"
+        },
+        {
+          "source_id": "EVD_022719",
+          "text": "KHÔNG THỂ QUÊN - Sóc Nâu | Official Lyric Video",
+          "title": "KHÔNG THỂ QUÊN - Sóc Nâu | Official Lyric Video",
+          "url": "https://www.youtube.com/watch?v=4YUWlFJii-w",
+          "published_at": "2025-09-07"
+        }
+      ]
+    },
+    {
+      "community": 151,
+      "size": 7,
+      "seeds": 0,
+      "top_members": "Khail; Big Pimp; Lavender; Kevin Lmar; Diymond; Paris; Chrisxx",
+      "main_genre": null,
+      "main_genre_share": null,
+      "genres": null,
+      "internal_edges": 6,
+      "songs_performed": 21,
+      "songs_composed_by_members": 0,
+      "songs_produced_by_members": 0,
+      "top_companies": "Universal Music Vietnam (1); Warner Music Vietnam (1)",
+      "top_composers": null,
+      "top_producers": "BeatThatHits (1)",
+      "analysis_run_id": "analysis-725960bf04140838-20261207141714",
+      "graph_version": "725960bf04140838",
+      "members": [
+        {
+          "entity_id": "PER_4078",
+          "name": "Khail",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_4079",
+          "name": "Big Pimp",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_4080",
+          "name": "Lavender",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_4081",
+          "name": "Kevin Lmar",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_4082",
+          "name": "Diymond",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_4083",
+          "name": "Paris",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_4084",
+          "name": "Chrisxx",
+          "entity_type": "Person"
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "EVD_051155",
+          "text": "Ciao! — 8. Whatcha Need — Khail, Big Pimp",
+          "title": "Ciao!",
+          "url": "https://open.spotify.com/album/6FudoDuHiWDXdQfeRc7deZ",
+          "published_at": "2024-03-01"
+        },
+        {
+          "source_id": "EVD_051156",
+          "text": "Ciao! — 9. Aftermath — Khail, Lavender",
+          "title": "Ciao!",
+          "url": "https://open.spotify.com/album/6FudoDuHiWDXdQfeRc7deZ",
+          "published_at": "2024-03-01"
+        },
+        {
+          "source_id": "EVD_051157",
+          "text": "Ciao! — 11. Yes U Are — Khail, Kevin Lmar",
+          "title": "Ciao!",
+          "url": "https://open.spotify.com/album/6FudoDuHiWDXdQfeRc7deZ",
+          "published_at": "2024-03-01"
+        },
+        {
+          "source_id": "EVD_051158",
+          "text": "Ciao! — 12. Naughty — Khail, Diymond",
+          "title": "Ciao!",
+          "url": "https://open.spotify.com/album/6FudoDuHiWDXdQfeRc7deZ",
+          "published_at": "2024-03-01"
+        },
+        {
+          "source_id": "EVD_051154",
+          "text": "Ciao! — 4. It’s What I Do — Khail, CoolKid",
+          "title": "Ciao!",
+          "url": "https://open.spotify.com/album/6FudoDuHiWDXdQfeRc7deZ",
+          "published_at": "2024-03-01"
+        }
+      ]
+    },
+    {
+      "community": 79,
+      "size": 7,
+      "seeds": 2,
+      "top_members": "HẢI BỘT; The Farmers; NGẮN; PHẠM ANH KHOA; TRẦN TUẤN HÙNG; Antoneus Long Mộng Gà; Beo",
+      "main_genre": "Rap/Hip-hop",
+      "main_genre_share": 1.0,
+      "genres": "Rap/Hip-hop (1)",
+      "internal_edges": 7,
+      "songs_performed": 33,
+      "songs_composed_by_members": 6,
+      "songs_produced_by_members": 0,
+      "top_companies": "Cát Tiên Sa (3); Def Jam Recordings Vietnam (3); Universal Music Pte (3); DAT VIET VAC (1); ICM Entertainment (1)",
+      "top_composers": "Nguyễn Công Hải (14); NGẮN (5); Vũ Cát Tường (2); HẢI BỘT (1); JustaTee (1)",
+      "top_producers": "CM1X (1); D.Stone (1); Monkieg (1); Phongkhin (1); T.A.P (1)",
+      "analysis_run_id": "analysis-725960bf04140838-20261207141714",
+      "graph_version": "725960bf04140838",
+      "members": [
+        {
+          "entity_id": "PER_0149",
+          "name": "HẢI BỘT",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0790",
+          "name": "The Farmers",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0126",
+          "name": "NGẮN",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0792",
+          "name": "PHẠM ANH KHOA",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0793",
+          "name": "TRẦN TUẤN HÙNG",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_3366",
+          "name": "Antoneus Long Mộng Gà",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_3381",
+          "name": "Beo",
+          "entity_type": "Person"
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "E2_96f21a307cb47542370b",
+          "text": "kết hợp cùng huyền thoại Hải Bột và Hoàng Dũng",
+          "title": "Nhạc sĩ đắt show nhất Việt Nam tình tứ cạnh gái xinh, 1 hành động làm cõi mạng phát sốt",
+          "url": "https://kenh14.vn/nhac-si-dat-show-nhat-viet-nam-tinh-tu-canh-gai-xinh-1-hanh-dong-lam-coi-mang-phat-sot-21526020409571426.chn",
+          "published_at": "2026-02-04"
+        },
+        {
+          "source_id": "EVD_056338",
+          "text": "WeChoice Awards 2025 — 1. Viết Tiếp Câu Chuyện Việt Nam — Hải Bột, Hoàng Dũng, Bùi Công Nam",
+          "title": "WeChoice Awards 2025",
+          "url": "https://open.spotify.com/album/2xiXAYQkiF62S1SATlDEbI",
+          "published_at": "2026-02-02"
+        },
+        {
+          "source_id": "EVD_056339",
+          "text": "WeChoice Awards 2025 — 1. Viết Tiếp Câu Chuyện Việt Nam — Hải Bột, Hoàng Dũng, Bùi Công Nam",
+          "title": "WeChoice Awards 2025",
+          "url": "https://open.spotify.com/album/2xiXAYQkiF62S1SATlDEbI",
+          "published_at": "2026-02-02"
+        },
+        {
+          "source_id": "EVD_056319",
+          "text": "WeChoice Awards 2025 — 1. Viết Tiếp Câu Chuyện Việt Nam — Hải Bột, Hoàng Dũng, Bùi Công Nam",
+          "title": "WeChoice Awards 2025",
+          "url": "https://open.spotify.com/album/2xiXAYQkiF62S1SATlDEbI",
+          "published_at": "2026-02-02"
+        },
+        {
+          "source_id": "EVD_056933",
+          "text": "Viết tiếp câu chuyện Việt Nam — 1. Viết tiếp câu chuyện Việt Nam — Hải Bột, Hoàng Dũng, Bùi Công Nam",
+          "title": "Viết tiếp câu chuyện Việt Nam",
+          "url": "https://open.spotify.com/album/5zc0Xyix41KwEcQIoe0naM",
+          "published_at": "2026-01-29"
+        }
+      ]
+    },
+    {
+      "community": 1751,
+      "size": 5,
+      "seeds": 1,
+      "top_members": "Thái Đinh; NamKun; Leomusic.1; Minh Cà Ri; Cloudy",
+      "main_genre": "Indie/Alternative",
+      "main_genre_share": 1.0,
+      "genres": "Indie/Alternative (1)",
+      "internal_edges": 4,
+      "songs_performed": 38,
+      "songs_composed_by_members": 4,
+      "songs_produced_by_members": 0,
+      "top_companies": "BMZ Entertainment (3); CELEB ENTERTAINMENT (1); DAO Entertainment (1)",
+      "top_composers": "TIÊN TIÊN (1); Thái Đinh (1); Ánh Sáng AZA (1)",
+      "top_producers": "Larria (1)",
+      "analysis_run_id": "analysis-725960bf04140838-20261207141714",
+      "graph_version": "725960bf04140838",
+      "members": [
+        {
+          "entity_id": "PER_0273",
+          "name": "Thái Đinh",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_1786",
+          "name": "NamKun",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_1785",
+          "name": "Leomusic.1",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_1787",
+          "name": "Minh Cà Ri",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_1788",
+          "name": "Cloudy",
+          "entity_type": "Person"
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "EVD_068539",
+          "text": "Thái Đinh - Ngủ Trên Vai Anh (Official Visualizer)",
+          "title": "Thái Đinh - Ngủ Trên Vai Anh (Official Visualizer)",
+          "url": "https://www.youtube.com/watch?v=V_tHDF69TWA",
+          "published_at": "2026-11-27"
+        },
+        {
+          "source_id": "EVD_022402",
+          "text": "Composer: Thái Đinh",
+          "title": "Từ Khung Cửa Sổ Này - SUNi | Lyrics Video ",
+          "url": "https://www.youtube.com/watch?v=fZc-SzVu7eA",
+          "published_at": "2026-07-02"
+        },
+        {
+          "source_id": "EVD_012165",
+          "text": "Thái Đinh - Một Lần Tôi Ra Đời (Official Visualizer)",
+          "title": "Thái Đinh - Một Lần Tôi Ra Đời (Official Visualizer)",
+          "url": "https://www.youtube.com/watch?v=zTSrlMdDtrY",
+          "published_at": "2026-02-04"
+        },
+        {
+          "source_id": "EVD_012167",
+          "text": "Thái Đinh - Chuyến Xe Tháng Giêng (Official Visualizer)",
+          "title": "Thái Đinh - Chuyến Xe Tháng Giêng (Official Visualizer)",
+          "url": "https://www.youtube.com/watch?v=SH7u1zxs6J0",
+          "published_at": "2025-01-19"
+        },
+        {
+          "source_id": "EVD_012169",
+          "text": "Thái Đinh - Dưới Cơn Mưa Tháng Mười (Piano Version)",
+          "title": "Thái Đinh - Dưới Cơn Mưa Tháng Mười (Piano Version)",
+          "url": "https://www.youtube.com/watch?v=9kSZ5bjvUks",
+          "published_at": "2024-12-21"
+        }
+      ]
+    },
+    {
+      "community": 1977,
+      "size": 5,
+      "seeds": 0,
+      "top_members": "Wang An Nan; EastB; MCD; Tryle; Toska",
+      "main_genre": null,
+      "main_genre_share": null,
+      "genres": null,
+      "internal_edges": 5,
+      "songs_performed": 9,
+      "songs_composed_by_members": 0,
+      "songs_produced_by_members": 0,
+      "top_companies": "Yin Yang Media (9)",
+      "top_composers": "CƯỜNG SEVEN (1); Feezy (1)",
+      "top_producers": "Jimi Tran (1)",
+      "analysis_run_id": "analysis-725960bf04140838-20261207141714",
+      "graph_version": "725960bf04140838",
+      "members": [
+        {
+          "entity_id": "PER_4138",
+          "name": "Wang An Nan",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_4139",
+          "name": "EastB",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_4140",
+          "name": "MCD",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_4141",
+          "name": "Tryle",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_4142",
+          "name": "Toska",
+          "entity_type": "Person"
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "EVD_054620",
+          "text": "Limbo — 5. NOI NHO 1 THOI (feat. East B & MCD) — Wang An Nan, EastB, MCD",
+          "title": "Limbo",
+          "url": "https://open.spotify.com/album/4B3XVsu2lTxIjnSEbq58SE",
+          "published_at": "2022-02-18"
+        },
+        {
+          "source_id": "EVD_054623",
+          "text": "Limbo — 6. ANH THAT SU KHONG MUON (feat. East B & MCD) — Wang An Nan, EastB, MCD",
+          "title": "Limbo",
+          "url": "https://open.spotify.com/album/4B3XVsu2lTxIjnSEbq58SE",
+          "published_at": "2022-02-18"
+        },
+        {
+          "source_id": "EVD_054621",
+          "text": "Limbo — 5. NOI NHO 1 THOI (feat. East B & MCD) — Wang An Nan, EastB, MCD",
+          "title": "Limbo",
+          "url": "https://open.spotify.com/album/4B3XVsu2lTxIjnSEbq58SE",
+          "published_at": "2022-02-18"
+        },
+        {
+          "source_id": "EVD_054624",
+          "text": "Limbo — 6. ANH THAT SU KHONG MUON (feat. East B & MCD) — Wang An Nan, EastB, MCD",
+          "title": "Limbo",
+          "url": "https://open.spotify.com/album/4B3XVsu2lTxIjnSEbq58SE",
+          "published_at": "2022-02-18"
+        },
+        {
+          "source_id": "EVD_054628",
+          "text": "Limbo — 9. SIMP (feat. Negav) — Wang An Nan, Negav",
+          "title": "Limbo",
+          "url": "https://open.spotify.com/album/4B3XVsu2lTxIjnSEbq58SE",
+          "published_at": "2022-02-18"
+        }
+      ]
+    },
+    {
+      "community": 1936,
+      "size": 5,
+      "seeds": 0,
+      "top_members": "Phù Sa; Minh Luan; Bá Thắng; Hồ Giang Bảo Sơn; FM band",
+      "main_genre": null,
+      "main_genre_share": null,
+      "genres": null,
+      "internal_edges": 7,
+      "songs_performed": 3,
+      "songs_composed_by_members": 0,
+      "songs_produced_by_members": 0,
+      "top_companies": "NCT Corporation (1); T Production (1)",
+      "top_composers": "Ngô Duy Thanh (1)",
+      "top_producers": null,
+      "analysis_run_id": "analysis-725960bf04140838-20261207141714",
+      "graph_version": "725960bf04140838",
+      "members": [
+        {
+          "entity_id": "PER_4012",
+          "name": "Phù Sa",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_3380",
+          "name": "Minh Luan",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_4013",
+          "name": "Bá Thắng",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_4014",
+          "name": "Hồ Giang Bảo Sơn",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "GRO_0044",
+          "name": "FM band",
+          "entity_type": "Group"
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "EVD_030294",
+          "text": "ARTIST : NGỌC DOLIL, XÁM, MHEE, KHÁN, RON PHAN, CÔNG HÒA, MEGASHOCK, NA$TY5, KEY, NHẬT HOÀNG, PC TNS, GIÁO SƯ KHƠ ME, NGUYỄN NHẬT TRUNG, OLIVE, DOPVZ, MINH LUÂN, NGẮN, DICK, HENNESSY, HPRO",
+          "title": "SỐNG CHO HẾT ĐỜI THANH XUÂN 3 |  NGẮN x DICK x BCTM | OFFICIAL MV  | Prod .HPro",
+          "url": "https://www.youtube.com/watch?v=04twowyZdSU",
+          "published_at": "2021-01-07"
+        },
+        {
+          "source_id": "EVD_053696",
+          "text": "Tết 2020 (Gala Nhạc Việt 14) — 8. Về Quê Ăn Tết — Phù Sa, FM band",
+          "title": "Tết 2020 (Gala Nhạc Việt 14)",
+          "url": "https://open.spotify.com/album/2LNfLpYae7Cf7crIdKTiv9",
+          "published_at": "2020-01-06"
+        },
+        {
+          "source_id": "EVD_053697",
+          "text": "Tết 2020 (Gala Nhạc Việt 14) — 8. Về Quê Ăn Tết — Phù Sa, FM band",
+          "title": "Tết 2020 (Gala Nhạc Việt 14)",
+          "url": "https://open.spotify.com/album/2LNfLpYae7Cf7crIdKTiv9",
+          "published_at": "2020-01-06"
+        },
+        {
+          "source_id": "EVD_053722",
+          "text": "Tết 2020 (Gala Nhạc Việt 14) — 8. Về Quê Ăn Tết — Phù Sa, FM band",
+          "title": "Tết 2020 (Gala Nhạc Việt 14)",
+          "url": "https://open.spotify.com/album/2LNfLpYae7Cf7crIdKTiv9",
+          "published_at": "2020-01-06"
+        },
+        {
+          "source_id": "EVD_049868",
+          "text": "Gala Nhạc Việt 11: Về Nhà Đón Tết — 5. Lý Dâng Bông (Nắng Ấm Mùa Xuân) — Phù Sa, Minh Luan, Bá Thắng, Hồ Giang Bảo Sơn",
+          "title": "Gala Nhạc Việt 11: Về Nhà Đón Tết",
+          "url": "https://open.spotify.com/album/4YgFSVtv0mtOPqZjGCAnHp",
+          "published_at": "2018-01-20"
+        }
+      ]
+    },
+    {
+      "community": 1219,
+      "size": 4,
+      "seeds": 1,
+      "top_members": "QUANIUM; Tus; Rayzel; Kim Nhân",
+      "main_genre": null,
+      "main_genre_share": null,
+      "genres": null,
+      "internal_edges": 6,
+      "songs_performed": 7,
+      "songs_composed_by_members": 0,
+      "songs_produced_by_members": 7,
+      "top_companies": null,
+      "top_composers": null,
+      "top_producers": "QUANIUM (1)",
+      "analysis_run_id": "analysis-725960bf04140838-20261207141714",
+      "graph_version": "725960bf04140838",
+      "members": [
+        {
+          "entity_id": "PER_0124",
+          "name": "QUANIUM",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_2636",
+          "name": "Tus",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_2356",
+          "name": "Rayzel",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_2637",
+          "name": "Kim Nhân",
+          "entity_type": "Person"
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "EVD_034728",
+          "text": "ARRANGER: QUANIUM - KRISS NGÔ",
+          "title": "MỘT ĐÊM DUY NHẤT - HOÀNG TÔN, MEW AMAZING, NEKO LÊ, BB TRẦN, THÁI LÊ MINH HIẾU | ATVNCG 2026",
+          "url": "https://www.youtube.com/watch?v=DOceyOin88Q",
+          "published_at": "2026-08-23"
+        },
+        {
+          "source_id": "EVD_036882",
+          "text": "ARRANGER: QUANIUM - CHENG",
+          "title": "WE WIN THIS GAME! - TOKI THÀNH THỎ, CHENG, K.O, DUY KHÁNH, PHÙNG MINH CƯƠNG | ATVNCG 2026",
+          "url": "https://www.youtube.com/watch?v=9tRo8U0-A1s",
+          "published_at": "2026-08-23"
+        },
+        {
+          "source_id": "EVD_037058",
+          "text": "ARRANGER: GRVITY - QUANIUM",
+          "title": "BARBIE - TRANG PHÁP, PHÚC NGUYÊN, ĐỨC DUY, THÁI LÊ MINH HIẾU, LONG HOÀNG, DUY LÂN ",
+          "url": "https://www.youtube.com/watch?v=QubzsW9cy90",
+          "published_at": "2025-12-21"
+        },
+        {
+          "source_id": "EVD_022682",
+          "text": "Từng Quen (Quanium RnB Remix) - Wren Evans, itsnk",
+          "title": "Từng Quen (Quanium RnB Remix) - Wren Evans, itsnk",
+          "url": "https://www.youtube.com/watch?v=3nSAXxmoaDU",
+          "published_at": "2023-11-13"
+        },
+        {
+          "source_id": "EVD_022684",
+          "text": "Từng Quen (Quanium Remix) - Wren Evans, itsnk",
+          "title": "Từng Quen (Quanium Remix) - Wren Evans, itsnk",
+          "url": "https://www.youtube.com/watch?v=i53U1ScyrJ0",
+          "published_at": "2023-11-10"
+        }
+      ]
+    },
+    {
+      "community": 92,
+      "size": 3,
+      "seeds": 1,
+      "top_members": "Ngọt; Quyền Thiện Đắc; Thỏ Trauma",
+      "main_genre": "Indie/Alternative",
+      "main_genre_share": 1.0,
+      "genres": "Indie/Alternative (1)",
+      "internal_edges": 2,
+      "songs_performed": 43,
+      "songs_composed_by_members": 28,
+      "songs_produced_by_members": 39,
+      "top_companies": "Warner Music Vietnam (3); BLACK SWAN LABEL LLC (1); NCT (1); POPS MUSIC (1); Yin Yang Media (1)",
+      "top_composers": "VŨ ĐINH TRỌNG THẮNG (10); Hứa Kim Tuyền (2); Duy Khang (1); Phùng Khánh Linh (1); STRONG TRỌNG HIẾU (1)",
+      "top_producers": "Nhím Biển (2); BLOSSOM (1); Bảo Lê (1); DUONGK (1); Kiều Vy (1)",
+      "analysis_run_id": "analysis-725960bf04140838-20261207141714",
+      "graph_version": "725960bf04140838",
+      "members": [
+        {
+          "entity_id": "GRO_0006",
+          "name": "Ngọt",
+          "entity_type": "Group"
+        },
+        {
+          "entity_id": "PER_3064",
+          "name": "Quyền Thiện Đắc",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_3065",
+          "name": "Thỏ Trauma",
+          "entity_type": "Person"
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "EVD_026819",
+          "text": "Nhạc & Lời: Ngọt",
+          "title": "Ngọt - 04 Thắp Hương 05 Hoá Vàng (ft. Quyền Thiện Đắc)",
+          "url": "https://www.youtube.com/watch?v=TjmZD0V8m0U",
+          "published_at": "2024-02-23"
+        },
+        {
+          "source_id": "EVD_026834",
+          "text": "Trình bày: Ngọt",
+          "title": "Ngọt - 02 Mơ Làm Ma  (ft. Thỏ Trauma)",
+          "url": "https://www.youtube.com/watch?v=FBM70NaZuVI",
+          "published_at": "2024-02-23"
+        },
+        {
+          "source_id": "EVD_026833",
+          "text": "Ngọt - 02 Mơ Làm Ma  (ft. Thỏ Trauma)",
+          "title": "Ngọt - 02 Mơ Làm Ma  (ft. Thỏ Trauma)",
+          "url": "https://www.youtube.com/watch?v=FBM70NaZuVI",
+          "published_at": "2024-02-23"
+        },
+        {
+          "source_id": "EVD_026822",
+          "text": "Ngọt - 04 Thắp Hương 05 Hoá Vàng (ft. Quyền Thiện Đắc)",
+          "title": "Ngọt - 04 Thắp Hương 05 Hoá Vàng (ft. Quyền Thiện Đắc)",
+          "url": "https://www.youtube.com/watch?v=TjmZD0V8m0U",
+          "published_at": "2024-02-23"
+        },
+        {
+          "source_id": "EVD_026824",
+          "text": "Nhạc & Lời: Ngọt",
+          "title": "Ngọt - 03 Hay Là",
+          "url": "https://www.youtube.com/watch?v=LecuZccoWBs",
+          "published_at": "2024-02-23"
+        }
+      ]
+    },
+    {
+      "community": 1957,
+      "size": 3,
+      "seeds": 0,
+      "top_members": "Foggiboiz; Ngk; Quynh",
+      "main_genre": null,
+      "main_genre_share": null,
+      "genres": null,
+      "internal_edges": 3,
+      "songs_performed": 1,
+      "songs_composed_by_members": 0,
+      "songs_produced_by_members": 0,
+      "top_companies": "UMG Recordings (1)",
+      "top_composers": null,
+      "top_producers": null,
+      "analysis_run_id": "analysis-725960bf04140838-20261207141714",
+      "graph_version": "725960bf04140838",
+      "members": [
+        {
+          "entity_id": "PER_4059",
+          "name": "Foggiboiz",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_4060",
+          "name": "Ngk",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_4061",
+          "name": "Quynh",
+          "entity_type": "Person"
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "EVD_050909",
+          "text": "Giai Điệu Quán Quen — 15. Vài Nơi Chốn Thân Quen — Foggiboiz, Ngk, Quynh",
+          "title": "Giai Điệu Quán Quen",
+          "url": "https://open.spotify.com/album/1ZYzaMGqAY06sTFTyhuODf",
+          "published_at": "2026-07-24"
+        },
+        {
+          "source_id": "EVD_050883",
+          "text": "Giai Điệu Quán Quen — 15. Vài Nơi Chốn Thân Quen — Foggiboiz, Ngk, Quynh",
+          "title": "Giai Điệu Quán Quen",
+          "url": "https://open.spotify.com/album/1ZYzaMGqAY06sTFTyhuODf",
+          "published_at": "2026-07-24"
+        },
+        {
+          "source_id": "EVD_050910",
+          "text": "Giai Điệu Quán Quen — 15. Vài Nơi Chốn Thân Quen — Foggiboiz, Ngk, Quynh",
+          "title": "Giai Điệu Quán Quen",
+          "url": "https://open.spotify.com/album/1ZYzaMGqAY06sTFTyhuODf",
+          "published_at": "2026-07-24"
+        },
+        {
+          "source_id": "EVD_050884",
+          "text": "Giai Điệu Quán Quen — 15. Vài Nơi Chốn Thân Quen — Foggiboiz, Ngk, Quynh",
+          "title": "Giai Điệu Quán Quen",
+          "url": "https://open.spotify.com/album/1ZYzaMGqAY06sTFTyhuODf",
+          "published_at": "2026-07-24"
+        },
+        {
+          "source_id": "EVD_050908",
+          "text": "Giai Điệu Quán Quen — 15. Vài Nơi Chốn Thân Quen — Foggiboiz, Ngk, Quynh",
+          "title": "Giai Điệu Quán Quen",
+          "url": "https://open.spotify.com/album/1ZYzaMGqAY06sTFTyhuODf",
+          "published_at": "2026-07-24"
+        }
+      ]
+    },
+    {
+      "community": 1970,
+      "size": 3,
+      "seeds": 0,
+      "top_members": "Võ Đăng Khoa; Phát La; Võ Tấn Phát",
+      "main_genre": null,
+      "main_genre_share": null,
+      "genres": null,
+      "internal_edges": 3,
+      "songs_performed": 1,
+      "songs_composed_by_members": 0,
+      "songs_produced_by_members": 0,
+      "top_companies": "T Production (1)",
+      "top_composers": null,
+      "top_producers": null,
+      "analysis_run_id": "analysis-725960bf04140838-20261207141714",
+      "graph_version": "725960bf04140838",
+      "members": [
+        {
+          "entity_id": "PER_4116",
+          "name": "Võ Đăng Khoa",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_4117",
+          "name": "Phát La",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_4118",
+          "name": "Võ Tấn Phát",
+          "entity_type": "Person"
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "E2_ebec58b6dd8a2c19cf31",
+          "text": "có sự xuất hiện của các khách mời: MC VTV Trang Mù Tạt, Võ Tấn Phát",
+          "title": "Bảo Lâm, Khắc Việt trở lại Mẹ vắng nhà Ba là siêu nhân",
+          "url": "https://laodong.vn/ldt/giai-tri/bao-lam-khac-viet-tro-lai-me-vang-nha-ba-la-sieu-nhan-1482214.ldo",
+          "published_at": "2025-03-26"
+        },
+        {
+          "source_id": "EVD_053595",
+          "text": "Gala Nhạc Việt 16: Xuân Về Gieo Hy Vọng — 2. Đón Thần Tài Đến — Võ Đăng Khoa, Phát La, Võ Tấn Phát",
+          "title": "Gala Nhạc Việt 16: Xuân Về Gieo Hy Vọng",
+          "url": "https://open.spotify.com/album/5JU0fpmnLeOOMCETOWSMQv",
+          "published_at": "2022-01-25"
+        },
+        {
+          "source_id": "EVD_053644",
+          "text": "Gala Nhạc Việt 16: Xuân Về Gieo Hy Vọng — 2. Đón Thần Tài Đến — Võ Đăng Khoa, Phát La, Võ Tấn Phát",
+          "title": "Gala Nhạc Việt 16: Xuân Về Gieo Hy Vọng",
+          "url": "https://open.spotify.com/album/5JU0fpmnLeOOMCETOWSMQv",
+          "published_at": "2022-01-25"
+        },
+        {
+          "source_id": "EVD_053596",
+          "text": "Gala Nhạc Việt 16: Xuân Về Gieo Hy Vọng — 2. Đón Thần Tài Đến — Võ Đăng Khoa, Phát La, Võ Tấn Phát",
+          "title": "Gala Nhạc Việt 16: Xuân Về Gieo Hy Vọng",
+          "url": "https://open.spotify.com/album/5JU0fpmnLeOOMCETOWSMQv",
+          "published_at": "2022-01-25"
+        },
+        {
+          "source_id": "EVD_053643",
+          "text": "Gala Nhạc Việt 16: Xuân Về Gieo Hy Vọng — 2. Đón Thần Tài Đến — Võ Đăng Khoa, Phát La, Võ Tấn Phát",
+          "title": "Gala Nhạc Việt 16: Xuân Về Gieo Hy Vọng",
+          "url": "https://open.spotify.com/album/5JU0fpmnLeOOMCETOWSMQv",
+          "published_at": "2022-01-25"
+        }
+      ]
+    },
+    {
+      "community": 1982,
+      "size": 3,
+      "seeds": 0,
+      "top_members": "Shartnuss; Tr.D; Phankeo",
+      "main_genre": null,
+      "main_genre_share": null,
+      "genres": null,
+      "internal_edges": 3,
+      "songs_performed": 1,
+      "songs_composed_by_members": 0,
+      "songs_produced_by_members": 0,
+      "top_companies": "UMG Recordings (1)",
+      "top_composers": null,
+      "top_producers": null,
+      "analysis_run_id": "analysis-725960bf04140838-20261207141714",
+      "graph_version": "725960bf04140838",
+      "members": [
+        {
+          "entity_id": "PER_4251",
+          "name": "Shartnuss",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_4252",
+          "name": "Tr.D",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_4253",
+          "name": "Phankeo",
+          "entity_type": "Person"
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "EVD_059018",
+          "text": "phố xá ngày mưa — 4. Lặng Nghe Hạt Mưa Rơi — Shartnuss, Tr.D, Phankeo",
+          "title": "phố xá ngày mưa",
+          "url": "https://open.spotify.com/album/3f8ObnViiQVuMKFh88SBah",
+          "published_at": "2026-04-03"
+        },
+        {
+          "source_id": "EVD_058981",
+          "text": "phố xá ngày mưa — 4. Lặng Nghe Hạt Mưa Rơi — Shartnuss, Tr.D, Phankeo",
+          "title": "phố xá ngày mưa",
+          "url": "https://open.spotify.com/album/3f8ObnViiQVuMKFh88SBah",
+          "published_at": "2026-04-03"
+        },
+        {
+          "source_id": "EVD_059019",
+          "text": "phố xá ngày mưa — 4. Lặng Nghe Hạt Mưa Rơi — Shartnuss, Tr.D, Phankeo",
+          "title": "phố xá ngày mưa",
+          "url": "https://open.spotify.com/album/3f8ObnViiQVuMKFh88SBah",
+          "published_at": "2026-04-03"
+        },
+        {
+          "source_id": "EVD_058982",
+          "text": "phố xá ngày mưa — 4. Lặng Nghe Hạt Mưa Rơi — Shartnuss, Tr.D, Phankeo",
+          "title": "phố xá ngày mưa",
+          "url": "https://open.spotify.com/album/3f8ObnViiQVuMKFh88SBah",
+          "published_at": "2026-04-03"
+        },
+        {
+          "source_id": "EVD_059017",
+          "text": "phố xá ngày mưa — 4. Lặng Nghe Hạt Mưa Rơi — Shartnuss, Tr.D, Phankeo",
+          "title": "phố xá ngày mưa",
+          "url": "https://open.spotify.com/album/3f8ObnViiQVuMKFh88SBah",
+          "published_at": "2026-04-03"
+        }
+      ]
+    },
+    {
+      "community": 98,
+      "size": 2,
+      "seeds": 1,
+      "top_members": "The Cassette; Trần Hoài Thân",
+      "main_genre": "Indie/Alternative",
+      "main_genre_share": 1.0,
+      "genres": "Indie/Alternative (1)",
+      "internal_edges": 1,
+      "songs_performed": 32,
+      "songs_composed_by_members": 17,
+      "songs_produced_by_members": 6,
+      "top_companies": "Warner Music Vietnam (12); C Mazor Entertainment (1); DAT VIET VAC (1)",
+      "top_composers": "Trần Hoài Thân (17)",
+      "top_producers": "Bảo Lê (14); Nhím Biển (11); Trần Hoài Thân (4); Nguyễn Hữu Thiện (2); Bố Maika (1)",
+      "analysis_run_id": "analysis-725960bf04140838-20261207141714",
+      "graph_version": "725960bf04140838",
+      "members": [
+        {
+          "entity_id": "GRO_0008",
+          "name": "The Cassette",
+          "entity_type": "Group"
+        },
+        {
+          "entity_id": "PER_0544",
+          "name": "Trần Hoài Thân",
+          "entity_type": "Person"
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "EVD_001178",
+          "text": "Composer: Tran Hoai Than",
+          "title": "THE CASSETTE - SANTA'S FACTORY 2025 (Recap)",
+          "url": "https://www.youtube.com/watch?v=7zxz0Ms84SY",
+          "published_at": "2026-07-15"
+        },
+        {
+          "source_id": "EVD_001177",
+          "text": "Artist: The Cassette",
+          "title": "THE CASSETTE - SANTA'S FACTORY 2025 (Recap)",
+          "url": "https://www.youtube.com/watch?v=7zxz0Ms84SY",
+          "published_at": "2026-07-15"
+        },
+        {
+          "source_id": "EVD_001176",
+          "text": "THE CASSETTE - SANTA'S FACTORY 2025 (Recap)",
+          "title": "THE CASSETTE - SANTA'S FACTORY 2025 (Recap)",
+          "url": "https://www.youtube.com/watch?v=7zxz0Ms84SY",
+          "published_at": "2026-07-15"
+        },
+        {
+          "source_id": "EVD_001206",
+          "text": "THE CASSETTE - Nhà Phê Bình (Official Visualizer)",
+          "title": "THE CASSETTE - Nhà Phê Bình (Official Visualizer)",
+          "url": "https://www.youtube.com/watch?v=fujMRLpsBj0",
+          "published_at": "2026-07-04"
+        },
+        {
+          "source_id": "EVD_001214",
+          "text": "THE CASSETTE - Interlude (Official Visualizer)",
+          "title": "THE CASSETTE - Interlude (Official Visualizer)",
+          "url": "https://www.youtube.com/watch?v=PuxcdM5r33E",
+          "published_at": "2026-07-04"
+        }
+      ]
+    },
+    {
+      "community": 1896,
+      "size": 2,
+      "seeds": 0,
+      "top_members": "KIM DUYÊN; Hoàng My",
+      "main_genre": null,
+      "main_genre_share": null,
+      "genres": null,
+      "internal_edges": 1,
+      "songs_performed": 0,
+      "songs_composed_by_members": 0,
+      "songs_produced_by_members": 0,
+      "top_companies": null,
+      "top_composers": null,
+      "top_producers": null,
+      "analysis_run_id": "analysis-725960bf04140838-20261207141714",
+      "graph_version": "725960bf04140838",
+      "members": [
+        {
+          "entity_id": "PER_1225",
+          "name": "KIM DUYÊN",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_N3DBC826B63B6",
+          "name": "Hoàng My",
+          "entity_type": "Person"
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "E2_081992d8cdf94268d7d1",
+          "text": "Võ Hoàng Yến hướng dẫn các thành viên của đội mình tạo dáng và góc mặt, cùng Hoàng My và Kim Duyên tạo ra những bức ảnh thần thái đỉnh cao",
+          "title": "Netizen tiếp tục đòi công bằng cho Hương Ly - Nam Em - Khánh Vân khi pose dáng đỉnh nhưng bị xếp chót",
+          "url": "https://kenh14.vn/netizen-tiep-tuc-doi-cong-bang-cho-huong-ly-nam-em-khanh-van-khi-pose-dang-dinh-nhung-bi-xep-chot-20210110023808078.chn",
+          "published_at": "2021-01-10"
+        }
+      ]
+    },
+    {
+      "community": 1874,
+      "size": 2,
+      "seeds": 0,
+      "top_members": "Nguyenn; Đặng Tuấn Vũ",
+      "main_genre": null,
+      "main_genre_share": null,
+      "genres": null,
+      "internal_edges": 1,
+      "songs_performed": 1,
+      "songs_composed_by_members": 1,
+      "songs_produced_by_members": 0,
+      "top_companies": null,
+      "top_composers": null,
+      "top_producers": null,
+      "analysis_run_id": "analysis-725960bf04140838-20261207141714",
+      "graph_version": "725960bf04140838",
+      "members": [
+        {
+          "entity_id": "PER_0460",
+          "name": "Nguyenn",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0461",
+          "name": "Đặng Tuấn Vũ",
+          "entity_type": "Person"
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "EVD_000885",
+          "text": "Hẹn Em Ở Lần Yêu Thứ 2 | Nguyenn x Đặng Tuấn Vũ l Hương Ly Cover | Anh phải làm gì để em đừng nghĩ…",
+          "title": "Hẹn Em Ở Lần Yêu Thứ 2 | Nguyenn x Đặng Tuấn Vũ l Hương Ly Cover | Anh phải làm gì để em đừng nghĩ…",
+          "url": "https://www.youtube.com/watch?v=fDOxbiM1mdQ",
+          "published_at": "2023-04-18"
+        },
+        {
+          "source_id": "EVD_000883",
+          "text": "Hẹn Em Ở Lần Yêu Thứ 2 | Nguyenn x Đặng Tuấn Vũ l Hương Ly Cover | Anh phải làm gì để em đừng nghĩ…",
+          "title": "Hẹn Em Ở Lần Yêu Thứ 2 | Nguyenn x Đặng Tuấn Vũ l Hương Ly Cover | Anh phải làm gì để em đừng nghĩ…",
+          "url": "https://www.youtube.com/watch?v=fDOxbiM1mdQ",
+          "published_at": "2023-04-18"
+        },
+        {
+          "source_id": "EVD_000884",
+          "text": "Hẹn Em Ở Lần Yêu Thứ 2 | Nguyenn x Đặng Tuấn Vũ l Hương Ly Cover | Anh phải làm gì để em đừng nghĩ…",
+          "title": "Hẹn Em Ở Lần Yêu Thứ 2 | Nguyenn x Đặng Tuấn Vũ l Hương Ly Cover | Anh phải làm gì để em đừng nghĩ…",
+          "url": "https://www.youtube.com/watch?v=fDOxbiM1mdQ",
+          "published_at": "2023-04-18"
+        },
+        {
+          "source_id": "EVD_000913",
+          "text": "Composer: Đặng Tuấn Vũ",
+          "title": "Em Đau Lắm Đấy - Hương Ly | Official MV 4K",
+          "url": "https://www.youtube.com/watch?v=360SCLaYHA0",
+          "published_at": "2022-08-26"
+        }
+      ]
+    },
+    {
+      "community": 1869,
+      "size": 2,
+      "seeds": 0,
+      "top_members": "Vũ Thanh Vân; Instagram",
+      "main_genre": null,
+      "main_genre_share": null,
+      "genres": null,
+      "internal_edges": 1,
+      "songs_performed": 1,
+      "songs_composed_by_members": 0,
+      "songs_produced_by_members": 0,
+      "top_companies": null,
+      "top_composers": null,
+      "top_producers": null,
+      "analysis_run_id": "analysis-725960bf04140838-20261207141714",
+      "graph_version": "725960bf04140838",
+      "members": [
+        {
+          "entity_id": "PER_0337",
+          "name": "Vũ Thanh Vân",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_3027",
+          "name": "Instagram",
+          "entity_type": "Person"
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "EVD_026603",
+          "text": "Instagram (Fujishen & CM1X Remix) | Par SG ft. Vũ Thanh Vân",
+          "title": "Instagram (Fujishen & CM1X Remix) | Par SG ft. Vũ Thanh Vân",
+          "url": "https://www.youtube.com/watch?v=3D2U-jzIFYo",
+          "published_at": "2020-05-13"
+        },
+        {
+          "source_id": "EVD_026602",
+          "text": "Instagram (Fujishen & CM1X Remix) | Par SG ft. Vũ Thanh Vân",
+          "title": "Instagram (Fujishen & CM1X Remix) | Par SG ft. Vũ Thanh Vân",
+          "url": "https://www.youtube.com/watch?v=3D2U-jzIFYo",
+          "published_at": "2020-05-13"
+        },
+        {
+          "source_id": "EVD_026601",
+          "text": "Instagram (Fujishen & CM1X Remix) | Par SG ft. Vũ Thanh Vân",
+          "title": "Instagram (Fujishen & CM1X Remix) | Par SG ft. Vũ Thanh Vân",
+          "url": "https://www.youtube.com/watch?v=3D2U-jzIFYo",
+          "published_at": "2020-05-13"
+        }
+      ]
+    },
+    {
+      "community": 1094,
+      "size": 2,
+      "seeds": 1,
+      "top_members": "Việt Anh; ViAM",
+      "main_genre": null,
+      "main_genre_share": null,
+      "genres": null,
+      "internal_edges": 1,
+      "songs_performed": 9,
+      "songs_composed_by_members": 12,
+      "songs_produced_by_members": 3,
+      "top_companies": "ZUONGZERO Entertainment (1)",
+      "top_composers": "Việt Anh (5); Hải Nam (2)",
+      "top_producers": "HuyBQ (4); Việt Anh (2); Nguyễn Nam Minh Thuỵ (1); NÔNG QUANG THÀNH (1); Phúc Nam (1)",
+      "analysis_run_id": "analysis-725960bf04140838-20261207141714",
+      "graph_version": "725960bf04140838",
+      "members": [
+        {
+          "entity_id": "PER_0084",
+          "name": "Việt Anh",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_0527",
+          "name": "ViAM",
+          "entity_type": "Person"
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "EVD_068459",
+          "text": "Composer: VIỆT ANH",
+          "title": "[MV Version] Hẹn Hò Lén Lút - Việt Anh",
+          "url": "https://www.youtube.com/watch?v=QSgANavC05U",
+          "published_at": "2026-11-27"
+        },
+        {
+          "source_id": "EVD_068460",
+          "text": "Music Producer: VIỆT ANH",
+          "title": "[MV Version] Hẹn Hò Lén Lút - Việt Anh",
+          "url": "https://www.youtube.com/watch?v=QSgANavC05U",
+          "published_at": "2026-11-27"
+        },
+        {
+          "source_id": "EVD_068458",
+          "text": "[MV Version] Hẹn Hò Lén Lút - Việt Anh",
+          "title": "[MV Version] Hẹn Hò Lén Lút - Việt Anh",
+          "url": "https://www.youtube.com/watch?v=QSgANavC05U",
+          "published_at": "2026-11-27"
+        },
+        {
+          "source_id": "EVD_068464",
+          "text": "Singer: Việt Anh",
+          "title": "[MV Lyrics] Thành Đô - Việt Anh",
+          "url": "https://www.youtube.com/watch?v=dk-WzCBniRY",
+          "published_at": "2026-11-06"
+        },
+        {
+          "source_id": "EVD_068462",
+          "text": "[MV Lyrics] Thành Đô - Việt Anh",
+          "title": "[MV Lyrics] Thành Đô - Việt Anh",
+          "url": "https://www.youtube.com/watch?v=dk-WzCBniRY",
+          "published_at": "2026-11-06"
+        }
+      ]
+    },
+    {
+      "community": 497,
+      "size": 2,
+      "seeds": 0,
+      "top_members": "SixSide Jamez; James D Thompson",
+      "main_genre": null,
+      "main_genre_share": null,
+      "genres": null,
+      "internal_edges": 1,
+      "songs_performed": 11,
+      "songs_composed_by_members": 0,
+      "songs_produced_by_members": 0,
+      "top_companies": null,
+      "top_composers": null,
+      "top_producers": "Aki (1)",
+      "analysis_run_id": "analysis-725960bf04140838-20261207141714",
+      "graph_version": "725960bf04140838",
+      "members": [
+        {
+          "entity_id": "PER_4102",
+          "name": "SixSide Jamez",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_4103",
+          "name": "James D Thompson",
+          "entity_type": "Person"
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "EVD_052836",
+          "text": "Love Check — 3. 3am — SixSide Jamez, James D Thompson, B Ray",
+          "title": "Love Check",
+          "url": "https://open.spotify.com/album/0YMrCNrPBsEOhyIokkiRGP",
+          "published_at": "2022-06-07"
+        },
+        {
+          "source_id": "EVD_052832",
+          "text": "Love Check — 1. Alone — SixSide Jamez, James D Thompson",
+          "title": "Love Check",
+          "url": "https://open.spotify.com/album/0YMrCNrPBsEOhyIokkiRGP",
+          "published_at": "2022-06-07"
+        },
+        {
+          "source_id": "EVD_052833",
+          "text": "Love Check — 2. Food For Thought — SixSide Jamez, James D Thompson",
+          "title": "Love Check",
+          "url": "https://open.spotify.com/album/0YMrCNrPBsEOhyIokkiRGP",
+          "published_at": "2022-06-07"
+        },
+        {
+          "source_id": "EVD_052834",
+          "text": "Love Check — 3. 3am — SixSide Jamez, James D Thompson, B Ray",
+          "title": "Love Check",
+          "url": "https://open.spotify.com/album/0YMrCNrPBsEOhyIokkiRGP",
+          "published_at": "2022-06-07"
+        },
+        {
+          "source_id": "EVD_052835",
+          "text": "Love Check — 3. 3am — SixSide Jamez, James D Thompson, B Ray",
+          "title": "Love Check",
+          "url": "https://open.spotify.com/album/0YMrCNrPBsEOhyIokkiRGP",
+          "published_at": "2022-06-07"
+        }
+      ]
+    },
+    {
+      "community": 1934,
+      "size": 2,
+      "seeds": 0,
+      "top_members": "Tuấn Hiệp; Thanh Sang",
+      "main_genre": null,
+      "main_genre_share": null,
+      "genres": null,
+      "internal_edges": 1,
+      "songs_performed": 1,
+      "songs_composed_by_members": 0,
+      "songs_produced_by_members": 0,
+      "top_companies": null,
+      "top_composers": null,
+      "top_producers": null,
+      "analysis_run_id": "analysis-725960bf04140838-20261207141714",
+      "graph_version": "725960bf04140838",
+      "members": [
+        {
+          "entity_id": "PER_3343",
+          "name": "Tuấn Hiệp",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_3344",
+          "name": "Thanh Sang",
+          "entity_type": "Person"
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "EVD_029995",
+          "text": "[Audio] Mashup Người Thầy (ft. Tuấn Hiệp, Thanh Sang) | Lang Thang Hát Cùng Bùi Anh Tuấn",
+          "title": "[Audio] Mashup Người Thầy (ft. Tuấn Hiệp, Thanh Sang) | Lang Thang Hát Cùng Bùi Anh Tuấn",
+          "url": "https://www.youtube.com/watch?v=nNkizzk4Ny0",
+          "published_at": "2018-11-16"
+        },
+        {
+          "source_id": "EVD_029994",
+          "text": "[Audio] Mashup Người Thầy (ft. Tuấn Hiệp, Thanh Sang) | Lang Thang Hát Cùng Bùi Anh Tuấn",
+          "title": "[Audio] Mashup Người Thầy (ft. Tuấn Hiệp, Thanh Sang) | Lang Thang Hát Cùng Bùi Anh Tuấn",
+          "url": "https://www.youtube.com/watch?v=nNkizzk4Ny0",
+          "published_at": "2018-11-16"
+        },
+        {
+          "source_id": "EVD_029996",
+          "text": "[Audio] Mashup Người Thầy (ft. Tuấn Hiệp, Thanh Sang) | Lang Thang Hát Cùng Bùi Anh Tuấn",
+          "title": "[Audio] Mashup Người Thầy (ft. Tuấn Hiệp, Thanh Sang) | Lang Thang Hát Cùng Bùi Anh Tuấn",
+          "url": "https://www.youtube.com/watch?v=nNkizzk4Ny0",
+          "published_at": "2018-11-16"
+        },
+        {
+          "source_id": "EVD_029997",
+          "text": "Mashup Người Thầy (ft. Tuấn Hiệp, Thanh Sang) | Lang Thang Hát Cùng Bùi Anh Tuấn #5",
+          "title": "Mashup Người Thầy (ft. Tuấn Hiệp, Thanh Sang) | Lang Thang Hát Cùng Bùi Anh Tuấn #5",
+          "url": "https://www.youtube.com/watch?v=qzL1IFiYDmA",
+          "published_at": "2018-11-13"
+        },
+        {
+          "source_id": "EVD_029999",
+          "text": "Mashup Người Thầy (ft. Tuấn Hiệp, Thanh Sang) | Lang Thang Hát Cùng Bùi Anh Tuấn #5",
+          "title": "Mashup Người Thầy (ft. Tuấn Hiệp, Thanh Sang) | Lang Thang Hát Cùng Bùi Anh Tuấn #5",
+          "url": "https://www.youtube.com/watch?v=qzL1IFiYDmA",
+          "published_at": "2018-11-13"
+        }
+      ]
+    },
+    {
+      "community": 1948,
+      "size": 2,
+      "seeds": 0,
+      "top_members": "VOLTAK; CADMIUM",
+      "main_genre": null,
+      "main_genre_share": null,
+      "genres": null,
+      "internal_edges": 1,
+      "songs_performed": 3,
+      "songs_composed_by_members": 0,
+      "songs_produced_by_members": 0,
+      "top_companies": "DAT VIET VAC (3); Warner Music Vietnam (3)",
+      "top_composers": null,
+      "top_producers": "MASEW (1); Nhật Nguyễn (1)",
+      "analysis_run_id": "analysis-725960bf04140838-20261207141714",
+      "graph_version": "725960bf04140838",
+      "members": [
+        {
+          "entity_id": "PER_3955",
+          "name": "VOLTAK",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_3956",
+          "name": "CADMIUM",
+          "entity_type": "Person"
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "E2_0aa906fbc0e898680b75",
+          "text": "ca khúc Việt Nam kiêu hùng của thí sinh 17 tuổi CADMIUM",
+          "title": "Producer Rap Việt Masew đón con thứ hai",
+          "url": "https://znews.vn/producer-rap-viet-masew-don-con-thu-hai-post1447594.html",
+          "published_at": "2023-12-07"
+        },
+        {
+          "source_id": "EVD_067248",
+          "text": "Rap Việt Mùa 3 - Vòng 2 — 9. Ôi Trường Tôi (feat. Voltak & CADMIUM) — RAP VIỆT, VOLTAK, CADMIUM",
+          "title": "Rap Việt Mùa 3 - Vòng 2",
+          "url": "https://open.spotify.com/album/4YSxnHCean6ZAsYwB1V9nW",
+          "published_at": "2023-08-09"
+        },
+        {
+          "source_id": "EVD_067247",
+          "text": "Rap Việt Mùa 3 - Vòng 2 — 9. Ôi Trường Tôi (feat. Voltak & CADMIUM) — RAP VIỆT, VOLTAK, CADMIUM",
+          "title": "Rap Việt Mùa 3 - Vòng 2",
+          "url": "https://open.spotify.com/album/4YSxnHCean6ZAsYwB1V9nW",
+          "published_at": "2023-08-09"
+        },
+        {
+          "source_id": "EVD_063764",
+          "text": "Rap Việt Mùa 3 - Vòng 2 — 9. Ôi Trường Tôi (feat. Voltak & CADMIUM) — RAP VIỆT, VOLTAK, CADMIUM",
+          "title": "Rap Việt Mùa 3 - Vòng 2",
+          "url": "https://open.spotify.com/album/4YSxnHCean6ZAsYwB1V9nW",
+          "published_at": "2023-08-09"
+        },
+        {
+          "source_id": "EVD_047484",
+          "text": "Rap Việt Mùa 3 - Vòng 2 — 9. Ôi Trường Tôi (feat. Voltak & CADMIUM) — RAP VIỆT, VOLTAK, CADMIUM",
+          "title": "Rap Việt Mùa 3 - Vòng 2",
+          "url": "https://open.spotify.com/album/4YSxnHCean6ZAsYwB1V9nW",
+          "published_at": "2023-08-09"
+        }
+      ]
+    },
+    {
+      "community": 1922,
+      "size": 2,
+      "seeds": 0,
+      "top_members": "Nguyễn Trung Đức; D Blue",
+      "main_genre": null,
+      "main_genre_share": null,
+      "genres": null,
+      "internal_edges": 1,
+      "songs_performed": 3,
+      "songs_composed_by_members": 1,
+      "songs_produced_by_members": 0,
+      "top_companies": "Cát Tiên Sa (2); Def Jam Recordings Vietnam (2); Universal Music Pte (2); UMG Recordings (1)",
+      "top_composers": null,
+      "top_producers": null,
+      "analysis_run_id": "analysis-725960bf04140838-20261207141714",
+      "graph_version": "725960bf04140838",
+      "members": [
+        {
+          "entity_id": "PER_2928",
+          "name": "Nguyễn Trung Đức",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_4064",
+          "name": "D Blue",
+          "entity_type": "Person"
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "EVD_050926",
+          "text": "nhạc buồn sau chia tay — 5. Kết Thúc Bằng Lời Nói — D Blue, Nguyễn Trung Đức",
+          "title": "nhạc buồn sau chia tay",
+          "url": "https://open.spotify.com/album/6Ej0BZzsRzCLQ0vGgd4jnY",
+          "published_at": "2026-10-02"
+        },
+        {
+          "source_id": "EVD_050927",
+          "text": "nhạc buồn sau chia tay — 5. Kết Thúc Bằng Lời Nói — D Blue, Nguyễn Trung Đức",
+          "title": "nhạc buồn sau chia tay",
+          "url": "https://open.spotify.com/album/6Ej0BZzsRzCLQ0vGgd4jnY",
+          "published_at": "2026-10-02"
+        },
+        {
+          "source_id": "EVD_050964",
+          "text": "nhạc buồn sau chia tay — 5. Kết Thúc Bằng Lời Nói — D Blue, Nguyễn Trung Đức",
+          "title": "nhạc buồn sau chia tay",
+          "url": "https://open.spotify.com/album/6Ej0BZzsRzCLQ0vGgd4jnY",
+          "published_at": "2026-10-02"
+        },
+        {
+          "source_id": "EVD_025500",
+          "text": "Composer: Nguyễn Trung Đức",
+          "title": "MÌNH CÒN LẠI GÌ NỮA EM ƠI - HOÀI LÂM | OST NHÀ MA XÓ",
+          "url": "https://www.youtube.com/watch?v=sHUkw2ATSBQ",
+          "published_at": "2025-10-24"
+        },
+        {
+          "source_id": "EVD_067902",
+          "text": "King Of Rap Top 40 — 32. Cơn Mưa Xưa — DBLUE, King Of Rap",
+          "title": "King Of Rap Top 40",
+          "url": "https://open.spotify.com/album/6Y6VgkXEYhFNsIjFgbd2OG",
+          "published_at": "2020-10-13"
+        }
+      ]
+    },
+    {
+      "community": 1960,
+      "size": 2,
+      "seeds": 0,
+      "top_members": "Xoxad; Niz",
+      "main_genre": null,
+      "main_genre_share": null,
+      "genres": null,
+      "internal_edges": 1,
+      "songs_performed": 1,
+      "songs_composed_by_members": 0,
+      "songs_produced_by_members": 0,
+      "top_companies": "UMG Recordings (1)",
+      "top_composers": null,
+      "top_producers": null,
+      "analysis_run_id": "analysis-725960bf04140838-20261207141714",
+      "graph_version": "725960bf04140838",
+      "members": [
+        {
+          "entity_id": "PER_4068",
+          "name": "Xoxad",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_4069",
+          "name": "Niz",
+          "entity_type": "Person"
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "EVD_050967",
+          "text": "nhạc buồn sau chia tay — 15. TIMDAU — Xoxad, Niz",
+          "title": "nhạc buồn sau chia tay",
+          "url": "https://open.spotify.com/album/6Ej0BZzsRzCLQ0vGgd4jnY",
+          "published_at": "2026-10-02"
+        },
+        {
+          "source_id": "EVD_050948",
+          "text": "nhạc buồn sau chia tay — 15. TIMDAU — Xoxad, Niz",
+          "title": "nhạc buồn sau chia tay",
+          "url": "https://open.spotify.com/album/6Ej0BZzsRzCLQ0vGgd4jnY",
+          "published_at": "2026-10-02"
+        },
+        {
+          "source_id": "EVD_050949",
+          "text": "nhạc buồn sau chia tay — 15. TIMDAU — Xoxad, Niz",
+          "title": "nhạc buồn sau chia tay",
+          "url": "https://open.spotify.com/album/6Ej0BZzsRzCLQ0vGgd4jnY",
+          "published_at": "2026-10-02"
+        }
+      ]
+    },
+    {
+      "community": 1955,
+      "size": 2,
+      "seeds": 0,
+      "top_members": "Shayda; YP",
+      "main_genre": null,
+      "main_genre_share": null,
+      "genres": null,
+      "internal_edges": 1,
+      "songs_performed": 3,
+      "songs_composed_by_members": 0,
+      "songs_produced_by_members": 0,
+      "top_companies": "DAT VIET VAC (3); Warner Music Vietnam (3); POPS MUSIC (1)",
+      "top_composers": "Khắc Hưng (1); Sivan (1)",
+      "top_producers": "Sivan (1)",
+      "analysis_run_id": "analysis-725960bf04140838-20261207141714",
+      "graph_version": "725960bf04140838",
+      "members": [
+        {
+          "entity_id": "PER_4051",
+          "name": "Shayda",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_4053",
+          "name": "YP",
+          "entity_type": "Person"
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "EVD_064963",
+          "text": "RAP VIỆT 2024, Tập 12 — 6. ỔN (feat. Shayda) — RAP VIỆT, Shayda",
+          "title": "RAP VIỆT 2024, Tập 12",
+          "url": "https://open.spotify.com/album/5Pcdgn8LZlW0fW1VTnhcWm",
+          "published_at": "2024-12-02"
+        },
+        {
+          "source_id": "EVD_067512",
+          "text": "RAP VIỆT 2024, Tập 12 — 6. ỔN (feat. Shayda) — RAP VIỆT, Shayda",
+          "title": "RAP VIỆT 2024, Tập 12",
+          "url": "https://open.spotify.com/album/5Pcdgn8LZlW0fW1VTnhcWm",
+          "published_at": "2024-12-02"
+        },
+        {
+          "source_id": "E2_f55c651a0cd3583687de",
+          "text": "Huấn luyện viên Suboi quyết định ghép cặp first choice (lựa chọn đầu) của mình là thí sinh nữ Shayda cùng nam rapper YP vào cùng 1 cặp đấu",
+          "title": "Karik tung nón vàng cho thí sinh team Suboi ở Rap Việt",
+          "url": "https://laodong.vn/van-hoa-giai-tri/karik-tung-non-vang-cho-thi-sinh-team-suboi-o-rap-viet-1419464.ldo",
+          "published_at": "2024-11-10"
+        },
+        {
+          "source_id": "EVD_067548",
+          "text": "RAP VIỆT 2024, Tập 5 — 4. BEAUTIFUL (feat. YP) — RAP VIỆT, YP",
+          "title": "RAP VIỆT 2024, Tập 5",
+          "url": "https://open.spotify.com/album/7tP4IWhgH2UKG0h4NpOOwO",
+          "published_at": "2024-10-24"
+        },
+        {
+          "source_id": "EVD_065049",
+          "text": "RAP VIỆT 2024, Tập 5 — 4. BEAUTIFUL (feat. YP) — RAP VIỆT, YP",
+          "title": "RAP VIỆT 2024, Tập 5",
+          "url": "https://open.spotify.com/album/7tP4IWhgH2UKG0h4NpOOwO",
+          "published_at": "2024-10-24"
+        }
+      ]
+    },
+    {
+      "community": 1998,
+      "size": 2,
+      "seeds": 0,
+      "top_members": "Nhật Phát; Bảo Minh",
+      "main_genre": null,
+      "main_genre_share": null,
+      "genres": null,
+      "internal_edges": 1,
+      "songs_performed": 1,
+      "songs_composed_by_members": 0,
+      "songs_produced_by_members": 0,
+      "top_companies": null,
+      "top_composers": "Trung Quân Idol (1)",
+      "top_producers": null,
+      "analysis_run_id": "analysis-725960bf04140838-20261207141714",
+      "graph_version": "725960bf04140838",
+      "members": [
+        {
+          "entity_id": "PER_N0B16C4F3AF35",
+          "name": "Nhật Phát",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_N3B9C86FB06F3",
+          "name": "Bảo Minh",
+          "entity_type": "Person"
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "E2_d77589e6c4b7720a8edf",
+          "text": "Chia sẻ về 2 người học trò của mình - Nhật Phát (biệt danh Diêu Bông) và Bảo Minh (nghệ danh Minh Su), Trung Quân cho biết: “Quân dạy hai bạn với phương châm là không diễn, không kịch bản, tất cả phải thật chân thật.",
+          "title": "Nguyễn Trần Trung Quân kết hợp với học trò Minh Su ra mắt ca khúc mới",
+          "url": "https://laodong.vn/ldt/giai-tri/nguyen-tran-trung-quan-ket-hop-voi-hoc-tro-minh-su-ra-mat-ca-khuc-moi-1263447.ldo",
+          "published_at": "2023-11-05"
+        },
+        {
+          "source_id": "E2_5e8f1441c69ea3ea6c24",
+          "text": "dạy cho Nhật Phát cách hát bản hit Ngày Mai Người Ta Lấy Chồng",
+          "title": "Bóc profile &amp;quot;Diêu Bông&amp;quot; - cậu học trò gây bão TikTok của Nguyễn Trần Trung Quân khiến dân mạng vừa thương vừa buồn cười",
+          "url": "https://kenh14.vn/boc-profile-dieu-bong-cau-hoc-tro-gay-bao-tiktok-cua-nguyen-tran-trung-quan-khien-dan-mang-vua-thuong-vua-buon-cuoi-20231019101148815.chn",
+          "published_at": "2023-10-19"
+        }
+      ]
+    },
+    {
+      "community": 2002,
+      "size": 2,
+      "seeds": 0,
+      "top_members": "Thảo Nhi; Trâm Anh",
+      "main_genre": null,
+      "main_genre_share": null,
+      "genres": null,
+      "internal_edges": 1,
+      "songs_performed": 1,
+      "songs_composed_by_members": 0,
+      "songs_produced_by_members": 0,
+      "top_companies": "Mixus (1)",
+      "top_composers": null,
+      "top_producers": null,
+      "analysis_run_id": "analysis-725960bf04140838-20261207141714",
+      "graph_version": "725960bf04140838",
+      "members": [
+        {
+          "entity_id": "PER_N1DD378DBEA3E",
+          "name": "Thảo Nhi",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_N699AAF4DFE5A",
+          "name": "Trâm Anh",
+          "entity_type": "Person"
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "E2_dd1b243c49b2b7872412",
+          "text": "10 thí sinh tỏa sáng ở bán kết Hoa hậu Hoàn vũ Việt Nam 2022",
+          "title": "Hương Ly muốn trở thành Á hậu 1",
+          "url": "https://znews.vn/huong-ly-muon-tro-thanh-a-hau-1-post1329209.html",
+          "published_at": "2022-06-23"
+        },
+        {
+          "source_id": "E2_a7b041b97f649b0ab0aa",
+          "text": "với sự kết hợp của Bé Ben và hai thí sinh Trâm Anh – Thảo Nhi",
+          "title": "&amp;quot;Tuyệt đỉnh song ca nhí 2019&amp;quot; kết thúc với chiến thắng của đội Hồ Việt Trung - Diệu Nhi",
+          "url": "https://kenh14.vn/tuyet-dinh-song-ca-nhi-2019-ket-thuc-voi-chien-thang-cua-doi-ho-viet-trung-dieu-nhi-20190522005021537.chn",
+          "published_at": "2019-05-22"
+        },
+        {
+          "source_id": "E2_4535afae353fb3c3fcc7",
+          "text": "với sự kết hợp của Bé Ben và hai thí sinh Trâm Anh – Thảo Nhi",
+          "title": "&amp;quot;Tuyệt đỉnh song ca nhí 2019&amp;quot; kết thúc với chiến thắng của đội Hồ Việt Trung - Diệu Nhi",
+          "url": "https://kenh14.vn/tuyet-dinh-song-ca-nhi-2019-ket-thuc-voi-chien-thang-cua-doi-ho-viet-trung-dieu-nhi-20190522005021537.chn",
+          "published_at": "2019-05-22"
+        },
+        {
+          "source_id": "E2_4e749bca64d3a50c3605",
+          "text": "với sự kết hợp của Bé Ben và hai thí sinh Trâm Anh – Thảo Nhi",
+          "title": "&amp;quot;Tuyệt đỉnh song ca nhí 2019&amp;quot; kết thúc với chiến thắng của đội Hồ Việt Trung - Diệu Nhi",
+          "url": "https://kenh14.vn/tuyet-dinh-song-ca-nhi-2019-ket-thuc-voi-chien-thang-cua-doi-ho-viet-trung-dieu-nhi-20190522005021537.chn",
+          "published_at": "2019-05-22"
+        },
+        {
+          "source_id": "E2_474c96fb1be002e46ce5",
+          "text": "các bé học trò đầu tiên của tôi khi tham gia trong album được yêu thích và nổi tiếng hơn qua các chương trình như Đồ Rê Mí, The Voice Kids và Gương mặt thân quen nhí như Bảo An, Ju Uyên Nhi, Trang Thư, Trâm Anh...",
+          "title": "Nhạc sĩ Nguyễn Văn Chung:",
+          "url": "https://thegioidienanh.vn/nhac-si-nguyen-van-chung-toi-co-nang-khieu-day-con-nit-10232.html",
+          "published_at": "2017-01-18"
+        }
+      ]
+    },
+    {
+      "community": 2012,
+      "size": 2,
+      "seeds": 0,
+      "top_members": "Dương Trà Giang; Á hậu Hương Ly",
+      "main_genre": null,
+      "main_genre_share": null,
+      "genres": null,
+      "internal_edges": 1,
+      "songs_performed": 0,
+      "songs_composed_by_members": 0,
+      "songs_produced_by_members": 0,
+      "top_companies": null,
+      "top_composers": null,
+      "top_producers": null,
+      "analysis_run_id": "analysis-725960bf04140838-20261207141714",
+      "graph_version": "725960bf04140838",
+      "members": [
+        {
+          "entity_id": "PER_NC2D68330F321",
+          "name": "Dương Trà Giang",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_N7A4CCE0F61A0",
+          "name": "Á hậu Hương Ly",
+          "entity_type": "Person"
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "E2_b9535c0cef23910198e4",
+          "text": "trong suốt hành trình Hoa hậu Sinh Viên Việt Nam 2024",
+          "title": "Á hậu Hương Ly đọ dáng bên 2 học trò cưng",
+          "url": "https://laodong.vn/ldt/sao-viet/a-hau-huong-ly-do-dang-ben-2-hoc-tro-cung-1509075.ldo",
+          "published_at": "2025-05-19"
+        },
+        {
+          "source_id": "E2_bb4f6196b20d8ac29e81",
+          "text": "Với đương kim Hoa hậu Sinh viên Việt Nam 2024, Hương Ly đã thành công trong việc dẫn dắt cô gái trẻ Dương Trà Giang chinh phục các thử thách và chạm đến ngôi vị cao nhất",
+          "title": "Á hậu Hương Ly đọ dáng bên 2 học trò cưng",
+          "url": "https://laodong.vn/ldt/sao-viet/a-hau-huong-ly-do-dang-ben-2-hoc-tro-cung-1509075.ldo",
+          "published_at": "2025-05-19"
+        },
+        {
+          "source_id": "E2_16d2d29dc9803eccf8ab",
+          "text": "tham gia Hoa Hậu Sinh Viên Việt Nam 2024",
+          "title": "Á hậu Hương Ly đọ dáng bên 2 học trò cưng",
+          "url": "https://laodong.vn/ldt/sao-viet/a-hau-huong-ly-do-dang-ben-2-hoc-tro-cung-1509075.ldo",
+          "published_at": "2025-05-19"
+        },
+        {
+          "source_id": "E2_28391f22dc48bd0f63da",
+          "text": "Trước khi gia nhập team Hương Ly tại Hoa hậu Sinh viên Việt Nam 2024",
+          "title": "Á hậu Hương Ly đọ dáng bên 2 học trò cưng",
+          "url": "https://laodong.vn/ldt/sao-viet/a-hau-huong-ly-do-dang-ben-2-hoc-tro-cung-1509075.ldo",
+          "published_at": "2025-05-19"
+        },
+        {
+          "source_id": "E2_8b9457aeeb5f77cb8fcb",
+          "text": "Á hậu Hương Ly vẫn luôn quan tâm và hỗ trợ team",
+          "title": "Á hậu Hương Ly đọ dáng bên 2 học trò cưng",
+          "url": "https://laodong.vn/ldt/sao-viet/a-hau-huong-ly-do-dang-ben-2-hoc-tro-cung-1509075.ldo",
+          "published_at": "2025-05-19"
+        }
+      ]
+    },
+    {
+      "community": 2014,
+      "size": 2,
+      "seeds": 0,
+      "top_members": "Ngô Mạnh Đông Đông; Tuấn Trần",
+      "main_genre": null,
+      "main_genre_share": null,
+      "genres": null,
+      "internal_edges": 1,
+      "songs_performed": 0,
+      "songs_composed_by_members": 0,
+      "songs_produced_by_members": 0,
+      "top_companies": null,
+      "top_composers": null,
+      "top_producers": null,
+      "analysis_run_id": "analysis-725960bf04140838-20261207141714",
+      "graph_version": "725960bf04140838",
+      "members": [
+        {
+          "entity_id": "PER_NA8D81855A154",
+          "name": "Ngô Mạnh Đông Đông",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_N00F471A997F8",
+          "name": "Tuấn Trần",
+          "entity_type": "Person"
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "E2_1d106a703ae1897e6817",
+          "text": "nhờ loạt thiết kế cầu kỳ của Ngô Mạnh Đông Đông và Tuấn Trần",
+          "title": "Live concert triệu đô của Trung Quân có gì ấn tượng?",
+          "url": "https://eva.vn/nhac/live-concert-trieu-do-cua-trung-quan-co-gi-an-tuong-c256a602498.html",
+          "published_at": "2024-07-18"
+        }
+      ]
+    },
+    {
+      "community": 2021,
+      "size": 2,
+      "seeds": 0,
+      "top_members": "Việt Hương; Minh Nhí",
+      "main_genre": null,
+      "main_genre_share": null,
+      "genres": null,
+      "internal_edges": 1,
+      "songs_performed": 1,
+      "songs_composed_by_members": 0,
+      "songs_produced_by_members": 0,
+      "top_companies": null,
+      "top_composers": null,
+      "top_producers": null,
+      "analysis_run_id": "analysis-725960bf04140838-20261207141714",
+      "graph_version": "725960bf04140838",
+      "members": [
+        {
+          "entity_id": "PER_N7961113361BB",
+          "name": "Việt Hương",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_NF46BA6073206",
+          "name": "Minh Nhí",
+          "entity_type": "Person"
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "E2_25aa8522238ecf59f7da",
+          "text": "Trường Giang, Lệ Quyên, Việt Hương chủ động lên tiếng, nhờ pháp luật can thiệp khi bị tung tin sai sự thật",
+          "title": "[INFOGRAPHIC] Hồ Quang Hiếu sự nghiệp, tình duyên viên mãn",
+          "url": "https://kienthuc.net.vn/infographic-ho-quang-hieu-su-nghiep-tinh-duyen-vien-man-post1634298.html",
+          "published_at": "2026-09-24"
+        },
+        {
+          "source_id": "E2_5749910efdbafa455135",
+          "text": "Trường Giang, Lệ Quyên, Việt Hương chủ động lên tiếng, nhờ pháp luật can thiệp khi bị tung tin sai sự thật",
+          "title": "[INFOGRAPHIC] Hồ Quang Hiếu sự nghiệp, tình duyên viên mãn",
+          "url": "https://kienthuc.net.vn/infographic-ho-quang-hieu-su-nghiep-tinh-duyen-vien-man-post1634298.html",
+          "published_at": "2026-09-24"
+        },
+        {
+          "source_id": "E2_5e01a43fba0bea1c72ca",
+          "text": "Minh Nhí từng đào tạo rất nhiều như chính Việt Hương",
+          "title": "Bạn có biết những diễn viên nổi tiếng sau đây cũng là &amp;quot;người thầy&amp;quot; đứng lớp?",
+          "url": "https://kenh14.vn/ban-co-biet-nhung-dien-vien-noi-tieng-sau-day-cung-la-nguoi-thay-dung-lop-20181117003358063.chn",
+          "published_at": "2018-11-19"
+        },
+        {
+          "source_id": "E2_2f68e4bcc85f86b7dc51",
+          "text": "nhận ngôi vị Á quân Cười xuyên Việt 2016",
+          "title": "'Hotboy xoài lắc' Anh Tú trở thành Quán quân Cười xuyên Việt 2016",
+          "url": "https://thanhnien.vn/hotboy-xoai-lac-anh-tu-tro-thanh-quan-quan-cuoi-xuyen-viet-2016-185584429.htm",
+          "published_at": "2016-08-12"
+        },
+        {
+          "source_id": "E2_82de4bdb1cfa952a51c8",
+          "text": "Tuy học trò của Minh Nhí nhận được nhiều lời khen ngợi của giám khảo Kiều Oanh lẫn NSND Ngọc Giàu và thu hút được nhiều bình chọn nhất từ phía các khán giả, thế nhưng tiết mục Yên thạch thần tộc của anh chỉ đạt 90 điểm ở kết quả cuối cùng, nên nhận ngôi vị Á quân Cười xuyên Việt 2016.",
+          "title": "'Hotboy xoài lắc' Anh Tú trở thành Quán quân Cười xuyên Việt 2016",
+          "url": "https://thanhnien.vn/hotboy-xoai-lac-anh-tu-tro-thanh-quan-quan-cuoi-xuyen-viet-2016-185584429.htm",
+          "published_at": "2016-08-12"
+        }
+      ]
+    },
+    {
+      "community": 2031,
+      "size": 2,
+      "seeds": 0,
+      "top_members": "NTK Lê Long Dũng; Thân Nguyễn An Kha",
+      "main_genre": null,
+      "main_genre_share": null,
+      "genres": null,
+      "internal_edges": 1,
+      "songs_performed": 0,
+      "songs_composed_by_members": 0,
+      "songs_produced_by_members": 0,
+      "top_companies": null,
+      "top_composers": null,
+      "top_producers": null,
+      "analysis_run_id": "analysis-725960bf04140838-20261207141714",
+      "graph_version": "725960bf04140838",
+      "members": [
+        {
+          "entity_id": "PER_N37315AA239BF",
+          "name": "NTK Lê Long Dũng",
+          "entity_type": "Person"
+        },
+        {
+          "entity_id": "PER_N53A36614C9EA",
+          "name": "Thân Nguyễn An Kha",
+          "entity_type": "Person"
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "E2_54af606f30453f9b0236",
+          "text": "nằm trong dự án phi lợi nhuận của NTK Lê Long Dũng và Thân Nguyễn An Kha",
+          "title": "Hương Ly, Mâu Thuỷ tái hiện Nguyên phi Ỷ Lan và Thượng Dương hoàng hậu",
+          "url": "https://laodong.vn/du-lich/photo/huong-ly-mau-thuy-tai-hien-nguyen-phi-y-lan-va-thuong-duong-hoang-hau-1155527.html",
+          "published_at": "2023-03-08"
+        }
+      ]
+    }
+  ]
+}

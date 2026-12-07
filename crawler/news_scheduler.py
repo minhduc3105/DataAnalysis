@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import fcntl
 import json
 import os
 from contextlib import contextmanager
@@ -13,7 +12,7 @@ from zoneinfo import ZoneInfo
 import requests
 
 from . import content_classification, documents, spotify, web, web_clean, youtube
-from .common import read_seeds
+from .common import read_seeds, single_instance
 from .config import RAW_DIR, VN_TZ
 from .scope import Scope
 
@@ -44,23 +43,8 @@ def _write_status(state: dict) -> None:
 
 @contextmanager
 def _job_lock():
-    RAW_DIR.mkdir(parents=True, exist_ok=True)
-    with LOCK_PATH.open("a+", encoding="utf-8") as lock:
-        try:
-            fcntl.flock(lock.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
-        except BlockingIOError:
-            yield False
-            return
-        lock.seek(0)
-        lock.truncate()
-        lock.write(str(os.getpid()))
-        lock.flush()
-        try:
-            yield True
-        finally:
-            lock.seek(0)
-            lock.truncate()
-            fcntl.flock(lock.fileno(), fcntl.LOCK_UN)
+    with single_instance(LOCK_PATH) as acquired:
+        yield acquired
 
 
 def _atomic_json(path: Path, payload: dict) -> None:

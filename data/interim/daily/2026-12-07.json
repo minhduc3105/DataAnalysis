@@ -1,0 +1,100 @@
+{
+  "status": "ok",
+  "started_at": "2026-12-07T14:12:31+07:00",
+  "dry_run": false,
+  "steps": {
+    "promote": {
+      "added": 0
+    },
+    "neo4j": {
+      "new_entities": 134,
+      "new_relations": 499,
+      "new_documents": 147,
+      "new_evidence": 845,
+      "new_entities_by_type": {
+        "Song": 87,
+        "Person": 43,
+        "Album": 3,
+        "Brand": 1
+      },
+      "new_relations_by_type": {
+        "PRODUCED": 155,
+        "PERFORMED": 118,
+        "COMPOSED": 95,
+        "COLLABORATED_WITH": 49,
+        "FEATURED_ON": 31,
+        "RELEASED_BY": 30,
+        "TRACK_OF": 15,
+        "MEMBER_OF": 5,
+        "AMBASSADOR_OF": 1
+      },
+      "new_entity_names": [
+        "trái cây chín",
+        "DADOI",
+        "Tình trạng: tình tan",
+        "Tuu Tuu",
+        "Youngun",
+        "Vũ Đức Bắc",
+        "Phạm Trần Thanh Duy",
+        "Phạm Trần Phương",
+        "NB3 HOÀI BẢO",
+        "Huyletran",
+        "TODO",
+        "Xuân Định K.Y",
+        "Nhạc Trẻ 8X9X Minh Tuyết",
+        "Chân Caca",
+        "16 Rehtona",
+        "TYO Ly",
+        "DJ LONG NHAT",
+        "SU PHƯƠNG UYÊN",
+        "NIK",
+        "Chu Duyên",
+        "TUKI",
+        "AnKy",
+        "Soul Phạm",
+        "Midvz",
+        "Tcain",
+        "UYN",
+        "TUẤN KIỆT EDWARD",
+        "MINH HY",
+        "QUANG MINH",
+        "NHẬT DU",
+        "William Bao Nguyen",
+        "Tửu Long",
+        "KADO DILLAN",
+        "TUAN DUONG",
+        "QUOC TRUONG",
+        "MINH CƯỜNG",
+        "Trung Tài",
+        "Trần Hồng Vy",
+        "Tú Uyên",
+        "Lead",
+        "Yusei",
+        "Marow",
+        "Lan La",
+        "BACH PHAN",
+        "Yung Ni99",
+        "Trần Thuỳ Dương",
+        "Đông Sang",
+        "tiếng yêu dễ trao",
+        "vạn lời đắm đuối",
+        "tình yêu như trái cây chín"
+      ],
+      "dry_run": false,
+      "relations_missing_endpoint": 0,
+      "stale_entities": 1
+    },
+    "embedding": {
+      "status": "ok",
+      "evidence": 845,
+      "entities": 134
+    },
+    "suggest": {
+      "candidates": 14,
+      "pending_review": 14,
+      "new_today": 14,
+      "path": "D:\\PhanTichMangXaHoi\\DataAnalysis\\seeds\\new_seed_candidates.csv"
+    }
+  },
+  "finished_at": "2026-12-07T14:14:34+07:00"
+}

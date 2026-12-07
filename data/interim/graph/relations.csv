@@ -509,7 +509,7 @@ REL_000531,PER_0251,COLLABORATED_WITH,PER_0414,chờ kiểm tra,có,,,cùng trì
 REL_000532,PER_0215,COMPOSED,SON_0151,chờ kiểm tra,không,,,sáng tác/viết lời,,Hải Nam,Khó Giữ Chân Thành,2
 REL_000533,PER_0415,COMPOSED,SON_0152,chờ kiểm tra,không,,,sáng tác/viết lời,,LÊ GIA QUÂN,BÊN ẤY EM CÓ AI RỒI,1
 REL_000534,PER_0416,PERFORMED,SON_0153,chờ kiểm tra,không,,,trình bày,,Thanh Đạt,Hạt Mưa Vương Vấn,1
-REL_000535,PER_0417,COMPOSED,SON_0153,chờ kiểm tra,không,,,sáng tác/viết lời,,Đinh Hoàng Quốc,Hạt Mưa Vương Vấn,4
+REL_000535,PER_0417,COMPOSED,SON_0153,chờ kiểm tra,không,,,sáng tác/viết lời,,Đinh Hoàng Quốc,Hạt Mưa Vương Vấn,5
 REL_000536,PER_0239,PERFORMED,SON_0155,chờ kiểm tra,không,,,trình bày,,Hương Ly,PHỐ XUÂN,3
 REL_000537,PER_0239,PERFORMED,SON_0156,chờ kiểm tra,không,,,trình bày,,Hương Ly,Ước Nguyện Đầu Xuân,2
 REL_000538,PER_0419,COMPOSED,SON_0156,chờ kiểm tra,không,,,sáng tác/viết lời,,Hoàng Trang,Ước Nguyện Đầu Xuân,2
@@ -1299,7 +1299,7 @@ REL_001355,PER_0653,COMPOSED,SON_0480,chờ kiểm tra,không,,,sáng tác/viế
 REL_001356,PER_0091,PERFORMED,SON_0481,chờ kiểm tra,không,,,biểu diễn tại chương trình; trình bày,,Phạm Anh Duy,Xin Lỗi,3
 REL_001357,PER_0654,COMPOSED,SON_0481,chờ kiểm tra,không,,,sáng tác/viết lời,,Hồ Tiến Đạt,Xin Lỗi,2
 REL_001358,PER_0091,PERFORMED,SON_0482,chờ kiểm tra,không,,,trình bày,,Phạm Anh Duy,Vô Cùng,1
-REL_001359,PER_0160,COMPOSED,SON_0482,chờ kiểm tra,không,,,sáng tác/viết lời,,VÕ HOÀI PHÚC,Vô Cùng,5
+REL_001359,PER_0160,COMPOSED,SON_0482,chờ kiểm tra,không,,,sáng tác/viết lời,,VÕ HOÀI PHÚC,Vô Cùng,6
 REL_001360,PER_0655,PRODUCED,SON_0482,chờ kiểm tra,không,,,sản xuất/hòa âm,,Tâm Vinh,Vô Cùng,1
 REL_001361,PER_0147,PERFORMED,SON_0483,chờ kiểm tra,không,,,trình bày,,HAN SARA,Do Anh Si,2
 REL_001362,PER_0272,COMPOSED,SON_0483,chờ kiểm tra,không,,,sáng tác/viết lời,,TUẤN CRY,Do Anh Si,1
@@ -1554,7 +1554,7 @@ REL_001610,SON_0557,RELEASED_BY,COM_0007,chờ kiểm tra,không,,,trang phát h
 REL_001611,SON_0558,RELEASED_BY,COM_0007,chờ kiểm tra,không,,,trang phát hành audio,,người đẹp ngủ,M Music Records,1
 REL_001612,SON_0559,RELEASED_BY,COM_0007,chờ kiểm tra,không,,,trang phát hành audio,,tình yêu có nghĩa là gì?,M Music Records,2
 REL_001613,SON_0560,RELEASED_BY,COM_0007,chờ kiểm tra,không,,,trang phát hành audio,,mua thêm,M Music Records,1
-REL_001614,PER_0704,PRODUCED,SON_0551,chờ kiểm tra,không,,,sản xuất/hòa âm,,DATWEE,ghệ iu dấu của em ơi,1
+REL_001614,PER_0704,PRODUCED,SON_0551,chờ kiểm tra,không,,,sản xuất/hòa âm,,Datwee,ghệ iu dấu của em ơi,1
 REL_001615,PER_0705,PRODUCED,SON_0551,chờ kiểm tra,không,,,sản xuất/hòa âm,,Feliks Alvin,ghệ iu dấu của em ơi,1
 REL_001616,PER_0706,PRODUCED,SON_0551,chờ kiểm tra,không,,,sản xuất/hòa âm,,Headie,ghệ iu dấu của em ơi,1
 REL_001617,PER_0707,PRODUCED,SON_0551,chờ kiểm tra,không,,,sản xuất/hòa âm,,Amaj7ing,ghệ iu dấu của em ơi,1
@@ -2910,21 +2910,21 @@ REL_003009,PER_0049,PERFORMED,SON_0969,chờ kiểm tra,không,,,trình bày,,Ng
 REL_003010,PER_0943,PERFORMED,SON_0970,chờ kiểm tra,không,,,trình bày,,Xem,Về Đi Thôi,1
 REL_003011,PER_0049,PERFORMED,SON_0970,chờ kiểm tra,không,,,trình bày,,Ngô Lan Hương,Về Đi Thôi,2
 REL_003012,PER_0049,PERFORMED,SON_0971,chờ kiểm tra,không,,,trình bày,,Ngô Lan Hương,Có Công Mài Sắc,4
-REL_003013,PER_0049,PERFORMED,SON_0972,chờ kiểm tra,không,,,trình bày,,Ngô Lan Hương,EASIER,2
-REL_003014,PER_0944,PERFORMED,SON_0972,chờ kiểm tra,không,,,trình bày,,MAIQUINN,EASIER,2
-REL_003015,PER_0265,PERFORMED,SON_0972,chờ kiểm tra,không,,,trình bày,,MUỘIl,EASIER,2
-REL_003016,PER_0278,PERFORMED,SON_0972,chờ kiểm tra,không,,,trình bày,,ĐÀO TỬ A1J,EASIER,2
-REL_003017,PER_0116,PERFORMED,SON_0972,chờ kiểm tra,không,,,trình bày,,Saabirose,EASIER,2
-REL_003018,PER_0049,COLLABORATED_WITH,PER_0944,chờ kiểm tra,có,,,cùng trình bày một bài,,Ngô Lan Hương,MAIQUINN,2
-REL_003019,PER_0049,COLLABORATED_WITH,PER_0265,chờ kiểm tra,có,,,cùng trình bày một bài,,Ngô Lan Hương,MUỘIl,2
-REL_003020,PER_0049,COLLABORATED_WITH,PER_0278,chờ kiểm tra,có,,,cùng trình bày một bài,,Ngô Lan Hương,ĐÀO TỬ A1J,2
-REL_003021,PER_0049,COLLABORATED_WITH,PER_0116,chờ kiểm tra,có,,,cùng trình bày một bài,,Ngô Lan Hương,Saabirose,2
-REL_003022,PER_0265,COLLABORATED_WITH,PER_0944,chờ kiểm tra,có,,,cùng trình bày một bài,,MUỘIl,MAIQUINN,2
-REL_003023,PER_0278,COLLABORATED_WITH,PER_0944,chờ kiểm tra,có,,,cùng trình bày một bài,,ĐÀO TỬ A1J,MAIQUINN,3
-REL_003024,PER_0116,COLLABORATED_WITH,PER_0944,chờ kiểm tra,có,,,cùng trình bày một bài,,Saabirose,MAIQUINN,3
-REL_003025,PER_0265,COLLABORATED_WITH,PER_0278,chờ kiểm tra,có,,,cùng trình bày một bài,,MUỘIl,ĐÀO TỬ A1J,4
-REL_003026,PER_0116,COLLABORATED_WITH,PER_0265,chờ kiểm tra,có,,,cùng trình bày một bài,,Saabirose,MUỘIl,2
-REL_003027,PER_0116,COLLABORATED_WITH,PER_0278,chờ kiểm tra,có,,,cùng trình bày một bài,,Saabirose,ĐÀO TỬ A1J,2
+REL_003013,PER_0049,PERFORMED,SON_0972,chờ kiểm tra,không,,,trình bày,,Ngô Lan Hương,EASIER,1
+REL_003014,PER_0944,PERFORMED,SON_0972,chờ kiểm tra,không,,,trình bày,,MAIQUINN,EASIER,1
+REL_003015,PER_0265,PERFORMED,SON_0972,chờ kiểm tra,không,,,trình bày,,MUỘIl,EASIER,1
+REL_003016,PER_0278,PERFORMED,SON_0972,chờ kiểm tra,không,,,trình bày,,ĐÀO TỬ A1J,EASIER,1
+REL_003017,PER_0116,PERFORMED,SON_0972,chờ kiểm tra,không,,,trình bày,,Saabirose,EASIER,1
+REL_003018,PER_0049,COLLABORATED_WITH,PER_0944,chờ kiểm tra,có,,,cùng trình bày một bài,,Ngô Lan Hương,MAIQUINN,1
+REL_003019,PER_0049,COLLABORATED_WITH,PER_0265,chờ kiểm tra,có,,,cùng trình bày một bài,,Ngô Lan Hương,MUỘIl,1
+REL_003020,PER_0049,COLLABORATED_WITH,PER_0278,chờ kiểm tra,có,,,cùng trình bày một bài,,Ngô Lan Hương,ĐÀO TỬ A1J,1
+REL_003021,PER_0049,COLLABORATED_WITH,PER_0116,chờ kiểm tra,có,,,cùng trình bày một bài,,Ngô Lan Hương,Saabirose,1
+REL_003022,PER_0265,COLLABORATED_WITH,PER_0944,chờ kiểm tra,có,,,cùng trình bày một bài,,MUỘIl,MAIQUINN,1
+REL_003023,PER_0278,COLLABORATED_WITH,PER_0944,chờ kiểm tra,có,,,cùng trình bày một bài,,ĐÀO TỬ A1J,MAIQUINN,2
+REL_003024,PER_0116,COLLABORATED_WITH,PER_0944,chờ kiểm tra,có,,,cùng trình bày một bài,,Saabirose,MAIQUINN,2
+REL_003025,PER_0265,COLLABORATED_WITH,PER_0278,chờ kiểm tra,có,,,cùng trình bày một bài,,MUỘIl,ĐÀO TỬ A1J,3
+REL_003026,PER_0116,COLLABORATED_WITH,PER_0265,chờ kiểm tra,có,,,cùng trình bày một bài,,Saabirose,MUỘIl,1
+REL_003027,PER_0116,COLLABORATED_WITH,PER_0278,chờ kiểm tra,có,,,cùng trình bày một bài,,Saabirose,ĐÀO TỬ A1J,1
 REL_003028,PER_0942,COMPOSED,SON_0971,chờ kiểm tra,không,,,sáng tác/viết lời,,Tama,Có Công Mài Sắc,1
 REL_003029,PER_0684,PRODUCED,SON_0971,chờ kiểm tra,không,,,sản xuất/hòa âm,,Minsicko,Có Công Mài Sắc,1
 REL_003030,PER_0938,PRODUCED,SON_0971,chờ kiểm tra,không,,,sản xuất/hòa âm,,Dang Khoa,Có Công Mài Sắc,1
@@ -3377,10 +3377,10 @@ REL_003484,PER_0074,PERFORMED,SON_1137,chờ kiểm tra,không,,,trình bày,,No
 REL_003485,PER_0031,FEATURED_ON,SON_1137,chờ kiểm tra,không,,,trình bày,,SLIMV,Lặng Thầm,1
 REL_003486,PER_0031,COLLABORATED_WITH,PER_0074,chờ kiểm tra,có,,,cùng trình bày một bài,,SLIMV,Noo Phước Thịnh,2
 REL_003487,PER_0074,PERFORMED,SON_1138,chờ kiểm tra,không,,,trình bày,,Noo Phước Thịnh,Ready Eat Go!,1
-REL_003488,PER_0216,PERFORMED,SON_1139,chờ kiểm tra,không,,,trình bày,,Liu Grace,Còn Nhớ Hay Đã Quên,1
-REL_003489,PER_0242,PRODUCED,SON_1139,chờ kiểm tra,không,,,sản xuất/hòa âm,,MinhLai,Còn Nhớ Hay Đã Quên,1
-REL_003490,PER_0216,COMPOSED,SON_1139,chờ kiểm tra,không,,,sáng tác/viết lời,,Liu Grace,Còn Nhớ Hay Đã Quên,1
-REL_003491,PER_1027,PRODUCED,SON_1139,chờ kiểm tra,không,,,sản xuất/hòa âm,,Nguyễn Đạt,Còn Nhớ Hay Đã Quên,1
+REL_003488,PER_0216,PERFORMED,SON_1139,chờ kiểm tra,không,,,trình bày,,Liu Grace,Còn Nhớ Hay Đã Quên,2
+REL_003489,PER_0242,PRODUCED,SON_1139,chờ kiểm tra,không,,,sản xuất/hòa âm,,MinhLai,Còn Nhớ Hay Đã Quên,2
+REL_003490,PER_0216,COMPOSED,SON_1139,chờ kiểm tra,không,,,sáng tác/viết lời,,Liu Grace,Còn Nhớ Hay Đã Quên,2
+REL_003491,PER_1027,PRODUCED,SON_1139,chờ kiểm tra,không,,,sản xuất/hòa âm,,Nguyễn Đạt,Còn Nhớ Hay Đã Quên,2
 REL_003492,PER_0216,PERFORMED,SON_1140,chờ kiểm tra,không,,,trình bày,,Liu Grace,Daddy,1
 REL_003495,PER_0216,PERFORMED,SON_1141,chờ kiểm tra,không,,,trình bày,,Liu Grace,MAKE IT CLEAR!,1
 REL_003496,PER_0242,FEATURED_ON,SON_1141,chờ kiểm tra,không,,,trình bày,,MinhLai,MAKE IT CLEAR!,1
@@ -3660,7 +3660,7 @@ REL_003791,PER_0087,COLLABORATED_WITH,PER_1075,chờ kiểm tra,có,,,cùng trì
 REL_003792,PER_0020,COLLABORATED_WITH,PER_0087,chờ kiểm tra,có,,,cùng trình bày một bài,,LyLy,Ánh Sáng AZA,1
 REL_003793,PER_0147,COLLABORATED_WITH,PER_1075,chờ kiểm tra,có,,,cùng trình bày một bài,,HAN SARA,Lamoon,3
 REL_003794,PER_0020,COLLABORATED_WITH,PER_1075,chờ kiểm tra,có,,,cùng trình bày một bài,,LyLy,Lamoon,1
-REL_003795,PER_0020,COLLABORATED_WITH,PER_0147,chờ kiểm tra,có,,,cùng trình bày một bài,,LyLy,HAN SARA,3
+REL_003795,PER_0020,COLLABORATED_WITH,PER_0147,chờ kiểm tra,có,,,cùng trình bày một bài,,LyLy,HAN SARA,2
 REL_003796,PER_0282,PERFORMED,SON_1254,chờ kiểm tra,không,,,trình bày,,Bích Phương,Nâng Chén Tiêu Sầu,1
 REL_003797,SON_1254,RELEASED_BY,COM_0033,chờ kiểm tra,không,,,chủ sở hữu bản quyền,,Nâng Chén Tiêu Sầu,Bonghoaday Entertainment,1
 REL_003798,PER_0282,PERFORMED,SON_1255,chờ kiểm tra,không,,,trình bày,,Bích Phương,Gánh Anh Đến Giây Cuối Cùng,1
@@ -3865,8 +3865,8 @@ REL_004015,PER_1088,PERFORMED,SON_1330,chờ kiểm tra,không,,,trình bày,,Ev
 REL_004016,PER_0107,COLLABORATED_WITH,PER_1087,chờ kiểm tra,có,,,cùng trình bày một bài,,TOULIVER,1DEE,2
 REL_004017,PER_0107,COLLABORATED_WITH,PER_1088,chờ kiểm tra,có,,,cùng trình bày một bài,,TOULIVER,Evy,2
 REL_004018,PER_1087,COLLABORATED_WITH,PER_1088,chờ kiểm tra,có,,,cùng trình bày một bài,,1DEE,Evy,2
-REL_004019,PER_0159,PERFORMED,SON_1331,chờ kiểm tra,không,,,trình bày,,TÙNG DƯƠNG,HÀNG VẠN NĂM ÁNH SÁNG,1
-REL_004020,PER_0826,COMPOSED,SON_1331,chờ kiểm tra,không,,,sáng tác/viết lời,,Hùng Quân,HÀNG VẠN NĂM ÁNH SÁNG,1
+REL_004019,PER_0159,PERFORMED,SON_1331,chờ kiểm tra,không,,,trình bày,,TÙNG DƯƠNG,HÀNG VẠN NĂM ÁNH SÁNG,2
+REL_004020,PER_0826,COMPOSED,SON_1331,chờ kiểm tra,không,,,sáng tác/viết lời,,Hùng Quân,HÀNG VẠN NĂM ÁNH SÁNG,2
 REL_004021,PER_0922,PRODUCED,SON_1331,chờ kiểm tra,không,,,sản xuất/hòa âm,,Trường Giang,HÀNG VẠN NĂM ÁNH SÁNG,1
 REL_004022,PER_0034,PRODUCED,SON_1331,chờ kiểm tra,không,,,sản xuất/hòa âm,,GRVITY,HÀNG VẠN NĂM ÁNH SÁNG,1
 REL_004023,PER_0159,PERFORMED,SON_1332,chờ kiểm tra,không,,,trình bày,,TÙNG DƯƠNG,ĐẬM SÂU,1
@@ -3986,7 +3986,7 @@ REL_004136,PER_0159,PERFORMED,SON_1362,chờ kiểm tra,không,,,trình bày,,T�
 REL_004137,PER_1121,PRODUCED,SON_1341,chờ kiểm tra,không,,,sản xuất/hòa âm,,Dương Trường Giang,Một Vòng Việt Nam,1
 REL_004138,PER_1122,PRODUCED,SON_1341,chờ kiểm tra,không,,,sản xuất/hòa âm,,Việt Hùng,Một Vòng Việt Nam,1
 REL_004139,PER_0671,MEMBER_OF,GRO_0001,chờ kiểm tra,không,,,thành viên (tên kèm nhóm trong ngoặc),,Kata Trần,DTAP,62
-REL_004140,PER_0670,MEMBER_OF,GRO_0001,chờ kiểm tra,không,,,thành viên (tên kèm nhóm trong ngoặc),,Thịnh Kainz,DTAP,63
+REL_004140,PER_0670,MEMBER_OF,GRO_0001,chờ kiểm tra,không,,,thành viên (tên kèm nhóm trong ngoặc),,Thịnh Kainz,DTAP,83
 REL_004141,PER_0089,PERFORMED,SON_1363,chờ kiểm tra,không,,,trình bày,,Trúc Nhân,TẾT TẤN TỚI,1
 REL_004142,GRO_0001,PRODUCED,SON_1363,chờ kiểm tra,không,,,sản xuất/hòa âm,,DTAP,TẾT TẤN TỚI,1
 REL_004143,GRO_0001,COMPOSED,SON_1363,chờ kiểm tra,không,,,sáng tác/viết lời,,DTAP,TẾT TẤN TỚI,1
@@ -4540,7 +4540,7 @@ REL_004704,PER_0421,COMPOSED,SON_1526,chờ kiểm tra,không,,,sáng tác/viế
 REL_004705,PER_0141,PERFORMED,SON_1527,chờ kiểm tra,không,,,trình bày,,PHƯƠNG VY,Đưa Nhau Đi Khắp Thế Gian,1
 REL_004706,PER_1221,PERFORMED,SON_1527,chờ kiểm tra,không,,,trình bày,,Sean Trace,Đưa Nhau Đi Khắp Thế Gian,1
 REL_004707,PER_1222,COMPOSED,SON_1527,chờ kiểm tra,không,,,sáng tác/viết lời,,Trường Sa,Đưa Nhau Đi Khắp Thế Gian,1
-REL_004708,PER_0141,COLLABORATED_WITH,PER_1221,chờ kiểm tra,có,,,cùng trình bày một bài,,PHƯƠNG VY,Sean Trace,1
+REL_004708,PER_0141,COLLABORATED_WITH,PER_1221,chờ kiểm tra,có,,,cùng trình bày một bài,,PHƯƠNG VY,Sean Trace,2
 REL_004709,PER_0141,PERFORMED,SON_1528,chờ kiểm tra,không,,,trình bày,,PHƯƠNG VY,Xuân 01,1
 REL_004710,PER_1205,PERFORMED,SON_1528,chờ kiểm tra,không,,,trình bày,,Bearamic,Xuân 01,1
 REL_004711,PER_1205,COMPOSED,SON_1528,chờ kiểm tra,không,,,sáng tác/viết lời,,Bearamic,Xuân 01,1
@@ -4810,12 +4810,12 @@ REL_004986,PER_1258,PRODUCED,SON_1591,chờ kiểm tra,không,,,sản xuất/hò
 REL_004987,PER_1259,PRODUCED,SON_1591,chờ kiểm tra,không,,,sản xuất/hòa âm,,Lucin3x,LÂU ĐÀI,1
 REL_004988,SON_1591,RELEASED_BY,COM_0010,chờ kiểm tra,không,,,trang phát hành audio,,LÂU ĐÀI,Universal Music Vietnam,1
 REL_004989,PER_0161,COLLABORATED_WITH,PER_1275,chờ kiểm tra,có,,,cùng trình bày một bài,,Wxrdie,Flava Sati,1
-REL_004990,PER_0161,PERFORMED,SON_1592,chờ kiểm tra,không,,,trình bày,,Wxrdie,MẤY ĐỨA NHÓC,1
+REL_004990,PER_0161,PERFORMED,SON_1592,chờ kiểm tra,không,,,trình bày,,Wxrdie,MẤY ĐỨA NHÓC,2
 REL_004991,PER_0161,COMPOSED,SON_1592,chờ kiểm tra,không,,,sáng tác/viết lời,,Wxrdie,MẤY ĐỨA NHÓC,1
 REL_004992,PER_1141,PRODUCED,SON_1592,chờ kiểm tra,không,,,sản xuất/hòa âm,,Marlykid,MẤY ĐỨA NHÓC,1
 REL_004993,PER_1258,PRODUCED,SON_1592,chờ kiểm tra,không,,,sản xuất/hòa âm,,Tyde,MẤY ĐỨA NHÓC,1
 REL_004994,PER_1259,PRODUCED,SON_1592,chờ kiểm tra,không,,,sản xuất/hòa âm,,Lucin3x,MẤY ĐỨA NHÓC,1
-REL_004995,SON_1592,RELEASED_BY,COM_0010,chờ kiểm tra,không,,,trang phát hành audio,,MẤY ĐỨA NHÓC,Universal Music Vietnam,1
+REL_004995,SON_1592,RELEASED_BY,COM_0010,chờ kiểm tra,không,,,trang phát hành audio,,MẤY ĐỨA NHÓC,Universal Music Vietnam,2
 REL_004996,PER_0161,PERFORMED,SON_1593,chờ kiểm tra,không,,,trình bày,,Wxrdie,Lonely Stonie,2
 REL_004997,PER_0161,COMPOSED,SON_1593,chờ kiểm tra,không,,,sáng tác/viết lời,,Wxrdie,Lonely Stonie,1
 REL_004998,PER_1268,PRODUCED,SON_1593,chờ kiểm tra,không,,,sản xuất/hòa âm,,Dustin Ngo,Lonely Stonie,1
@@ -5037,10 +5037,10 @@ REL_005243,PER_1303,PERFORMED,SON_1664,chờ kiểm tra,không,,,trình bày,,Th
 REL_005244,PER_1300,PERFORMED,SON_1664,chờ kiểm tra,không,,,trình bày,,Long Rex,Em Đẹp Nhất Trên Đời,1
 REL_005245,PER_0297,COMPOSED,SON_1664,chờ kiểm tra,không,,,sáng tác/viết lời,,Khải Đăng,Em Đẹp Nhất Trên Đời,1
 REL_005246,PER_1304,PERFORMED,SON_1664,chờ kiểm tra,không,,,trình bày,,Đoàn Duy Hiếu HSR,Em Đẹp Nhất Trên Đời,1
-REL_005247,PER_0297,COLLABORATED_WITH,PER_1303,chờ kiểm tra,có,,,cùng trình bày một bài,,Khải Đăng,Thắng Hoàng,1
-REL_005248,PER_0297,COLLABORATED_WITH,PER_1300,chờ kiểm tra,có,,,cùng trình bày một bài,,Khải Đăng,Long Rex,4
+REL_005247,PER_0297,COLLABORATED_WITH,PER_1303,chờ kiểm tra,có,,,cùng trình bày một bài,,Khải Đăng,Thắng Hoàng,2
+REL_005248,PER_0297,COLLABORATED_WITH,PER_1300,chờ kiểm tra,có,,,cùng trình bày một bài,,Khải Đăng,Long Rex,5
 REL_005249,PER_0297,COLLABORATED_WITH,PER_1304,chờ kiểm tra,có,,,cùng trình bày một bài,,Khải Đăng,Đoàn Duy Hiếu HSR,1
-REL_005250,PER_1300,COLLABORATED_WITH,PER_1303,chờ kiểm tra,có,,,cùng trình bày một bài,,Long Rex,Thắng Hoàng,1
+REL_005250,PER_1300,COLLABORATED_WITH,PER_1303,chờ kiểm tra,có,,,cùng trình bày một bài,,Long Rex,Thắng Hoàng,2
 REL_005251,PER_1303,COLLABORATED_WITH,PER_1304,chờ kiểm tra,có,,,cùng trình bày một bài,,Thắng Hoàng,Đoàn Duy Hiếu HSR,1
 REL_005252,PER_1300,COLLABORATED_WITH,PER_1304,chờ kiểm tra,có,,,cùng trình bày một bài,,Long Rex,Đoàn Duy Hiếu HSR,1
 REL_005253,PER_0297,PERFORMED,SON_1665,chờ kiểm tra,không,,,trình bày,,Khải Đăng,LÀM SAO ĐỂ EM BIẾT,1
@@ -5136,7 +5136,7 @@ REL_005345,PER_1318,COMPOSED,SON_1690,chờ kiểm tra,không,,,sáng tác/viế
 REL_005346,PER_0162,COMPOSED,SON_1690,chờ kiểm tra,không,,,sáng tác/viết lời,,YEOLAN,Giữa Thiên Hà,1
 REL_005347,PER_0014,COMPOSED,SON_1690,chờ kiểm tra,không,,,sáng tác/viết lời,,CoolKid,Giữa Thiên Hà,1
 REL_005348,PER_0014,COLLABORATED_WITH,PER_0162,đã xác minh,có,,,báo chí xác nhận; cùng trình bày một bài,có bằng chứng báo chí,CoolKid,YEOLAN,4
-REL_005349,PER_0162,PERFORMED,SON_1691,chờ kiểm tra,không,,,trình bày,,YEOLAN,Lan,4
+REL_005349,PER_0162,PERFORMED,SON_1691,chờ kiểm tra,không,,,trình bày,,YEOLAN,Lan,3
 REL_005350,PER_0162,PERFORMED,SON_1692,chờ kiểm tra,không,,,trình bày,,YEOLAN,Lạc Lối,2
 REL_005351,PER_1318,COMPOSED,SON_1692,chờ kiểm tra,không,,,sáng tác/viết lời,,Pay,Lạc Lối,1
 REL_005352,PER_1318,PRODUCED,SON_1692,chờ kiểm tra,không,,,sản xuất/hòa âm,,Pay,Lạc Lối,1
@@ -5192,20 +5192,20 @@ REL_005401,PER_0167,PERFORMED,SON_1705,chờ kiểm tra,không,,,trình bày,,DA
 REL_005402,PER_0167,PERFORMED,SON_1706,chờ kiểm tra,không,,,trình bày,,DANMY,LIVING ONE LIFE,1
 REL_005403,PER_1324,PERFORMED,SON_1706,chờ kiểm tra,không,,,trình bày,,Madmax,LIVING ONE LIFE,1
 REL_005404,PER_0167,COLLABORATED_WITH,PER_1324,chờ kiểm tra,có,,,cùng trình bày một bài,,DANMY,Madmax,2
-REL_005405,PER_0167,PERFORMED,SON_1708,chờ kiểm tra,không,,,trình bày,,DANMY,Từng,2
-REL_005406,PER_0020,PERFORMED,SON_1708,chờ kiểm tra,không,,,trình bày,,LyLy,Từng,2
-REL_005407,PER_0052,PERFORMED,SON_1708,chờ kiểm tra,không,,,trình bày,,Lâm Bảo Ngọc,Từng,2
-REL_005408,PER_0216,PERFORMED,SON_1708,chờ kiểm tra,không,,,trình bày,,Liu Grace,Từng,2
-REL_005409,PER_0147,PERFORMED,SON_1708,chờ kiểm tra,không,,,trình bày,,HAN SARA,Từng,2
-REL_005410,PER_0020,COLLABORATED_WITH,PER_0167,chờ kiểm tra,có,,,cùng trình bày một bài,,LyLy,DANMY,4
-REL_005411,PER_0052,COLLABORATED_WITH,PER_0167,chờ kiểm tra,có,,,cùng trình bày một bài,,Lâm Bảo Ngọc,DANMY,2
-REL_005412,PER_0167,COLLABORATED_WITH,PER_0216,chờ kiểm tra,có,,,cùng trình bày một bài,,DANMY,Liu Grace,2
-REL_005413,PER_0147,COLLABORATED_WITH,PER_0167,chờ kiểm tra,có,,,cùng trình bày một bài,,HAN SARA,DANMY,2
-REL_005414,PER_0020,COLLABORATED_WITH,PER_0052,chờ kiểm tra,có,,,cùng trình bày một bài,,LyLy,Lâm Bảo Ngọc,4
-REL_005415,PER_0020,COLLABORATED_WITH,PER_0216,chờ kiểm tra,có,,,cùng trình bày một bài,,LyLy,Liu Grace,2
-REL_005416,PER_0052,COLLABORATED_WITH,PER_0216,chờ kiểm tra,có,,,cùng trình bày một bài,,Lâm Bảo Ngọc,Liu Grace,4
-REL_005417,PER_0052,COLLABORATED_WITH,PER_0147,chờ kiểm tra,có,,,cùng trình bày một bài,,Lâm Bảo Ngọc,HAN SARA,2
-REL_005418,PER_0147,COLLABORATED_WITH,PER_0216,chờ kiểm tra,có,,,cùng trình bày một bài,,HAN SARA,Liu Grace,2
+REL_005405,PER_0167,PERFORMED,SON_1708,chờ kiểm tra,không,,,trình bày,,DANMY,Từng,1
+REL_005406,PER_0020,PERFORMED,SON_1708,chờ kiểm tra,không,,,trình bày,,LyLy,Từng,1
+REL_005407,PER_0052,PERFORMED,SON_1708,chờ kiểm tra,không,,,trình bày,,Lâm Bảo Ngọc,Từng,1
+REL_005408,PER_0216,PERFORMED,SON_1708,chờ kiểm tra,không,,,trình bày,,Liu Grace,Từng,1
+REL_005409,PER_0147,PERFORMED,SON_1708,chờ kiểm tra,không,,,trình bày,,HAN SARA,Từng,1
+REL_005410,PER_0020,COLLABORATED_WITH,PER_0167,chờ kiểm tra,có,,,cùng trình bày một bài,,LyLy,DANMY,3
+REL_005411,PER_0052,COLLABORATED_WITH,PER_0167,chờ kiểm tra,có,,,cùng trình bày một bài,,Lâm Bảo Ngọc,DANMY,1
+REL_005412,PER_0167,COLLABORATED_WITH,PER_0216,chờ kiểm tra,có,,,cùng trình bày một bài,,DANMY,Liu Grace,1
+REL_005413,PER_0147,COLLABORATED_WITH,PER_0167,chờ kiểm tra,có,,,cùng trình bày một bài,,HAN SARA,DANMY,1
+REL_005414,PER_0020,COLLABORATED_WITH,PER_0052,chờ kiểm tra,có,,,cùng trình bày một bài,,LyLy,Lâm Bảo Ngọc,3
+REL_005415,PER_0020,COLLABORATED_WITH,PER_0216,chờ kiểm tra,có,,,cùng trình bày một bài,,LyLy,Liu Grace,1
+REL_005416,PER_0052,COLLABORATED_WITH,PER_0216,chờ kiểm tra,có,,,cùng trình bày một bài,,Lâm Bảo Ngọc,Liu Grace,3
+REL_005417,PER_0052,COLLABORATED_WITH,PER_0147,chờ kiểm tra,có,,,cùng trình bày một bài,,Lâm Bảo Ngọc,HAN SARA,1
+REL_005418,PER_0147,COLLABORATED_WITH,PER_0216,chờ kiểm tra,có,,,cùng trình bày một bài,,HAN SARA,Liu Grace,1
 REL_005419,PER_0167,PERFORMED,SON_1709,chờ kiểm tra,không,,,trình bày,,DANMY,Come with me,1
 REL_005420,PER_0167,PERFORMED,SON_1710,chờ kiểm tra,không,,,trình bày,,DANMY,CHƠI SAO NỔI,1
 REL_005421,PER_0167,COMPOSED,SON_1710,chờ kiểm tra,không,,,sáng tác/viết lời,,DANMY,CHƠI SAO NỔI,1
@@ -5435,18 +5435,13 @@ REL_005656,PER_1346,FEATURED_ON,SON_1778,chờ kiểm tra,không,,,trình bày,,
 REL_005657,PER_0022,PERFORMED,SON_1779,chờ kiểm tra,không,,,biểu diễn tại chương trình; trình bày,,HURRYKNG,VƯỢT NGƯỠNG TÌNH YÊU,2
 REL_005658,PER_0012,PERFORMED,SON_1779,chờ kiểm tra,không,,,biểu diễn tại chương trình; trình bày,,Dương Domic,VƯỢT NGƯỠNG TÌNH YÊU,2
 REL_005659,PER_0207,PERFORMED,SON_1779,chờ kiểm tra,không,,,biểu diễn tại chương trình; trình bày,,KIMLONG,VƯỢT NGƯỠNG TÌNH YÊU,2
-REL_005660,PER_1357,PERFORMED,SON_1779,chờ kiểm tra,không,,,trình bày,,Xuân Định K.Y,VƯỢT NGƯỠNG TÌNH YÊU,1
 REL_005661,PER_1358,FEATURED_ON,SON_1779,chờ kiểm tra,không,,,trình bày,,FrancisGotHeat,VƯỢT NGƯỠNG TÌNH YÊU,1
 REL_005662,PER_0012,COLLABORATED_WITH,PER_0022,chờ kiểm tra,có,,,cùng trình bày một bài,,Dương Domic,HURRYKNG,9
 REL_005663,PER_0022,COLLABORATED_WITH,PER_0207,chờ kiểm tra,có,,,cùng trình bày một bài,,HURRYKNG,KIMLONG,3
-REL_005664,PER_0022,COLLABORATED_WITH,PER_1357,chờ kiểm tra,có,,,cùng trình bày một bài,,HURRYKNG,Xuân Định K.Y,1
 REL_005665,PER_0022,COLLABORATED_WITH,PER_1358,chờ kiểm tra,có,,,cùng trình bày một bài,,HURRYKNG,FrancisGotHeat,1
 REL_005666,PER_0012,COLLABORATED_WITH,PER_0207,chờ kiểm tra,có,,,cùng trình bày một bài,,Dương Domic,KIMLONG,2
-REL_005667,PER_0012,COLLABORATED_WITH,PER_1357,chờ kiểm tra,có,,,cùng trình bày một bài,,Dương Domic,Xuân Định K.Y,1
 REL_005668,PER_0012,COLLABORATED_WITH,PER_1358,chờ kiểm tra,có,,,cùng trình bày một bài,,Dương Domic,FrancisGotHeat,1
-REL_005669,PER_0207,COLLABORATED_WITH,PER_1357,chờ kiểm tra,có,,,cùng trình bày một bài,,KIMLONG,Xuân Định K.Y,1
 REL_005670,PER_0207,COLLABORATED_WITH,PER_1358,chờ kiểm tra,có,,,cùng trình bày một bài,,KIMLONG,FrancisGotHeat,1
-REL_005671,PER_1357,COLLABORATED_WITH,PER_1358,chờ kiểm tra,có,,,cùng trình bày một bài,,Xuân Định K.Y,FrancisGotHeat,1
 REL_005672,PER_0022,PERFORMED,SON_1780,chờ kiểm tra,không,,,biểu diễn tại chương trình; trình bày,,HURRYKNG,một người như thế,3
 REL_005673,PER_0037,PERFORMED,SON_1780,chờ kiểm tra,không,,,biểu diễn tại chương trình; trình bày,,WEAN,một người như thế,3
 REL_005674,PER_0009,PERFORMED,SON_1780,chờ kiểm tra,không,,,biểu diễn tại chương trình; trình bày,,Pháp Kiều,một người như thế,3
@@ -5981,19 +5976,18 @@ REL_006227,PER_0015,COMPOSED,SON_1908,chờ kiểm tra,không,,,sáng tác/viế
 REL_006228,PER_0087,COMPOSED,SON_1908,chờ kiểm tra,không,,,sáng tác/viết lời,,Ánh Sáng AZA,tâm trí lang thang,2
 REL_006229,PER_0698,PRODUCED,SON_1908,chờ kiểm tra,không,,,sản xuất/hòa âm,,Kado,tâm trí lang thang,2
 REL_006230,SON_1908,RELEASED_BY,COM_0053,chờ kiểm tra,không,,,chủ sở hữu bản quyền,,tâm trí lang thang,CELEB ENTERTAINMENT,1
-REL_006231,PER_0015,COLLABORATED_WITH,PER_0087,chờ kiểm tra,có,,,cùng trình bày một bài,,Negav,Ánh Sáng AZA,7
+REL_006231,PER_0015,COLLABORATED_WITH,PER_0087,chờ kiểm tra,có,,,cùng trình bày một bài,,Negav,Ánh Sáng AZA,5
 REL_006232,PER_0786,PRODUCED,SON_1905,chờ kiểm tra,không,,,sản xuất/hòa âm,,Duy Thảo,day n nite,1
 REL_006233,PER_1447,COMPOSED,SON_1907,chờ kiểm tra,không,,,sáng tác/viết lời,,DeWON,SHINE,1
 REL_006234,PER_0786,PRODUCED,SON_1907,chờ kiểm tra,không,,,sản xuất/hòa âm,,Duy Thảo,SHINE,1
-REL_006235,PER_0109,PERFORMED,SON_1909,chờ kiểm tra,không,,,trình bày,,BẢO ANH,PERFECT,3
-REL_006236,PER_0216,PERFORMED,SON_1909,chờ kiểm tra,không,,,trình bày,,Liu Grace,PERFECT,3
-REL_006237,PER_0087,PERFORMED,SON_1909,chờ kiểm tra,không,,,trình bày,,Ánh Sáng AZA,PERFECT,3
-REL_006238,PER_0015,FEATURED_ON,SON_1909,chờ kiểm tra,không,,,trình bày,,Negav,PERFECT,2
-REL_006239,PER_0109,COLLABORATED_WITH,PER_0216,chờ kiểm tra,có,,,cùng trình bày một bài,,BẢO ANH,Liu Grace,3
-REL_006240,PER_0087,COLLABORATED_WITH,PER_0109,chờ kiểm tra,có,,,cùng trình bày một bài,,Ánh Sáng AZA,BẢO ANH,3
-REL_006241,PER_0015,COLLABORATED_WITH,PER_0109,chờ kiểm tra,có,,,cùng trình bày một bài,,Negav,BẢO ANH,3
-REL_006242,PER_0087,COLLABORATED_WITH,PER_0216,chờ kiểm tra,có,,,cùng trình bày một bài,,Ánh Sáng AZA,Liu Grace,3
-REL_006243,PER_0015,COLLABORATED_WITH,PER_0216,chờ kiểm tra,có,,,cùng trình bày một bài,,Negav,Liu Grace,3
+REL_006235,PER_0109,PERFORMED,SON_1909,chờ kiểm tra,không,,,trình bày,,BẢO ANH,PERFECT,1
+REL_006236,PER_0216,PERFORMED,SON_1909,chờ kiểm tra,không,,,trình bày,,Liu Grace,PERFECT,1
+REL_006237,PER_0087,PERFORMED,SON_1909,chờ kiểm tra,không,,,trình bày,,Ánh Sáng AZA,PERFECT,1
+REL_006239,PER_0109,COLLABORATED_WITH,PER_0216,chờ kiểm tra,có,,,cùng trình bày một bài,,BẢO ANH,Liu Grace,1
+REL_006240,PER_0087,COLLABORATED_WITH,PER_0109,chờ kiểm tra,có,,,cùng trình bày một bài,,Ánh Sáng AZA,BẢO ANH,1
+REL_006241,PER_0015,COLLABORATED_WITH,PER_0109,chờ kiểm tra,có,,,cùng trình bày một bài,,Negav,BẢO ANH,1
+REL_006242,PER_0087,COLLABORATED_WITH,PER_0216,chờ kiểm tra,có,,,cùng trình bày một bài,,Ánh Sáng AZA,Liu Grace,1
+REL_006243,PER_0015,COLLABORATED_WITH,PER_0216,chờ kiểm tra,có,,,cùng trình bày một bài,,Negav,Liu Grace,1
 REL_006244,PER_0015,PERFORMED,SON_1908,chờ kiểm tra,không,,,trình bày,,Negav,tâm trí lang thang,3
 REL_006245,PER_0087,PERFORMED,SON_1910,chờ kiểm tra,không,,,trình bày,,Ánh Sáng AZA,DO EM,1
 REL_006246,PER_0087,PERFORMED,SON_1911,chờ kiểm tra,không,,,trình bày,,Ánh Sáng AZA,USO,1
@@ -6508,10 +6502,10 @@ REL_006766,PER_0002,PERFORMED,SON_2057,chờ kiểm tra,không,,,trình bày,,HI
 REL_006767,PER_0258,PRODUCED,SON_2057,chờ kiểm tra,không,,,sản xuất/hòa âm,,KEWTIE,Hết Yêu,1
 REL_006768,PER_0002,COMPOSED,SON_2057,chờ kiểm tra,không,,,sáng tác/viết lời,,HIEUTHUHAI,Hết Yêu,1
 REL_006769,SON_2057,RELEASED_BY,COM_0007,chờ kiểm tra,không,,,hãng phát hành (℗/label); trang phát hành audio,,Hết Yêu,M Music Records,3
-REL_006770,PER_0002,PERFORMED,SON_2058,chờ kiểm tra,không,,,trình bày,,HIEUTHUHAI,Anh Nên Đi Khỏi Đây,3
-REL_006771,PER_0258,PRODUCED,SON_2058,chờ kiểm tra,không,,,sản xuất/hòa âm,,KEWTIE,Anh Nên Đi Khỏi Đây,1
-REL_006772,PER_0002,COMPOSED,SON_2058,chờ kiểm tra,không,,,sáng tác/viết lời,,HIEUTHUHAI,Anh Nên Đi Khỏi Đây,1
-REL_006773,SON_2058,RELEASED_BY,COM_0007,chờ kiểm tra,không,,,hãng phát hành (℗/label); trang phát hành audio,,Anh Nên Đi Khỏi Đây,M Music Records,3
+REL_006770,PER_0002,PERFORMED,SON_2058,chờ kiểm tra,không,,,trình bày,,HIEUTHUHAI,Anh Nên Đi Khỏi Đây,5
+REL_006771,PER_0258,PRODUCED,SON_2058,chờ kiểm tra,không,,,sản xuất/hòa âm,,KEWTIE,Anh Nên Đi Khỏi Đây,2
+REL_006772,PER_0002,COMPOSED,SON_2058,chờ kiểm tra,không,,,sáng tác/viết lời,,HIEUTHUHAI,Anh Nên Đi Khỏi Đây,2
+REL_006773,SON_2058,RELEASED_BY,COM_0007,chờ kiểm tra,không,,,hãng phát hành (℗/label); trang phát hành audio,,Anh Nên Đi Khỏi Đây,M Music Records,5
 REL_006774,PER_0002,PERFORMED,SON_2059,chờ kiểm tra,không,,,trình bày,,HIEUTHUHAI,Dạo Gần Đây Anh Thấy Anh Không Bằng Ai Hết,3
 REL_006775,PER_0258,PRODUCED,SON_2059,chờ kiểm tra,không,,,sản xuất/hòa âm,,KEWTIE,Dạo Gần Đây Anh Thấy Anh Không Bằng Ai Hết,1
 REL_006776,PER_0002,COMPOSED,SON_2059,chờ kiểm tra,không,,,sáng tác/viết lời,,HIEUTHUHAI,Dạo Gần Đây Anh Thấy Anh Không Bằng Ai Hết,1
@@ -6942,7 +6936,9 @@ REL_007210,PER_0061,PERFORMED,SON_2233,chờ kiểm tra,không,,,trình bày,,Ho
 REL_007211,PER_1627,COMPOSED,SON_2233,chờ kiểm tra,không,,,sáng tác/viết lời,,Vân Tùng,Ngày sau sẽ ra sao,1
 REL_007212,PER_0030,MEMBER_OF,GRO_0005,chờ kiểm tra,không,,,thành viên (tên kèm nhóm trong ngoặc),,Nicky,Monstar,1
 REL_007213,PER_0250,PERFORMED,SON_2234,chờ kiểm tra,không,,,trình bày,,16 Typh,LØNER,1
-REL_007214,PER_0250,PERFORMED,SON_2235,chờ kiểm tra,không,,,trình bày,,16 Typh,STEPPA,1
+REL_007214,PER_0250,PERFORMED,SON_2235,chờ kiểm tra,không,,,trình bày,,16 Typh,STEPPA,2
+REL_007215,PER_1649,FEATURED_ON,SON_2235,chờ kiểm tra,không,,,trình bày,,Youngun,STEPPA,2
+REL_007216,PER_0250,COLLABORATED_WITH,PER_1649,chờ kiểm tra,có,,,cùng trình bày một bài,,16 Typh,Youngun,3
 REL_007217,PER_0250,PERFORMED,SON_2236,chờ kiểm tra,không,,,trình bày,,16 Typh,Mưa,1
 REL_007218,PER_0250,PERFORMED,SON_2237,chờ kiểm tra,không,,,trình bày,,16 Typh,No Time To Waste,1
 REL_007219,PER_1650,PERFORMED,SON_2237,chờ kiểm tra,không,,,trình bày,,Flava Dawny,No Time To Waste,1
@@ -6978,7 +6974,7 @@ REL_007248,PER_0250,PERFORMED,SON_2246,chờ kiểm tra,không,,,trình bày,,16
 REL_007249,PER_1347,PERFORMED,SON_2246,chờ kiểm tra,không,,,trình bày,,16 BrT,SUNDAY HIPHOP CYPHER,1
 REL_007250,PER_0151,PERFORMED,SON_2246,chờ kiểm tra,không,,,trình bày,,LIL'WUYN,SUNDAY HIPHOP CYPHER,1
 REL_007251,PER_1651,PERFORMED,SON_2246,chờ kiểm tra,không,,,trình bày,,R.I.C,SUNDAY HIPHOP CYPHER,1
-REL_007252,PER_0250,COLLABORATED_WITH,PER_1347,chờ kiểm tra,có,,,cùng trình bày một bài,,16 Typh,16 BrT,3
+REL_007252,PER_0250,COLLABORATED_WITH,PER_1347,chờ kiểm tra,có,,,cùng trình bày một bài,,16 Typh,16 BrT,4
 REL_007253,PER_0250,COLLABORATED_WITH,PER_1651,chờ kiểm tra,có,,,cùng trình bày một bài,,16 Typh,R.I.C,1
 REL_007254,PER_1347,COLLABORATED_WITH,PER_1651,chờ kiểm tra,có,,,cùng trình bày một bài,,16 BrT,R.I.C,1
 REL_007255,PER_0151,COLLABORATED_WITH,PER_1651,chờ kiểm tra,có,,,cùng trình bày một bài,,LIL'WUYN,R.I.C,1
@@ -7097,11 +7093,11 @@ REL_007374,PER_0021,PRODUCED,SON_2277,chờ kiểm tra,không,,,sản xuất/hò
 REL_007375,PER_0021,COLLABORATED_WITH,PER_1656,chờ kiểm tra,có,,,cùng trình bày một bài,,Ali Hoàng Dương,Nimbia,1
 REL_007376,PER_0021,COLLABORATED_WITH,PER_1657,chờ kiểm tra,có,,,cùng trình bày một bài,,Ali Hoàng Dương,Kiên Ứng,1
 REL_007377,PER_1656,COLLABORATED_WITH,PER_1657,chờ kiểm tra,có,,,cùng trình bày một bài,,Nimbia,Kiên Ứng,1
-REL_007378,PER_0086,PERFORMED,SON_2278,chờ kiểm tra,không,,,trình bày,,TĂNG DUY TÂN,CÔ BÉ ƠI,1
+REL_007378,PER_0086,PERFORMED,SON_2278,chờ kiểm tra,không,,,trình bày,,TĂNG DUY TÂN,CÔ BÉ ƠI,2
 REL_007379,PER_0086,COMPOSED,SON_2278,chờ kiểm tra,không,,,sáng tác/viết lời,,TĂNG DUY TÂN,CÔ BÉ ƠI,1
 REL_007380,PER_0086,PRODUCED,SON_2278,chờ kiểm tra,không,,,sản xuất/hòa âm,,TĂNG DUY TÂN,CÔ BÉ ƠI,1
 REL_007381,PER_0205,PRODUCED,SON_2278,chờ kiểm tra,không,,,sản xuất/hòa âm,,DUONGK,CÔ BÉ ƠI,1
-REL_007383,SON_2278,RELEASED_BY,COM_0010,chờ kiểm tra,không,,,hãng phát hành (℗/label); trang phát hành audio,,CÔ BÉ ƠI,Universal Music Vietnam,1
+REL_007383,SON_2278,RELEASED_BY,COM_0010,chờ kiểm tra,không,,,hãng phát hành (℗/label); trang phát hành audio,,CÔ BÉ ƠI,Universal Music Vietnam,2
 REL_007384,PER_0086,PERFORMED,SON_2279,chờ kiểm tra,không,,,trình bày,,TĂNG DUY TÂN,Anh Không Sợ Đâu,1
 REL_007385,PER_0099,PRODUCED,SON_2279,chờ kiểm tra,không,,,sản xuất/hòa âm,,WOKEUP,Anh Không Sợ Đâu,1
 REL_007386,PER_0222,PRODUCED,SON_2279,chờ kiểm tra,không,,,sản xuất/hòa âm,,DRUM7,Anh Không Sợ Đâu,1
@@ -7430,7 +7426,7 @@ REL_007715,PER_0671,COMPOSED,SON_2353,chờ kiểm tra,không,,,sáng tác/viế
 REL_007716,PER_0670,PRODUCED,SON_2353,chờ kiểm tra,không,,,sản xuất/hòa âm,,Thịnh Kainz,GẠO CỦA TA,1
 REL_007717,PER_1689,PRODUCED,SON_2353,chờ kiểm tra,không,,,sản xuất/hòa âm,,NGUYỄN THANH DUYÊN,GẠO CỦA TA,1
 REL_007718,PER_1690,PRODUCED,SON_2353,chờ kiểm tra,không,,,sản xuất/hòa âm,,Thuỷ Tiên,GẠO CỦA TA,1
-REL_007719,GRO_0001,COLLABORATED_WITH,PER_0155,chờ kiểm tra,có,,,cùng trình bày một bài,,DTAP,PHƯƠNG MỸ CHI,35
+REL_007719,GRO_0001,COLLABORATED_WITH,PER_0155,chờ kiểm tra,có,,,cùng trình bày một bài,,DTAP,PHƯƠNG MỸ CHI,36
 REL_007720,PER_0155,PERFORMED,SON_2354,chờ kiểm tra,không,,,trình bày,,PHƯƠNG MỸ CHI,THỬ LÒNG QUÂN TỬ,2
 REL_007721,GRO_0001,PERFORMED,SON_2354,chờ kiểm tra,không,,,trình bày,,DTAP,THỬ LÒNG QUÂN TỬ,2
 REL_007722,PER_0001,FEATURED_ON,SON_2354,chờ kiểm tra,không,,,trình bày,,RHYDER,THỬ LÒNG QUÂN TỬ,2
@@ -8952,9 +8948,9 @@ REL_009282,PER_1937,PRODUCED,SON_0875,chờ kiểm tra,không,,,sản xuất/hò
 REL_009283,PER_1938,PRODUCED,SON_0875,chờ kiểm tra,không,,,sản xuất/hòa âm,,SONMT,Viết Tiếp Câu Chuyện Hòa Bình,1
 REL_009284,PER_0076,PERFORMED,SON_1888,chờ kiểm tra,không,,,trình bày,,NGUYỄN VĂN CHUNG,Việt Nam,1
 REL_009285,PER_0668,PERFORMED,SON_2769,chờ kiểm tra,không,,,trình bày,,Vân Anh,Ngỡ Như Giấc Mơ,1
-REL_009286,PER_0076,PERFORMED,SON_2769,chờ kiểm tra,không,,,trình bày,,NGUYỄN VĂN CHUNG,Ngỡ Như Giấc Mơ,1
+REL_009286,PER_0076,PERFORMED,SON_2769,chờ kiểm tra,không,,,trình bày,,NGUYỄN VĂN CHUNG,Ngỡ Như Giấc Mơ,2
 REL_009287,PER_1922,PRODUCED,SON_2769,chờ kiểm tra,không,,,sản xuất/hòa âm,,Ness,Ngỡ Như Giấc Mơ,1
-REL_009288,PER_0076,COMPOSED,SON_2769,chờ kiểm tra,không,,,sáng tác/viết lời,,NGUYỄN VĂN CHUNG,Ngỡ Như Giấc Mơ,1
+REL_009288,PER_0076,COMPOSED,SON_2769,chờ kiểm tra,không,,,sáng tác/viết lời,,NGUYỄN VĂN CHUNG,Ngỡ Như Giấc Mơ,2
 REL_009289,PER_0076,COLLABORATED_WITH,PER_0668,chờ kiểm tra,có,,,cùng trình bày một bài,,NGUYỄN VĂN CHUNG,Vân Anh,1
 REL_009290,PER_1939,PERFORMED,SON_2761,chờ kiểm tra,không,,,trình bày,,Khánh Ngọc,Trái Tim Của Gió,1
 REL_009291,PER_1922,PRODUCED,SON_2761,chờ kiểm tra,không,,,sản xuất/hòa âm,,Ness,Trái Tim Của Gió,1
@@ -9807,7 +9803,7 @@ REL_010147,SON_3007,RELEASED_BY,COM_0010,chờ kiểm tra,không,,,chủ sở h�
 REL_010148,PER_0071,PERFORMED,SON_3008,chờ kiểm tra,không,,,trình bày,,24k.Right,All Night,2
 REL_010149,SON_3008,RELEASED_BY,COM_0010,chờ kiểm tra,không,,,chủ sở hữu bản quyền; trang phát hành audio,,All Night,Universal Music Vietnam,1
 REL_010150,PER_0071,PERFORMED,SON_3009,chờ kiểm tra,không,,,trình bày,,24k.Right,Bao giờ lấy vợ' nhưng nó acoustic,1
-REL_010160,PER_0252,PERFORMED,SON_3012,chờ kiểm tra,không,,,trình bày,,DJ MIE,TIỆC TÀN AI CŨNG VỀ,2
+REL_010160,PER_0252,PERFORMED,SON_3012,chờ kiểm tra,không,,,trình bày,,DJ MIE,TIỆC TÀN AI CŨNG VỀ,4
 REL_010161,PER_0504,PERFORMED,SON_3012,chờ kiểm tra,không,,,trình bày,,Rin9,TIỆC TÀN AI CŨNG VỀ,2
 REL_010162,PER_2027,FEATURED_ON,SON_3012,chờ kiểm tra,không,,,trình bày,,Táo,TIỆC TÀN AI CŨNG VỀ,2
 REL_010163,PER_0782,PRODUCED,SON_3012,chờ kiểm tra,không,,,sản xuất/hòa âm,,Nguyễn Hoàng Mỹ Ngọc,TIỆC TÀN AI CŨNG VỀ,2
@@ -9940,7 +9936,7 @@ REL_010291,PER_2047,PRODUCED,SON_3080,chờ kiểm tra,không,,,sản xuất/hò
 REL_010292,PER_2049,PRODUCED,SON_3080,chờ kiểm tra,không,,,sản xuất/hòa âm,,Hieu Com,AMAZING!,1
 REL_010293,PER_0186,PERFORMED,SON_3081,chờ kiểm tra,không,,,trình bày,,ĐINH MẠNH NINH,Hoa Cỏ Mùa Xuân,1
 REL_010294,PER_2050,PERFORMED,SON_3081,chờ kiểm tra,không,,,trình bày,,Bùi Hà My,Hoa Cỏ Mùa Xuân,1
-REL_010295,PER_0644,COMPOSED,SON_3081,chờ kiểm tra,không,,,sáng tác/viết lời,,Bảo Chấn,Hoa Cỏ Mùa Xuân,3
+REL_010295,PER_0644,COMPOSED,SON_3081,chờ kiểm tra,không,,,sáng tác/viết lời,,Bảo Chấn,Hoa Cỏ Mùa Xuân,4
 REL_010296,PER_0186,COLLABORATED_WITH,PER_2050,chờ kiểm tra,có,,,cùng trình bày một bài,,ĐINH MẠNH NINH,Bùi Hà My,3
 REL_010297,PER_0186,PERFORMED,SON_3082,chờ kiểm tra,không,,,trình bày,,ĐINH MẠNH NINH,Tết Là Gia Đình,1
 REL_010298,PER_0186,COMPOSED,SON_3082,chờ kiểm tra,không,,,sáng tác/viết lời,,ĐINH MẠNH NINH,Tết Là Gia Đình,1
@@ -10764,10 +10760,10 @@ REL_011124,PER_0292,PERFORMED,SON_3301,chờ kiểm tra,không,,,trình bày,,H�
 REL_011125,PER_2115,COMPOSED,SON_3301,chờ kiểm tra,không,,,sáng tác/viết lời,,Hoàng Minh Quang,Xin Mẹ Về Bên Con,1
 REL_011126,PER_0292,PERFORMED,SON_3302,chờ kiểm tra,không,,,trình bày,,Hồ Quang Hiếu,Nơi Em Mãi Mãi Là Bình Yên,3
 REL_011127,PER_2116,PERFORMED,SON_3302,chờ kiểm tra,không,,,trình bày,,Long Drae,Nơi Em Mãi Mãi Là Bình Yên,1
-REL_011128,PER_2117,PERFORMED,SON_3302,chờ kiểm tra,không,,,trình bày,,Son 2M,Nơi Em Mãi Mãi Là Bình Yên,1
+REL_011128,PER_2117,PERFORMED,SON_3302,chờ kiểm tra,không,,,trình bày,,Sơn2M,Nơi Em Mãi Mãi Là Bình Yên,1
 REL_011129,PER_0292,COLLABORATED_WITH,PER_2116,chờ kiểm tra,có,,,cùng trình bày một bài,,Hồ Quang Hiếu,Long Drae,1
-REL_011130,PER_0292,COLLABORATED_WITH,PER_2117,chờ kiểm tra,có,,,cùng trình bày một bài,,Hồ Quang Hiếu,Son 2M,1
-REL_011131,PER_2116,COLLABORATED_WITH,PER_2117,chờ kiểm tra,có,,,cùng trình bày một bài,,Long Drae,Son 2M,1
+REL_011130,PER_0292,COLLABORATED_WITH,PER_2117,chờ kiểm tra,có,,,cùng trình bày một bài,,Hồ Quang Hiếu,Sơn2M,1
+REL_011131,PER_2116,COLLABORATED_WITH,PER_2117,chờ kiểm tra,có,,,cùng trình bày một bài,,Long Drae,Sơn2M,1
 REL_011132,PER_0427,COMPOSED,SON_3302,chờ kiểm tra,không,,,sáng tác/viết lời,,Lê Chí Trung,Nơi Em Mãi Mãi Là Bình Yên,2
 REL_011133,PER_0537,PRODUCED,SON_3302,chờ kiểm tra,không,,,sản xuất/hòa âm,,Minh Thụy,Nơi Em Mãi Mãi Là Bình Yên,1
 REL_011134,PER_0292,PERFORMED,SON_3303,chờ kiểm tra,không,,,trình bày,,Hồ Quang Hiếu,Yêu Một Ai Tốt Hơn Anh,1
@@ -10781,7 +10777,7 @@ REL_011141,PER_0292,COLLABORATED_WITH,PER_1299,đã xác minh,có,,,báo chí x�
 REL_011142,PER_0249,COMPOSED,SON_3306,chờ kiểm tra,không,,,sáng tác/viết lời,,VƯƠNG ANH TÚ,Hai Đường Thẳng Song Song,2
 REL_011143,PER_2108,COMPOSED,SON_3288,chờ kiểm tra,không,,,sáng tác/viết lời,,Hoàng Rapper,Năm Hết Tết Đến,1
 REL_011144,PER_0292,PERFORMED,SON_3307,chờ kiểm tra,không,,,trình bày,,Hồ Quang Hiếu,MÌNH CƯỚI THÔI EM,1
-REL_011145,PER_2118,COMPOSED,SON_3307,chờ kiểm tra,không,,,sáng tác/viết lời,,Nguyen Vi,MÌNH CƯỚI THÔI EM,1
+REL_011145,PER_2118,COMPOSED,SON_3307,chờ kiểm tra,không,,,sáng tác/viết lời,,Nguyễn Vĩ,MÌNH CƯỚI THÔI EM,1
 REL_011146,PER_0292,PERFORMED,SON_3308,chờ kiểm tra,không,,,trình bày,,Hồ Quang Hiếu,Thục Sơn Quyết Chiến,1
 REL_011147,PER_0292,PERFORMED,SON_3309,chờ kiểm tra,không,,,trình bày,,Hồ Quang Hiếu,NƯỚC MẮT ĐÓNG BĂNG,1
 REL_011148,PER_0292,PERFORMED,SON_3310,chờ kiểm tra,không,,,trình bày,,Hồ Quang Hiếu,CÙNG NHAU KHI TUYẾT RƠI,1
@@ -11711,7 +11707,7 @@ REL_012111,PER_0257,PERFORMED,SON_3643,chờ kiểm tra,không,,,trình bày,,H�
 REL_012113,PER_0257,PERFORMED,SON_3645,chờ kiểm tra,không,,,trình bày,,Hồ Ngọc Hà,Khi Mình Yêu & Những Lời Mê Hoặc,1
 REL_012114,PER_0257,PERFORMED,SON_0659,chờ kiểm tra,không,,,trình bày,,Hồ Ngọc Hà,Sài Gòn Đẹp Lắm,1
 REL_012115,PER_2242,PRODUCED,SON_0659,chờ kiểm tra,không,,,sản xuất/hòa âm,,SAM LE,Sài Gòn Đẹp Lắm,1
-REL_012116,PER_2243,PRODUCED,SON_0659,chờ kiểm tra,không,,,sản xuất/hòa âm,,THANH THIEN,Sài Gòn Đẹp Lắm,1
+REL_012116,PER_2243,PRODUCED,SON_0659,chờ kiểm tra,không,,,sản xuất/hòa âm,,THANH THIỆN,Sài Gòn Đẹp Lắm,1
 REL_012117,PER_0725,PRODUCED,SON_0659,chờ kiểm tra,không,,,sản xuất/hòa âm,,Minh Ánh,Sài Gòn Đẹp Lắm,1
 REL_012118,PER_0257,PERFORMED,SON_3358,chờ kiểm tra,không,,,trình bày,,Hồ Ngọc Hà,Chơi Vơi,1
 REL_012119,PER_2082,MEMBER_OF,GRO_0003,chờ kiểm tra,không,,,thành viên (tên kèm nhóm trong ngoặc),,Trần Duy Khang,Chillies,2
@@ -12610,15 +12606,15 @@ REL_013034,PER_2342,PRODUCED,SON_3889,chờ kiểm tra,không,,,sản xuất/hò
 REL_013035,PER_0202,COLLABORATED_WITH,PER_0245,chờ kiểm tra,có,,,cùng trình bày một bài,,HÀ LÊ,RichChoi,2
 REL_013036,PER_0245,PERFORMED,SON_3890,chờ kiểm tra,không,,,trình bày,,RichChoi,BẢO SAO GANGMIX,1
 REL_013037,PER_0038,FEATURED_ON,SON_3890,chờ kiểm tra,không,,,trình bày,,GILL,BẢO SAO GANGMIX,1
-REL_013038,PER_0704,FEATURED_ON,SON_3890,chờ kiểm tra,không,,,trình bày,,DATWEE,BẢO SAO GANGMIX,1
+REL_013038,PER_0704,FEATURED_ON,SON_3890,chờ kiểm tra,không,,,trình bày,,Datwee,BẢO SAO GANGMIX,1
 REL_013039,PER_0245,COMPOSED,SON_3890,chờ kiểm tra,không,,,sáng tác/viết lời,,RichChoi,BẢO SAO GANGMIX,1
 REL_013040,PER_0038,COMPOSED,SON_3890,chờ kiểm tra,không,,,sáng tác/viết lời,,GILL,BẢO SAO GANGMIX,1
 REL_013041,PER_2339,PRODUCED,SON_3890,chờ kiểm tra,không,,,sản xuất/hòa âm,,Slime7,BẢO SAO GANGMIX,1
 REL_013042,PER_0038,PERFORMED,SON_3890,chờ kiểm tra,không,,,trình bày,,GILL,BẢO SAO GANGMIX,1
 REL_013043,PER_2049,PRODUCED,SON_3890,chờ kiểm tra,không,,,sản xuất/hòa âm,,Hieu Com,BẢO SAO GANGMIX,1
 REL_013044,PER_0038,COLLABORATED_WITH,PER_0245,chờ kiểm tra,có,,,cùng trình bày một bài,,GILL,RichChoi,2
-REL_013045,PER_0245,COLLABORATED_WITH,PER_0704,chờ kiểm tra,có,,,cùng trình bày một bài,,RichChoi,DATWEE,1
-REL_013046,PER_0038,COLLABORATED_WITH,PER_0704,chờ kiểm tra,có,,,cùng trình bày một bài,,GILL,DATWEE,1
+REL_013045,PER_0245,COLLABORATED_WITH,PER_0704,chờ kiểm tra,có,,,cùng trình bày một bài,,RichChoi,Datwee,1
+REL_013046,PER_0038,COLLABORATED_WITH,PER_0704,chờ kiểm tra,có,,,cùng trình bày một bài,,GILL,Datwee,1
 REL_013047,PER_0245,PERFORMED,SON_3891,chờ kiểm tra,không,,,trình bày,,RichChoi,Bảo Sao,1
 REL_013048,PER_0038,FEATURED_ON,SON_3891,chờ kiểm tra,không,,,trình bày,,GILL,Bảo Sao,1
 REL_013049,PER_2339,PRODUCED,SON_3891,chờ kiểm tra,không,,,sản xuất/hòa âm,,Slime7,Bảo Sao,1
@@ -12684,34 +12680,34 @@ REL_013114,PER_2352,COLLABORATED_WITH,PER_2362,chờ kiểm tra,có,,,cùng trì
 REL_013115,PER_0245,PERFORMED,SON_3910,chờ kiểm tra,không,,,trình bày,,RichChoi,REAL RAP,1
 REL_013116,PER_2364,PERFORMED,SON_3910,chờ kiểm tra,không,,,trình bày,,VINADU,REAL RAP,1
 REL_013117,PER_0245,COLLABORATED_WITH,PER_2364,chờ kiểm tra,có,,,cùng trình bày một bài,,RichChoi,VINADU,1
-REL_013118,PER_0005,PERFORMED,SON_3911,chờ kiểm tra,không,,,trình bày,,Orange,NGƯỜI XẤU,1
-REL_013119,PER_1200,PERFORMED,SON_3911,chờ kiểm tra,không,,,trình bày,,Vstra,NGƯỜI XẤU,1
-REL_013120,PER_0144,PERFORMED,SON_3911,chờ kiểm tra,không,,,trình bày,,52HZ,NGƯỜI XẤU,1
-REL_013121,PER_2365,COMPOSED,SON_3911,chờ kiểm tra,không,,,sáng tác/viết lời,,Khương Hoàn Mỹ,NGƯỜI XẤU,1
-REL_013122,PER_2366,COMPOSED,SON_3911,chờ kiểm tra,không,,,sáng tác/viết lời,,Phạm Nguyễn Hạnh Ngân,NGƯỜI XẤU,1
-REL_013123,PER_2367,COMPOSED,SON_3911,chờ kiểm tra,không,,,sáng tác/viết lời,,Trần Thị Phương Thảo,NGƯỜI XẤU,1
-REL_013124,PER_0099,PRODUCED,SON_3911,chờ kiểm tra,không,,,sản xuất/hòa âm,,WOKEUP,NGƯỜI XẤU,1
-REL_013125,PER_0005,PRODUCED,SON_3911,chờ kiểm tra,không,,,sản xuất/hòa âm,,Orange,NGƯỜI XẤU,1
+REL_013118,PER_0005,PERFORMED,SON_3911,chờ kiểm tra,không,,,trình bày,,Orange,NGƯỜI XẤU,2
+REL_013119,PER_1200,PERFORMED,SON_3911,chờ kiểm tra,không,,,trình bày,,Vstra,NGƯỜI XẤU,2
+REL_013120,PER_0144,PERFORMED,SON_3911,chờ kiểm tra,không,,,trình bày,,52HZ,NGƯỜI XẤU,2
+REL_013121,PER_2365,COMPOSED,SON_3911,chờ kiểm tra,không,,,sáng tác/viết lời,,Khương Hoàn Mỹ,NGƯỜI XẤU,2
+REL_013122,PER_2366,COMPOSED,SON_3911,chờ kiểm tra,không,,,sáng tác/viết lời,,Phạm Nguyễn Hạnh Ngân,NGƯỜI XẤU,2
+REL_013123,PER_2367,COMPOSED,SON_3911,chờ kiểm tra,không,,,sáng tác/viết lời,,Trần Thị Phương Thảo,NGƯỜI XẤU,2
+REL_013124,PER_0099,PRODUCED,SON_3911,chờ kiểm tra,không,,,sản xuất/hòa âm,,WOKEUP,NGƯỜI XẤU,2
+REL_013125,PER_0005,PRODUCED,SON_3911,chờ kiểm tra,không,,,sản xuất/hòa âm,,Orange,NGƯỜI XẤU,2
 REL_013126,PER_0695,PRODUCED,SON_3911,chờ kiểm tra,không,,,sản xuất/hòa âm,,Mạnh Phùng,NGƯỜI XẤU,1
 REL_013127,SON_3911,RELEASED_BY,COM_0007,chờ kiểm tra,không,,,trang phát hành audio,,NGƯỜI XẤU,M Music Records,1
-REL_013128,SON_3911,RELEASED_BY,COM_0044,chờ kiểm tra,không,,,chủ sở hữu bản quyền,,NGƯỜI XẤU,C Mazor Entertainment,1
-REL_013129,PER_0005,COLLABORATED_WITH,PER_1200,đã xác minh,có,,,báo chí xác nhận; cùng trình bày một bài,có bằng chứng báo chí,Orange,Vstra,7
-REL_013130,PER_0005,COLLABORATED_WITH,PER_0144,đã xác minh,có,,,báo chí xác nhận; cùng trình bày một bài,có bằng chứng báo chí,Orange,52HZ,11
-REL_013131,PER_0144,COLLABORATED_WITH,PER_1200,đã xác minh,có,,,báo chí xác nhận; cùng trình bày một bài,có bằng chứng báo chí,52HZ,Vstra,7
-REL_013132,PER_0005,PERFORMED,SON_3912,chờ kiểm tra,không,,,trình bày,,Orange,CỨ THẾ,1
-REL_013133,PER_0010,PERFORMED,SON_3912,chờ kiểm tra,không,,,trình bày,,HOÀNG DŨNG,CỨ THẾ,1
-REL_013134,PER_0005,COMPOSED,SON_3912,chờ kiểm tra,không,,,sáng tác/viết lời,,Orange,CỨ THẾ,1
-REL_013135,PER_0010,COMPOSED,SON_3912,chờ kiểm tra,không,,,sáng tác/viết lời,,HOÀNG DŨNG,CỨ THẾ,1
-REL_013136,PER_0099,PRODUCED,SON_3912,chờ kiểm tra,không,,,sản xuất/hòa âm,,WOKEUP,CỨ THẾ,1
-REL_013137,PER_0194,PRODUCED,SON_3912,chờ kiểm tra,không,,,sản xuất/hòa âm,,NEWL,CỨ THẾ,1
+REL_013128,SON_3911,RELEASED_BY,COM_0044,chờ kiểm tra,không,,,chủ sở hữu bản quyền,,NGƯỜI XẤU,C Mazor Entertainment,2
+REL_013129,PER_0005,COLLABORATED_WITH,PER_1200,đã xác minh,có,,,báo chí xác nhận; cùng trình bày một bài,có bằng chứng báo chí,Orange,Vstra,8
+REL_013130,PER_0005,COLLABORATED_WITH,PER_0144,đã xác minh,có,,,báo chí xác nhận; cùng trình bày một bài,có bằng chứng báo chí,Orange,52HZ,12
+REL_013131,PER_0144,COLLABORATED_WITH,PER_1200,đã xác minh,có,,,báo chí xác nhận; cùng trình bày một bài,có bằng chứng báo chí,52HZ,Vstra,8
+REL_013132,PER_0005,PERFORMED,SON_3912,chờ kiểm tra,không,,,trình bày,,Orange,CỨ THẾ,2
+REL_013133,PER_0010,PERFORMED,SON_3912,chờ kiểm tra,không,,,trình bày,,HOÀNG DŨNG,CỨ THẾ,2
+REL_013134,PER_0005,COMPOSED,SON_3912,chờ kiểm tra,không,,,sáng tác/viết lời,,Orange,CỨ THẾ,2
+REL_013135,PER_0010,COMPOSED,SON_3912,chờ kiểm tra,không,,,sáng tác/viết lời,,HOÀNG DŨNG,CỨ THẾ,2
+REL_013136,PER_0099,PRODUCED,SON_3912,chờ kiểm tra,không,,,sản xuất/hòa âm,,WOKEUP,CỨ THẾ,2
+REL_013137,PER_0194,PRODUCED,SON_3912,chờ kiểm tra,không,,,sản xuất/hòa âm,,NEWL,CỨ THẾ,2
 REL_013138,PER_0005,PRODUCED,SON_3912,chờ kiểm tra,không,,,sản xuất/hòa âm,,Orange,CỨ THẾ,1
 REL_013139,SON_3912,RELEASED_BY,COM_0007,chờ kiểm tra,không,,,trang phát hành audio,,CỨ THẾ,M Music Records,1
-REL_013140,PER_0005,COLLABORATED_WITH,PER_0010,đã xác minh,có,,,báo chí xác nhận; cùng trình bày một bài,có bằng chứng báo chí,Orange,HOÀNG DŨNG,26
+REL_013140,PER_0005,COLLABORATED_WITH,PER_0010,đã xác minh,có,,,báo chí xác nhận; cùng trình bày một bài,có bằng chứng báo chí,Orange,HOÀNG DŨNG,27
 REL_013141,PER_0005,PERFORMED,SON_3913,chờ kiểm tra,không,,,trình bày,,Orange,GÂY TÊ,1
 REL_013142,PER_0005,COMPOSED,SON_3913,chờ kiểm tra,không,,,sáng tác/viết lời,,Orange,GÂY TÊ,1
 REL_013143,PER_0099,PRODUCED,SON_3913,chờ kiểm tra,không,,,sản xuất/hòa âm,,WOKEUP,GÂY TÊ,1
 REL_013145,PER_0005,PRODUCED,SON_3913,chờ kiểm tra,không,,,sản xuất/hòa âm,,Orange,GÂY TÊ,1
-REL_013146,PER_2370,PRODUCED,SON_3913,chờ kiểm tra,không,,,sản xuất/hòa âm,,Chau Vo,GÂY TÊ,1
+REL_013146,PER_2370,PRODUCED,SON_3913,chờ kiểm tra,không,,,sản xuất/hòa âm,,Châu Võ,GÂY TÊ,1
 REL_013147,SON_3913,RELEASED_BY,COM_0007,chờ kiểm tra,không,,,trang phát hành audio,,GÂY TÊ,M Music Records,1
 REL_013148,PER_0005,PERFORMED,SON_3914,chờ kiểm tra,không,,,biểu diễn tại chương trình; trình bày,,Orange,Khi Em Lớn,3
 REL_013149,PER_0005,COMPOSED,SON_3914,chờ kiểm tra,không,,,sáng tác/viết lời,,Orange,Khi Em Lớn,2
@@ -14864,7 +14860,7 @@ REL_015361,PER_0226,FEATURED_ON,SON_3782,chờ kiểm tra,không,,,trình bày,,
 REL_015362,PER_0382,PRODUCED,SON_3782,chờ kiểm tra,không,,,sản xuất/hòa âm,,Nguyễn Đình Vũ,SAU NÀY NẾU CÓ YÊU AI,1
 REL_015363,PER_0286,PERFORMED,SON_4453,chờ kiểm tra,không,,,trình bày,,Tăng Phúc,MỘT LẦN VÀ MỘT ĐỜI,1
 REL_015364,PER_0286,PERFORMED,SON_4454,chờ kiểm tra,không,,,trình bày,,Tăng Phúc,MONG MANH NỖI ĐAU,1
-REL_015365,PER_2593,PRODUCED,SON_4454,chờ kiểm tra,không,,,sản xuất/hòa âm,,THÁI HÒA,MONG MANH NỖI ĐAU,1
+REL_015365,PER_2593,PRODUCED,SON_4454,chờ kiểm tra,không,,,sản xuất/hòa âm,,Thái Hoà,MONG MANH NỖI ĐAU,1
 REL_015366,PER_2594,PRODUCED,SON_4454,chờ kiểm tra,không,,,sản xuất/hòa âm,,THÀNH PHẠM,MONG MANH NỖI ĐAU,1
 REL_015367,PER_0286,PERFORMED,SON_4455,chờ kiểm tra,không,,,trình bày,,Tăng Phúc,Sau Này Đừng Làm Bạn,1
 REL_015368,PER_0286,PERFORMED,SON_4456,chờ kiểm tra,không,,,trình bày,,Tăng Phúc,Mash Up Một Chút Dễ Thương,1
@@ -15063,7 +15059,7 @@ REL_015566,PER_2627,PRODUCED,SON_4516,chờ kiểm tra,không,,,sản xuất/hò
 REL_015567,PER_0212,COLLABORATED_WITH,PER_0260,chờ kiểm tra,có,,,cùng trình bày một bài,,Andree Right Hand,Kimmese,2
 REL_015568,PER_0260,PERFORMED,SON_4517,chờ kiểm tra,không,,,trình bày,,Kimmese,Loving You Sunny,1
 REL_015569,PER_0303,FEATURED_ON,SON_4517,chờ kiểm tra,không,,,trình bày,,Đen Vâu,Loving You Sunny,1
-REL_015570,PER_0172,PERFORMED,SON_4518,chờ kiểm tra,không,,,trình bày,,THIỀU BẢO TRÂM,tạnh mưa,1
+REL_015570,PER_0172,PERFORMED,SON_4518,chờ kiểm tra,không,,,trình bày,,THIỀU BẢO TRÂM,tạnh mưa,4
 REL_015571,PER_0172,PERFORMED,SON_4519,chờ kiểm tra,không,,,trình bày,,THIỀU BẢO TRÂM,Thỏ Săn Mồi,2
 REL_015572,PER_0014,FEATURED_ON,SON_4519,chờ kiểm tra,không,,,trình bày,,CoolKid,Thỏ Săn Mồi,1
 REL_015573,PER_0014,PERFORMED,SON_4519,chờ kiểm tra,không,,,trình bày,,CoolKid,Thỏ Săn Mồi,2
@@ -15370,7 +15366,7 @@ REL_015884,PER_0063,PERFORMED,SON_4619,chờ kiểm tra,không,,,trình bày,,JU
 REL_015885,PER_0063,PRODUCED,SON_4619,chờ kiểm tra,không,,,sản xuất/hòa âm,,JUN PHẠM,THƯƠNG EM HƠN CHÍNH ANH,1
 REL_015886,PER_0464,PRODUCED,SON_4619,chờ kiểm tra,không,,,sản xuất/hòa âm,,Nguyễn Anh Vũ,THƯƠNG EM HƠN CHÍNH ANH,1
 REL_015887,PER_2678,PRODUCED,SON_4619,chờ kiểm tra,không,,,sản xuất/hòa âm,,DUY DT,THƯƠNG EM HƠN CHÍNH ANH,1
-REL_015888,PER_0109,PERFORMED,SON_4620,chờ kiểm tra,không,,,trình bày,,BẢO ANH,THẾ NÀO LÀ ĐÚNG?,1
+REL_015888,PER_0109,PERFORMED,SON_4620,chờ kiểm tra,không,,,trình bày,,BẢO ANH,THẾ NÀO LÀ ĐÚNG?,2
 REL_015889,PER_2679,COMPOSED,SON_4620,chờ kiểm tra,không,,,sáng tác/viết lời,,Đinh Quang Minh,THẾ NÀO LÀ ĐÚNG?,1
 REL_015890,PER_2680,PRODUCED,SON_4620,chờ kiểm tra,không,,,sản xuất/hòa âm,,Quờ,THẾ NÀO LÀ ĐÚNG?,1
 REL_015891,PER_0950,PRODUCED,SON_4620,chờ kiểm tra,không,,,sản xuất/hòa âm,,Phương Hoàng,THẾ NÀO LÀ ĐÚNG?,1
@@ -16141,14 +16137,14 @@ REL_016675,PER_0479,COMPOSED,SON_4837,chờ kiểm tra,không,,,sáng tác/viế
 REL_016676,PER_0479,PERFORMED,SON_4836,chờ kiểm tra,không,,,trình bày,,Danh Zoram,Anh Lại Say Rồi,1
 REL_016677,PER_0479,COMPOSED,SON_4836,chờ kiểm tra,không,,,sáng tác/viết lời,,Danh Zoram,Anh Lại Say Rồi,1
 REL_016678,PER_0164,COLLABORATED_WITH,PER_0479,chờ kiểm tra,có,,,cùng trình bày một bài,,Phan Duy Anh,Danh Zoram,1
-REL_016679,PER_0164,PERFORMED,SON_0482,chờ kiểm tra,không,,,trình bày,,Phan Duy Anh,Vô Cùng,5
+REL_016679,PER_0164,PERFORMED,SON_0482,chờ kiểm tra,không,,,trình bày,,Phan Duy Anh,Vô Cùng,6
 REL_016680,PER_0164,PERFORMED,SON_4838,chờ kiểm tra,không,,,biểu diễn tại chương trình; trình bày,,Phan Duy Anh,Từng Yêu,10
 REL_016681,PER_2792,PRODUCED,SON_4838,chờ kiểm tra,không,,,sản xuất/hòa âm,,Thái Anthony,Từng Yêu,2
 REL_016682,PER_0521,COMPOSED,SON_4838,chờ kiểm tra,không,,,sáng tác/viết lời,,Nguyễn Đình Dũng,Từng Yêu,7
 REL_016683,PER_0164,PERFORMED,SON_4839,chờ kiểm tra,không,,,trình bày,,Phan Duy Anh,Họ Đâu Thương Em,5
 REL_016684,PER_2792,PRODUCED,SON_4839,chờ kiểm tra,không,,,sản xuất/hòa âm,,Thái Anthony,Họ Đâu Thương Em,1
 REL_016685,PER_2793,COMPOSED,SON_4839,chờ kiểm tra,không,,,sáng tác/viết lời,,Nguyễn Khánh Cường,Họ Đâu Thương Em,1
-REL_016686,PER_0164,PERFORMED,SON_0153,chờ kiểm tra,không,,,trình bày,,Phan Duy Anh,Hạt Mưa Vương Vấn,6
+REL_016686,PER_0164,PERFORMED,SON_0153,chờ kiểm tra,không,,,trình bày,,Phan Duy Anh,Hạt Mưa Vương Vấn,7
 REL_016687,PER_2792,PRODUCED,SON_0153,chờ kiểm tra,không,,,sản xuất/hòa âm,,Thái Anthony,Hạt Mưa Vương Vấn,1
 REL_016688,PER_0164,PERFORMED,SON_4841,chờ kiểm tra,không,,,trình bày,,Phan Duy Anh,CHẲNG CÒN NHAU NỮA,2
 REL_016689,PER_0164,COMPOSED,SON_4841,chờ kiểm tra,không,,,sáng tác/viết lời,,Phan Duy Anh,CHẲNG CÒN NHAU NỮA,1
@@ -17155,7 +17151,7 @@ REL_017714,PER_0249,PERFORMED,SON_5116,chờ kiểm tra,không,,,trình bày,,V�
 REL_017715,PER_0249,PERFORMED,SON_5117,chờ kiểm tra,không,,,trình bày,,VƯƠNG ANH TÚ,ANH ẤY LÀ GÌ CỦA EM,1
 REL_017716,PER_0249,COMPOSED,SON_5117,chờ kiểm tra,không,,,sáng tác/viết lời,,VƯƠNG ANH TÚ,ANH ẤY LÀ GÌ CỦA EM,1
 REL_017717,PER_2961,PRODUCED,SON_5117,chờ kiểm tra,không,,,sản xuất/hòa âm,,Duc Trong,ANH ẤY LÀ GÌ CỦA EM,1
-REL_017718,PER_0249,PERFORMED,SON_5118,chờ kiểm tra,không,,,trình bày,,VƯƠNG ANH TÚ,Hết Thương Cạn Nhớ,1
+REL_017718,PER_0249,PERFORMED,SON_5118,chờ kiểm tra,không,,,trình bày,,VƯƠNG ANH TÚ,Hết Thương Cạn Nhớ,2
 REL_017719,PER_0249,COMPOSED,SON_5118,chờ kiểm tra,không,,,sáng tác/viết lời,,VƯƠNG ANH TÚ,Hết Thương Cạn Nhớ,2
 REL_017720,PER_0249,PERFORMED,SON_5119,chờ kiểm tra,không,,,trình bày,,VƯƠNG ANH TÚ,TUESDAY,3
 REL_017721,PER_0249,COMPOSED,SON_5119,chờ kiểm tra,không,,,sáng tác/viết lời,,VƯƠNG ANH TÚ,TUESDAY,1
@@ -17184,7 +17180,7 @@ REL_017743,PER_0249,PERFORMED,SON_5130,chờ kiểm tra,không,,,trình bày,,V�
 REL_017744,PER_0249,COMPOSED,SON_5130,chờ kiểm tra,không,,,sáng tác/viết lời,,VƯƠNG ANH TÚ,THOÁT VAI NGƯỜI YÊU,1
 REL_017745,PER_0249,PERFORMED,SON_5131,chờ kiểm tra,không,,,trình bày,,VƯƠNG ANH TÚ,Lựa Chọn Thích Hợp,3
 REL_017746,PER_0249,COMPOSED,SON_5131,chờ kiểm tra,không,,,sáng tác/viết lời,,VƯƠNG ANH TÚ,Lựa Chọn Thích Hợp,3
-REL_017747,PER_0249,PERFORMED,SON_5132,chờ kiểm tra,không,,,trình bày,,VƯƠNG ANH TÚ,Phản Bội Chính Mình,2
+REL_017747,PER_0249,PERFORMED,SON_5132,chờ kiểm tra,không,,,trình bày,,VƯƠNG ANH TÚ,Phản Bội Chính Mình,3
 REL_017748,PER_0249,COMPOSED,SON_5132,chờ kiểm tra,không,,,sáng tác/viết lời,,VƯƠNG ANH TÚ,Phản Bội Chính Mình,2
 REL_017749,PER_2963,PRODUCED,SON_5132,chờ kiểm tra,không,,,sản xuất/hòa âm,,Khoi Do,Phản Bội Chính Mình,1
 REL_017750,PER_0249,PERFORMED,SON_5133,chờ kiểm tra,không,,,trình bày,,VƯƠNG ANH TÚ,Cố Gắng Vô Hình,1
@@ -18964,14 +18960,14 @@ REL_019594,PER_3201,PRODUCED,SON_5634,chờ kiểm tra,không,,,sản xuất/hò
 REL_019595,PER_0039,PERFORMED,SON_5635,chờ kiểm tra,không,,,trình bày,,Song Luân,Chủ Nhân Của Những Nỗi Buồn,1
 REL_019596,PER_3200,COMPOSED,SON_5635,chờ kiểm tra,không,,,sáng tác/viết lời,,Nguyễn Trường Sinh,Chủ Nhân Của Những Nỗi Buồn,1
 REL_019597,PER_0679,PRODUCED,SON_5635,chờ kiểm tra,không,,,sản xuất/hòa âm,,Nghị Martin,Chủ Nhân Của Những Nỗi Buồn,1
-REL_019598,PER_2370,PRODUCED,SON_5635,chờ kiểm tra,không,,,sản xuất/hòa âm,,Chau Vo,Chủ Nhân Của Những Nỗi Buồn,1
+REL_019598,PER_2370,PRODUCED,SON_5635,chờ kiểm tra,không,,,sản xuất/hòa âm,,Châu Võ,Chủ Nhân Của Những Nỗi Buồn,1
 REL_019599,PER_0039,PERFORMED,SON_5636,chờ kiểm tra,không,,,trình bày,,Song Luân,DIE IN YOUR EYES,1
 REL_019600,PER_3200,COMPOSED,SON_5636,chờ kiểm tra,không,,,sáng tác/viết lời,,Nguyễn Trường Sinh,DIE IN YOUR EYES,1
-REL_019601,PER_2370,PRODUCED,SON_5636,chờ kiểm tra,không,,,sản xuất/hòa âm,,Chau Vo,DIE IN YOUR EYES,1
+REL_019601,PER_2370,PRODUCED,SON_5636,chờ kiểm tra,không,,,sản xuất/hòa âm,,Châu Võ,DIE IN YOUR EYES,1
 REL_019602,PER_0039,PERFORMED,SON_5637,chờ kiểm tra,không,,,trình bày,,Song Luân,THUỐC KHÁNG XINH Piano Version,1
 REL_019603,PER_0039,PERFORMED,SON_5638,chờ kiểm tra,không,,,trình bày,,Song Luân,THUỐC KHÁNG XINH,1
 REL_019604,PER_3200,COMPOSED,SON_5638,chờ kiểm tra,không,,,sáng tác/viết lời,,Nguyễn Trường Sinh,THUỐC KHÁNG XINH,1
-REL_019605,PER_2370,PRODUCED,SON_5638,chờ kiểm tra,không,,,sản xuất/hòa âm,,Chau Vo,THUỐC KHÁNG XINH,1
+REL_019605,PER_2370,PRODUCED,SON_5638,chờ kiểm tra,không,,,sản xuất/hòa âm,,Châu Võ,THUỐC KHÁNG XINH,1
 REL_019610,PER_0039,PERFORMED,SON_5640,chờ kiểm tra,không,,,trình bày,,Song Luân,DỰ KIẾN KHỞI CHIẾU 06.12.2024,1
 REL_019611,PER_0039,PERFORMED,SON_4261,chờ kiểm tra,không,,,trình bày,,Song Luân,Cứ Để Anh Ta Rời Đi,3
 REL_019612,PER_0241,PERFORMED,SON_4261,chờ kiểm tra,không,,,trình bày,,Lou Hoàng,Cứ Để Anh Ta Rời Đi,3
@@ -19861,7 +19857,7 @@ REL_020532,PER_3352,COMPOSED,SON_5859,chờ kiểm tra,không,,,sáng tác/viế
 REL_020533,PER_0175,COMPOSED,SON_5859,chờ kiểm tra,không,,,sáng tác/viết lời,,BÙI LAN HƯƠNG,NHAN SAX,1
 REL_020534,PER_0003,COMPOSED,SON_5859,chờ kiểm tra,không,,,sáng tác/viết lời,,RHYMASTIC,NHAN SAX,1
 REL_020535,PER_0222,PRODUCED,SON_5859,chờ kiểm tra,không,,,sản xuất/hòa âm,,DRUM7,NHAN SAX,1
-REL_020537,PER_2370,PRODUCED,SON_5859,chờ kiểm tra,không,,,sản xuất/hòa âm,,Chau Vo,NHAN SAX,1
+REL_020537,PER_2370,PRODUCED,SON_5859,chờ kiểm tra,không,,,sản xuất/hòa âm,,Châu Võ,NHAN SAX,1
 REL_020538,PER_3353,PRODUCED,SON_5859,chờ kiểm tra,không,,,sản xuất/hòa âm,,Qua Am Nhac,NHAN SAX,1
 REL_020539,SON_5859,RELEASED_BY,COM_0004,chờ kiểm tra,không,,,hãng phát hành (℗/label),,NHAN SAX,SpaceSpeakers Label,1
 REL_020540,PER_0003,COLLABORATED_WITH,PER_0175,chờ kiểm tra,có,,,cùng trình bày một bài,,RHYMASTIC,BÙI LAN HƯƠNG,2
@@ -20218,7 +20214,7 @@ REL_020911,SON_0185,RELEASED_BY,COM_0109,chờ kiểm tra,không,,,chủ sở h�
 REL_020912,PER_0296,PERFORMED,SON_0278,chờ kiểm tra,không,,,trình bày,,Hồ Quỳnh Hương,Câu Chuyện Đầu Năm,1
 REL_020913,PER_0148,COMPOSED,SON_0278,chờ kiểm tra,không,,,sáng tác/viết lời,,HOÀI AN,Câu Chuyện Đầu Năm,1
 REL_020914,SON_0278,RELEASED_BY,COM_0109,chờ kiểm tra,không,,,chủ sở hữu bản quyền,,Câu Chuyện Đầu Năm,HQH Entertainment,1
-REL_020915,PER_0088,PERFORMED,SON_5954,chờ kiểm tra,không,,,trình bày,,Quân A.P,3 PHẢI 6 ĐỪNG,1
+REL_020915,PER_0088,PERFORMED,SON_5954,chờ kiểm tra,không,,,trình bày,,Quân A.P,3 Phải 6 Đừng,2
 REL_020916,PER_0088,PERFORMED,SON_5955,chờ kiểm tra,không,,,trình bày,,Quân A.P,Đi Đâu Đấy,1
 REL_020917,PER_0123,FEATURED_ON,SON_5955,chờ kiểm tra,không,,,trình bày,,Anh Tú Atus,Đi Đâu Đấy,1
 REL_020918,PER_0123,PERFORMED,SON_5955,chờ kiểm tra,không,,,trình bày,,Anh Tú Atus,Đi Đâu Đấy,1
@@ -20924,11 +20920,8 @@ REL_021629,PER_0014,FEATURED_ON,SON_6128,chờ kiểm tra,không,,,trình bày,,
 REL_021630,PER_0009,COLLABORATED_WITH,PER_0024,chờ kiểm tra,có,,,cùng trình bày một bài,,Pháp Kiều,Captain,2
 REL_021631,PER_0014,COLLABORATED_WITH,PER_0024,chờ kiểm tra,có,,,cùng trình bày một bài,,CoolKid,Captain,4
 REL_021632,PER_0013,COLLABORATED_WITH,PER_0014,chờ kiểm tra,có,,,cùng trình bày một bài,,Quang Hùng MasterD,CoolKid,4
-REL_021636,PER_0024,COLLABORATED_WITH,PER_1357,chờ kiểm tra,có,,,cùng trình bày một bài,,Captain,Xuân Định K.Y,1
 REL_021639,PER_0024,PERFORMED,SON_6130,chờ kiểm tra,không,,,biểu diễn tại chương trình; trình bày,,Captain,CÓ GÌ ĐÂU MÀ CAY,2
-REL_021640,PER_1357,FEATURED_ON,SON_6130,chờ kiểm tra,không,,,trình bày,,Xuân Định K.Y,CÓ GÌ ĐÂU MÀ CAY,1
 REL_021641,PER_0014,FEATURED_ON,SON_6130,chờ kiểm tra,không,,,trình bày,,CoolKid,CÓ GÌ ĐÂU MÀ CAY,1
-REL_021642,PER_0014,COLLABORATED_WITH,PER_1357,chờ kiểm tra,có,,,cùng trình bày một bài,,CoolKid,Xuân Định K.Y,1
 REL_021643,PER_0024,PERFORMED,SON_6131,chờ kiểm tra,không,,,trình bày,,Captain,IDNAT,1
 REL_021644,PER_0044,FEATURED_ON,SON_6131,chờ kiểm tra,không,,,trình bày,,Wren Evans,IDNAT,1
 REL_021645,PER_1883,FEATURED_ON,SON_6131,chờ kiểm tra,không,,,trình bày,,Thể Thiên,IDNAT,1
@@ -22054,7 +22047,7 @@ REL_022791,PER_0067,COMPOSED,SON_6447,chờ kiểm tra,không,,,sáng tác/viế
 REL_022792,PER_0067,PERFORMED,SON_2889,chờ kiểm tra,không,,,trình bày,,Mỹ Linh,Im Lặng Đêm Hà Nội,1
 REL_022793,PER_0067,PERFORMED,SON_6448,chờ kiểm tra,không,,,trình bày,,Mỹ Linh,Em Đi Giữa Biển Vàng,1
 REL_022794,PER_3582,COMPOSED,SON_6448,chờ kiểm tra,không,,,sáng tác/viết lời,,Bùi Đình Thảo,Em Đi Giữa Biển Vàng,1
-REL_022795,PER_0067,PERFORMED,SON_3081,chờ kiểm tra,không,,,trình bày,,Mỹ Linh,Hoa Cỏ Mùa Xuân,1
+REL_022795,PER_0067,PERFORMED,SON_3081,chờ kiểm tra,không,,,trình bày,,Mỹ Linh,Hoa Cỏ Mùa Xuân,2
 REL_022796,PER_2253,PERFORMED,SON_4945,chờ kiểm tra,không,,,trình bày,,Minh Quân,Khúc Giao Mùa,1
 REL_022797,PER_0067,PERFORMED,SON_6449,chờ kiểm tra,không,,,trình bày,,Mỹ Linh,Mùa Cũ,1
 REL_022798,PER_0067,COMPOSED,SON_6449,chờ kiểm tra,không,,,sáng tác/viết lời,,Mỹ Linh,Mùa Cũ,1
@@ -22385,7 +22378,7 @@ REL_023152,PER_0176,COMPOSED,SON_6511,chờ kiểm tra,không,,,sáng tác/viế
 REL_023153,PER_0031,PRODUCED,SON_6511,chờ kiểm tra,không,,,sản xuất/hòa âm,,SLIMV,CHIẾN,1
 REL_023154,PER_0056,COLLABORATED_WITH,PER_0197,chờ kiểm tra,có,,,cùng trình bày một bài,,THANH DUY,THỎ,2
 REL_023155,PER_0056,COLLABORATED_WITH,PER_0184,chờ kiểm tra,có,,,cùng trình bày một bài,,THANH DUY,WILL,2
-REL_023156,PER_0056,COLLABORATED_WITH,PER_0176,chờ kiểm tra,có,,,cùng trình bày một bài,,THANH DUY,HOÀNG ROB,3
+REL_023156,PER_0056,COLLABORATED_WITH,PER_0176,chờ kiểm tra,có,,,cùng trình bày một bài,,THANH DUY,HOÀNG ROB,4
 REL_023157,PER_0010,COLLABORATED_WITH,PER_0056,chờ kiểm tra,có,,,cùng trình bày một bài,,HOÀNG DŨNG,THANH DUY,2
 REL_023158,PER_0184,COLLABORATED_WITH,PER_0197,chờ kiểm tra,có,,,cùng trình bày một bài,,WILL,THỎ,3
 REL_023159,PER_0176,COLLABORATED_WITH,PER_0197,chờ kiểm tra,có,,,cùng trình bày một bài,,HOÀNG ROB,THỎ,3
@@ -23573,7 +23566,7 @@ REL_024354,PER_0031,PRODUCED,SON_6660,chờ kiểm tra,không,,,sản xuất/hò
 REL_024355,PER_0034,PRODUCED,SON_6660,chờ kiểm tra,không,,,sản xuất/hòa âm,,GRVITY,TAN BIẾN,1
 REL_024356,PER_0060,COLLABORATED_WITH,PER_0186,chờ kiểm tra,có,,,cùng trình bày một bài,,DUY KHÁNH,ĐINH MẠNH NINH,1
 REL_024357,PER_0186,COLLABORATED_WITH,PER_3652,chờ kiểm tra,có,,,cùng trình bày một bài,,ĐINH MẠNH NINH,Toki Thành Thỏ,1
-REL_024358,PER_0060,COLLABORATED_WITH,PER_0184,chờ kiểm tra,có,,,cùng trình bày một bài,,DUY KHÁNH,WILL,1
+REL_024358,PER_0060,COLLABORATED_WITH,PER_0184,chờ kiểm tra,có,,,cùng trình bày một bài,,DUY KHÁNH,WILL,2
 REL_024359,PER_0184,COLLABORATED_WITH,PER_3652,chờ kiểm tra,có,,,cùng trình bày một bài,,WILL,Toki Thành Thỏ,1
 REL_024360,PER_0076,PERFORMED,SON_6661,chờ kiểm tra,không,,,biểu diễn tại chương trình,,NGUYỄN VĂN CHUNG,CHIM SÁO NGÀY XƯA,1
 REL_024361,PER_0056,PERFORMED,SON_6661,chờ kiểm tra,không,,,biểu diễn tại chương trình,,THANH DUY,CHIM SÁO NGÀY XƯA,1
@@ -24511,7 +24504,7 @@ REL_025326,PER_0004,PERFORMED_AT,SHO_0018,chờ kiểm tra,không,,,khách mời
 REL_025327,PER_3843,COMPOSED,SON_6850,chờ kiểm tra,không,,,sáng tác/viết lời,,Duy Khoa,Bản Tình Ca Đầu Tiên,1
 REL_025328,PER_0098,PERFORMED,SON_6851,chờ kiểm tra,không,,,biểu diễn tại chương trình,,MIN,Tình Yêu Màu Nắng,1
 REL_025329,PER_0089,PERFORMED,SON_6851,chờ kiểm tra,không,,,biểu diễn tại chương trình,,Trúc Nhân,Tình Yêu Màu Nắng,1
-REL_025330,PER_0089,COLLABORATED_WITH,PER_0098,đã xác minh,có,,,báo chí xác nhận; cùng trình bày một bài,có bằng chứng báo chí,Trúc Nhân,MIN,3
+REL_025330,PER_0089,COLLABORATED_WITH,PER_0098,đã xác minh,có,,,báo chí xác nhận; cùng trình bày một bài,có bằng chứng báo chí,Trúc Nhân,MIN,4
 REL_025331,PER_0096,PERFORMED_AT,SHO_0018,chờ kiểm tra,không,,,khách mời/nghệ sĩ biểu diễn trong chương trình,,Ái Phương,"Xuân Hạ Thu Đông, Rồi Lại Xuân mùa 2",7
 REL_025332,PER_0004,PERFORMED,SON_5645,chờ kiểm tra,không,,,biểu diễn tại chương trình,,Anh Tú,Cha Già Rồi Đúng Không,1
 REL_025333,PER_0471,COMPOSED,SON_5645,chờ kiểm tra,không,,,sáng tác/viết lời,,Phạm Hồng Phước,Cha Già Rồi Đúng Không,1
@@ -25614,7 +25607,7 @@ REL_026457,PER_0067,COLLABORATED_WITH,PER_0216,đã xác minh,có,,,báo chí x�
 REL_026458,PER_0002,COLLABORATED_WITH,PER_0268,đã xác minh,có,,,báo chí xác nhận; cùng trình bày một bài,có bằng chứng báo chí,HIEUTHUHAI,Obito,4
 REL_026459,PER_0016,COLLABORATED_WITH,PER_0268,đã xác minh,có,,,báo chí xác nhận; cùng trình bày một bài,có bằng chứng báo chí,GREY D,Obito,4
 REL_026460,PER_0044,COLLABORATED_WITH,PER_0268,đã xác minh,có,,,báo chí xác nhận; cùng trình bày một bài,có bằng chứng báo chí,Wren Evans,Obito,4
-REL_026461,PER_0249,COLLABORATED_WITH,PER_3653,đã xác minh,không,,,tín hiệu hợp tác; chỉ suy ra cạnh sau khi xác minh credit cùng tác phẩm,có bằng chứng báo chí,VƯƠNG ANH TÚ,Tùng Mint,1
+REL_026461,PER_0249,COLLABORATED_WITH,PER_3653,đã xác minh,có,,,báo chí xác nhận; cùng trình bày một bài,có bằng chứng báo chí,VƯƠNG ANH TÚ,Tùng Mint,3
 REL_026462,PER_0006,COLLABORATED_WITH,PER_0256,đã xác minh,không,,,tín hiệu hợp tác; chỉ suy ra cạnh sau khi xác minh credit cùng tác phẩm,có bằng chứng báo chí,Bùi Công Nam,HỒNG NHUNG,2
 REL_026463,PER_0139,COLLABORATED_WITH,PER_0269,đã xác minh,không,,,tín hiệu hợp tác; chỉ suy ra cạnh sau khi xác minh credit cùng tác phẩm,có bằng chứng báo chí,Hà Trần,Phúc Du,1
 REL_026464,PER_0176,COLLABORATED_WITH,PER_2183,đã xác minh,không,,,tín hiệu hợp tác; chỉ suy ra cạnh sau khi xác minh credit cùng tác phẩm,có bằng chứng báo chí,HOÀNG ROB,Hoàng Touliver,2
@@ -25624,8 +25617,8 @@ REL_026467,PER_0010,COLLABORATED_WITH,PER_3685,đã xác minh,không,,,tín hi�
 REL_026468,PER_0010,COLLABORATED_WITH,PER_0300,đã xác minh,không,,,tín hiệu hợp tác; chỉ suy ra cạnh sau khi xác minh credit cùng tác phẩm,có bằng chứng báo chí,HOÀNG DŨNG,Vũ.,10
 REL_026469,PER_0017,COLLABORATED_WITH,PER_1188,đã xác minh,có,,,báo chí xác nhận; cùng trình bày một bài,có bằng chứng báo chí,Khắc Hưng,Hoàng Thùy Linh,4
 REL_026470,PER_0082,COLLABORATED_WITH,PER_0143,đã xác minh,không,,,tín hiệu hợp tác; chỉ suy ra cạnh sau khi xác minh credit cùng tác phẩm,có bằng chứng báo chí,TIÊN COOKIE,Thuỳ Chi,3
-REL_026471,PER_0003,COLLABORATED_WITH,PER_0089,đã xác minh,không,,,tín hiệu hợp tác; chỉ suy ra cạnh sau khi xác minh credit cùng tác phẩm,có bằng chứng báo chí,RHYMASTIC,Trúc Nhân,2
-REL_026472,PER_0044,COLLABORATED_WITH,PER_0089,đã xác minh,không,,,tín hiệu hợp tác; chỉ suy ra cạnh sau khi xác minh credit cùng tác phẩm,có bằng chứng báo chí,Wren Evans,Trúc Nhân,2
+REL_026471,PER_0003,COLLABORATED_WITH,PER_0089,đã xác minh,có,,,báo chí xác nhận; cùng trình bày một bài,có bằng chứng báo chí,RHYMASTIC,Trúc Nhân,3
+REL_026472,PER_0044,COLLABORATED_WITH,PER_0089,đã xác minh,có,,,báo chí xác nhận; cùng trình bày một bài,có bằng chứng báo chí,Wren Evans,Trúc Nhân,3
 REL_026473,PER_0010,COLLABORATED_WITH,PER_0264,đã xác minh,không,,,tín hiệu hợp tác; chỉ suy ra cạnh sau khi xác minh credit cùng tác phẩm,có bằng chứng báo chí,HOÀNG DŨNG,MINH TỐC,1
 REL_026474,PER_0004,COLLABORATED_WITH,PER_2223,đã xác minh,không,,,tín hiệu hợp tác; chỉ suy ra cạnh sau khi xác minh credit cùng tác phẩm,có bằng chứng báo chí,Anh Tú,Khoa,1
 REL_026475,PER_0006,COLLABORATED_WITH,PER_0188,đã xác minh,có,,,báo chí xác nhận; cùng trình bày một bài,có bằng chứng báo chí,Bùi Công Nam,BẰNG KIỀU,3
@@ -26218,11 +26211,8 @@ REL_027235,SON_7079,RELEASED_BY,COM_0131,chờ kiểm tra,không,,,hãng phát h
 REL_027237,PER_0013,PERFORMED,SON_7081,chờ kiểm tra,không,,,trình bày,,Quang Hùng MasterD,Ngày Biệt Ly (Losing),1
 REL_027241,PER_0013,COLLABORATED_WITH,PER_2530,chờ kiểm tra,có,,,cùng trình bày một bài,,Quang Hùng MasterD,Daa Major,3
 REL_027242,PER_0013,PERFORMED,SON_7083,chờ kiểm tra,không,,,trình bày,,Quang Hùng MasterD,Tình Yêu Phải Đâu Phép Toán,4
-REL_027243,PER_1357,PERFORMED,SON_7083,chờ kiểm tra,không,,,trình bày,,Xuân Định K.Y,Tình Yêu Phải Đâu Phép Toán,2
 REL_027244,PER_3913,PERFORMED,SON_7083,chờ kiểm tra,không,,,trình bày,,Orinn,Tình Yêu Phải Đâu Phép Toán,1
-REL_027245,PER_0013,COLLABORATED_WITH,PER_1357,chờ kiểm tra,có,,,cùng trình bày một bài,,Quang Hùng MasterD,Xuân Định K.Y,2
 REL_027246,PER_0013,COLLABORATED_WITH,PER_3913,chờ kiểm tra,có,,,cùng trình bày một bài,,Quang Hùng MasterD,Orinn,1
-REL_027247,PER_1357,COLLABORATED_WITH,PER_3913,chờ kiểm tra,có,,,cùng trình bày một bài,,Xuân Định K.Y,Orinn,1
 REL_027248,PER_2530,PERFORMED,SON_7083,chờ kiểm tra,không,,,trình bày,,Daa Major,Tình Yêu Phải Đâu Phép Toán,2
 REL_027249,PER_0013,PERFORMED,SON_7084,chờ kiểm tra,không,,,trình bày,,Quang Hùng MasterD,Chỉ Còn Một Đêm (Last Dark),1
 REL_027250,PER_2529,PERFORMED,SON_7084,chờ kiểm tra,không,,,trình bày,,F.Hero,Chỉ Còn Một Đêm (Last Dark),1
@@ -26290,7 +26280,6 @@ REL_027407,PER_0044,PERFORMED,SON_7114,chờ kiểm tra,không,,,trình bày,,Wr
 REL_027408,PER_0207,PERFORMED,SON_7114,chờ kiểm tra,không,,,trình bày,,KIMLONG,TOGETHER WE SHINE,1
 REL_027409,PER_0024,PERFORMED,SON_7114,chờ kiểm tra,không,,,trình bày,,Captain,TOGETHER WE SHINE,1
 REL_027410,PER_0037,PERFORMED,SON_7114,chờ kiểm tra,không,,,trình bày,,WEAN,TOGETHER WE SHINE,1
-REL_027411,PER_1357,PERFORMED,SON_7114,chờ kiểm tra,không,,,trình bày,,Xuân Định K.Y,TOGETHER WE SHINE,1
 REL_027412,PER_0013,PERFORMED,SON_7114,chờ kiểm tra,không,,,trình bày,,Quang Hùng MasterD,TOGETHER WE SHINE,1
 REL_027413,PER_0213,PERFORMED,SON_7114,chờ kiểm tra,không,,,trình bày,,DILLAN,TOGETHER WE SHINE,1
 REL_027414,PER_0021,PERFORMED,SON_7114,chờ kiểm tra,không,,,trình bày,,Ali Hoàng Dương,TOGETHER WE SHINE,1
@@ -28669,7 +28658,7 @@ REL_031863,PER_0196,COLLABORATED_WITH,PER_3984,chờ kiểm tra,có,,,cùng trì
 REL_031864,PER_3654,COLLABORATED_WITH,PER_3984,chờ kiểm tra,có,,,cùng trình bày một bài,,Lê Xuân Tiền,Duy Khánh 周周,1
 REL_031866,PER_0076,COLLABORATED_WITH,PER_0104,chờ kiểm tra,có,,,cùng trình bày một bài,,NGUYỄN VĂN CHUNG,NEKO LÊ,1
 REL_031867,PER_0076,COLLABORATED_WITH,PER_3631,chờ kiểm tra,có,,,cùng trình bày một bài,,NGUYỄN VĂN CHUNG,Phùng Minh Cương,1
-REL_031868,PER_0104,COLLABORATED_WITH,PER_3653,chờ kiểm tra,có,,,cùng trình bày một bài,,NEKO LÊ,Tùng Mint,1
+REL_031868,PER_0104,COLLABORATED_WITH,PER_3653,chờ kiểm tra,có,,,cùng trình bày một bài,,NEKO LÊ,Tùng Mint,2
 REL_031869,PER_3631,COLLABORATED_WITH,PER_3653,chờ kiểm tra,có,,,cùng trình bày một bài,,Phùng Minh Cương,Tùng Mint,1
 REL_031870,PER_0104,COLLABORATED_WITH,PER_3631,chờ kiểm tra,có,,,cùng trình bày một bài,,NEKO LÊ,Phùng Minh Cương,1
 REL_031875,PER_0093,COLLABORATED_WITH,PER_0112,chờ kiểm tra,có,,,cùng trình bày một bài,,HÀ AN HUY,HỒ ĐÔNG QUAN,1
@@ -31559,7 +31548,7 @@ REL_036255,PER_0112,COLLABORATED_WITH,PER_1406,chờ kiểm tra,có,,,cùng trì
 REL_036256,PER_0106,COLLABORATED_WITH,PER_1406,chờ kiểm tra,có,,,cùng trình bày một bài,,THÁI LÊ MINH HIẾU,JGKiD,1
 REL_036257,PER_0010,COLLABORATED_WITH,PER_3653,chờ kiểm tra,có,,,cùng trình bày một bài,,HOÀNG DŨNG,Tùng Mint,1
 REL_036259,PER_0176,COLLABORATED_WITH,PER_3653,chờ kiểm tra,có,,,cùng trình bày một bài,,HOÀNG ROB,Tùng Mint,1
-REL_036261,PER_0184,COLLABORATED_WITH,PER_3653,chờ kiểm tra,có,,,cùng trình bày một bài,,WILL,Tùng Mint,1
+REL_036261,PER_0184,COLLABORATED_WITH,PER_3653,chờ kiểm tra,có,,,cùng trình bày một bài,,WILL,Tùng Mint,2
 REL_036263,PER_0197,COLLABORATED_WITH,PER_3653,chờ kiểm tra,có,,,cùng trình bày một bài,,THỎ,Tùng Mint,1
 REL_036266,SON_6663,RELEASED_BY,COM_0212,chờ kiểm tra,không,,,chủ sở hữu bản quyền,,WE WIN THIS GAME!,SYE Holdings,1
 REL_036267,SON_6568,RELEASED_BY,COM_0212,chờ kiểm tra,không,,,chủ sở hữu bản quyền,,MỘT ĐÊM DUY NHẤT,SYE Holdings,1
@@ -32743,7 +32732,7 @@ REL_038007,PER_0213,PERFORMED,SON_8631,chờ kiểm tra,không,,,trình bày,,DI
 REL_038008,PER_0698,PRODUCED,SON_8631,chờ kiểm tra,không,,,sản xuất/hòa âm,,Kado,VVIP,1
 REL_038011,PER_2547,PRODUCED,SON_8631,chờ kiểm tra,không,,,sản xuất/hòa âm,,_bbobbochang_,VVIP,1
 REL_038012,PER_0213,PERFORMED,SON_8632,chờ kiểm tra,không,,,trình bày,,DILLAN,Processing Complete 90%,1
-REL_038013,PER_2370,PRODUCED,SON_8632,chờ kiểm tra,không,,,sản xuất/hòa âm,,Chau Vo,Processing Complete 90%,1
+REL_038013,PER_2370,PRODUCED,SON_8632,chờ kiểm tra,không,,,sản xuất/hòa âm,,Châu Võ,Processing Complete 90%,1
 REL_038014,PER_0654,COMPOSED,SON_4449,chờ kiểm tra,không,,,sáng tác/viết lời,,Hồ Tiến Đạt,TÌNH ĐẦU của bạn giờ sao rồi?,1
 REL_038015,PER_2589,PRODUCED,SON_4449,chờ kiểm tra,không,,,sản xuất/hòa âm,,Nguyễn Đức Trọng,TÌNH ĐẦU của bạn giờ sao rồi?,1
 REL_038017,PER_0286,PERFORMED,SON_8633,chờ kiểm tra,không,,,trình bày,,Tăng Phúc,TÌM NHAU KHÔNG?,2
@@ -34804,19 +34793,19 @@ REL_040221,PER_0278,PERFORMED,SON_8721,chờ kiểm tra,không,,,trình bày,,Đ
 REL_040222,GRO_0048,PERFORMED,SON_7380,chờ kiểm tra,không,,,trình bày,,Cadillac,Nối Vòng Tay Lớn,1
 REL_040226,PER_0278,PERFORMED,SON_1008,chờ kiểm tra,không,,,trình bày,,ĐÀO TỬ A1J,Hoa Đã Có Chủ,1
 REL_040252,GRO_0033,PERFORMED,SON_6730,chờ kiểm tra,không,,,trình bày,,MTV BAND,Thoát,1
-REL_040254,PER_0049,CONTESTANT_ON,SHO_0023,chờ kiểm tra,không,,,tiết mục trong chương trình (tiêu đề video/album ghi tên chương trình),,Ngô Lan Hương,Em Xinh Say Hi mùa 1,2
-REL_040255,PER_0944,CONTESTANT_ON,SHO_0023,chờ kiểm tra,không,,,tiết mục trong chương trình (tiêu đề video/album ghi tên chương trình),,MAIQUINN,Em Xinh Say Hi mùa 1,2
-REL_040256,PER_0265,CONTESTANT_ON,SHO_0023,chờ kiểm tra,không,,,tiết mục trong chương trình (tiêu đề video/album ghi tên chương trình),,MUỘIl,Em Xinh Say Hi mùa 1,2
-REL_040257,PER_0278,CONTESTANT_ON,SHO_0023,chờ kiểm tra,không,,,tiết mục trong chương trình (tiêu đề video/album ghi tên chương trình),,ĐÀO TỬ A1J,Em Xinh Say Hi mùa 1,2
-REL_040258,PER_0116,CONTESTANT_ON,SHO_0023,chờ kiểm tra,không,,,tiết mục trong chương trình (tiêu đề video/album ghi tên chương trình),,Saabirose,Em Xinh Say Hi mùa 1,2
+REL_040254,PER_0049,CONTESTANT_ON,SHO_0023,chờ kiểm tra,không,,,tiết mục trong chương trình (tiêu đề video/album ghi tên chương trình),,Ngô Lan Hương,Em Xinh Say Hi mùa 1,1
+REL_040255,PER_0944,CONTESTANT_ON,SHO_0023,chờ kiểm tra,không,,,tiết mục trong chương trình (tiêu đề video/album ghi tên chương trình),,MAIQUINN,Em Xinh Say Hi mùa 1,1
+REL_040256,PER_0265,CONTESTANT_ON,SHO_0023,chờ kiểm tra,không,,,tiết mục trong chương trình (tiêu đề video/album ghi tên chương trình),,MUỘIl,Em Xinh Say Hi mùa 1,1
+REL_040257,PER_0278,CONTESTANT_ON,SHO_0023,chờ kiểm tra,không,,,tiết mục trong chương trình (tiêu đề video/album ghi tên chương trình),,ĐÀO TỬ A1J,Em Xinh Say Hi mùa 1,1
+REL_040258,PER_0116,CONTESTANT_ON,SHO_0023,chờ kiểm tra,không,,,tiết mục trong chương trình (tiêu đề video/album ghi tên chương trình),,Saabirose,Em Xinh Say Hi mùa 1,1
 REL_040259,PER_0162,CONTESTANT_ON,SHO_0023,chờ kiểm tra,không,,,tiết mục trong chương trình (tiêu đề video/album ghi tên chương trình),,YEOLAN,Em Xinh Say Hi mùa 1,1
-REL_040260,PER_0167,CONTESTANT_ON,SHO_0023,chờ kiểm tra,không,,,tiết mục trong chương trình (tiêu đề video/album ghi tên chương trình),,DANMY,Em Xinh Say Hi mùa 1,2
-REL_040261,PER_0020,CONTESTANT_ON,SHO_0023,chờ kiểm tra,không,,,tiết mục trong chương trình (tiêu đề video/album ghi tên chương trình),,LyLy,Em Xinh Say Hi mùa 1,2
-REL_040262,PER_0052,CONTESTANT_ON,SHO_0023,chờ kiểm tra,không,,,tiết mục trong chương trình (tiêu đề video/album ghi tên chương trình),,Lâm Bảo Ngọc,Em Xinh Say Hi mùa 1,2
-REL_040263,PER_0216,CONTESTANT_ON,SHO_0023,chờ kiểm tra,không,,,tiết mục trong chương trình (tiêu đề video/album ghi tên chương trình),,Liu Grace,Em Xinh Say Hi mùa 1,4
-REL_040264,PER_0147,CONTESTANT_ON,SHO_0023,chờ kiểm tra,không,,,tiết mục trong chương trình (tiêu đề video/album ghi tên chương trình),,HAN SARA,Em Xinh Say Hi mùa 1,2
-REL_040265,PER_0109,CONTESTANT_ON,SHO_0023,chờ kiểm tra,không,,,tiết mục trong chương trình (tiêu đề video/album ghi tên chương trình),,BẢO ANH,Em Xinh Say Hi mùa 1,3
-REL_040266,PER_0087,CONTESTANT_ON,SHO_0023,chờ kiểm tra,không,,,tiết mục trong chương trình (tiêu đề video/album ghi tên chương trình),,Ánh Sáng AZA,Em Xinh Say Hi mùa 1,3
+REL_040260,PER_0167,CONTESTANT_ON,SHO_0023,chờ kiểm tra,không,,,tiết mục trong chương trình (tiêu đề video/album ghi tên chương trình),,DANMY,Em Xinh Say Hi mùa 1,1
+REL_040261,PER_0020,CONTESTANT_ON,SHO_0023,chờ kiểm tra,không,,,tiết mục trong chương trình (tiêu đề video/album ghi tên chương trình),,LyLy,Em Xinh Say Hi mùa 1,1
+REL_040262,PER_0052,CONTESTANT_ON,SHO_0023,chờ kiểm tra,không,,,tiết mục trong chương trình (tiêu đề video/album ghi tên chương trình),,Lâm Bảo Ngọc,Em Xinh Say Hi mùa 1,1
+REL_040263,PER_0216,CONTESTANT_ON,SHO_0023,chờ kiểm tra,không,,,tiết mục trong chương trình (tiêu đề video/album ghi tên chương trình),,Liu Grace,Em Xinh Say Hi mùa 1,1
+REL_040264,PER_0147,CONTESTANT_ON,SHO_0023,chờ kiểm tra,không,,,tiết mục trong chương trình (tiêu đề video/album ghi tên chương trình),,HAN SARA,Em Xinh Say Hi mùa 1,1
+REL_040265,PER_0109,CONTESTANT_ON,SHO_0023,chờ kiểm tra,không,,,tiết mục trong chương trình (tiêu đề video/album ghi tên chương trình),,BẢO ANH,Em Xinh Say Hi mùa 1,1
+REL_040266,PER_0087,CONTESTANT_ON,SHO_0023,chờ kiểm tra,không,,,tiết mục trong chương trình (tiêu đề video/album ghi tên chương trình),,Ánh Sáng AZA,Em Xinh Say Hi mùa 1,1
 REL_040268,PER_0024,PERFORMED_AT,SHO_0001,chờ kiểm tra,không,,,biểu diễn trong chương trình/concert (tiêu đề video/album ghi tên chương trình),,Captain,Anh Trai Say Hi mùa 1,1
 REL_040269,PER_0001,PERFORMED_AT,SHO_0001,chờ kiểm tra,không,,,biểu diễn trong chương trình/concert (tiêu đề video/album ghi tên chương trình),,RHYDER,Anh Trai Say Hi mùa 1,1
 REL_040270,PER_0037,PERFORMED_AT,SHO_0001,chờ kiểm tra,không,,,biểu diễn trong chương trình/concert (tiêu đề video/album ghi tên chương trình),,WEAN,Anh Trai Say Hi mùa 1,1
@@ -35086,7 +35075,7 @@ REL_040550,PER_4233,CONTESTANT_ON,SHO_0004,chờ kiểm tra,không,,,tiết mụ
 REL_040552,PER_4235,CONTESTANT_ON,SHO_0004,chờ kiểm tra,không,,,tiết mục trong chương trình (tiêu đề video/album ghi tên chương trình),,NSND Hữu Quốc,Anh Trai Vượt Ngàn Chông Gai 2024,1
 REL_040553,PER_4236,CONTESTANT_ON,SHO_0004,chờ kiểm tra,không,,,tiết mục trong chương trình (tiêu đề video/album ghi tên chương trình),,NSND Thu Huyền,Anh Trai Vượt Ngàn Chông Gai 2024,1
 REL_040554,PER_0074,CONTESTANT_ON,SHO_0004,chờ kiểm tra,không,,,tiết mục trong chương trình (tiêu đề video/album ghi tên chương trình),,Noo Phước Thịnh,Anh Trai Vượt Ngàn Chông Gai 2024,1
-REL_040555,PER_0015,PERFORMED_AT,SHO_0023,chờ kiểm tra,không,,,khách mời biểu diễn (seeds/show_roles.csv),,Negav,Em Xinh Say Hi mùa 1,3
+REL_040555,PER_0015,PERFORMED_AT,SHO_0023,chờ kiểm tra,không,,,khách mời biểu diễn (seeds/show_roles.csv),,Negav,Em Xinh Say Hi mùa 1,1
 REL_040556,PER_0086,PERFORMED_AT,SHO_0023,chờ kiểm tra,không,,,khách mời biểu diễn (seeds/show_roles.csv),,TĂNG DUY TÂN,Em Xinh Say Hi mùa 1,1
 REL_040557,PER_0012,PERFORMED_AT,SHO_0023,chờ kiểm tra,không,,,khách mời biểu diễn (seeds/show_roles.csv),,Dương Domic,Em Xinh Say Hi mùa 1,1
 REL_040558,PER_0037,PERFORMED_AT,SHO_0023,chờ kiểm tra,không,,,khách mời biểu diễn (seeds/show_roles.csv),,WEAN,Em Xinh Say Hi mùa 1,1
@@ -35095,3 +35084,500 @@ REL_040560,PER_0014,PERFORMED_AT,SHO_0023,chờ kiểm tra,không,,,khách mời
 REL_040561,GRO_0048,PERFORMED,SON_4282,chờ kiểm tra,không,,,trình bày,,Cadillac,ĐOÀN CA NHẠC,2
 REL_040562,GRO_0048,COLLABORATED_WITH,PER_0047,chờ kiểm tra,có,,,cùng trình bày một bài,,Cadillac,Phan Mạnh Quỳnh,2
 REL_040563,GRO_0048,COLLABORATED_WITH,PER_0059,chờ kiểm tra,có,,,cùng trình bày một bài,,Cadillac,BINZ,2
+REL_040564,PER_0190,PERFORMED,SON_8864,chờ kiểm tra,không,,,trình bày,,CƯỜNG SEVEN,Đông Sang,1
+REL_040565,PER_0190,COMPOSED,SON_8864,chờ kiểm tra,không,,,sáng tác/viết lời,,CƯỜNG SEVEN,Đông Sang,1
+REL_040566,PER_4343,COMPOSED,SON_8864,chờ kiểm tra,không,,,sáng tác/viết lời,,Vũ Đức Bắc,Đông Sang,1
+REL_040567,PER_0042,PRODUCED,SON_8864,chờ kiểm tra,không,,,sản xuất/hòa âm,,MONOTAPE,Đông Sang,1
+REL_040568,PER_0056,PERFORMED,SON_8865,chờ kiểm tra,không,,,trình bày,,THANH DUY,tiếng yêu dễ trao,1
+REL_040569,PER_4344,COMPOSED,SON_8865,chờ kiểm tra,không,,,sáng tác/viết lời,,Phạm Trần Thanh Duy,tiếng yêu dễ trao,1
+REL_040570,PER_0391,PRODUCED,SON_8865,chờ kiểm tra,không,,,sản xuất/hòa âm,,Lý Anh Khoa,tiếng yêu dễ trao,1
+REL_040571,PER_3107,PRODUCED,SON_8865,chờ kiểm tra,không,,,sản xuất/hòa âm,,Giang Thảo,tiếng yêu dễ trao,1
+REL_040572,PER_0056,PERFORMED,SON_8866,chờ kiểm tra,không,,,trình bày,,THANH DUY,vạn lời đắm đuối,1
+REL_040573,PER_0176,FEATURED_ON,SON_8866,chờ kiểm tra,không,,,trình bày,,HOÀNG ROB,vạn lời đắm đuối,1
+REL_040574,PER_4344,COMPOSED,SON_8866,chờ kiểm tra,không,,,sáng tác/viết lời,,Phạm Trần Thanh Duy,vạn lời đắm đuối,1
+REL_040575,PER_0391,PRODUCED,SON_8866,chờ kiểm tra,không,,,sản xuất/hòa âm,,Lý Anh Khoa,vạn lời đắm đuối,1
+REL_040576,PER_3107,PRODUCED,SON_8866,chờ kiểm tra,không,,,sản xuất/hòa âm,,Giang Thảo,vạn lời đắm đuối,1
+REL_040577,PER_0056,PERFORMED,SON_8867,chờ kiểm tra,không,,,trình bày,,THANH DUY,tình yêu như trái cây chín,1
+REL_040578,PER_4344,COMPOSED,SON_8867,chờ kiểm tra,không,,,sáng tác/viết lời,,Phạm Trần Thanh Duy,tình yêu như trái cây chín,1
+REL_040579,PER_0379,PRODUCED,SON_8867,chờ kiểm tra,không,,,sản xuất/hòa âm,,Dũng Nguyễn,tình yêu như trái cây chín,1
+REL_040580,PER_3107,PRODUCED,SON_8867,chờ kiểm tra,không,,,sản xuất/hòa âm,,Giang Thảo,tình yêu như trái cây chín,1
+REL_040581,PER_0056,PERFORMED,SON_8868,chờ kiểm tra,không,,,trình bày,,THANH DUY,không muốn ai buồn,1
+REL_040582,PER_4344,COMPOSED,SON_8868,chờ kiểm tra,không,,,sáng tác/viết lời,,Phạm Trần Thanh Duy,không muốn ai buồn,1
+REL_040583,PER_0391,PRODUCED,SON_8868,chờ kiểm tra,không,,,sản xuất/hòa âm,,Lý Anh Khoa,không muốn ai buồn,1
+REL_040584,PER_3107,PRODUCED,SON_8868,chờ kiểm tra,không,,,sản xuất/hòa âm,,Giang Thảo,không muốn ai buồn,1
+REL_040585,PER_0058,PERFORMED,SON_8869,chờ kiểm tra,không,,,trình bày,,Lương Bích Hữu,UỐNG NHẦM ÁNH MẮT,1
+REL_040586,PER_4346,PERFORMED,SON_8869,chờ kiểm tra,không,,,trình bày,,NB3 HOÀI BẢO,UỐNG NHẦM ÁNH MẮT,1
+REL_040587,PER_0058,COLLABORATED_WITH,PER_4346,chờ kiểm tra,có,,,cùng trình bày một bài,,Lương Bích Hữu,NB3 HOÀI BẢO,1
+REL_040588,PER_0091,PERFORMED,SON_8870,chờ kiểm tra,không,,,trình bày,,Phạm Anh Duy,Huyền Thoại Hồ Núi Cốc,1
+REL_040589,PER_0156,PERFORMED,SON_8871,chờ kiểm tra,không,,,trình bày,,Pháo,PHỐ KHÔNG BUỒN,1
+REL_040590,PER_4275,FEATURED_ON,SON_8871,chờ kiểm tra,không,,,trình bày,,Đàm Vĩnh Hưng,PHỐ KHÔNG BUỒN,1
+REL_040591,SON_8871,RELEASED_BY,COM_0007,chờ kiểm tra,không,,,trang phát hành audio,,PHỐ KHÔNG BUỒN,M Music Records,1
+REL_040592,PER_0156,COLLABORATED_WITH,PER_4275,chờ kiểm tra,có,,,cùng trình bày một bài,,Pháo,Đàm Vĩnh Hưng,1
+REL_040593,PER_0111,PRODUCED,SON_6201,chờ kiểm tra,không,,,sản xuất/hòa âm,,HINO,Bèo Dạt Mây Trôi,1
+REL_040594,PER_0782,PRODUCED,SON_6201,chờ kiểm tra,không,,,sản xuất/hòa âm,,Nguyễn Hoàng Mỹ Ngọc,Bèo Dạt Mây Trôi,1
+REL_040595,PER_0270,PERFORMED,SON_8872,chờ kiểm tra,không,,,trình bày,,Seachains,TYKNGVT,1
+REL_040596,PER_0216,PERFORMED,SON_8873,chờ kiểm tra,không,,,trình bày,,Liu Grace,em đã yêu anh quá nhiều,1
+REL_040597,PER_1758,PRODUCED,SON_8873,chờ kiểm tra,không,,,sản xuất/hòa âm,,Pineradise,em đã yêu anh quá nhiều,1
+REL_040598,PER_0242,PRODUCED,SON_8873,chờ kiểm tra,không,,,sản xuất/hòa âm,,MinhLai,em đã yêu anh quá nhiều,1
+REL_040599,PER_0216,COMPOSED,SON_8873,chờ kiểm tra,không,,,sáng tác/viết lời,,Liu Grace,em đã yêu anh quá nhiều,1
+REL_040600,PER_4348,PRODUCED,SON_1331,chờ kiểm tra,không,,,sản xuất/hòa âm,,Huyletran,HÀNG VẠN NĂM ÁNH SÁNG,1
+REL_040601,PER_0089,PERFORMED,SON_8874,chờ kiểm tra,không,,,trình bày,,Trúc Nhân,NGÀY LÀNH THÁNG TỐT,1
+REL_040602,GRO_0001,PRODUCED,SON_8874,chờ kiểm tra,không,,,sản xuất/hòa âm,,DTAP,NGÀY LÀNH THÁNG TỐT,1
+REL_040603,GRO_0001,COMPOSED,SON_8874,chờ kiểm tra,không,,,sáng tác/viết lời,,DTAP,NGÀY LÀNH THÁNG TỐT,1
+REL_040604,PER_0089,COMPOSED,SON_8874,chờ kiểm tra,không,,,sáng tác/viết lời,,Trúc Nhân,NGÀY LÀNH THÁNG TỐT,1
+REL_040605,PER_4349,COMPOSED,SON_8874,chờ kiểm tra,không,,,sáng tác/viết lời,,TODO,NGÀY LÀNH THÁNG TỐT,1
+REL_040606,PER_0670,PRODUCED,SON_8874,chờ kiểm tra,không,,,sản xuất/hòa âm,,Thịnh Kainz,NGÀY LÀNH THÁNG TỐT,1
+REL_040607,SON_8874,RELEASED_BY,COM_0010,chờ kiểm tra,không,,,hãng phát hành (℗/label); trang phát hành audio,,NGÀY LÀNH THÁNG TỐT,Universal Music Vietnam,1
+REL_040608,PER_0089,PERFORMED,SON_8875,chờ kiểm tra,không,,,trình bày,,Trúc Nhân,VÌ ANH QUÁ ĐẸP TRAI,1
+REL_040609,PER_0044,FEATURED_ON,SON_8875,chờ kiểm tra,không,,,trình bày,,Wren Evans,VÌ ANH QUÁ ĐẸP TRAI,1
+REL_040610,PER_0044,PERFORMED,SON_8875,chờ kiểm tra,không,,,trình bày,,Wren Evans,VÌ ANH QUÁ ĐẸP TRAI,1
+REL_040611,GRO_0001,PRODUCED,SON_8875,chờ kiểm tra,không,,,sản xuất/hòa âm,,DTAP,VÌ ANH QUÁ ĐẸP TRAI,1
+REL_040612,GRO_0001,COMPOSED,SON_8875,chờ kiểm tra,không,,,sáng tác/viết lời,,DTAP,VÌ ANH QUÁ ĐẸP TRAI,1
+REL_040613,PER_0089,COMPOSED,SON_8875,chờ kiểm tra,không,,,sáng tác/viết lời,,Trúc Nhân,VÌ ANH QUÁ ĐẸP TRAI,1
+REL_040614,PER_4349,COMPOSED,SON_8875,chờ kiểm tra,không,,,sáng tác/viết lời,,TODO,VÌ ANH QUÁ ĐẸP TRAI,1
+REL_040615,PER_0044,COMPOSED,SON_8875,chờ kiểm tra,không,,,sáng tác/viết lời,,Wren Evans,VÌ ANH QUÁ ĐẸP TRAI,1
+REL_040616,PER_4350,COMPOSED,SON_8875,chờ kiểm tra,không,,,sáng tác/viết lời,,Xuân Định K.Y,VÌ ANH QUÁ ĐẸP TRAI,1
+REL_040617,PER_0026,COMPOSED,SON_8875,chờ kiểm tra,không,,,sáng tác/viết lời,,MEW AMAZING,VÌ ANH QUÁ ĐẸP TRAI,1
+REL_040618,PER_0670,PRODUCED,SON_8875,chờ kiểm tra,không,,,sản xuất/hòa âm,,Thịnh Kainz,VÌ ANH QUÁ ĐẸP TRAI,1
+REL_040619,SON_8875,RELEASED_BY,COM_0010,chờ kiểm tra,không,,,hãng phát hành (℗/label); trang phát hành audio,,VÌ ANH QUÁ ĐẸP TRAI,Universal Music Vietnam,1
+REL_040620,PER_0089,PERFORMED,SON_8876,chờ kiểm tra,không,,,trình bày,,Trúc Nhân,CAO BỒI VÀ CON MỒI,1
+REL_040621,GRO_0001,PRODUCED,SON_8876,chờ kiểm tra,không,,,sản xuất/hòa âm,,DTAP,CAO BỒI VÀ CON MỒI,1
+REL_040622,GRO_0001,COMPOSED,SON_8876,chờ kiểm tra,không,,,sáng tác/viết lời,,DTAP,CAO BỒI VÀ CON MỒI,1
+REL_040623,PER_0089,COMPOSED,SON_8876,chờ kiểm tra,không,,,sáng tác/viết lời,,Trúc Nhân,CAO BỒI VÀ CON MỒI,1
+REL_040624,PER_4349,COMPOSED,SON_8876,chờ kiểm tra,không,,,sáng tác/viết lời,,TODO,CAO BỒI VÀ CON MỒI,1
+REL_040625,PER_0670,PRODUCED,SON_8876,chờ kiểm tra,không,,,sản xuất/hòa âm,,Thịnh Kainz,CAO BỒI VÀ CON MỒI,1
+REL_040626,SON_8876,RELEASED_BY,COM_0010,chờ kiểm tra,không,,,hãng phát hành (℗/label); trang phát hành audio,,CAO BỒI VÀ CON MỒI,Universal Music Vietnam,1
+REL_040627,PER_0089,PERFORMED,SON_8877,chờ kiểm tra,không,,,trình bày,,Trúc Nhân,ĐI ĐÊM CÓ NGÀY GẶP EM,1
+REL_040628,GRO_0001,PRODUCED,SON_8877,chờ kiểm tra,không,,,sản xuất/hòa âm,,DTAP,ĐI ĐÊM CÓ NGÀY GẶP EM,1
+REL_040629,GRO_0001,COMPOSED,SON_8877,chờ kiểm tra,không,,,sáng tác/viết lời,,DTAP,ĐI ĐÊM CÓ NGÀY GẶP EM,1
+REL_040630,PER_0089,COMPOSED,SON_8877,chờ kiểm tra,không,,,sáng tác/viết lời,,Trúc Nhân,ĐI ĐÊM CÓ NGÀY GẶP EM,1
+REL_040631,PER_4349,COMPOSED,SON_8877,chờ kiểm tra,không,,,sáng tác/viết lời,,TODO,ĐI ĐÊM CÓ NGÀY GẶP EM,1
+REL_040632,PER_0670,PRODUCED,SON_8877,chờ kiểm tra,không,,,sản xuất/hòa âm,,Thịnh Kainz,ĐI ĐÊM CÓ NGÀY GẶP EM,1
+REL_040633,SON_8877,RELEASED_BY,COM_0010,chờ kiểm tra,không,,,hãng phát hành (℗/label); trang phát hành audio,,ĐI ĐÊM CÓ NGÀY GẶP EM,Universal Music Vietnam,1
+REL_040634,PER_0089,PERFORMED,SON_8878,chờ kiểm tra,không,,,trình bày,,Trúc Nhân,ĐỒNG TÌNH LUYẾN TIẾC,1
+REL_040635,GRO_0001,PRODUCED,SON_8878,chờ kiểm tra,không,,,sản xuất/hòa âm,,DTAP,ĐỒNG TÌNH LUYẾN TIẾC,1
+REL_040636,GRO_0001,COMPOSED,SON_8878,chờ kiểm tra,không,,,sáng tác/viết lời,,DTAP,ĐỒNG TÌNH LUYẾN TIẾC,1
+REL_040637,PER_0089,COMPOSED,SON_8878,chờ kiểm tra,không,,,sáng tác/viết lời,,Trúc Nhân,ĐỒNG TÌNH LUYẾN TIẾC,1
+REL_040638,PER_4349,COMPOSED,SON_8878,chờ kiểm tra,không,,,sáng tác/viết lời,,TODO,ĐỒNG TÌNH LUYẾN TIẾC,1
+REL_040639,PER_1123,PRODUCED,SON_8878,chờ kiểm tra,không,,,sản xuất/hòa âm,,Xẻ,ĐỒNG TÌNH LUYẾN TIẾC,1
+REL_040640,PER_0670,PRODUCED,SON_8878,chờ kiểm tra,không,,,sản xuất/hòa âm,,Thịnh Kainz,ĐỒNG TÌNH LUYẾN TIẾC,1
+REL_040641,SON_8878,RELEASED_BY,COM_0010,chờ kiểm tra,không,,,hãng phát hành (℗/label); trang phát hành audio,,ĐỒNG TÌNH LUYẾN TIẾC,Universal Music Vietnam,1
+REL_040642,PER_0089,PERFORMED,SON_8879,chờ kiểm tra,không,,,trình bày,,Trúc Nhân,CHIA TAY QUÁ ĐÃ,1
+REL_040643,GRO_0001,PRODUCED,SON_8879,chờ kiểm tra,không,,,sản xuất/hòa âm,,DTAP,CHIA TAY QUÁ ĐÃ,1
+REL_040644,GRO_0001,COMPOSED,SON_8879,chờ kiểm tra,không,,,sáng tác/viết lời,,DTAP,CHIA TAY QUÁ ĐÃ,1
+REL_040645,PER_0089,COMPOSED,SON_8879,chờ kiểm tra,không,,,sáng tác/viết lời,,Trúc Nhân,CHIA TAY QUÁ ĐÃ,1
+REL_040646,PER_4349,COMPOSED,SON_8879,chờ kiểm tra,không,,,sáng tác/viết lời,,TODO,CHIA TAY QUÁ ĐÃ,1
+REL_040647,PER_4350,COMPOSED,SON_8879,chờ kiểm tra,không,,,sáng tác/viết lời,,Xuân Định K.Y,CHIA TAY QUÁ ĐÃ,1
+REL_040648,PER_0670,PRODUCED,SON_8879,chờ kiểm tra,không,,,sản xuất/hòa âm,,Thịnh Kainz,CHIA TAY QUÁ ĐÃ,1
+REL_040649,SON_8879,RELEASED_BY,COM_0010,chờ kiểm tra,không,,,hãng phát hành (℗/label); trang phát hành audio,,CHIA TAY QUÁ ĐÃ,Universal Music Vietnam,1
+REL_040650,PER_0089,PERFORMED,SON_6917,chờ kiểm tra,không,,,trình bày,,Trúc Nhân,Về Đi Em,1
+REL_040651,PER_0003,FEATURED_ON,SON_6917,chờ kiểm tra,không,,,trình bày,,RHYMASTIC,Về Đi Em,1
+REL_040652,PER_0003,PERFORMED,SON_6917,chờ kiểm tra,không,,,trình bày,,RHYMASTIC,Về Đi Em,1
+REL_040653,GRO_0001,PRODUCED,SON_6917,chờ kiểm tra,không,,,sản xuất/hòa âm,,DTAP,Về Đi Em,1
+REL_040654,GRO_0001,COMPOSED,SON_6917,chờ kiểm tra,không,,,sáng tác/viết lời,,DTAP,Về Đi Em,1
+REL_040655,PER_0089,COMPOSED,SON_6917,chờ kiểm tra,không,,,sáng tác/viết lời,,Trúc Nhân,Về Đi Em,1
+REL_040656,PER_4349,COMPOSED,SON_6917,chờ kiểm tra,không,,,sáng tác/viết lời,,TODO,Về Đi Em,1
+REL_040657,PER_0003,COMPOSED,SON_6917,chờ kiểm tra,không,,,sáng tác/viết lời,,RHYMASTIC,Về Đi Em,1
+REL_040658,PER_0670,PRODUCED,SON_6917,chờ kiểm tra,không,,,sản xuất/hòa âm,,Thịnh Kainz,Về Đi Em,1
+REL_040659,SON_6917,RELEASED_BY,COM_0010,chờ kiểm tra,không,,,hãng phát hành (℗/label); trang phát hành audio,,Về Đi Em,Universal Music Vietnam,1
+REL_040660,PER_0089,PERFORMED,SON_8880,chờ kiểm tra,không,,,trình bày,,Trúc Nhân,CÒN ĐẾM LÀ CÒN THƯƠNG,1
+REL_040661,GRO_0001,PRODUCED,SON_8880,chờ kiểm tra,không,,,sản xuất/hòa âm,,DTAP,CÒN ĐẾM LÀ CÒN THƯƠNG,1
+REL_040662,GRO_0001,COMPOSED,SON_8880,chờ kiểm tra,không,,,sáng tác/viết lời,,DTAP,CÒN ĐẾM LÀ CÒN THƯƠNG,1
+REL_040663,PER_0089,COMPOSED,SON_8880,chờ kiểm tra,không,,,sáng tác/viết lời,,Trúc Nhân,CÒN ĐẾM LÀ CÒN THƯƠNG,1
+REL_040664,PER_4349,COMPOSED,SON_8880,chờ kiểm tra,không,,,sáng tác/viết lời,,TODO,CÒN ĐẾM LÀ CÒN THƯƠNG,1
+REL_040665,PER_0670,PRODUCED,SON_8880,chờ kiểm tra,không,,,sản xuất/hòa âm,,Thịnh Kainz,CÒN ĐẾM LÀ CÒN THƯƠNG,1
+REL_040666,SON_8880,RELEASED_BY,COM_0010,chờ kiểm tra,không,,,hãng phát hành (℗/label); trang phát hành audio,,CÒN ĐẾM LÀ CÒN THƯƠNG,Universal Music Vietnam,1
+REL_040667,PER_0089,PERFORMED,SON_8881,chờ kiểm tra,không,,,trình bày,,Trúc Nhân,CHUYỆN TÌNH TỨ CỨ TỪ TỪ TÍNH,1
+REL_040668,PER_0098,FEATURED_ON,SON_8881,chờ kiểm tra,không,,,trình bày,,MIN,CHUYỆN TÌNH TỨ CỨ TỪ TỪ TÍNH,1
+REL_040669,PER_0098,PERFORMED,SON_8881,chờ kiểm tra,không,,,trình bày,,MIN,CHUYỆN TÌNH TỨ CỨ TỪ TỪ TÍNH,1
+REL_040670,GRO_0001,PRODUCED,SON_8881,chờ kiểm tra,không,,,sản xuất/hòa âm,,DTAP,CHUYỆN TÌNH TỨ CỨ TỪ TỪ TÍNH,1
+REL_040671,PER_0089,COMPOSED,SON_8881,chờ kiểm tra,không,,,sáng tác/viết lời,,Trúc Nhân,CHUYỆN TÌNH TỨ CỨ TỪ TỪ TÍNH,1
+REL_040672,PER_4349,COMPOSED,SON_8881,chờ kiểm tra,không,,,sáng tác/viết lời,,TODO,CHUYỆN TÌNH TỨ CỨ TỪ TỪ TÍNH,1
+REL_040673,GRO_0001,COMPOSED,SON_8881,chờ kiểm tra,không,,,sáng tác/viết lời,,DTAP,CHUYỆN TÌNH TỨ CỨ TỪ TỪ TÍNH,1
+REL_040674,PER_0670,PRODUCED,SON_8881,chờ kiểm tra,không,,,sản xuất/hòa âm,,Thịnh Kainz,CHUYỆN TÌNH TỨ CỨ TỪ TỪ TÍNH,1
+REL_040675,SON_8881,RELEASED_BY,COM_0010,chờ kiểm tra,không,,,hãng phát hành (℗/label); trang phát hành audio,,CHUYỆN TÌNH TỨ CỨ TỪ TỪ TÍNH,Universal Music Vietnam,1
+REL_040676,PER_0089,PERFORMED,SON_8882,chờ kiểm tra,không,,,trình bày,,Trúc Nhân,BÍ KÍP SINH TỒN CHO TRÁI TIM TAN VỠ,1
+REL_040677,GRO_0001,PRODUCED,SON_8882,chờ kiểm tra,không,,,sản xuất/hòa âm,,DTAP,BÍ KÍP SINH TỒN CHO TRÁI TIM TAN VỠ,1
+REL_040678,GRO_0001,COMPOSED,SON_8882,chờ kiểm tra,không,,,sáng tác/viết lời,,DTAP,BÍ KÍP SINH TỒN CHO TRÁI TIM TAN VỠ,1
+REL_040679,PER_0089,COMPOSED,SON_8882,chờ kiểm tra,không,,,sáng tác/viết lời,,Trúc Nhân,BÍ KÍP SINH TỒN CHO TRÁI TIM TAN VỠ,1
+REL_040680,PER_4349,COMPOSED,SON_8882,chờ kiểm tra,không,,,sáng tác/viết lời,,TODO,BÍ KÍP SINH TỒN CHO TRÁI TIM TAN VỠ,1
+REL_040681,PER_0670,PRODUCED,SON_8882,chờ kiểm tra,không,,,sản xuất/hòa âm,,Thịnh Kainz,BÍ KÍP SINH TỒN CHO TRÁI TIM TAN VỠ,1
+REL_040682,SON_8882,RELEASED_BY,COM_0010,chờ kiểm tra,không,,,hãng phát hành (℗/label); trang phát hành audio,,BÍ KÍP SINH TỒN CHO TRÁI TIM TAN VỠ,Universal Music Vietnam,1
+REL_040683,PER_4351,PERFORMED,SON_8883,chờ kiểm tra,không,,,trình bày,,Nhạc Trẻ 8X9X Minh Tuyết,Một Thuở Yêu Người,1
+REL_040684,PER_0192,PERFORMED,SON_8883,chờ kiểm tra,không,,,trình bày,,MINH TUYẾT,Một Thuở Yêu Người,1
+REL_040685,PER_0192,COLLABORATED_WITH,PER_4351,chờ kiểm tra,có,,,cùng trình bày một bài,,MINH TUYẾT,Nhạc Trẻ 8X9X Minh Tuyết,1
+REL_040686,PER_0141,PERFORMED,SON_8884,chờ kiểm tra,không,,,trình bày,,PHƯƠNG VY,"BABY, IT'S COLD OUTSIDE",1
+REL_040687,PER_1221,FEATURED_ON,SON_8884,chờ kiểm tra,không,,,trình bày,,Sean Trace,"BABY, IT'S COLD OUTSIDE",1
+REL_040688,PER_0297,PERFORMED,SON_8885,chờ kiểm tra,không,,,trình bày,,Khải Đăng,SAY ĐẮM TRONG TÌNH YÊU NÀY,1
+REL_040689,PER_1300,PERFORMED,SON_8885,chờ kiểm tra,không,,,trình bày,,Long Rex,SAY ĐẮM TRONG TÌNH YÊU NÀY,1
+REL_040690,PER_1303,PERFORMED,SON_8885,chờ kiểm tra,không,,,trình bày,,Thắng Hoàng,SAY ĐẮM TRONG TÌNH YÊU NÀY,1
+REL_040691,PER_0297,COMPOSED,SON_8885,chờ kiểm tra,không,,,sáng tác/viết lời,,Khải Đăng,SAY ĐẮM TRONG TÌNH YÊU NÀY,1
+REL_040692,PER_1300,PRODUCED,SON_8885,chờ kiểm tra,không,,,sản xuất/hòa âm,,Long Rex,SAY ĐẮM TRONG TÌNH YÊU NÀY,1
+REL_040693,PER_4350,PERFORMED,SON_1779,chờ kiểm tra,không,,,trình bày,,Xuân Định K.Y,VƯỢT NGƯỠNG TÌNH YÊU,1
+REL_040694,PER_0022,COLLABORATED_WITH,PER_4350,chờ kiểm tra,có,,,cùng trình bày một bài,,HURRYKNG,Xuân Định K.Y,1
+REL_040695,PER_0012,COLLABORATED_WITH,PER_4350,chờ kiểm tra,có,,,cùng trình bày một bài,,Dương Domic,Xuân Định K.Y,1
+REL_040696,PER_0207,COLLABORATED_WITH,PER_4350,chờ kiểm tra,có,,,cùng trình bày một bài,,KIMLONG,Xuân Định K.Y,1
+REL_040697,PER_1358,COLLABORATED_WITH,PER_4350,chờ kiểm tra,có,,,cùng trình bày một bài,,FrancisGotHeat,Xuân Định K.Y,1
+REL_040698,PER_0093,PERFORMED,SON_5845,chờ kiểm tra,không,,,trình bày,,HÀ AN HUY,NHẮN GIÓ MÂY RẰNG ANH YÊU EM,1
+REL_040699,PER_0093,PERFORMED,SON_4141,chờ kiểm tra,không,,,trình bày,,HÀ AN HUY,Đi Để Trở Về,1
+REL_040700,PER_0084,PERFORMED,SON_8886,chờ kiểm tra,không,,,trình bày,,Việt Anh,Hẹn Hò Lén Lút,1
+REL_040701,PER_0084,COMPOSED,SON_8886,chờ kiểm tra,không,,,sáng tác/viết lời,,Việt Anh,Hẹn Hò Lén Lút,1
+REL_040702,PER_0084,PRODUCED,SON_8886,chờ kiểm tra,không,,,sản xuất/hòa âm,,Việt Anh,Hẹn Hò Lén Lút,1
+REL_040703,PER_1394,PRODUCED,SON_8886,chờ kiểm tra,không,,,sản xuất/hòa âm,,HuyBQ,Hẹn Hò Lén Lút,1
+REL_040704,PER_0084,PERFORMED,SON_8887,chờ kiểm tra,không,,,trình bày,,Việt Anh,Thành Đô,1
+REL_040705,PER_0215,COMPOSED,SON_8887,chờ kiểm tra,không,,,sáng tác/viết lời,,Hải Nam,Thành Đô,1
+REL_040706,PER_0115,PERFORMED,SON_8888,chờ kiểm tra,không,,,trình bày,,PHAN ĐINH TÙNG,HỌA PHẬN ÁI LƯU,1
+REL_040707,PER_4352,COMPOSED,SON_8888,chờ kiểm tra,không,,,sáng tác/viết lời,,Chân Caca,HỌA PHẬN ÁI LƯU,1
+REL_040708,PER_0115,PERFORMED,SON_8889,chờ kiểm tra,không,,,trình bày,,PHAN ĐINH TÙNG,KHÔNG MÔN ĐĂNG HỘ ĐỐI,1
+REL_040709,PER_2118,COMPOSED,SON_8889,chờ kiểm tra,không,,,sáng tác/viết lời,,Nguyễn Vĩ,KHÔNG MÔN ĐĂNG HỘ ĐỐI,1
+REL_040710,PER_2664,PRODUCED,SON_2058,chờ kiểm tra,không,,,sản xuất/hòa âm,,Nguyễn Châu Mẫn Nghi,Anh Nên Đi Khỏi Đây,1
+REL_040711,PER_0009,PERFORMED,SON_8890,chờ kiểm tra,không,,,trình bày,,Pháp Kiều,Thứ 7 Màu Hồng,1
+REL_040712,PER_0009,COMPOSED,SON_8890,chờ kiểm tra,không,,,sáng tác/viết lời,,Pháp Kiều,Thứ 7 Màu Hồng,1
+REL_040713,PER_0258,PRODUCED,SON_8890,chờ kiểm tra,không,,,sản xuất/hòa âm,,KEWTIE,Thứ 7 Màu Hồng,1
+REL_040714,SON_8890,RELEASED_BY,COM_0007,chờ kiểm tra,không,,,hãng phát hành (℗/label); trang phát hành audio,,Thứ 7 Màu Hồng,M Music Records,1
+REL_040715,PER_0061,PERFORMED,SON_8891,chờ kiểm tra,không,,,trình bày,,Hoàng Hải,Lẻ Bóng & Tìm Lại Người Yêu,1
+REL_040716,PER_0250,PERFORMED,SON_0042,chờ kiểm tra,không,,,trình bày,,16 Typh,Đêm,1
+REL_040717,PER_1347,FEATURED_ON,SON_0042,chờ kiểm tra,không,,,trình bày,,16 BrT,Đêm,1
+REL_040718,PER_4353,FEATURED_ON,SON_0042,chờ kiểm tra,không,,,trình bày,,16 Rehtona,Đêm,1
+REL_040719,PER_0250,COLLABORATED_WITH,PER_4353,chờ kiểm tra,có,,,cùng trình bày một bài,,16 Typh,16 Rehtona,2
+REL_040720,PER_1347,COLLABORATED_WITH,PER_4353,chờ kiểm tra,có,,,cùng trình bày một bài,,16 BrT,16 Rehtona,1
+REL_040721,PER_0250,PERFORMED,SON_8892,chờ kiểm tra,không,,,trình bày,,16 Typh,BIRKIN,1
+REL_040722,PER_4354,FEATURED_ON,SON_8892,chờ kiểm tra,không,,,trình bày,,TYO Ly,BIRKIN,1
+REL_040723,PER_4353,FEATURED_ON,SON_8892,chờ kiểm tra,không,,,trình bày,,16 Rehtona,BIRKIN,1
+REL_040724,PER_0250,COLLABORATED_WITH,PER_4354,chờ kiểm tra,có,,,cùng trình bày một bài,,16 Typh,TYO Ly,1
+REL_040725,PER_4353,COLLABORATED_WITH,PER_4354,chờ kiểm tra,có,,,cùng trình bày một bài,,16 Rehtona,TYO Ly,1
+REL_040726,PER_0250,PERFORMED,SON_8893,chờ kiểm tra,không,,,trình bày,,16 Typh,THUG LUV,1
+REL_040727,PER_1649,FEATURED_ON,SON_8893,chờ kiểm tra,không,,,trình bày,,Youngun,THUG LUV,1
+REL_040728,PER_0246,PERFORMED,SON_1068,chờ kiểm tra,không,,,trình bày,,Sivan,Ý Trời,1
+REL_040729,PER_0246,PRODUCED,SON_1068,chờ kiểm tra,không,,,sản xuất/hòa âm,,Sivan,Ý Trời,1
+REL_040730,PER_0246,COMPOSED,SON_1068,chờ kiểm tra,không,,,sáng tác/viết lời,,Sivan,Ý Trời,1
+REL_040731,PER_4355,FEATURED_ON,SON_2278,chờ kiểm tra,không,,,trình bày,,DJ LONG NHAT,CÔ BÉ ƠI,1
+REL_040732,PER_0086,COLLABORATED_WITH,PER_4355,chờ kiểm tra,có,,,cùng trình bày một bài,,TĂNG DUY TÂN,DJ LONG NHAT,1
+REL_040733,PER_0015,PERFORMED,SON_8894,chờ kiểm tra,không,,,trình bày,,Negav,FINE,2
+REL_040734,SON_8894,RELEASED_BY,COM_0010,chờ kiểm tra,không,,,trang phát hành audio,,FINE,Universal Music Vietnam,2
+REL_040735,PER_0698,PRODUCED,SON_8894,chờ kiểm tra,không,,,sản xuất/hòa âm,,Kado,FINE,1
+REL_040736,PER_0015,PRODUCED,SON_8894,chờ kiểm tra,không,,,sản xuất/hòa âm,,Negav,FINE,1
+REL_040737,PER_0015,COMPOSED,SON_8894,chờ kiểm tra,không,,,sáng tác/viết lời,,Negav,FINE,1
+REL_040738,PER_0695,PRODUCED,SON_8894,chờ kiểm tra,không,,,sản xuất/hòa âm,,Mạnh Phùng,FINE,1
+REL_040739,PER_0015,PERFORMED,SON_8895,chờ kiểm tra,không,,,trình bày,,Negav,ONE MORE NIGHT,1
+REL_040740,PER_0698,PRODUCED,SON_8895,chờ kiểm tra,không,,,sản xuất/hòa âm,,Kado,ONE MORE NIGHT,1
+REL_040741,PER_0015,PRODUCED,SON_8895,chờ kiểm tra,không,,,sản xuất/hòa âm,,Negav,ONE MORE NIGHT,1
+REL_040742,PER_0015,COMPOSED,SON_8895,chờ kiểm tra,không,,,sáng tác/viết lời,,Negav,ONE MORE NIGHT,1
+REL_040743,PER_0695,PRODUCED,SON_8895,chờ kiểm tra,không,,,sản xuất/hòa âm,,Mạnh Phùng,ONE MORE NIGHT,1
+REL_040744,SON_8895,RELEASED_BY,COM_0010,chờ kiểm tra,không,,,trang phát hành audio,,ONE MORE NIGHT,Universal Music Vietnam,1
+REL_040745,PER_4356,MEMBER_OF,GRO_0048,chờ kiểm tra,không,,,thành viên (tên kèm nhóm trong ngoặc),,SU PHƯƠNG UYÊN,Cadillac,2
+REL_040746,PER_2846,MEMBER_OF,GRO_0048,chờ kiểm tra,không,,,thành viên (tên kèm nhóm trong ngoặc),,Lý Minh Trí,Cadillac,4
+REL_040747,PER_0273,PERFORMED,SON_8896,chờ kiểm tra,không,,,trình bày,,Thái Đinh,Ngủ Trên Vai Anh,1
+REL_040748,SON_8896,RELEASED_BY,COM_0065,chờ kiểm tra,không,,,chủ sở hữu bản quyền,,Ngủ Trên Vai Anh,BMZ Entertainment,1
+REL_040749,PER_0224,PERFORMED,SON_8897,chờ kiểm tra,không,,,trình bày,,HUYR,"Đi, Ta Cùng Đi",1
+REL_040750,PER_2873,FEATURED_ON,SON_8897,chờ kiểm tra,không,,,trình bày,,Đậu,"Đi, Ta Cùng Đi",1
+REL_040751,PER_0224,COLLABORATED_WITH,PER_2873,chờ kiểm tra,có,,,cùng trình bày một bài,,HUYR,Đậu,1
+REL_040752,PER_4357,MEMBER_OF,GRO_0048,chờ kiểm tra,không,,,thành viên (tên kèm nhóm trong ngoặc),,NIK,Cadillac,1
+REL_040753,PER_0163,PERFORMED,SON_8898,chờ kiểm tra,không,,,trình bày,,Dương Edward,Sứ Mệnh Của Anh,1
+REL_040754,PER_4358,PERFORMED,SON_2769,chờ kiểm tra,không,,,trình bày,,Chu Duyên,Ngỡ Như Giấc Mơ,1
+REL_040755,PER_0076,COLLABORATED_WITH,PER_4358,chờ kiểm tra,có,,,cùng trình bày một bài,,NGUYỄN VĂN CHUNG,Chu Duyên,1
+REL_040756,PER_4359,PERFORMED,SON_3012,chờ kiểm tra,không,,,trình bày,,TUKI,TIỆC TÀN AI CŨNG VỀ,1
+REL_040757,PER_0252,COLLABORATED_WITH,PER_4359,chờ kiểm tra,có,,,cùng trình bày một bài,,DJ MIE,TUKI,1
+REL_040758,PER_0280,PERFORMED,SON_8899,chờ kiểm tra,không,,,trình bày,,Sơn Tùng M-TP,SUPERCAR,1
+REL_040759,SON_8899,RELEASED_BY,COM_0007,chờ kiểm tra,không,,,trang phát hành audio,,SUPERCAR,M Music Records,1
+REL_040760,PER_0187,PERFORMED,SON_1188,chờ kiểm tra,không,,,trình bày,,7dnight,Huh,1
+REL_040761,PER_0071,FEATURED_ON,SON_1188,chờ kiểm tra,không,,,trình bày,,24k.Right,Huh,1
+REL_040762,PER_4360,FEATURED_ON,SON_1188,chờ kiểm tra,không,,,trình bày,,AnKy,Huh,1
+REL_040763,PER_0071,COLLABORATED_WITH,PER_0187,chờ kiểm tra,có,,,cùng trình bày một bài,,24k.Right,7dnight,1
+REL_040764,PER_0187,COLLABORATED_WITH,PER_4360,chờ kiểm tra,có,,,cùng trình bày một bài,,7dnight,AnKy,1
+REL_040765,PER_0071,COLLABORATED_WITH,PER_4360,chờ kiểm tra,có,,,cùng trình bày một bài,,24k.Right,AnKy,1
+REL_040766,PER_0187,PERFORMED,SON_8900,chờ kiểm tra,không,,,trình bày,,7dnight,Cá Gỗ Geng,1
+REL_040767,PER_0187,PERFORMED,SON_8901,chờ kiểm tra,không,,,trình bày,,7dnight,Ngã 3 Nghi Lộc,1
+REL_040768,PER_0267,PERFORMED,SON_8902,chờ kiểm tra,không,,,trình bày,,MỸ TÂM,EM VẪN Ở ĐÂY,1
+REL_040769,PER_0267,COMPOSED,SON_8902,chờ kiểm tra,không,,,sáng tác/viết lời,,MỸ TÂM,EM VẪN Ở ĐÂY,1
+REL_040770,PER_0267,PERFORMED,SON_6897,chờ kiểm tra,không,,,trình bày,,MỸ TÂM,Hoa Nắng,1
+REL_040771,PER_0267,COMPOSED,SON_6897,chờ kiểm tra,không,,,sáng tác/viết lời,,MỸ TÂM,Hoa Nắng,1
+REL_040772,PER_0225,PERFORMED,SON_8903,chờ kiểm tra,không,,,trình bày,,Lăng LD,NFNE,1
+REL_040773,PER_4361,PRODUCED,SON_8903,chờ kiểm tra,không,,,sản xuất/hòa âm,,Soul Phạm,NFNE,1
+REL_040774,PER_4362,PRODUCED,SON_8903,chờ kiểm tra,không,,,sản xuất/hòa âm,,Midvz,NFNE,1
+REL_040775,PER_0225,PERFORMED,SON_8904,chờ kiểm tra,không,,,trình bày,,Lăng LD,Kofankofen,2
+REL_040776,PER_4363,FEATURED_ON,SON_8904,chờ kiểm tra,không,,,trình bày,,Tcain,Kofankofen,2
+REL_040777,PER_4364,FEATURED_ON,SON_8904,chờ kiểm tra,không,,,trình bày,,UYN,Kofankofen,2
+REL_040778,PER_0225,COLLABORATED_WITH,PER_4363,chờ kiểm tra,có,,,cùng trình bày một bài,,Lăng LD,Tcain,2
+REL_040779,PER_0225,COLLABORATED_WITH,PER_4364,chờ kiểm tra,có,,,cùng trình bày một bài,,Lăng LD,UYN,2
+REL_040780,PER_4363,COLLABORATED_WITH,PER_4364,chờ kiểm tra,có,,,cùng trình bày một bài,,Tcain,UYN,2
+REL_040781,PER_0225,PERFORMED,SON_8905,chờ kiểm tra,không,,,trình bày,,Lăng LD,FOLLOWER,1
+REL_040782,PER_4361,PRODUCED,SON_8905,chờ kiểm tra,không,,,sản xuất/hòa âm,,Soul Phạm,FOLLOWER,1
+REL_040783,PER_0225,PERFORMED,SON_8906,chờ kiểm tra,không,,,trình bày,,Lăng LD,YÊU LẦM,1
+REL_040784,PER_0151,FEATURED_ON,SON_8906,chờ kiểm tra,không,,,trình bày,,LIL'WUYN,YÊU LẦM,1
+REL_040785,PER_0151,COLLABORATED_WITH,PER_0225,chờ kiểm tra,có,,,cùng trình bày một bài,,LIL'WUYN,Lăng LD,1
+REL_040786,PER_0225,PERFORMED,SON_8907,chờ kiểm tra,không,,,trình bày,,Lăng LD,PARANOIDISE,1
+REL_040787,PER_4363,PRODUCED,SON_8907,chờ kiểm tra,không,,,sản xuất/hòa âm,,Tcain,PARANOIDISE,1
+REL_040788,PER_4362,PRODUCED,SON_8907,chờ kiểm tra,không,,,sản xuất/hòa âm,,Midvz,PARANOIDISE,1
+REL_040789,PER_0225,PERFORMED,SON_8908,chờ kiểm tra,không,,,trình bày,,Lăng LD,CHAI SẦN,1
+REL_040790,PER_4361,FEATURED_ON,SON_8908,chờ kiểm tra,không,,,trình bày,,Soul Phạm,CHAI SẦN,1
+REL_040791,PER_0225,COMPOSED,SON_8908,chờ kiểm tra,không,,,sáng tác/viết lời,,Lăng LD,CHAI SẦN,1
+REL_040792,PER_0225,COLLABORATED_WITH,PER_4361,chờ kiểm tra,có,,,cùng trình bày một bài,,Lăng LD,Soul Phạm,1
+REL_040793,PER_4361,PRODUCED,SON_8904,chờ kiểm tra,không,,,sản xuất/hòa âm,,Soul Phạm,Kofankofen,1
+REL_040794,PER_0225,COMPOSED,SON_8904,chờ kiểm tra,không,,,sáng tác/viết lời,,Lăng LD,Kofankofen,1
+REL_040795,PER_4363,COMPOSED,SON_8904,chờ kiểm tra,không,,,sáng tác/viết lời,,Tcain,Kofankofen,1
+REL_040796,PER_4364,COMPOSED,SON_8904,chờ kiểm tra,không,,,sáng tác/viết lời,,UYN,Kofankofen,1
+REL_040797,PER_0257,PERFORMED,SON_8909,chờ kiểm tra,không,,,trình bày,,Hồ Ngọc Hà,VÀI CÂU HỎI LẠ KỲ,6
+REL_040798,PER_0243,PERFORMED,SON_8910,chờ kiểm tra,không,,,trình bày,,Nhâm Phương Nam,NGÀY MÌNH ĐẸP NHẤT,1
+REL_040799,PER_2316,COMPOSED,SON_8910,chờ kiểm tra,không,,,sáng tác/viết lời,,Kilian,NGÀY MÌNH ĐẸP NHẤT,1
+REL_040800,PER_2316,PRODUCED,SON_8910,chờ kiểm tra,không,,,sản xuất/hòa âm,,Kilian,NGÀY MÌNH ĐẸP NHẤT,1
+REL_040801,PER_0704,PRODUCED,SON_8910,chờ kiểm tra,không,,,sản xuất/hòa âm,,Datwee,NGÀY MÌNH ĐẸP NHẤT,1
+REL_040802,PER_4369,PRODUCED,SON_8910,chờ kiểm tra,không,,,sản xuất/hòa âm,,William Bao Nguyen,NGÀY MÌNH ĐẸP NHẤT,1
+REL_040803,PER_0005,PERFORMED,SON_8911,chờ kiểm tra,không,,,trình bày,,Orange,ĐÃ ĐỜI,1
+REL_040804,SON_8911,TRACK_OF,ALB_0231,chờ kiểm tra,không,,,bài trong album,,ĐÃ ĐỜI,DADOI,1
+REL_040805,PER_0005,COMPOSED,SON_8911,chờ kiểm tra,không,,,sáng tác/viết lời,,Orange,ĐÃ ĐỜI,1
+REL_040806,PER_0099,PRODUCED,SON_8911,chờ kiểm tra,không,,,sản xuất/hòa âm,,WOKEUP,ĐÃ ĐỜI,1
+REL_040807,PER_0194,PRODUCED,SON_8911,chờ kiểm tra,không,,,sản xuất/hòa âm,,NEWL,ĐÃ ĐỜI,1
+REL_040808,PER_2370,PRODUCED,SON_8911,chờ kiểm tra,không,,,sản xuất/hòa âm,,Châu Võ,ĐÃ ĐỜI,1
+REL_040809,PER_1203,PRODUCED,SON_8911,chờ kiểm tra,không,,,sản xuất/hòa âm,,Nhiphan,ĐÃ ĐỜI,1
+REL_040810,SON_8911,RELEASED_BY,COM_0044,chờ kiểm tra,không,,,chủ sở hữu bản quyền,,ĐÃ ĐỜI,C Mazor Entertainment,1
+REL_040811,SON_3912,TRACK_OF,ALB_0231,chờ kiểm tra,không,,,bài trong album,,CỨ THẾ,DADOI,1
+REL_040812,PER_2370,PRODUCED,SON_3912,chờ kiểm tra,không,,,sản xuất/hòa âm,,Châu Võ,CỨ THẾ,1
+REL_040813,PER_1203,PRODUCED,SON_3912,chờ kiểm tra,không,,,sản xuất/hòa âm,,Nhiphan,CỨ THẾ,1
+REL_040814,SON_3912,RELEASED_BY,COM_0044,chờ kiểm tra,không,,,chủ sở hữu bản quyền,,CỨ THẾ,C Mazor Entertainment,1
+REL_040815,PER_0005,PERFORMED,SON_8912,chờ kiểm tra,không,,,trình bày,,Orange,LEO DỐC,1
+REL_040816,SON_8912,TRACK_OF,ALB_0231,chờ kiểm tra,không,,,bài trong album,,LEO DỐC,DADOI,1
+REL_040817,PER_0005,COMPOSED,SON_8912,chờ kiểm tra,không,,,sáng tác/viết lời,,Orange,LEO DỐC,1
+REL_040818,PER_0194,PRODUCED,SON_8912,chờ kiểm tra,không,,,sản xuất/hòa âm,,NEWL,LEO DỐC,1
+REL_040819,PER_0099,PRODUCED,SON_8912,chờ kiểm tra,không,,,sản xuất/hòa âm,,WOKEUP,LEO DỐC,1
+REL_040820,PER_2370,PRODUCED,SON_8912,chờ kiểm tra,không,,,sản xuất/hòa âm,,Châu Võ,LEO DỐC,1
+REL_040821,PER_1203,PRODUCED,SON_8912,chờ kiểm tra,không,,,sản xuất/hòa âm,,Nhiphan,LEO DỐC,1
+REL_040822,SON_8912,RELEASED_BY,COM_0044,chờ kiểm tra,không,,,chủ sở hữu bản quyền,,LEO DỐC,C Mazor Entertainment,1
+REL_040823,PER_0005,PERFORMED,SON_8913,chờ kiểm tra,không,,,trình bày,,Orange,ĐI TRÊN MÁI NHÀ,1
+REL_040824,SON_8913,TRACK_OF,ALB_0231,chờ kiểm tra,không,,,bài trong album,,ĐI TRÊN MÁI NHÀ,DADOI,1
+REL_040825,PER_0005,COMPOSED,SON_8913,chờ kiểm tra,không,,,sáng tác/viết lời,,Orange,ĐI TRÊN MÁI NHÀ,1
+REL_040826,PER_0194,PRODUCED,SON_8913,chờ kiểm tra,không,,,sản xuất/hòa âm,,NEWL,ĐI TRÊN MÁI NHÀ,1
+REL_040827,PER_0099,PRODUCED,SON_8913,chờ kiểm tra,không,,,sản xuất/hòa âm,,WOKEUP,ĐI TRÊN MÁI NHÀ,1
+REL_040828,PER_2370,PRODUCED,SON_8913,chờ kiểm tra,không,,,sản xuất/hòa âm,,Châu Võ,ĐI TRÊN MÁI NHÀ,1
+REL_040829,PER_1203,PRODUCED,SON_8913,chờ kiểm tra,không,,,sản xuất/hòa âm,,Nhiphan,ĐI TRÊN MÁI NHÀ,1
+REL_040830,SON_8913,RELEASED_BY,COM_0044,chờ kiểm tra,không,,,chủ sở hữu bản quyền,,ĐI TRÊN MÁI NHÀ,C Mazor Entertainment,1
+REL_040831,PER_0005,PERFORMED,SON_8914,chờ kiểm tra,không,,,trình bày,,Orange,CÓ NGƯỜI CHỜ EM,1
+REL_040832,SON_8914,TRACK_OF,ALB_0231,chờ kiểm tra,không,,,bài trong album,,CÓ NGƯỜI CHỜ EM,DADOI,1
+REL_040833,PER_0005,COMPOSED,SON_8914,chờ kiểm tra,không,,,sáng tác/viết lời,,Orange,CÓ NGƯỜI CHỜ EM,1
+REL_040834,PER_0099,PRODUCED,SON_8914,chờ kiểm tra,không,,,sản xuất/hòa âm,,WOKEUP,CÓ NGƯỜI CHỜ EM,1
+REL_040835,PER_2370,PRODUCED,SON_8914,chờ kiểm tra,không,,,sản xuất/hòa âm,,Châu Võ,CÓ NGƯỜI CHỜ EM,1
+REL_040836,PER_1203,PRODUCED,SON_8914,chờ kiểm tra,không,,,sản xuất/hòa âm,,Nhiphan,CÓ NGƯỜI CHỜ EM,1
+REL_040837,SON_8914,RELEASED_BY,COM_0044,chờ kiểm tra,không,,,chủ sở hữu bản quyền,,CÓ NGƯỜI CHỜ EM,C Mazor Entertainment,1
+REL_040838,PER_0005,PERFORMED,SON_8915,chờ kiểm tra,không,,,trình bày,,Orange,CHẲNG THÈM GIẤU,1
+REL_040839,SON_8915,TRACK_OF,ALB_0231,chờ kiểm tra,không,,,bài trong album,,CHẲNG THÈM GIẤU,DADOI,1
+REL_040840,PER_0005,COMPOSED,SON_8915,chờ kiểm tra,không,,,sáng tác/viết lời,,Orange,CHẲNG THÈM GIẤU,1
+REL_040841,PER_0194,PRODUCED,SON_8915,chờ kiểm tra,không,,,sản xuất/hòa âm,,NEWL,CHẲNG THÈM GIẤU,1
+REL_040842,PER_2370,PRODUCED,SON_8915,chờ kiểm tra,không,,,sản xuất/hòa âm,,Châu Võ,CHẲNG THÈM GIẤU,1
+REL_040843,PER_1203,PRODUCED,SON_8915,chờ kiểm tra,không,,,sản xuất/hòa âm,,Nhiphan,CHẲNG THÈM GIẤU,1
+REL_040844,SON_8915,RELEASED_BY,COM_0044,chờ kiểm tra,không,,,chủ sở hữu bản quyền,,CHẲNG THÈM GIẤU,C Mazor Entertainment,1
+REL_040845,PER_0005,PERFORMED,SON_8916,chờ kiểm tra,không,,,trình bày,,Orange,BÊN TRONG EM,1
+REL_040846,SON_8916,TRACK_OF,ALB_0231,chờ kiểm tra,không,,,bài trong album,,BÊN TRONG EM,DADOI,1
+REL_040847,PER_0005,COMPOSED,SON_8916,chờ kiểm tra,không,,,sáng tác/viết lời,,Orange,BÊN TRONG EM,1
+REL_040848,PER_0079,PRODUCED,SON_8916,chờ kiểm tra,không,,,sản xuất/hòa âm,,2PILLZ,BÊN TRONG EM,1
+REL_040849,PER_0194,PRODUCED,SON_8916,chờ kiểm tra,không,,,sản xuất/hòa âm,,NEWL,BÊN TRONG EM,1
+REL_040850,PER_2370,PRODUCED,SON_8916,chờ kiểm tra,không,,,sản xuất/hòa âm,,Châu Võ,BÊN TRONG EM,1
+REL_040851,PER_1203,PRODUCED,SON_8916,chờ kiểm tra,không,,,sản xuất/hòa âm,,Nhiphan,BÊN TRONG EM,1
+REL_040852,SON_8916,RELEASED_BY,COM_0044,chờ kiểm tra,không,,,chủ sở hữu bản quyền,,BÊN TRONG EM,C Mazor Entertainment,1
+REL_040853,SON_3911,TRACK_OF,ALB_0231,chờ kiểm tra,không,,,bài trong album,,NGƯỜI XẤU,DADOI,1
+REL_040854,PER_0194,PRODUCED,SON_3911,chờ kiểm tra,không,,,sản xuất/hòa âm,,NEWL,NGƯỜI XẤU,1
+REL_040855,PER_2370,PRODUCED,SON_3911,chờ kiểm tra,không,,,sản xuất/hòa âm,,Châu Võ,NGƯỜI XẤU,1
+REL_040856,PER_1203,PRODUCED,SON_3911,chờ kiểm tra,không,,,sản xuất/hòa âm,,Nhiphan,NGƯỜI XẤU,1
+REL_040857,PER_0005,PERFORMED,SON_8917,chờ kiểm tra,không,,,trình bày,,Orange,CÔ GÁI ANH YÊU,2
+REL_040858,SON_8917,TRACK_OF,ALB_0231,chờ kiểm tra,không,,,bài trong album,,CÔ GÁI ANH YÊU,DADOI,1
+REL_040859,PER_0005,COMPOSED,SON_8917,chờ kiểm tra,không,,,sáng tác/viết lời,,Orange,CÔ GÁI ANH YÊU,2
+REL_040860,PER_0099,PRODUCED,SON_8917,chờ kiểm tra,không,,,sản xuất/hòa âm,,WOKEUP,CÔ GÁI ANH YÊU,2
+REL_040861,PER_0194,PRODUCED,SON_8917,chờ kiểm tra,không,,,sản xuất/hòa âm,,NEWL,CÔ GÁI ANH YÊU,2
+REL_040862,PER_2370,PRODUCED,SON_8917,chờ kiểm tra,không,,,sản xuất/hòa âm,,Châu Võ,CÔ GÁI ANH YÊU,1
+REL_040863,PER_1203,PRODUCED,SON_8917,chờ kiểm tra,không,,,sản xuất/hòa âm,,Nhiphan,CÔ GÁI ANH YÊU,2
+REL_040864,SON_8917,RELEASED_BY,COM_0044,chờ kiểm tra,không,,,chủ sở hữu bản quyền,,CÔ GÁI ANH YÊU,C Mazor Entertainment,2
+REL_040865,PER_0005,PERFORMED,SON_8918,chờ kiểm tra,không,,,trình bày,,Orange,TINHYEUCHETTIET,1
+REL_040866,SON_8918,TRACK_OF,ALB_0231,chờ kiểm tra,không,,,bài trong album,,TINHYEUCHETTIET,DADOI,1
+REL_040867,PER_0005,COMPOSED,SON_8918,chờ kiểm tra,không,,,sáng tác/viết lời,,Orange,TINHYEUCHETTIET,1
+REL_040868,PER_0099,PRODUCED,SON_8918,chờ kiểm tra,không,,,sản xuất/hòa âm,,WOKEUP,TINHYEUCHETTIET,1
+REL_040869,PER_0194,PRODUCED,SON_8918,chờ kiểm tra,không,,,sản xuất/hòa âm,,NEWL,TINHYEUCHETTIET,1
+REL_040870,PER_2370,PRODUCED,SON_8918,chờ kiểm tra,không,,,sản xuất/hòa âm,,Châu Võ,TINHYEUCHETTIET,1
+REL_040871,PER_1203,PRODUCED,SON_8918,chờ kiểm tra,không,,,sản xuất/hòa âm,,Nhiphan,TINHYEUCHETTIET,1
+REL_040872,SON_8918,RELEASED_BY,COM_0044,chờ kiểm tra,không,,,chủ sở hữu bản quyền,,TINHYEUCHETTIET,C Mazor Entertainment,1
+REL_040873,PER_0005,PERFORMED,SON_8919,chờ kiểm tra,không,,,trình bày,,Orange,BẤT TRỊ,1
+REL_040874,SON_8919,TRACK_OF,ALB_0231,chờ kiểm tra,không,,,bài trong album,,BẤT TRỊ,DADOI,1
+REL_040875,PER_0005,COMPOSED,SON_8919,chờ kiểm tra,không,,,sáng tác/viết lời,,Orange,BẤT TRỊ,1
+REL_040876,PER_0194,PRODUCED,SON_8919,chờ kiểm tra,không,,,sản xuất/hòa âm,,NEWL,BẤT TRỊ,1
+REL_040877,PER_2370,PRODUCED,SON_8919,chờ kiểm tra,không,,,sản xuất/hòa âm,,Châu Võ,BẤT TRỊ,1
+REL_040878,PER_1203,PRODUCED,SON_8919,chờ kiểm tra,không,,,sản xuất/hòa âm,,Nhiphan,BẤT TRỊ,1
+REL_040879,PER_0005,PERFORMED,SON_8920,chờ kiểm tra,không,,,trình bày,,Orange,TỈNH TÁO,1
+REL_040880,SON_8920,TRACK_OF,ALB_0231,chờ kiểm tra,không,,,bài trong album,,TỈNH TÁO,DADOI,1
+REL_040881,PER_0005,COMPOSED,SON_8920,chờ kiểm tra,không,,,sáng tác/viết lời,,Orange,TỈNH TÁO,1
+REL_040882,PER_0194,PRODUCED,SON_8920,chờ kiểm tra,không,,,sản xuất/hòa âm,,NEWL,TỈNH TÁO,1
+REL_040883,PER_2370,PRODUCED,SON_8920,chờ kiểm tra,không,,,sản xuất/hòa âm,,Châu Võ,TỈNH TÁO,1
+REL_040884,PER_1203,PRODUCED,SON_8920,chờ kiểm tra,không,,,sản xuất/hòa âm,,Nhiphan,TỈNH TÁO,1
+REL_040885,PER_0005,PERFORMED,SON_8921,chờ kiểm tra,không,,,trình bày,,Orange,PHẢI LỚN RỒI,1
+REL_040886,SON_8921,TRACK_OF,ALB_0231,chờ kiểm tra,không,,,bài trong album,,PHẢI LỚN RỒI,DADOI,1
+REL_040887,PER_0005,COMPOSED,SON_8921,chờ kiểm tra,không,,,sáng tác/viết lời,,Orange,PHẢI LỚN RỒI,1
+REL_040888,PER_0194,PRODUCED,SON_8921,chờ kiểm tra,không,,,sản xuất/hòa âm,,NEWL,PHẢI LỚN RỒI,1
+REL_040889,PER_0099,PRODUCED,SON_8921,chờ kiểm tra,không,,,sản xuất/hòa âm,,WOKEUP,PHẢI LỚN RỒI,1
+REL_040890,PER_2370,PRODUCED,SON_8921,chờ kiểm tra,không,,,sản xuất/hòa âm,,Châu Võ,PHẢI LỚN RỒI,1
+REL_040891,PER_1203,PRODUCED,SON_8921,chờ kiểm tra,không,,,sản xuất/hòa âm,,Nhiphan,PHẢI LỚN RỒI,1
+REL_040892,PER_0005,PERFORMED,SON_8922,chờ kiểm tra,không,,,trình bày,,Orange,GIÁC HƠI BUỒN,1
+REL_040893,SON_8922,TRACK_OF,ALB_0231,chờ kiểm tra,không,,,bài trong album,,GIÁC HƠI BUỒN,DADOI,1
+REL_040894,PER_0005,COMPOSED,SON_8922,chờ kiểm tra,không,,,sáng tác/viết lời,,Orange,GIÁC HƠI BUỒN,1
+REL_040895,PER_0099,PRODUCED,SON_8922,chờ kiểm tra,không,,,sản xuất/hòa âm,,WOKEUP,GIÁC HƠI BUỒN,1
+REL_040896,PER_0194,PRODUCED,SON_8922,chờ kiểm tra,không,,,sản xuất/hòa âm,,NEWL,GIÁC HƠI BUỒN,1
+REL_040897,PER_2370,PRODUCED,SON_8922,chờ kiểm tra,không,,,sản xuất/hòa âm,,Châu Võ,GIÁC HƠI BUỒN,1
+REL_040898,PER_1203,PRODUCED,SON_8922,chờ kiểm tra,không,,,sản xuất/hòa âm,,Nhiphan,GIÁC HƠI BUỒN,1
+REL_040899,PER_0005,PERFORMED,SON_8923,chờ kiểm tra,không,,,trình bày,,Orange,TRỊ LIỆU,1
+REL_040900,SON_8923,TRACK_OF,ALB_0231,chờ kiểm tra,không,,,bài trong album,,TRỊ LIỆU,DADOI,1
+REL_040901,PER_0005,COMPOSED,SON_8923,chờ kiểm tra,không,,,sáng tác/viết lời,,Orange,TRỊ LIỆU,1
+REL_040902,PER_0099,PRODUCED,SON_8923,chờ kiểm tra,không,,,sản xuất/hòa âm,,WOKEUP,TRỊ LIỆU,1
+REL_040903,PER_2370,PRODUCED,SON_8923,chờ kiểm tra,không,,,sản xuất/hòa âm,,Châu Võ,TRỊ LIỆU,1
+REL_040904,PER_1203,PRODUCED,SON_8923,chờ kiểm tra,không,,,sản xuất/hòa âm,,Nhiphan,TRỊ LIỆU,1
+REL_040905,PER_4370,PERFORMED,SON_8924,chờ kiểm tra,không,,,trình bày,,Tửu Long,Nhân Gian Tình,1
+REL_040906,PER_0207,PERFORMED,SON_2057,chờ kiểm tra,không,,,trình bày,,KIMLONG,Hết Yêu,1
+REL_040907,PER_0207,COMPOSED,SON_2057,chờ kiểm tra,không,,,sáng tác/viết lời,,KIMLONG,Hết Yêu,1
+REL_040908,PER_0207,PRODUCED,SON_2057,chờ kiểm tra,không,,,sản xuất/hòa âm,,KIMLONG,Hết Yêu,1
+REL_040909,PER_2479,PRODUCED,SON_2057,chờ kiểm tra,không,,,sản xuất/hòa âm,,HOBA,Hết Yêu,1
+REL_040910,SON_2057,RELEASED_BY,COM_0010,chờ kiểm tra,không,,,trang phát hành audio,,Hết Yêu,Universal Music Vietnam,1
+REL_040911,PER_0213,PERFORMED,SON_8925,chờ kiểm tra,không,,,trình bày,,DILLAN,DND Track Video,1
+REL_040912,PER_4371,PRODUCED,SON_8925,chờ kiểm tra,không,,,sản xuất/hòa âm,,KADO DILLAN,DND Track Video,1
+REL_040913,PER_0213,COMPOSED,SON_8925,chờ kiểm tra,không,,,sáng tác/viết lời,,DILLAN,DND Track Video,1
+REL_040914,PER_0011,PERFORMED,SON_8926,chờ kiểm tra,không,,,trình bày,,Erik,Hạ Màn,1
+REL_040915,PER_0011,PERFORMED,SON_8927,chờ kiểm tra,không,,,trình bày,,Erik,2 năm 1 không,2
+REL_040916,PER_0011,PERFORMED,SON_8928,chờ kiểm tra,không,,,trình bày,,Erik,Không ấy,1
+REL_040917,PER_0011,PERFORMED,SON_8929,chờ kiểm tra,không,,,trình bày,,Erik,Bình minh,1
+REL_040918,PER_0864,PRODUCED,SON_8927,chờ kiểm tra,không,,,sản xuất/hòa âm,,Nguyễn Linh,2 năm 1 không,1
+REL_040919,PER_0369,PERFORMED,SON_8927,chờ kiểm tra,không,,,trình bày,,Châu Bùi,2 năm 1 không,1
+REL_040920,PER_4372,PERFORMED,SON_8927,chờ kiểm tra,không,,,trình bày,,TUAN DUONG,2 năm 1 không,1
+REL_040921,PER_2631,PERFORMED,SON_8927,chờ kiểm tra,không,,,trình bày,,Minh Trang,2 năm 1 không,1
+REL_040922,PER_4373,PERFORMED,SON_8927,chờ kiểm tra,không,,,trình bày,,QUOC TRUONG,2 năm 1 không,1
+REL_040923,PER_0011,COLLABORATED_WITH,PER_0369,chờ kiểm tra,có,,,cùng trình bày một bài,,Erik,Châu Bùi,1
+REL_040924,PER_0011,COLLABORATED_WITH,PER_4372,chờ kiểm tra,có,,,cùng trình bày một bài,,Erik,TUAN DUONG,1
+REL_040925,PER_0011,COLLABORATED_WITH,PER_2631,chờ kiểm tra,có,,,cùng trình bày một bài,,Erik,Minh Trang,1
+REL_040926,PER_0011,COLLABORATED_WITH,PER_4373,chờ kiểm tra,có,,,cùng trình bày một bài,,Erik,QUOC TRUONG,1
+REL_040927,PER_0369,COLLABORATED_WITH,PER_4372,chờ kiểm tra,có,,,cùng trình bày một bài,,Châu Bùi,TUAN DUONG,1
+REL_040928,PER_0369,COLLABORATED_WITH,PER_2631,chờ kiểm tra,có,,,cùng trình bày một bài,,Châu Bùi,Minh Trang,1
+REL_040929,PER_0369,COLLABORATED_WITH,PER_4373,chờ kiểm tra,có,,,cùng trình bày một bài,,Châu Bùi,QUOC TRUONG,1
+REL_040930,PER_2631,COLLABORATED_WITH,PER_4372,chờ kiểm tra,có,,,cùng trình bày một bài,,Minh Trang,TUAN DUONG,1
+REL_040931,PER_4372,COLLABORATED_WITH,PER_4373,chờ kiểm tra,có,,,cùng trình bày một bài,,TUAN DUONG,QUOC TRUONG,1
+REL_040932,PER_2631,COLLABORATED_WITH,PER_4373,chờ kiểm tra,có,,,cùng trình bày một bài,,Minh Trang,QUOC TRUONG,1
+REL_040933,PER_0043,PERFORMED,SON_4518,chờ kiểm tra,không,,,trình bày,,Vương Bình,tạnh mưa,1
+REL_040934,PER_1163,COMPOSED,SON_4518,chờ kiểm tra,không,,,sáng tác/viết lời,,Trid Minh,tạnh mưa,3
+REL_040935,PER_0194,PRODUCED,SON_4518,chờ kiểm tra,không,,,sản xuất/hòa âm,,NEWL,tạnh mưa,2
+REL_040936,PER_0191,PRODUCED,SON_4518,chờ kiểm tra,không,,,sản xuất/hòa âm,,JASE,tạnh mưa,2
+REL_040937,PER_1163,PRODUCED,SON_4518,chờ kiểm tra,không,,,sản xuất/hòa âm,,Trid Minh,tạnh mưa,2
+REL_040938,PER_0043,COLLABORATED_WITH,PER_0172,chờ kiểm tra,có,,,cùng trình bày một bài,,Vương Bình,THIỀU BẢO TRÂM,1
+REL_040939,PER_0010,PERFORMED,SON_4518,chờ kiểm tra,không,,,trình bày,,HOÀNG DŨNG,tạnh mưa,1
+REL_040940,PER_0010,COLLABORATED_WITH,PER_0172,chờ kiểm tra,có,,,cùng trình bày một bài,,HOÀNG DŨNG,THIỀU BẢO TRÂM,1
+REL_040941,PER_3908,PRODUCED,SON_4518,chờ kiểm tra,không,,,sản xuất/hòa âm,,Zeaplee,tạnh mưa,1
+REL_040942,PER_4374,MEMBER_OF,GRO_0048,chờ kiểm tra,không,,,thành viên (tên kèm nhóm trong ngoặc),,MINH CƯỜNG,Cadillac,1
+REL_040943,PER_0164,PERFORMED,SON_8930,chờ kiểm tra,không,,,trình bày,,Phan Duy Anh,Người Thương Anh Giờ Thương Ai,2
+REL_040944,PER_2787,PRODUCED,SON_8930,chờ kiểm tra,không,,,sản xuất/hòa âm,,Truzg,Người Thương Anh Giờ Thương Ai,1
+REL_040945,PER_0164,COMPOSED,SON_8930,chờ kiểm tra,không,,,sáng tác/viết lời,,Phan Duy Anh,Người Thương Anh Giờ Thương Ai,2
+REL_040946,PER_2795,PRODUCED,SON_8930,chờ kiểm tra,không,,,sản xuất/hòa âm,,N Boro,Người Thương Anh Giờ Thương Ai,1
+REL_040947,PER_2117,PRODUCED,SON_0482,chờ kiểm tra,không,,,sản xuất/hòa âm,,Sơn2M,Vô Cùng,1
+REL_040948,PER_2117,PRODUCED,SON_0153,chờ kiểm tra,không,,,sản xuất/hòa âm,,Sơn2M,Hạt Mưa Vương Vấn,1
+REL_040949,PER_0006,PERFORMED,SON_8931,chờ kiểm tra,không,,,trình bày,,Bùi Công Nam,Ngoài Dự Tính,4
+REL_040950,PER_2527,PERFORMED,SON_8931,chờ kiểm tra,không,,,trình bày,,Gaz,Ngoài Dự Tính,1
+REL_040951,PER_0006,COMPOSED,SON_8931,chờ kiểm tra,không,,,sáng tác/viết lời,,Bùi Công Nam,Ngoài Dự Tính,4
+REL_040952,PER_2527,PRODUCED,SON_8931,chờ kiểm tra,không,,,sản xuất/hòa âm,,Gaz,Ngoài Dự Tính,1
+REL_040953,SON_8931,RELEASED_BY,COM_0007,chờ kiểm tra,không,,,trang phát hành audio,,Ngoài Dự Tính,M Music Records,4
+REL_040954,PER_0006,COLLABORATED_WITH,PER_2527,chờ kiểm tra,có,,,cùng trình bày một bài,,Bùi Công Nam,Gaz,1
+REL_040955,PER_0006,PRODUCED,SON_8931,chờ kiểm tra,không,,,sản xuất/hòa âm,,Bùi Công Nam,Ngoài Dự Tính,3
+REL_040956,PER_3611,PRODUCED,SON_8931,chờ kiểm tra,không,,,sản xuất/hòa âm,,Sỹ Thắng,Ngoài Dự Tính,1
+REL_040957,PER_0006,PERFORMED,SON_8932,chờ kiểm tra,không,,,trình bày,,Bùi Công Nam,JOLLY CHRISTMAS,1
+REL_040958,PER_0006,PRODUCED,SON_8932,chờ kiểm tra,không,,,sản xuất/hòa âm,,Bùi Công Nam,JOLLY CHRISTMAS,1
+REL_040959,PER_0006,COMPOSED,SON_8932,chờ kiểm tra,không,,,sáng tác/viết lời,,Bùi Công Nam,JOLLY CHRISTMAS,1
+REL_040960,PER_1032,COMPOSED,SON_8932,chờ kiểm tra,không,,,sáng tác/viết lời,,StillaD,JOLLY CHRISTMAS,1
+REL_040961,PER_4375,PRODUCED,SON_8932,chờ kiểm tra,không,,,sản xuất/hòa âm,,Trung Tài,JOLLY CHRISTMAS,1
+REL_040962,SON_8932,RELEASED_BY,COM_0007,chờ kiểm tra,không,,,trang phát hành audio,,JOLLY CHRISTMAS,M Music Records,1
+REL_040963,PER_0006,AMBASSADOR_OF,BRA_0045,chờ kiểm tra,không,,,hợp tác MV/quảng cáo (brand đứng tên trong tiêu đề),,Bùi Công Nam,Jollibee,1
+REL_040964,PER_4376,PRODUCED,SON_8931,chờ kiểm tra,không,,,sản xuất/hòa âm,,Trần Hồng Vy,Ngoài Dự Tính,1
+REL_040965,PER_4377,MEMBER_OF,GRO_0048,chờ kiểm tra,không,,,thành viên (tên kèm nhóm trong ngoặc),,Tú Uyên,Cadillac,2
+REL_040966,PER_0249,PERFORMED,SON_8933,chờ kiểm tra,không,,,trình bày,,VƯƠNG ANH TÚ,Những Màn Song Ca Tại Fancon Tinh Tú,1
+REL_040967,PER_0104,FEATURED_ON,SON_8933,chờ kiểm tra,không,,,trình bày,,NEKO LÊ,Những Màn Song Ca Tại Fancon Tinh Tú,1
+REL_040968,PER_0060,FEATURED_ON,SON_8933,chờ kiểm tra,không,,,trình bày,,DUY KHÁNH,Những Màn Song Ca Tại Fancon Tinh Tú,1
+REL_040969,PER_3653,FEATURED_ON,SON_8933,chờ kiểm tra,không,,,trình bày,,Tùng Mint,Những Màn Song Ca Tại Fancon Tinh Tú,1
+REL_040970,PER_0184,FEATURED_ON,SON_8933,chờ kiểm tra,không,,,trình bày,,WILL,Những Màn Song Ca Tại Fancon Tinh Tú,1
+REL_040971,PER_0104,COLLABORATED_WITH,PER_0249,chờ kiểm tra,có,,,cùng trình bày một bài,,NEKO LÊ,VƯƠNG ANH TÚ,2
+REL_040972,PER_0060,COLLABORATED_WITH,PER_0249,chờ kiểm tra,có,,,cùng trình bày một bài,,DUY KHÁNH,VƯƠNG ANH TÚ,2
+REL_040973,PER_0184,COLLABORATED_WITH,PER_0249,chờ kiểm tra,có,,,cùng trình bày một bài,,WILL,VƯƠNG ANH TÚ,2
+REL_040974,PER_0060,COLLABORATED_WITH,PER_0104,chờ kiểm tra,có,,,cùng trình bày một bài,,DUY KHÁNH,NEKO LÊ,1
+REL_040975,PER_0104,COLLABORATED_WITH,PER_0184,chờ kiểm tra,có,,,cùng trình bày một bài,,NEKO LÊ,WILL,1
+REL_040976,PER_0060,COLLABORATED_WITH,PER_3653,chờ kiểm tra,có,,,cùng trình bày một bài,,DUY KHÁNH,Tùng Mint,1
+REL_040977,PER_0249,PERFORMED,SON_8934,chờ kiểm tra,không,,,trình bày,,VƯƠNG ANH TÚ,Sợ Rằng Em Biết Anh Còn Yêu Em,1
+REL_040978,PER_0060,FEATURED_ON,SON_8934,chờ kiểm tra,không,,,trình bày,,DUY KHÁNH,Sợ Rằng Em Biết Anh Còn Yêu Em,1
+REL_040979,PER_0249,PERFORMED,SON_4467,chờ kiểm tra,không,,,trình bày,,VƯƠNG ANH TÚ,Thuận Theo Ý Trời,1
+REL_040980,PER_3653,FEATURED_ON,SON_4467,chờ kiểm tra,không,,,trình bày,,Tùng Mint,Thuận Theo Ý Trời,1
+REL_040981,PER_0184,FEATURED_ON,SON_5118,chờ kiểm tra,không,,,trình bày,,WILL,Hết Thương Cạn Nhớ,1
+REL_040982,PER_0104,FEATURED_ON,SON_5132,chờ kiểm tra,không,,,trình bày,,NEKO LÊ,Phản Bội Chính Mình,1
+REL_040983,PER_3004,FEATURED_ON,SON_8935,chờ kiểm tra,không,,,trình bày,,Quỳnh Gai,DÂN BẢY NÚI,1
+REL_040984,PER_0129,PRODUCED,SON_8935,chờ kiểm tra,không,,,sản xuất/hòa âm,,CM1X,DÂN BẢY NÚI,1
+REL_040985,PER_0134,PERFORMED,SON_8936,chờ kiểm tra,không,,,trình bày,,PIALINH,bảo bình iu,1
+REL_040986,PER_0134,COMPOSED,SON_8936,chờ kiểm tra,không,,,sáng tác/viết lời,,PIALINH,bảo bình iu,1
+REL_040987,PER_3162,COMPOSED,SON_8936,chờ kiểm tra,không,,,sáng tác/viết lời,,Vincenz,bảo bình iu,1
+REL_040988,PER_3162,PRODUCED,SON_8936,chờ kiểm tra,không,,,sản xuất/hòa âm,,Vincenz,bảo bình iu,1
+REL_040989,PER_0134,PRODUCED,SON_8936,chờ kiểm tra,không,,,sản xuất/hòa âm,,PIALINH,bảo bình iu,1
+REL_040990,PER_3163,PRODUCED,SON_8936,chờ kiểm tra,không,,,sản xuất/hòa âm,,Chloe,bảo bình iu,1
+REL_040991,PER_4381,PRODUCED,SON_8936,chờ kiểm tra,không,,,sản xuất/hòa âm,,Lan La,bảo bình iu,1
+REL_040992,PER_0134,PERFORMED,SON_8937,chờ kiểm tra,không,,,trình bày,,PIALINH,bé hơn ba,1
+REL_040993,PER_0134,COMPOSED,SON_8937,chờ kiểm tra,không,,,sáng tác/viết lời,,PIALINH,bé hơn ba,1
+REL_040994,PER_0750,COMPOSED,SON_8937,chờ kiểm tra,không,,,sáng tác/viết lời,,NÂN,bé hơn ba,1
+REL_040995,PER_0134,PRODUCED,SON_8937,chờ kiểm tra,không,,,sản xuất/hòa âm,,PIALINH,bé hơn ba,1
+REL_040996,PER_0750,PRODUCED,SON_8937,chờ kiểm tra,không,,,sản xuất/hòa âm,,NÂN,bé hơn ba,1
+REL_040997,PER_2952,PRODUCED,SON_8937,chờ kiểm tra,không,,,sản xuất/hòa âm,,Cheezebout,bé hơn ba,1
+REL_040998,PER_3163,PRODUCED,SON_8937,chờ kiểm tra,không,,,sản xuất/hòa âm,,Chloe,bé hơn ba,1
+REL_040999,PER_4381,PRODUCED,SON_8937,chờ kiểm tra,không,,,sản xuất/hòa âm,,Lan La,bé hơn ba,1
+REL_041000,PER_0134,PERFORMED,SON_8938,chờ kiểm tra,không,,,trình bày,,PIALINH,bên em,1
+REL_041001,PER_0134,COMPOSED,SON_8938,chờ kiểm tra,không,,,sáng tác/viết lời,,PIALINH,bên em,1
+REL_041002,PER_0134,PRODUCED,SON_8938,chờ kiểm tra,không,,,sản xuất/hòa âm,,PIALINH,bên em,1
+REL_041003,PER_3162,PRODUCED,SON_8938,chờ kiểm tra,không,,,sản xuất/hòa âm,,Vincenz,bên em,1
+REL_041004,PER_3163,PRODUCED,SON_8938,chờ kiểm tra,không,,,sản xuất/hòa âm,,Chloe,bên em,1
+REL_041005,PER_4381,PRODUCED,SON_8938,chờ kiểm tra,không,,,sản xuất/hòa âm,,Lan La,bên em,1
+REL_041006,PER_0134,PERFORMED,SON_8939,chờ kiểm tra,không,,,trình bày,,PIALINH,bong bóng,1
+REL_041007,PER_0134,COMPOSED,SON_8939,chờ kiểm tra,không,,,sáng tác/viết lời,,PIALINH,bong bóng,1
+REL_041008,PER_0750,COMPOSED,SON_8939,chờ kiểm tra,không,,,sáng tác/viết lời,,NÂN,bong bóng,1
+REL_041009,PER_0134,PRODUCED,SON_8939,chờ kiểm tra,không,,,sản xuất/hòa âm,,PIALINH,bong bóng,1
+REL_041010,PER_0660,PRODUCED,SON_8939,chờ kiểm tra,không,,,sản xuất/hòa âm,,Pixel Neko,bong bóng,1
+REL_041011,PER_0750,PRODUCED,SON_8939,chờ kiểm tra,không,,,sản xuất/hòa âm,,NÂN,bong bóng,1
+REL_041012,PER_3163,PRODUCED,SON_8939,chờ kiểm tra,không,,,sản xuất/hòa âm,,Chloe,bong bóng,1
+REL_041013,PER_4381,PRODUCED,SON_8939,chờ kiểm tra,không,,,sản xuất/hòa âm,,Lan La,bong bóng,1
+REL_041014,PER_0227,PERFORMED,SON_8940,chờ kiểm tra,không,,,trình bày,,RTee,NGỰA CON,1
+REL_041015,PER_1790,PRODUCED,SON_8940,chờ kiểm tra,không,,,sản xuất/hòa âm,,Resonance,NGỰA CON,1
+REL_041016,SON_8940,RELEASED_BY,COM_0007,chờ kiểm tra,không,,,trang phát hành audio,,NGỰA CON,M Music Records,1
+REL_041017,PER_0110,PERFORMED,SON_8941,chờ kiểm tra,không,,,trình bày,,CONGB,tạm thương,1
+REL_041018,PER_1163,PERFORMED,SON_8941,chờ kiểm tra,không,,,trình bày,,Trid Minh,tạm thương,1
+REL_041019,PER_1163,COMPOSED,SON_8941,chờ kiểm tra,không,,,sáng tác/viết lời,,Trid Minh,tạm thương,1
+REL_041020,PER_0110,COMPOSED,SON_8941,chờ kiểm tra,không,,,sáng tác/viết lời,,CONGB,tạm thương,1
+REL_041021,PER_2905,PRODUCED,SON_8941,chờ kiểm tra,không,,,sản xuất/hòa âm,,Phước Trần,tạm thương,1
+REL_041022,PER_1163,PRODUCED,SON_8941,chờ kiểm tra,không,,,sản xuất/hòa âm,,Trid Minh,tạm thương,1
+REL_041023,PER_0110,COLLABORATED_WITH,PER_1163,chờ kiểm tra,có,,,cùng trình bày một bài,,CONGB,Trid Minh,1
+REL_041024,PER_0171,PERFORMED,SON_8942,chờ kiểm tra,không,,,trình bày,,S.T SƠN THẠCH,NGƯỜI XỨNG ĐÁNG BÊN EM,1
+REL_041025,PER_0099,PRODUCED,SON_8942,chờ kiểm tra,không,,,sản xuất/hòa âm,,WOKEUP,NGƯỜI XỨNG ĐÁNG BÊN EM,1
+REL_041026,PER_0025,PRODUCED,SON_8942,chờ kiểm tra,không,,,sản xuất/hòa âm,,KRISS NGO,NGƯỜI XỨNG ĐÁNG BÊN EM,1
+REL_041027,PER_1443,COMPOSED,SON_8942,chờ kiểm tra,không,,,sáng tác/viết lời,,NGHI,NGƯỜI XỨNG ĐÁNG BÊN EM,1
+REL_041028,PER_0025,COMPOSED,SON_8942,chờ kiểm tra,không,,,sáng tác/viết lời,,KRISS NGO,NGƯỜI XỨNG ĐÁNG BÊN EM,1
+REL_041029,PER_0099,COMPOSED,SON_8942,chờ kiểm tra,không,,,sáng tác/viết lời,,WOKEUP,NGƯỜI XỨNG ĐÁNG BÊN EM,1
+REL_041030,PER_2714,COMPOSED,SON_8942,chờ kiểm tra,không,,,sáng tác/viết lời,,SIXTYUPTOWN,NGƯỜI XỨNG ĐÁNG BÊN EM,1
+REL_041031,PER_4382,COMPOSED,SON_8942,chờ kiểm tra,không,,,sáng tác/viết lời,,BACH PHAN,NGƯỜI XỨNG ĐÁNG BÊN EM,1
+REL_041032,PER_4382,PRODUCED,SON_8942,chờ kiểm tra,không,,,sản xuất/hòa âm,,BACH PHAN,NGƯỜI XỨNG ĐÁNG BÊN EM,1
+REL_041033,PER_2664,PRODUCED,SON_8942,chờ kiểm tra,không,,,sản xuất/hòa âm,,Nguyễn Châu Mẫn Nghi,NGƯỜI XỨNG ĐÁNG BÊN EM,1
+REL_041034,PER_0088,PERFORMED,SON_8943,chờ kiểm tra,không,,,trình bày,,Quân A.P,Giọt Nước Mặt Hồ,1
+REL_041035,PER_0088,PERFORMED,SON_8944,chờ kiểm tra,không,,,trình bày,,Quân A.P,Bất An,1
+REL_041036,PER_0088,PERFORMED,SON_8945,chờ kiểm tra,không,,,trình bày,,Quân A.P,Hóa Điên,1
+REL_041037,PER_0208,PERFORMED,SON_0306,chờ kiểm tra,không,,,trình bày,,Mikelodic,Trôi,1
+REL_041038,PER_4350,FEATURED_ON,SON_6130,chờ kiểm tra,không,,,trình bày,,Xuân Định K.Y,CÓ GÌ ĐÂU MÀ CAY,1
+REL_041039,PER_0024,COLLABORATED_WITH,PER_4350,chờ kiểm tra,có,,,cùng trình bày một bài,,Captain,Xuân Định K.Y,1
+REL_041040,PER_0014,COLLABORATED_WITH,PER_4350,chờ kiểm tra,có,,,cùng trình bày một bài,,CoolKid,Xuân Định K.Y,1
+REL_041041,PER_0116,PERFORMED,SON_8946,chờ kiểm tra,không,,,trình bày,,Saabirose,xinh nhat,1
+REL_041042,PER_4383,FEATURED_ON,SON_8946,chờ kiểm tra,không,,,trình bày,,Yung Ni99,xinh nhat,1
+REL_041043,PER_4383,PERFORMED,SON_8946,chờ kiểm tra,không,,,trình bày,,Yung Ni99,xinh nhat,1
+REL_041044,PER_4384,COMPOSED,SON_8946,chờ kiểm tra,không,,,sáng tác/viết lời,,Trần Thuỳ Dương,xinh nhat,1
+REL_041045,PER_2593,COMPOSED,SON_8946,chờ kiểm tra,không,,,sáng tác/viết lời,,Thái Hoà,xinh nhat,1
+REL_041046,PER_0702,PRODUCED,SON_8946,chờ kiểm tra,không,,,sản xuất/hòa âm,,Cloudee,xinh nhat,1
+REL_041048,PER_0116,COLLABORATED_WITH,PER_4383,chờ kiểm tra,có,,,cùng trình bày một bài,,Saabirose,Yung Ni99,1
+REL_041049,GRO_0001,PERFORMED,SON_8947,chờ kiểm tra,không,,,trình bày,,DTAP,RẠNG NGỜI VĂN HÓA VIỆT NAM,1
+REL_041050,PER_0155,PERFORMED,SON_8947,chờ kiểm tra,không,,,trình bày,,PHƯƠNG MỸ CHI,RẠNG NGỜI VĂN HÓA VIỆT NAM,1
+REL_041051,PER_0014,PERFORMED,SON_8948,chờ kiểm tra,không,,,trình bày,,CoolKid,QUÁ ĐỦ RỒI,1
+REL_041052,PER_0014,COMPOSED,SON_8948,chờ kiểm tra,không,,,sáng tác/viết lời,,CoolKid,QUÁ ĐỦ RỒI,1
+REL_041053,PER_0275,PRODUCED,SON_8948,chờ kiểm tra,không,,,sản xuất/hòa âm,,VirusS,QUÁ ĐỦ RỒI,1
+REL_041054,PER_0014,PRODUCED,SON_8948,chờ kiểm tra,không,,,sản xuất/hòa âm,,CoolKid,QUÁ ĐỦ RỒI,1
+REL_041055,SON_8948,RELEASED_BY,COM_0010,chờ kiểm tra,không,,,trang phát hành audio,,QUÁ ĐỦ RỒI,Universal Music Vietnam,1
+REL_041056,PER_0067,PERFORMED,SON_8949,chờ kiểm tra,không,,,trình bày,,Mỹ Linh,Một Ngày,1
+REL_041057,PER_0067,PERFORMED,SON_8950,chờ kiểm tra,không,,,trình bày,,Mỹ Linh,Tiếng Dương Cầm,1
+REL_041058,PER_4350,PERFORMED,SON_7083,chờ kiểm tra,không,,,trình bày,,Xuân Định K.Y,Tình Yêu Phải Đâu Phép Toán,2
+REL_041059,PER_0013,COLLABORATED_WITH,PER_4350,chờ kiểm tra,có,,,cùng trình bày một bài,,Quang Hùng MasterD,Xuân Định K.Y,2
+REL_041060,PER_3913,COLLABORATED_WITH,PER_4350,chờ kiểm tra,có,,,cùng trình bày một bài,,Orinn,Xuân Định K.Y,1
+REL_041061,PER_4350,PERFORMED,SON_7114,chờ kiểm tra,không,,,trình bày,,Xuân Định K.Y,TOGETHER WE SHINE,1
