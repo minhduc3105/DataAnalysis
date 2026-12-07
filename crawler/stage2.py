@@ -367,9 +367,9 @@ def _stable_id(prefix: str, value: str) -> str:
 
 def _graph_quality(session) -> dict[str, Any]:
     counts = session.run("""
-        CALL { MATCH (n:Entity) RETURN count(n) AS entities, count(DISTINCT n.entity_id) AS distinct_ids }
-        CALL { MATCH (a:Entity)-[r]->(b:Entity) RETURN count(r) AS relations }
-        CALL {
+        CALL () { MATCH (n:Entity) RETURN count(n) AS entities, count(DISTINCT n.entity_id) AS distinct_ids }
+        CALL () { MATCH (a:Entity)-[r]->(b:Entity) RETURN count(r) AS relations }
+        CALL () {
             MATCH (e:Evidence)
             OPTIONAL MATCH (e)-[:FROM_DOCUMENT]->(d:Document)
             RETURN count(DISTINCT e) AS evidence,
@@ -547,11 +547,11 @@ def apply_approved(dry_run: bool = False) -> dict[str, int]:
                     SET e.model_versions=CASE WHEN model IN coalesce(e.model_versions,[]) THEN coalesce(e.model_versions,[]) ELSE coalesce(e.model_versions,[])+[model] END,e.stage2=true
                     WITH r,e,d,$event AS event
                     MERGE (e)-[:FROM_DOCUMENT]->(d)
-                    MERGE (v:ReviewEvent {event_id:event.id})
+                    MERGE (v:ReviewEvent {{event_id:event.id}})
                     ON CREATE SET v.document_id=event.document_id,v.relation_id=event.relation_id,v.evidence_id=event.evidence_id,v.decision='accepted',v.reviewer=event.reviewer,v.reviewed_at=event.reviewed_at,v.decision_note=event.decision_note,v.model_version=event.model_version,v.schema_version=event.schema_version,v.extraction_batch_version=event.extraction_batch_version,v.source_url=event.source_url,v.source_name=event.source_name
                     MERGE (v)-[:REVIEWS]->(e)
                     WITH r
-                    MATCH (x:Evidence {relation_id:$rid})-[:FROM_DOCUMENT]->(source:Document)
+                    MATCH (x:Evidence {{relation_id:$rid}})-[:FROM_DOCUMENT]->(source:Document)
                     WITH r,count(DISTINCT source) AS document_count
                     SET r.n_documents=document_count
                 """, source=row["source_entity_id"], target=row["target_entity_id"], rid=row["relation_id"], published=doc.get("published_at", ""), confidence=float(row["confidence"]), model=row["model_version"], docid=doc["document_id"], eid=row["evidence_id"], quote=row["evidence"], event={"id": row["review_event_id"], "document_id": doc["document_id"], "relation_id": row["relation_id"], "evidence_id": row["evidence_id"], "reviewer": row["reviewer"], "reviewed_at": row["reviewed_at"], "decision_note": row["decision_note"], "model_version": row["model_version"], "schema_version": SCHEMA_VERSION, "extraction_batch_version": report["extraction_batch_version"], "source_url": doc.get("final_url") or doc.get("url", ""), "source_name": doc.get("source_name", "")}).consume()

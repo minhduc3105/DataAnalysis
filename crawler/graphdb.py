@@ -18,7 +18,8 @@ def connect():
     password = os.getenv("NEO4J_PASSWORD", "")
     if not password:
         raise SystemExit("Thiếu NEO4J_PASSWORD trong .env (mật khẩu đặt khi tạo database trong Neo4j Desktop)")
-    driver = GraphDatabase.driver(uri, auth=(user, password))
+    # Tắt cảnh báo "property key does not exist": truy vấn chủ ý đọc thuộc tính stage2 có thể chưa có trên đồ thị gốc.
+    driver = GraphDatabase.driver(uri, auth=(user, password), notifications_min_severity="OFF")
     try:
         driver.verify_connectivity()
     except Exception as ex:
