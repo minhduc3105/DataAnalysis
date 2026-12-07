@@ -4,6 +4,21 @@ Tuổi Trẻ Online,báo điện tử,https://tuoitre.vn/rss/van-hoa.rss,https:/
 Thanh Niên,báo điện tử,https://thanhnien.vn/rss/van-hoa.rss,https://thanhnien.vn,yes,RSS Văn hóa; đọc sitemap khai báo trong robots.txt
 VTV,báo điện tử,https://vtv.vn/rss/van-hoa-giai-tri.rss,https://vtv.vn,yes,RSS Văn hóa - Giải trí
 VOV,báo điện tử,https://vov.vn/rss/van-hoa.rss,https://vov.vn,yes,Feed cần xác nhận khi kiểm tra nguồn
-Znews,báo điện tử,,https://znews.vn,yes,Đọc sitemap khai báo trong robots.txt
-Kênh14,báo điện tử,,https://kenh14.vn,yes,Khám phá sitemap; kiểm tra nguồn trước khi chạy mẫu
-SaoStar,báo điện tử,,https://saostar.vn,yes,Khám phá sitemap; kiểm tra nguồn trước khi chạy mẫu
+Znews,báo điện tử,,https://znews.vn,yes,Đọc sitemap khai báo trong robots.txt; phân loại nguồn từ bài báo gốc
+Kênh14,báo điện tử,https://kenh14.vn/musik.rss,https://kenh14.vn,yes,RSS Âm nhạc/Giải trí và sitemap; kiểm tra nguồn bằng web sources-check
+SaoStar,báo điện tử,https://saostar.vn/rss/am-nhac.rss,https://saostar.vn,yes,RSS Âm nhạc và sitemap; kiểm tra nguồn bằng web sources-check
+Dân Trí,báo điện tử,https://dantri.com.vn/rss/giai-tri.rss,https://dantri.com.vn,yes,RSS Giải trí; báo điện tử chính thống
+VietNamNet,báo điện tử,https://vietnamnet.vn/rss/giai-tri.rss,https://vietnamnet.vn,yes,RSS Giải trí; báo điện tử chính thống
+Lao Động,báo điện tử,https://laodong.vn/rss/van-hoa-giai-tri.rss,https://laodong.vn,yes,RSS Văn hóa - Giải trí
+Tiền Phong,báo điện tử,https://tienphong.vn/rss/van-hoa-7.rss,https://tienphong.vn,yes,RSS Văn hóa - Nghệ thuật
+Người Lao Động,báo điện tử,https://nld.com.vn/rss/giai-tri.rss,https://nld.com.vn,yes,RSS Giải trí
+Thể Thao & Văn Hóa,báo điện tử,https://thethaovanhoa.vn/rss/giai-tri.rss,https://thethaovanhoa.vn,yes,RSS Giải trí - Âm nhạc
+Báo Phụ Nữ TP.HCM,báo điện tử,,https://www.phunuonline.com.vn,yes,Nhận diện nguồn báo điện tử và sitemap/Google News
+Hoa Học Trò,báo điện tử,,https://hoahoctro.tienphong.vn,yes,Chuyên trang giới trẻ & nghệ sĩ V-pop
+Mực Tím,báo điện tử,,https://muctim.tuoitre.vn,yes,Chuyên trang giải trí & âm nhạc trẻ
+VieZ,chuyên trang giải trí,,https://viez.vn,yes,Chuyên trang giải trí & âm nhạc Việt
+2Sao,chuyên trang giải trí,,https://2sao.vn,yes,Chuyên trang giải trí & sao Việt
+Billboard Vietnam,chuyên trang giải trí,,https://billboardvn.vn,yes,Chuyên trang âm nhạc
+L'Officiel Vietnam,chuyên trang giải trí,,https://www.lofficielvietnam.com,yes,Tạp chí văn hóa - giải trí - nghệ sĩ
+Harper's Bazaar Vietnam,chuyên trang giải trí,,https://bazaarvietnam.vn,yes,Tạp chí văn hóa - giải trí - thời trang
+ELLE Vietnam,chuyên trang giải trí,,https://www.elle.vn,yes,Tạp chí văn hóa - giải trí - nghệ sĩ

@@ -141,7 +141,7 @@ def _youtube_batch(limit: int = 75, max_videos: int = 50) -> dict:
     return result
 
 
-def run_once(date_from: str | None = None, date_to: str | None = None, limit: int = 200, search_limit: int = 50) -> dict:
+def run_once(date_from: str | None = None, date_to: str | None = None, limit: int = 300, search_limit: int = 260) -> dict:
     with _job_lock() as acquired:
         if not acquired:
             return {"status": "already_running", "checkpoint_advanced": False}
@@ -152,15 +152,17 @@ def run_once(date_from: str | None = None, date_to: str | None = None, limit: in
         state = {"status": "running", "period": [start.isoformat(), end.isoformat()], "steps": {}}
         _write_status(state)
         try:
+            focus_only = os.getenv("LIVE_NEWS_FOCUS_ONLY", "1").strip().lower() not in {"0", "false", "no"}
+            browser_fallback = os.getenv("WEB_BROWSER_FALLBACK", "").strip().lower() in {"1", "true", "yes"}
             state["steps"]["web_discovery"] = {"status": "running"}
             _write_status(state)
-            web.discover(limit_per_source=limit, search_limit=search_limit, date_from=start.isoformat(), date_to=end.isoformat(), force=True, stream=True)
+            web.discover(limit_per_source=limit, search_limit=search_limit, date_from=start.isoformat(), date_to=end.isoformat(), force=True, stream=True, focus_only=focus_only)
             search_path = web.INTERIM_DIR / "web_live_search_report.json"
             search = json.loads(search_path.read_text(encoding="utf-8")) if search_path.exists() else {"errors": 1}
             state["steps"]["web_discovery"] = {"status": "ok" if not search.get("errors", 0) else "partial", "errors": search.get("errors", 0)}
             state["steps"]["web_crawl"] = {"status": "running"}
             _write_status(state)
-            web.crawl(limit=limit, resolve_limit=min(limit, 100), workers=4, stream=True)
+            web.crawl(limit=limit, resolve_limit=limit, workers=6, browser_fallback=browser_fallback, stream=True, focus_only=focus_only)
             crawl_path = web.INTERIM_DIR / "web_live_crawl_report.json"
             crawl = json.loads(crawl_path.read_text(encoding="utf-8")) if crawl_path.exists() else {"errors": 1}
             state["steps"]["web_crawl"] = {"status": "ok" if not crawl.get("errors", 0) else "partial", "errors": crawl.get("errors", 0)}

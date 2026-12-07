@@ -1,21 +1,26 @@
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import hashlib
 import json
 import os
 import random
 import threading
 import time
+from pathlib import Path
 
 import pandas as pd
 import requests
 
 from .common import normalize_name
 from .gold import SEED
-from .model_contract import SCHEMA_VERSION, fits_signature, validate_extraction
-from .preprocess import OUT_DIR as PREP_DIR, load_articles, load_dictionary, preprocess_document
-from .slm import LOOPED, NUM_CTX, PROMPT_VERSION, adhoc_groups, chat, validate
+from .model_contract import ModelClient, SCHEMA_VERSION, fits_signature, validate_extraction
+from .preprocess import OUT_DIR as PREP_DIR, load_articles, load_dictionary, load_live_articles, preprocess_document
+from .slm import LOOPED, NUM_CTX, OLLAMA, PROMPT_VERSION, adhoc_groups, chat, chat_openrouter, validate
 
 MODEL = os.getenv("SLM_MODEL", "qwen3:8b")
 OUT_DIR = PREP_DIR.parent
+LIVE_EXTRACTIONS = OUT_DIR / "extractions_live.jsonl"
+ALL_EXTRACTIONS = OUT_DIR / "extractions_all.jsonl"
+MERGED_EXTRACTIONS = OUT_DIR / "extractions.jsonl"
 # SLM không trả điểm tự tin; đây là quy ước, không phải xác suất: bằng chứng nguyên văn 0.9, phải lùi về cả câu 0.6.
 CONFIDENCE_VERBATIM, CONFIDENCE_REPAIRED = 0.9, 0.6
 REVIEW_ENTITY_DOCS, REVIEW_RELATIONS = 5, 50
@@ -30,15 +35,20 @@ def model_version(model: str = MODEL) -> str:
 class SentenceCache:
     """Kết quả SLM theo từng câu, ghi ngay sau mỗi câu: dừng ngang rồi chạy lại sẽ không gọi lại câu đã xong."""
 
-    def __init__(self, model: str = MODEL, suffix: str = ""):
+    def __init__(self, model: str = MODEL, suffix: str = "", backend: str = "ollama"):
         self.model = model
-        stem = f"slm_cache_{model.replace(':', '_')}_{PROMPT_VERSION}"
+        self.backend = backend
+        safe_model = model.replace(":", "_").replace("/", "_")
+        stem = f"slm_cache_{safe_model}_{PROMPT_VERSION}"
         self.path = OUT_DIR / f"{stem}{suffix}.jsonl"
-        self.runtime = os.getenv("SLM_RUNTIME", "local")
+        self.runtime = backend if backend != "ollama" else os.getenv("SLM_RUNTIME", "local")
         self.data = {}
         # Đọc mọi phần cache (máy Huy + các shard Kaggle) nhưng chỉ ghi vào file của mình, tránh hai tiến trình ghi chung một file.
         for path in sorted(OUT_DIR.glob(f"{stem}*.jsonl")):
-            for d in map(json.loads, path.read_text(encoding="utf-8").splitlines()):
+            for line in path.read_text(encoding="utf-8").splitlines():
+                if not line.strip():
+                    continue
+                d = json.loads(line)
                 # SLM lặp là lỗi tất định (temperature 0) nên giữ lại; JSON lỗi vì lý do khác thì lần sau gọi lại.
                 if d.get("valid") or d.get("done_reason") in LOOPED:
                     self.data.setdefault(d["key"], d)
@@ -50,15 +60,25 @@ class SentenceCache:
         with self.lock:
             if key in self.data:
                 return self.data[key]
-            for attempt in range(RETRIES + 1):
-                try:
-                    out = {"key": key, "sentence": sentence, "runtime": self.runtime, **chat(self.model, sentence, num_ctx=NUM_CTX)}
-                    break
-                except requests.RequestException as exc:
-                    if attempt == RETRIES:
-                        return {"parsed": {"entities": [], "relations": []}, "valid": False, "error": f"{type(exc).__name__}: {exc}"[:400]}
-                    time.sleep(RETRY_WAIT * (attempt + 1))
+        out = None
+        for attempt in range(RETRIES + 1):
+            try:
+                if self.backend == "openrouter":
+                    res = chat_openrouter(self.model, sentence)
+                else:
+                    res = chat(self.model, sentence, num_ctx=NUM_CTX)
+                out = {"key": key, "sentence": sentence, "runtime": self.runtime, **res}
+                break
+            except requests.RequestException as exc:
+                if attempt == RETRIES:
+                    return {"parsed": {"entities": [], "relations": []}, "valid": False, "error": f"{type(exc).__name__}: {exc}"[:400]}
+                time.sleep(RETRY_WAIT * (attempt + 1))
+        assert out is not None
+        with self.lock:
+            if key in self.data:
+                return self.data[key]
             self.calls += 1
+            self.path.parent.mkdir(parents=True, exist_ok=True)
             with self.path.open("a", encoding="utf-8") as f:
                 f.write(json.dumps(out, ensure_ascii=False) + "\n")
             self.data[key] = out
@@ -75,9 +95,9 @@ def locate(sentence: str, name: str) -> tuple[int, int] | None:
     return (i, i + len(name)) if i >= 0 else None
 
 
-def extract_document(document_id: str, text: str, ctx: tuple, cache: SentenceCache) -> tuple[dict, list[dict]]:
+def extract_document(document_id: str, text: str, ctx: tuple, cache: SentenceCache, min_known: int = 2, max_len: int = 400) -> tuple[dict, list[dict]]:
     vocab, reject, allow_lower = ctx
-    sentences, _ = preprocess_document(document_id, text, vocab, reject, allow_lower)
+    sentences, _ = preprocess_document(document_id, text, vocab, reject, allow_lower, min_known=min_known, max_len=max_len)
     entities, relations, log, types = [], [], [], {}
     for s in (x for x in sentences if x["is_candidate"]):
         out = cache.get(s["sentence"])
@@ -180,3 +200,162 @@ def run(docs: int | None = 20, seed: int = SEED, model: str = MODEL, recent: int
     print(f"Đã ghi {path}, review_entities_{tag}.csv ({REVIEW_ENTITY_DOCS} bài đầu), review_relations_{tag}.csv ({REVIEW_RELATIONS} quan hệ ngẫu nhiên)")
     if errors:
         raise SystemExit(1)
+
+
+def merge_extractions(include_baseline_all: bool = True) -> Path:
+    """Hợp nhất extractions_all.jsonl (nếu bật) và extractions_live.jsonl vào extractions.jsonl không trùng document_id."""
+    from . import stage2
+
+    docs = stage2._documents_by_id()
+    merged: dict[str, dict] = {}
+    sources = [ALL_EXTRACTIONS, LIVE_EXTRACTIONS] if include_baseline_all else [LIVE_EXTRACTIONS]
+    for src in sources:
+        if not src.exists():
+            continue
+        for line in src.read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
+            row = json.loads(line)
+            if row.get("is_fixture"):
+                continue
+            doc_id = str(row.get("document_id", ""))
+            if doc_id and doc_id in docs:
+                merged[doc_id] = row
+    MERGED_EXTRACTIONS.parent.mkdir(parents=True, exist_ok=True)
+    temp = MERGED_EXTRACTIONS.with_suffix(".tmp")
+    temp.write_text("".join(json.dumps(row, ensure_ascii=False) + "\n" for row in merged.values()), encoding="utf-8")
+    temp.replace(MERGED_EXTRACTIONS)
+    print(f"Đã hợp nhất {len(merged)} bài vào {MERGED_EXTRACTIONS}")
+    return MERGED_EXTRACTIONS
+
+
+def _resolve_live_backend(backend: str, model: str | None) -> tuple[str, str]:
+    openrouter_key = os.getenv("OPENROUTER_API_KEY", "").strip() or os.getenv("OPENAI_API_KEY", "").strip()
+    openrouter_model = (model or os.getenv("SLM_OPENROUTER_MODEL", "").strip() or os.getenv("OPENROUTER_MODEL", "").strip())
+    model_api_url = os.getenv("MODEL_API_BASE_URL", "").strip()
+
+    if backend == "model-api":
+        if not model_api_url:
+            raise SystemExit("Thiếu MODEL_API_BASE_URL trong .env để dùng backend model-api.")
+        return "model-api", model or MODEL
+    if backend == "openrouter":
+        if not openrouter_key or not openrouter_model:
+            raise SystemExit("Thiếu OPENROUTER_API_KEY hoặc OPENROUTER_MODEL (--models) để dùng backend openrouter.")
+        return "openrouter", openrouter_model
+    if backend == "ollama":
+        return "ollama", model or MODEL
+
+    if model_api_url:
+        try:
+            r = requests.get(f"{model_api_url.rstrip('/')}/health", timeout=3)
+            if r.ok:
+                return "model-api", model or MODEL
+        except requests.RequestException:
+            pass
+    if openrouter_key and openrouter_model:
+        return "openrouter", openrouter_model
+    try:
+        r = requests.get(f"{OLLAMA}/api/tags", timeout=3)
+        if r.ok:
+            return "ollama", model or MODEL
+    except requests.RequestException:
+        pass
+    raise SystemExit(
+        "Chưa có kết nối SLM sẵn sàng: bật dịch vụ MODEL_API_BASE_URL (/health), hoặc cấu hình OPENROUTER_API_KEY + OPENROUTER_MODEL trong .env."
+    )
+
+
+def run_live(
+    backend: str = "auto",
+    model: str | None = None,
+    limit: int | None = None,
+    focus_only: bool = False,
+    workers: int = 4,
+    force: bool = False,
+    merge_all: bool = True,
+) -> dict:
+    """Trích xuất quan hệ bằng SLM cho bài báo luồng mới (`web_live_documents.csv`) và hợp nhất cho `stage2`."""
+    from . import web
+
+    selected_backend, selected_model = _resolve_live_backend(backend, model)
+    focus_ids = web.focus_entity_ids(include_watchlist=True) if focus_only else None
+    articles, everything = load_live_articles(docs=None, focus_ids=focus_ids)
+
+    existing: dict[str, dict] = {}
+    if not force and LIVE_EXTRACTIONS.exists():
+        for line in LIVE_EXTRACTIONS.read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
+            row = json.loads(line)
+            if row.get("document_id"):
+                existing[row["document_id"]] = row
+
+    pending_df = articles if force else articles[~articles.document_id.isin(set(existing))]
+    if limit is not None:
+        pending_df = pending_df.head(max(0, limit))
+    pending_rows = list(pending_df.itertuples())
+    texts = dict(zip(articles.document_id, articles.text)) if not articles.empty else {}
+
+    if not pending_rows:
+        print(f"Không có bài mới cần trích xuất (đã có {len(existing)} bài trong {LIVE_EXTRACTIONS.name}).")
+        merged = merge_extractions(include_baseline_all=merge_all)
+        return {
+            "backend": selected_backend, "model": selected_model,
+            "total_live": len(articles), "processed": 0, "skipped_existing": len(existing),
+            "errors": 0, "output": str(LIVE_EXTRACTIONS), "merged": str(merged),
+        }
+
+    ctx = None
+    cache = None
+    if selected_backend in {"openrouter", "ollama"}:
+        vocab, reject, allow_lower, _ = load_dictionary(everything.text)
+        ctx = (vocab, reject, allow_lower)
+        cache = SentenceCache(selected_model, backend=selected_backend)
+
+    client = ModelClient(timeout=float(os.getenv("MODEL_API_TIMEOUT", "120"))) if selected_backend == "model-api" else None
+    results: list[dict] = []
+    errors: list[dict] = []
+    t0 = time.time()
+    max_workers = 1 if selected_backend == "ollama" else max(1, workers)
+    print(f"Trích xuất SLM live ({selected_backend}, model={selected_model}): {len(pending_rows)} bài (workers={max_workers})…", flush=True)
+
+    def _process(row) -> tuple[str, dict | None, str]:
+        try:
+            if selected_backend == "model-api":
+                assert client is not None
+                res = client.extract(row.document_id, row.text)
+            else:
+                assert ctx is not None and cache is not None
+                res, _log = extract_document(row.document_id, row.text, ctx, cache, min_known=1, max_len=450)
+            contract_errs = validate_extraction(res, texts)
+            if contract_errs:
+                return row.document_id, None, "; ".join(contract_errs)
+            return row.document_id, res, ""
+        except Exception as exc:
+            return row.document_id, None, f"{type(exc).__name__}: {str(exc)[:300]}"
+
+    with ThreadPoolExecutor(max_workers=max_workers) as pool:
+        futures = [pool.submit(_process, row) for row in pending_rows]
+        for idx, future in enumerate(as_completed(futures), 1):
+            doc_id, res, err = future.result()
+            if res is not None:
+                existing[doc_id] = res
+                results.append(res)
+            else:
+                errors.append({"document_id": doc_id, "error": err})
+            if idx % 10 == 0 or idx == len(pending_rows):
+                print(f"  Tiến độ SLM live: {idx}/{len(pending_rows)} | thành công {len(results)}, lỗi {len(errors)} ({time.time() - t0:.1f}s)", flush=True)
+
+    LIVE_EXTRACTIONS.parent.mkdir(parents=True, exist_ok=True)
+    temp = LIVE_EXTRACTIONS.with_suffix(".tmp")
+    temp.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in existing.values()), encoding="utf-8")
+    temp.replace(LIVE_EXTRACTIONS)
+    merged = merge_extractions(include_baseline_all=merge_all)
+    n_rels = sum(len(r.get("relations", [])) for r in results)
+    print(f"Hoàn tất SLM live: {len(results)} bài mới ({n_rels} quan hệ), lỗi {len(errors)} → {LIVE_EXTRACTIONS}")
+    return {
+        "backend": selected_backend, "model": selected_model,
+        "total_live": len(articles), "processed": len(results), "relations": n_rels,
+        "skipped_existing": len(existing) - len(results), "errors": len(errors),
+        "error_samples": errors[:20], "output": str(LIVE_EXTRACTIONS), "merged": str(merged),
+    }

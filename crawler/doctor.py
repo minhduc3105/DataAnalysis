@@ -47,11 +47,11 @@ def run(connect_neo4j: bool = False, check_model: bool = False) -> bool:
     checks.append(("frontend lockfile", (ROOT / "app/web/package-lock.json").exists(), "app/web/package-lock.json"))
     if connect_neo4j:
         try:
-            from .graphdb import connect
+            from .graphdb import connect, normalize_neo4j_uri
             driver = connect()
             driver.close()
-            checks.append(("Neo4j connection", True, os.getenv("NEO4J_URI", "neo4j://localhost:7687")))
-        except Exception as exc:
+            checks.append(("Neo4j connection", True, normalize_neo4j_uri()))
+        except (Exception, SystemExit) as exc:
             checks.append(("Neo4j connection", False, str(exc)))
     if check_model:
         try:

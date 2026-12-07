@@ -33,8 +33,18 @@ DISCOVERY_REJECTS_PATH = INTERIM_DIR / "web_discovery_rejected.csv"
 DOC_COLUMNS = ["document_id", "url", "resolved_url", "final_url", "source_name", "source_type", "title", "title_source", "abstract", "abstract_source", "rss_abstract", "article_lead", "lead_source", "published_at", "published_at_iso", "published_at_raw", "published_at_source", "published_at_conflict", "collected_at", "content", "raw_html_path", "collection_method", "document_status", "author", "content_hash", "duplicate_content_of", "crawl_relevance_status", "review_reason", "query_entity_ids", "seed_ids", "research_lane"]
 HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; VnMusicResearchBot/1.0; +https://example.org/research)"}
 TIMEOUT = 25
-URL_FILTER_VERSION = "exact-source-url-v2"
+URL_FILTER_VERSION = "exact-source-url-v3"
 MIN_HOST_REQUEST_INTERVAL = 0.25
+FOCUS_SHOW_SEED_IDS = ("SHOW_001", "SHOW_002", "SHOW_003", "SHOW_004", "SHOW_005", "SHOW_006", "SHOW_015", "SHOW_016", "SHOW_029")
+AMBIGUOUS_SINGLE_KEYS = {"min", "will", "rio", "thom", "tho", "orange", "captain", "nicky", "gill", "cheng"}
+MUSIC_CONTEXT_RE = re.compile(
+    r"\b(ca sĩ|rapper|nhạc sĩ|nghệ sĩ|producer|mv|ca khúc|bài hát|album|ep|single|concert|liveshow|đêm nhạc|âm nhạc|say hi|đạp gió|chông gai|tân binh|rap việt)\b",
+    re.I | re.UNICODE,
+)
+MUSIC_PREFIX_RE = re.compile(
+    r"\b(?:ca sĩ|rapper|nhạc sĩ|nghệ sĩ|producer|anh trai|chị đẹp|em xinh|tân binh)\s+$",
+    re.I | re.UNICODE,
+)
 _HOST_RATE_LOCK = threading.Lock()
 _HOST_NEXT_REQUEST = {}
 _HOST_SEMAPHORES = {}
@@ -150,23 +160,111 @@ def _matches(text, matcher, allow_single_word=False):
     return list(dict.fromkeys(found))
 
 
+def focus_entity_ids(entities: list[dict] | None = None, include_watchlist: bool = False) -> set[str]:
+    """Return entity IDs for the 9 magazine shows, their CONTESTANT_ON artists, and optional Watchlist."""
+    shows_path = ROOT / "seeds" / "shows.csv"
+    show_titles: set[str] = set()
+    if shows_path.exists():
+        with shows_path.open(encoding="utf-8-sig", newline="") as f:
+            for row in csv.DictReader(f):
+                if row.get("show_id") in FOCUS_SHOW_SEED_IDS:
+                    title = f"{row['show_name']} mùa {row['season']}" if row.get("season") else f"{row['show_name']} {row.get('year', '')}".strip()
+                    if title:
+                        show_titles.add(title)
+    catalog = _entities() if entities is None else entities
+    show_eids = {
+        e["entity_id"]
+        for e in catalog
+        if e.get("entity_id") and e.get("entity_type") == "Show" and e.get("canonical_name") in show_titles
+    }
+    focus: set[str] = set(show_eids)
+    relations_path = INTERIM_DIR / "graph" / "relations.csv"
+    if relations_path.exists() and show_eids:
+        with relations_path.open(encoding="utf-8-sig", newline="") as f:
+            for row in csv.DictReader(f):
+                if row.get("relation_type") == "CONTESTANT_ON" and row.get("target_entity_id") in show_eids and row.get("source_entity_id"):
+                    focus.add(row["source_entity_id"])
+    review_path = INTERIM_DIR / "model_handoff" / "relation_review.csv"
+    if review_path.exists() and show_eids:
+        with review_path.open(encoding="utf-8-sig", newline="") as f:
+            for row in csv.DictReader(f):
+                if (row.get("decision") or "").strip().lower() == "accepted" and row.get("relation_type") == "CONTESTANT_ON" and row.get("tail_entity_id") in show_eids and row.get("head_entity_id"):
+                    focus.add(row["head_entity_id"])
+    if include_watchlist:
+        import os
+        password = os.getenv("NEO4J_PASSWORD", "").strip()
+        if password:
+            try:
+                from neo4j import GraphDatabase
+                from .graphdb import normalize_neo4j_uri
+                uri = normalize_neo4j_uri()
+                user = (os.getenv("NEO4J_USER") or "").strip() or "neo4j"
+                driver = GraphDatabase.driver(uri, auth=(user, password), connection_timeout=1.5)
+                try:
+                    with driver.session() as session:
+                        has_wl = session.run("CALL db.labels() YIELD label WHERE label = 'LocalWatchlist' RETURN count(*) AS c").single()["c"]
+                        if has_wl:
+                            for row in session.run("MATCH (:LocalWatchlist)-[:WATCHES]->(n:Entity) RETURN n.entity_id AS id"):
+                                if row.get("id"):
+                                    focus.add(row["id"])
+                finally:
+                    driver.close()
+            except Exception:
+                pass
+    return focus
+
+
 def _relevance_terms(entities):
     """Use multiword aliases plus distinctive single-word names unique in graph."""
     terms = _terms(entities)
+    trusted_ids = {
+        e.get("entity_id", "")
+        for e in entities
+        if e.get("seed_id") or e.get("verification_status") == "đã xác minh"
+    } | focus_entity_ids(entities, include_watchlist=False)
     owners = {}
     for eid, _name, key in terms:
-        if len(key.split()) == 1 and len(key) >= 5:
+        if len(key.split()) == 1 and (len(key) >= 3 or any(ch.isdigit() for ch in key)):
             owners.setdefault(key, set()).add(eid)
-    return [term for term in terms if len(term[2].split()) > 1 or (len(term[2]) >= 5 and owners.get(term[2]) == {term[0]})]
+    kept = []
+    for term in terms:
+        eid, _name, key = term
+        words = key.split()
+        if len(words) > 1:
+            kept.append(term)
+        elif owners.get(key) == {eid}:
+            if len(key) >= 5 or (len(key) >= 3 and (eid in trusted_ids or any(ch.isdigit() for ch in key))):
+                kept.append(term)
+    return kept
 
 
 def _relevance_matches(title, text, matcher):
-    """Match phrases anywhere and unique one-word aliases in headline casing."""
+    """Match phrases anywhere and unique one-word aliases in proper/stylized casing."""
     matches = _matches(text, matcher)
+    title_str = title or ""
+    body_str = text or ""
+    has_music_context = bool(MUSIC_CONTEXT_RE.search(title_str + "\n" + body_str))
     single_terms = [term for term in matcher if len(term[2].split()) == 1]
-    for eid, name, _key in single_terms:
+    for eid, name, key in single_terms:
         pattern = re.compile(rf"(?<!\w){re.escape(name)}(?!\w)", re.I | re.UNICODE)
-        if any(m.group(0)[:1].isupper() for m in pattern.finditer(title or "")):
+        is_stylized_lower = name[:1].islower() and name.isascii() and len(name) >= 4
+        has_digit = any(ch.isdigit() for ch in name)
+        ambiguous = key in AMBIGUOUS_SINGLE_KEYS
+
+        def _valid_hit(match, source_text: str, in_title: bool) -> bool:
+            token = match.group(0)
+            if not (token[:1].isupper() or has_digit or (is_stylized_lower and token == name)):
+                return False
+            if ambiguous:
+                if in_title and has_music_context:
+                    return True
+                prefix = source_text[max(0, match.start() - 32):match.start()]
+                return bool(MUSIC_PREFIX_RE.search(prefix))
+            return True
+
+        if any(_valid_hit(m, title_str, True) for m in pattern.finditer(title_str)) or any(
+            _valid_hit(m, body_str, False) for m in pattern.finditer(body_str)
+        ):
             matches.append(eid)
     return list(dict.fromkeys(matches))
 
@@ -498,20 +596,25 @@ def _sitemap_urls(source, limit, error_log=None):
             print(f"Sitemap lỗi {sitemap}: {exc}")
 
 
-def _query_jobs(entity_ids=None, date_from=None, date_to=None):
+def _query_jobs(entity_ids=None, date_from=None, date_to=None, focus_only=False, include_watchlist=False):
     # Chỉ dùng các loại thực thể cần tìm bài báo: nghệ sĩ, nhóm nhạc và chương trình.
-    entities = [e for e in _entities() if e.get("entity_type") in {"Person", "Group", "Show"}]
+    all_entities = _entities()
+    focus_ids = focus_entity_ids(all_entities, include_watchlist=include_watchlist)
+    entities = [e for e in all_entities if e.get("entity_type") in {"Person", "Group", "Show"}]
 
-    # Xếp đối tượng quan trọng lên trước để các lượt chạy có giới hạn query
-    # ưu tiên nghệ sĩ/show đã có trong seeds, đã xác minh và có nhiều quan hệ.
-    type_order = {"Person": 0, "Group": 1, "Show": 2}
+    # Xếp đối tượng trọng tâm trên web (9 show + thí sinh + Watchlist) lên đầu,
+    # sau đó tới nghệ sĩ/show đã có trong seeds, đã xác minh và có nhiều quan hệ.
+    type_order = {"Show": 0, "Person": 1, "Group": 2}
 
     def priority(entity):
         try:
             degree = int(entity.get("n_relations", 0) or 0)
         except (TypeError, ValueError):
             degree = 0
-        return (type_order.get(entity.get("entity_type"), 9), 0 if entity.get("seed_id") else 1,
+        eid = entity.get("entity_id", "")
+        is_focus = 0 if eid in focus_ids else 1
+        return (is_focus, type_order.get(entity.get("entity_type"), 9) if is_focus == 0 else ({"Person": 0, "Group": 1, "Show": 2}.get(entity.get("entity_type"), 9)),
+                0 if entity.get("seed_id") else 1,
                 0 if entity.get("verification_status") == "đã xác minh" else 1,
                 -degree, entity.get("canonical_name", ""))
 
@@ -521,6 +624,8 @@ def _query_jobs(entity_ids=None, date_from=None, date_to=None):
     if entity_ids:
         wanted = set(entity_ids)
         entities = [e for e in entities if e["entity_id"] in wanted]
+    elif focus_only:
+        entities = [e for e in entities if e["entity_id"] in focus_ids]
 
     # Gom tên chuẩn và alias theo entity_id để có thể tìm bằng nhiều cách viết.
     terms = _terms(entities)
@@ -540,10 +645,17 @@ def _query_jobs(entity_ids=None, date_from=None, date_to=None):
     for e in entities:
         # names gồm tên chuẩn và alias; nếu chưa có alias thì chỉ tìm tên chuẩn.
         names = aliases.get(e["entity_id"], [e["canonical_name"]])
-
-        # Tìm tên chuẩn và tối đa hai alias. Không ép thêm từ khóa chủ đề,
-        # vì có thể làm mất bài; mức liên quan sẽ được kiểm tra sau khi tải.
-        name_query = " OR ".join(f'"{name}"' for name in names[:3])
+        canonical = e.get("canonical_name") or names[0]
+        canonical_key = normalize_name(canonical)
+        if e.get("entity_type") == "Person" and all(len(normalize_name(n).split()) == 1 for n in names[:3]) and (canonical_key in AMBIGUOUS_SINGLE_KEYS or len(canonical_key) <= 4):
+            name_query = (
+                f'"ca sĩ {canonical}" OR "rapper {canonical}" OR '
+                f'("{canonical}" ("âm nhạc" OR "ca khúc" OR "MV" OR "Say Hi" OR "Chông Gai" OR "Đạp Gió"))'
+            )
+        else:
+            # Tìm tên chuẩn và tối đa hai alias. Không ép thêm từ khóa chủ đề,
+            # vì có thể làm mất bài; mức liên quan sẽ được kiểm tra sau khi tải.
+            name_query = " OR ".join(f'"{name}"' for name in names[:3])
         q = f'({name_query}) after:{q_after.isoformat()} before:{q_before.isoformat()}'
 
         # Mỗi job gắn query với entity để khi có URL, crawler biết query
@@ -554,12 +666,12 @@ def _query_jobs(entity_ids=None, date_from=None, date_to=None):
     return jobs
 
 
-def discover(entity_ids=None, limit_per_source=1000, search_limit=50, dry_run=False, date_from=None, date_to=None, force=False, stream=False):
+def discover(entity_ids=None, limit_per_source=1000, search_limit=50, dry_run=False, date_from=None, date_to=None, force=False, stream=False, focus_only=False):
     start = date.fromisoformat(date_from) if date_from else (PERIOD_END + timedelta(days=1) if stream else PERIOD_START)
     end = date.fromisoformat(date_to) if date_to else (datetime.now(VN_TZ).date() if stream else PERIOD_END)
     if (stream and start <= PERIOD_END) or (not stream and (start < PERIOD_START or end > PERIOD_END)) or start > end:
         raise ValueError(f"Khoảng ngày phải nằm trong {PERIOD_START}–{PERIOD_END}")
-    jobs = _query_jobs(entity_ids, start.isoformat(), end.isoformat())
+    jobs = _query_jobs(entity_ids, start.isoformat(), end.isoformat(), focus_only=focus_only, include_watchlist=True)
     all_jobs = jobs
     if dry_run:
         jobs = jobs[:max(0, search_limit)]
@@ -900,13 +1012,15 @@ def _extract_article_html(url, html, entity_ids, matcher=None, matcher_by_id=Non
     else:
         entities = _entities()
         candidate_terms = _relevance_terms([e for e in entities if not entity_ids or e["entity_id"] in entity_ids])
-    matches = _relevance_matches(title, title + "\n" + abstract + "\n" + article_lead, candidate_terms)
+    full_body = re.sub(r"[ \t]+", " ", (trafilatura.extract(html, include_comments=False, include_tables=False, output_format="txt") or "").replace("\r", "\n")).strip()
+    match_text = "\n".join(filter(None, (title, abstract, article_lead, full_body[:4000])))
+    matches = _relevance_matches(title, match_text, candidate_terms)
     relevance = "liên quan" if matches else "cần duyệt liên quan"
     return {"url": url, "html": html, "title": title, "title_source": title_source,
             "author": author, "raw": raw, "date_source": date_source, "published": published,
             "published_iso": _published_iso(raw), "conflict": conflict, "article_lead": article_lead,
             "lead_source": lead_source, "abstract": abstract, "abstract_source": abstract_source,
-            "content": article_lead or abstract, "relevance": relevance, "matched": matches}
+            "content": full_body or article_lead or abstract, "relevance": relevance, "matched": matches}
 
 
 def _extract_page(url, entity_ids, matcher=None, matcher_by_id=None):
@@ -1082,7 +1196,7 @@ def _filter_queue_rows(rows, entity_ids=None, limit=None):
     return selected, eligible, eligible - len(selected)
 
 
-def crawl(limit=None, entity_ids=None, resolve_limit=50, workers=8, browser_fallback=False, stream=False):
+def crawl(limit=None, entity_ids=None, resolve_limit=50, workers=8, browser_fallback=False, stream=False, focus_only=False):
     db = _db()
     accepted = review = out_period = errors = downloaded = resolved = complete_fields = 0
     error_counts, error_samples = {}, []
@@ -1092,6 +1206,12 @@ def crawl(limit=None, entity_ids=None, resolve_limit=50, workers=8, browser_fall
         lane = "live" if stream else "research"
         rows = db.execute("SELECT url,resolved_url,subject_ids,source_name,source_kind,attempts,rss_abstract,research_lane FROM urls WHERE state IN ('discovered','error') AND research_lane=? ORDER BY CASE WHEN attempts=0 THEN 0 ELSE 1 END,discovered_at", (lane,)).fetchall()
         live_urls = {row[0] for row in rows if row[7] == "live"}
+        if focus_only and not entity_ids:
+            focus_ids = focus_entity_ids(include_watchlist=True)
+            rows = [
+                row for row in rows
+                if not (row[2] or "").strip() or focus_ids.intersection(x for x in re.split(r"[,|]", row[2] or "") if x)
+            ]
         selected_entities = set(entity_ids or [])
         rows, eligible_count, deferred_limit = _filter_queue_rows(rows, entity_ids, limit)
         tasks, deferred = [], 0

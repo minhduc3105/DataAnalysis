@@ -68,7 +68,8 @@ def create_router(run):
         return [person for person in people if not show_id or show_id in person["shows"]]
 
     def articles_data(days: int, show_id: str | None, artist_id: str | None, source: str | None,
-                      activity: str | None = None, date_from: str | None = None, date_to: str | None = None):
+                      activity: str | None = None, date_from: str | None = None, date_to: str | None = None,
+                      platform: str | None = None):
         shows, people = roster()
         if show_id and show_id not in {show["id"] for show in shows}:
             raise HTTPException(400, "Show không thuộc phạm vi tạp chí")
@@ -86,6 +87,7 @@ def create_router(run):
                 MATCH (e:Evidence {relation_id:r.relation_id})-[:FROM_DOCUMENT]->(d:Document)
                 WHERE d.published_at >= $since AND d.published_at < $until
                   AND ($source IS NULL OR toLower(coalesce(d.source_name,'')) CONTAINS toLower($source))
+                  AND ($platform IS NULL OR toLower(coalesce(d.platform,'')) = toLower($platform))
                 RETURN d.document_id AS document_id, d.title AS title, d.url AS url,
                        d.source_name AS source, d.platform AS platform, d.published_at AS published_at,
                        d.collected_at AS collected_at, d.summary AS summary, d.image_url AS image_url,
@@ -95,7 +97,7 @@ def create_router(run):
                        type(r) AS relation, other.name AS related_name, e.quote AS quote,
                        e.relation_id AS relation_id
                 ORDER BY d.published_at DESC, d.document_id
-            """, artist_ids=list(selected), since=since.isoformat(), until=until.isoformat(), source=source)
+            """, artist_ids=list(selected), since=since.isoformat(), until=until.isoformat(), source=source, platform=platform)
             for row in rows:
                 doc_id = row["document_id"]
                 if not doc_id:
@@ -113,6 +115,7 @@ def create_router(run):
                     "artist_name": row["artist_name"], "related_name": row["related_name"], "quote": row["quote"]}
         items = []
         daily = Counter()
+        platform_counts = Counter()
         artist_docs: dict[str, set[str]] = {}
         activity_docs: dict[str, set[str]] = {}
         for item in documents.values():
@@ -127,6 +130,7 @@ def create_router(run):
                 continue
             items.append(item)
             daily[str(item["published_at"])[:10]] += 1
+            platform_counts[(item.get("platform") or "unknown").lower()] += 1
             for artist in item["artists"]:
                 artist_docs.setdefault(artist["id"], set()).add(item["document_id"])
             for kind in item["activity"]:
@@ -136,6 +140,7 @@ def create_router(run):
             "shows": shows, "items": items, "total": len(items),
             "period": {"from": since.isoformat(), "to": today.isoformat(), "days": days},
             "daily": [{"date": (since + timedelta(days=i)).isoformat(), "documents": daily[(since + timedelta(days=i)).isoformat()]} for i in range(days)],
+            "platforms": [{"platform": key, "documents": value} for key, value in platform_counts.most_common()],
             "top_artists": sorted(({"id": key, "name": selected[key]["name"], "documents": len(ids)} for key, ids in artist_docs.items()), key=lambda row: (-row["documents"], row["name"])),
             "activity": sorted(({"name": key, "documents": len(ids)} for key, ids in activity_docs.items()), key=lambda row: (-row["documents"], row["name"])),
             "roster_status": "confirmed" if selected and all(
@@ -147,10 +152,11 @@ def create_router(run):
     @router.get("/articles")
     def articles(days: int = Query(30, ge=7, le=90), show_id: str | None = None, artist_id: str | None = None,
                  source: str | None = None, activity: str | None = None, date_from: str | None = None,
-                 date_to: str | None = None, limit: int = Query(20, ge=1, le=100), offset: int = Query(0, ge=0)):
+                 date_to: str | None = None, limit: int = Query(20, ge=1, le=100), offset: int = Query(0, ge=0),
+                 platform: str | None = None):
         if date_from and date_to and date_from > date_to:
             raise HTTPException(400, "Khoảng ngày không hợp lệ")
-        data = articles_data(days, show_id, artist_id, source, activity, date_from, date_to)
+        data = articles_data(days, show_id, artist_id, source, activity, date_from, date_to, platform=platform)
         data["items"] = data["items"][offset:offset + limit]
         return data
 

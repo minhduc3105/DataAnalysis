@@ -1,4 +1,10 @@
 ﻿method,communities,modularity,modularity_std,nmi,analysis_run_id,graph_version
+<<<<<<< HEAD
 Louvain,41,0.6021,,,analysis-021e5ec2fcbf1731-20261202112727,021e5ec2fcbf1731
 Leiden,43,0.5819,0.0002,0.963,analysis-021e5ec2fcbf1731-20261202112727,021e5ec2fcbf1731
 NMI Louvain–Leiden,,,,0.723,analysis-021e5ec2fcbf1731-20261202112727,021e5ec2fcbf1731
+=======
+Louvain,42,0.5988,,,analysis-021e5ec2fcbf1731-20261207100730,021e5ec2fcbf1731
+Leiden,42,0.5815,0.0003,0.936,analysis-021e5ec2fcbf1731-20261207100730,021e5ec2fcbf1731
+NMI Louvain–Leiden,,,,0.701,analysis-021e5ec2fcbf1731-20261207100730,021e5ec2fcbf1731
+>>>>>>> ff2d74e (update: news)

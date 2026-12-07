@@ -1,0 +1,24 @@
+{
+  "analysis_run_id": "analysis-b033b0604ec1d6a6-20261207141448",
+  "graph_version": "b033b0604ec1d6a6",
+  "generated_at": "2026-12-07T14:14:48.934405+07:00",
+  "gds_version": "2026.10.2",
+  "periods": [
+    [
+      2016,
+      2020
+    ],
+    [
+      2021,
+      2026
+    ]
+  ],
+  "seed": 42,
+  "random_graphs": 20,
+  "random_path_sources": 300,
+  "full_graph_path_sources": 500,
+  "leiden_runs": 10,
+  "small_world_main_lcc_path_measure": "exact",
+  "graph_nodes": 13509,
+  "graph_relations": 35096
+}

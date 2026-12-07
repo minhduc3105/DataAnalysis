@@ -527,11 +527,20 @@ def apply_approved(dry_run: bool = False) -> dict[str, int]:
                 session.run(f"MERGE (n:Entity:{etype} {{entity_id: $id}}) ON CREATE SET n.name=$name, n.aliases=[], n.verification_status=$status, n.stage2_created=true", id=entity_id, name=entity["canonical_name"], status=entity["verification_status"]).consume()
             for row in approved:
                 doc = row["document"]
+                doc_url = doc.get("final_url") or doc.get("resolved_url") or doc.get("url", "")
+                doc_platform = doc.get("platform") or "web"
+                doc_source_type = doc.get("source_type") or "báo điện tử"
+                doc_tag = doc.get("content_tag") or "press"
+                doc_published = (doc.get("published_at") or "")[:10]
                 session.run("""
                     MERGE (d:Document {document_id:$docid})
-                    ON CREATE SET d.url=$url, d.title=$title, d.source_name=$source, d.published_at=$published, d.platform=$platform, d.content_tag=$tag, d.collected_at=$collected
-                    SET d.collected_at=coalesce(d.collected_at,$collected)
-                """, docid=doc["document_id"], url=doc.get("final_url") or doc.get("url", ""), title=doc.get("title", ""), source=doc.get("source_name", ""), published=doc.get("published_at", ""), platform=doc.get("platform", "web"), tag=doc.get("content_tag", "press"), collected=doc.get("collected_at") or now_iso()).consume()
+                    ON CREATE SET d.url=$url, d.title=$title, d.source_name=$source, d.source_type=$source_type, d.published_at=$published, d.platform=$platform, d.content_tag=$tag, d.collected_at=$collected
+                    SET d.url=CASE WHEN coalesce(d.url,'')='' THEN $url ELSE d.url END,
+                        d.source_type=CASE WHEN coalesce(d.source_type,'')='' THEN $source_type ELSE d.source_type END,
+                        d.platform=CASE WHEN coalesce(d.platform,'')='' THEN $platform ELSE d.platform END,
+                        d.content_tag=CASE WHEN coalesce(d.content_tag,'')='' THEN $tag ELSE d.content_tag END,
+                        d.collected_at=coalesce(d.collected_at,$collected)
+                """, docid=doc["document_id"], url=doc_url, title=doc.get("title", ""), source=doc.get("source_name", ""), source_type=doc_source_type, published=doc_published, platform=doc_platform, tag=doc_tag, collected=doc.get("collected_at") or now_iso()).consume()
                 rtype = row["relation_type"]
                 session.run(f"""
                     MATCH (a:Entity {{entity_id:$source}}), (b:Entity {{entity_id:$target}})

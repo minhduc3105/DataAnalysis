@@ -1,6 +1,14 @@
 ﻿metric,baseline,current,change,note,analysis_run_id,graph_version
+<<<<<<< HEAD
 Entity count,12436,13331.0,895.0,Neo4j nodes :Entity,analysis-978553725e77b321-20261207100745,978553725e77b321
 Relation count,35096,39949.0,4853.0,Business relationships,analysis-978553725e77b321-20261207100745,978553725e77b321
 Top 20 PageRank overlap,20,15.0,-5.0,Entity IDs xuất hiện ở cả hai danh sách,analysis-978553725e77b321-20261207100745,978553725e77b321
 New entities in current,0,288.0,288.0,Entity chưa có trong baseline,analysis-978553725e77b321-20261207100745,978553725e77b321
 NMI community,baseline vs current,0.7548,,So sánh trên các entity ID chung,analysis-978553725e77b321-20261207100745,978553725e77b321
+=======
+Entity count,12436,13509.0,1073.0,Neo4j nodes :Entity,analysis-b033b0604ec1d6a6-20261207141448,b033b0604ec1d6a6
+Relation count,35096,35096.0,0.0,Business relationships,analysis-b033b0604ec1d6a6-20261207141448,b033b0604ec1d6a6
+Top 20 PageRank overlap,20,20.0,0.0,Entity IDs xuất hiện ở cả hai danh sách,analysis-b033b0604ec1d6a6-20261207141448,b033b0604ec1d6a6
+New entities in current,0,0.0,0.0,Entity chưa có trong baseline,analysis-b033b0604ec1d6a6-20261207141448,b033b0604ec1d6a6
+NMI community,baseline vs current,1.0,,So sánh trên các entity ID chung,analysis-b033b0604ec1d6a6-20261207141448,b033b0604ec1d6a6
+>>>>>>> ff2d74e (update: news)

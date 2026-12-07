@@ -640,7 +640,7 @@ def _trend_stats(rows: list[dict], days: int) -> dict:
 
 
 @app.get("/api/feed")
-def feed(entity_id: str | None = None, source: str | None = None, date_from: str | None = None, date_to: str | None = None, limit: int = Query(50, ge=1, le=200), offset: int = Query(0, ge=0)) -> list[dict]:
+def feed(entity_id: str | None = None, source: str | None = None, date_from: str | None = None, date_to: str | None = None, limit: int = Query(50, ge=1, le=200), offset: int = Query(0, ge=0), platform: str | None = None) -> list[dict]:
     _validate_dates(date_from, date_to)
     return run("""
         MATCH (a:Entity)-[r]-(b:Entity)
@@ -648,11 +648,12 @@ def feed(entity_id: str | None = None, source: str | None = None, date_from: str
         MATCH (e:Evidence {relation_id:r.relation_id})-[:FROM_DOCUMENT]->(d:Document)
         WHERE ($date_from IS NULL OR d.published_at >= $date_from) AND ($date_to IS NULL OR d.published_at <= $date_to)
           AND ($source IS NULL OR toLower(d.source_name) CONTAINS toLower($source))
+          AND ($platform IS NULL OR toLower(coalesce(d.platform,'')) = toLower($platform))
         WITH d, collect(DISTINCT {relation:type(r), relation_id:r.relation_id, source:startNode(r).name, target:endNode(r).name, evidence:e.quote}) AS relations
         RETURN d.document_id AS document_id, d.title AS title, d.url AS url, d.source_name AS source,
                d.published_at AS published_at,d.collected_at AS collected_at, d.platform AS platform, relations
         ORDER BY d.published_at DESC, d.document_id SKIP $offset LIMIT $limit
-    """, entity_id=entity_id, source=source, date_from=date_from, date_to=date_to, offset=offset, limit=limit)
+    """, entity_id=entity_id, source=source, date_from=date_from, date_to=date_to, offset=offset, limit=limit, platform=platform)
 
 
 @app.get("/api/watchlists")

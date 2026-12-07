@@ -1,4 +1,5 @@
 ﻿community,size,main_genre,max_core_in_community,nucleus_size,nucleus,hub_internal_degree,hub_pagerank,analysis_run_id,graph_version
+<<<<<<< HEAD
 150,242,V-pop/Nhạc trẻ,13,25,Anh Tú; Erik; Quang Hùng MasterD; HIEUTHUHAI; Đức Phúc; HURRYKNG; Captain; RHYDER; Dương Domic; Hòa Minzy,Erik,Anh Tú,analysis-978553725e77b321-20261207100745,978553725e77b321
 15,211,Rap/Hip-hop,13,11,HOÀNG DŨNG; Wxrdie; TLINH; 2PILLZ; KAI ĐINH; GREY D; AMEE; WOKEUP; Ricky Star; Obito,Wxrdie,HOÀNG DŨNG,analysis-978553725e77b321-20261207100745,978553725e77b321
 381,172,Rap/Hip-hop,13,25,Bùi Công Nam; RHYMASTIC; BINZ; JUN PHẠM; Tăng Phúc; SOOBIN; THANH DUY; BB TRẦN; QUỐC THIÊN; KAY TRẦN,Bùi Công Nam,Bùi Công Nam,analysis-978553725e77b321-20261207100745,978553725e77b321
@@ -21,3 +22,28 @@
 1735,5,Indie/Alternative,1,5,Thái Đinh; NamKun; Leomusic.1; Minh Cà Ri; Cloudy,Thái Đinh,Thái Đinh,analysis-978553725e77b321-20261207100745,978553725e77b321
 1920,5,,3,4,Phù Sa; Minh Luan; Bá Thắng; Hồ Giang Bảo Sơn,Phù Sa,Phù Sa,analysis-978553725e77b321-20261207100745,978553725e77b321
 1961,5,,2,3,Wang An Nan; EastB; MCD,Wang An Nan,Wang An Nan,analysis-978553725e77b321-20261207100745,978553725e77b321
+=======
+302,229,V-pop/Nhạc trẻ,12,33,Orange; Trung Quân Idol; Văn Mai Hương; DTAP; Hứa Kim Tuyền; PHƯƠNG MỸ CHI; LyLy; Vũ Thảo My; Pháo; BẢO ANH,Trung Quân Idol,Orange,analysis-b033b0604ec1d6a6-20261207141448,b033b0604ec1d6a6
+165,184,Rap/Hip-hop,12,13,HOÀNG DŨNG; Wxrdie; 2PILLZ; MIN; KAI ĐINH; TLINH; GREY D; WOKEUP; SUNI HẠ LINH; AMEE,Wxrdie,HOÀNG DŨNG,analysis-b033b0604ec1d6a6-20261207141448,b033b0604ec1d6a6
+721,155,EDM/Electronic,12,33,Bùi Công Nam; Anh Tú; RHYMASTIC; Lâm Bảo Ngọc; Tăng Phúc; BINZ; JUN PHẠM; SOOBIN; THANH DUY; QUỐC THIÊN,Bùi Công Nam,Bùi Công Nam,analysis-b033b0604ec1d6a6-20261207141448,b033b0604ec1d6a6
+272,145,Rap/Hip-hop,12,4,MASEW; 24k.Right; Double2T; Yuno BigBoi,MASEW,MASEW,analysis-b033b0604ec1d6a6-20261207141448,b033b0604ec1d6a6
+87,137,V-pop/Nhạc trẻ,12,18,Quang Hùng MasterD; HIEUTHUHAI; HURRYKNG; Captain; RHYDER; CoolKid; Dương Domic; WEAN; Ali Hoàng Dương; Pháp Kiều,Quang Hùng MasterD,Quang Hùng MasterD,analysis-b033b0604ec1d6a6-20261207141448,b033b0604ec1d6a6
+268,119,V-pop/Nhạc trẻ,12,5,Erik; Đức Phúc; Hòa Minzy; Thuỳ Chi; Khắc Hưng,Erik,Erik,analysis-b033b0604ec1d6a6-20261207141448,b033b0604ec1d6a6
+98,100,V-pop/Nhạc trẻ,12,5,HOÀNG TÔN; OSAD; CHENG; MEW AMAZING; GDucky,ĐÔNG HÙNG,HOÀNG TÔN,analysis-b033b0604ec1d6a6-20261207141448,b033b0604ec1d6a6
+1317,100,V-pop/Nhạc trẻ,10,1,Mỹ Linh,Hương Ly,Hương Ly,analysis-b033b0604ec1d6a6-20261207141448,b033b0604ec1d6a6
+65,91,Rap/Hip-hop,12,22,B Ray; Karik; Negav; GILL; OgeNus; Phạm Đình Thái Ngân; BigDaddy; Jaysonlei; Mason Nguyễn; Vương Bình,Karik,B Ray,analysis-b033b0604ec1d6a6-20261207141448,b033b0604ec1d6a6
+299,80,V-pop/Nhạc trẻ,10,3,TÙNG DƯƠNG; TĂNG DUY TÂN; Phan Mạnh Quỳnh,Hồ Quang Hiếu,Hồ Quang Hiếu,analysis-b033b0604ec1d6a6-20261207141448,b033b0604ec1d6a6
+838,72,Rap/Hip-hop,12,2,JustaTee; Suboi,Thái VG,LIL'WUYN,analysis-b033b0604ec1d6a6-20261207141448,b033b0604ec1d6a6
+173,63,V-pop/Nhạc trẻ,12,1,TÓC TIÊN,PHƯƠNG THANH,DƯƠNG HOÀNG YẾN,analysis-b033b0604ec1d6a6-20261207141448,b033b0604ec1d6a6
+1520,58,,9,1,RichChoi,RichChoi,RichChoi,analysis-b033b0604ec1d6a6-20261207141448,b033b0604ec1d6a6
+163,57,Dân gian đương đại/Bolero/Trữ tình,10,1,NGUYỄN VĂN CHUNG,NGUYỄN VĂN CHUNG,NGUYỄN VĂN CHUNG,analysis-b033b0604ec1d6a6-20261207141448,b033b0604ec1d6a6
+160,45,,6,2,CM1X; SnoopDee,CM1X,CM1X,analysis-b033b0604ec1d6a6-20261207141448,b033b0604ec1d6a6
+1166,9,,3,1,Sóc Nâu,Sóc Nâu,Sóc Nâu,analysis-b033b0604ec1d6a6-20261207141448,b033b0604ec1d6a6
+19,7,,1,7,Khail; Big Pimp; Lavender; Kevin Lmar; Diymond; Paris; Chrisxx,Khail,Khail,analysis-b033b0604ec1d6a6-20261207141448,b033b0604ec1d6a6
+153,7,Rap/Hip-hop,3,2,HẢI BỘT; NGẮN,HẢI BỘT,HẢI BỘT,analysis-b033b0604ec1d6a6-20261207141448,b033b0604ec1d6a6
+832,5,Indie/Alternative,1,5,Thái Đinh; NamKun; Leomusic.1; Minh Cà Ri; Cloudy,Thái Đinh,Thái Đinh,analysis-b033b0604ec1d6a6-20261207141448,b033b0604ec1d6a6
+1541,5,,4,5,Lilly Nguyễn; Đàm Phương Linh; Hồ Bích Trâm; Tùng Anh; Yoon Trần,Lilly Nguyễn,Lilly Nguyễn,analysis-b033b0604ec1d6a6-20261207141448,b033b0604ec1d6a6
+1550,5,,3,4,Phù Sa; Minh Luan; Bá Thắng; Hồ Giang Bảo Sơn,Phù Sa,Phù Sa,analysis-b033b0604ec1d6a6-20261207141448,b033b0604ec1d6a6
+1636,5,,1,5,Trường Sơn; Kim Thư; Tuấn Tú; Ngô Quốc Linh; Lâm Bảo Phi,Trường Sơn,Trường Sơn,analysis-b033b0604ec1d6a6-20261207141448,b033b0604ec1d6a6
+1646,5,,2,3,Wang An Nan; EastB; MCD,Wang An Nan,Wang An Nan,analysis-b033b0604ec1d6a6-20261207141448,b033b0604ec1d6a6
+>>>>>>> ff2d74e (update: news)

@@ -1,8 +1,15 @@
 {
+<<<<<<< HEAD
   "analysis_run_id": "analysis-978553725e77b321-20261207100745",
   "graph_version": "978553725e77b321",
   "generated_at": "2026-12-07T10:07:45.129715+07:00",
   "gds_version": "2026.10.1",
+=======
+  "analysis_run_id": "analysis-b033b0604ec1d6a6-20261207141448",
+  "graph_version": "b033b0604ec1d6a6",
+  "generated_at": "2026-12-07T14:14:48.934405+07:00",
+  "gds_version": "2026.10.2",
+>>>>>>> ff2d74e (update: news)
   "periods": [
     [
       2016,
@@ -19,6 +26,11 @@
   "full_graph_path_sources": 500,
   "leiden_runs": 10,
   "small_world_main_lcc_path_measure": "exact",
+<<<<<<< HEAD
   "graph_nodes": 13331,
   "graph_relations": 39949
+=======
+  "graph_nodes": 13509,
+  "graph_relations": 35096
+>>>>>>> ff2d74e (update: news)
 }
