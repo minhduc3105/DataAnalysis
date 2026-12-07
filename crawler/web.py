@@ -668,9 +668,10 @@ def _query_jobs(entity_ids=None, date_from=None, date_to=None, focus_only=False,
     return jobs
 
 
-def discover(entity_ids=None, limit_per_source=1000, search_limit=50, dry_run=False, date_from=None, date_to=None, force=False, stream=False, focus_only=False):
+def discover(entity_ids=None, limit_per_source=1000, search_limit=50, dry_run=False, date_from=None, date_to=None, force=False, stream=False, focus_only=False, rss_date_to=None):
     start = date.fromisoformat(date_from) if date_from else (PERIOD_END + timedelta(days=1) if stream else PERIOD_START)
     end = date.fromisoformat(date_to) if date_to else (datetime.now(VN_TZ).date() if stream else PERIOD_END)
+    rss_end = rss_date_to or end
     if (stream and start <= PERIOD_END) or (not stream and (start < PERIOD_START or end > PERIOD_END)) or start > end:
         raise ValueError(f"Khoảng ngày phải nằm trong {PERIOD_START}–{PERIOD_END}")
     jobs = _query_jobs(entity_ids, start.isoformat(), end.isoformat(), focus_only=focus_only, include_watchlist=True)
@@ -698,6 +699,7 @@ def discover(entity_ids=None, limit_per_source=1000, search_limit=50, dry_run=Fa
         recent = {row[0] for row in db.execute("SELECT query FROM queries WHERE state='done' AND filter_version=? AND checked_at >= datetime('now','-30 days')", (URL_FILTER_VERSION,))}
         if not force:
             jobs = [job for job in jobs if job[1] not in recent]
+        deferred_queries = max(0, len(jobs) - max(0, search_limit))
         jobs = jobs[:max(0, search_limit)]
         errors = rss_errors = google_errors = 0
         rss_results = rss_added = rss_duplicates = rss_missing = rss_out_of_range = 0
@@ -711,9 +713,11 @@ def discover(entity_ids=None, limit_per_source=1000, search_limit=50, dry_run=Fa
                     for url, published in _xml_items(feed, limit_per_source):
                         rss_results += 1
                         d = _date(published)
-                        if d and not start.isoformat() <= d <= end.isoformat():
+                        if d and not start.isoformat() <= d <= rss_end.isoformat():
                             rss_out_of_range += 1
-                        outcome = _add_url(db, url, "RSS", "", source.get("source_name", ""), feed, d, _period_status(d, start, end), research_lane="live" if stream else "research")
+                            if stream:
+                                continue
+                        outcome = _add_url(db, url, "RSS", "", source.get("source_name", ""), feed, d, _period_status(d, start, rss_end), research_lane="live" if stream else "research")
                         rss_added += outcome == "inserted"
                         rss_duplicates += outcome == "exact_duplicate"
                         rss_missing += outcome == "missing_url"
@@ -745,6 +749,8 @@ def discover(entity_ids=None, limit_per_source=1000, search_limit=50, dry_run=Fa
                     d = _date(published)
                     if d and not start.isoformat() <= d <= end.isoformat():
                         out_of_range += 1
+                        if stream:
+                            continue
                     outcome = _add_url(db, article_url, "Google News RSS", eid, "Google News", query, d, _period_status(d, start, end), rss_title, rss_abstract, rss_source, published, "live" if stream else "research")
                     query_new += outcome == "inserted"
                     query_duplicates += outcome == "exact_duplicate"
@@ -765,12 +771,16 @@ def discover(entity_ids=None, limit_per_source=1000, search_limit=50, dry_run=Fa
                     pass
                 db.execute("INSERT OR REPLACE INTO queries(query,entity_id,state,checked_at,error,filter_version) VALUES(?,?,?,?,?,?)", (query, eid, "error", datetime.now(timezone.utc).isoformat(), str(exc)[:500], URL_FILTER_VERSION))
                 db.commit()
+                if stream and isinstance(exc, requests.HTTPError) and exc.response is not None and exc.response.status_code == 429:
+                    deferred_queries += len(jobs) - i
+                    print("Google News giới hạn truy cập (HTTP 429). Giữ các truy vấn còn lại cho lượt sau.")
+                    break
             if i % 10 == 0:
                 db.commit()
                 print(f"Đã chạy {i}/{len(jobs)} query; Google News trả {query_results}, URL mới {google_added}, trùng chính xác {duplicate_results}, thiếu URL {invalid_results}, ngoài kỳ theo RSS {out_of_range}; RSS mới {rss_added}.")
             time.sleep(0.2)
         db.commit()
-        report = {"planned": len(jobs), "rss_results": rss_results, "rss_new_urls": rss_added, "rss_duplicates": rss_duplicates, "rss_missing_urls": rss_missing, "rss_out_of_period": rss_out_of_range, "rss_errors": rss_errors, "sitemap_results": sitemap_results, "sitemap_new_urls": sitemap_added, "sitemap_duplicates": sitemap_duplicates, "sitemap_missing_urls": sitemap_missing, "sitemap_errors": len(sitemap_error_log), "google_news_results": query_results, "google_news_new_urls": google_added, "google_news_duplicates": duplicate_results, "google_news_missing_urls": invalid_results, "google_news_out_of_period": out_of_range, "google_news_errors": google_errors, "errors": errors + len(sitemap_error_log), "period": [start.isoformat(), end.isoformat()], "checked_at": now_iso()}
+        report = {"planned": len(jobs), "deferred_queries": deferred_queries, "rss_results": rss_results, "rss_new_urls": rss_added, "rss_duplicates": rss_duplicates, "rss_missing_urls": rss_missing, "rss_out_of_period": rss_out_of_range, "rss_errors": rss_errors, "sitemap_results": sitemap_results, "sitemap_new_urls": sitemap_added, "sitemap_duplicates": sitemap_duplicates, "sitemap_missing_urls": sitemap_missing, "sitemap_errors": len(sitemap_error_log), "google_news_results": query_results, "google_news_new_urls": google_added, "google_news_duplicates": duplicate_results, "google_news_missing_urls": invalid_results, "google_news_out_of_period": out_of_range, "google_news_errors": google_errors, "errors": errors + len(sitemap_error_log), "period": [start.isoformat(), end.isoformat()], "checked_at": now_iso()}
         INTERIM_DIR.mkdir(parents=True, exist_ok=True)
         report_path = INTERIM_DIR / ("web_live_search_report.json" if stream else "web_search_report.json")
         report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -864,7 +874,25 @@ def _google_news_destination(page_url, page_html):
 
 def _google_news_response(url):
     """Return (publisher URL, response) from a Google News wrapper request."""
-    response = _polite_get(url, headers=HEADERS, timeout=TIMEOUT, allow_redirects=True)
+    response = None
+    for attempt in range(3):
+        response = _polite_get(url, headers=HEADERS, timeout=TIMEOUT, allow_redirects=True)
+        if response.status_code != 429:
+            break
+        retry_after = response.headers.get("Retry-After", "")
+        try:
+            wait_seconds = max(0.0, float(retry_after))
+        except ValueError:
+            try:
+                retry_time = parsedate_to_datetime(retry_after)
+                if retry_time.tzinfo is None:
+                    retry_time = retry_time.replace(tzinfo=timezone.utc)
+                wait_seconds = max(0.0, (retry_time - datetime.now(timezone.utc)).total_seconds())
+            except (TypeError, ValueError, OverflowError):
+                wait_seconds = 60.0
+        if attempt == 2 or wait_seconds > 300:
+            break
+        time.sleep(wait_seconds + 0.5)
     response.raise_for_status()
     return _google_news_destination(response.url, response.text), response
 
@@ -1234,7 +1262,7 @@ def _fetch_crawl_item(original, previously_resolved, subjects, source_name, sour
             response_url = exc.response.url
             snippet = _response_snippet(exc.response, 800)
         publisher_url = url if url != original and _publisher_article_url(url) else ""
-        return {"kind": "error", "original": original, "error": str(exc), "step": step,
+        return {"kind": "error", "original": original, "error": str(exc) or type(exc).__name__, "step": step,
                 "http_status": status_code, "final_url": response_url, "response_snippet": snippet,
                 "resolved_url": publisher_url,
                 "resolved_new": resolved_new, "resolution_state": "resolved" if publisher_url else "error" if host == "news.google.com" else "pending"}
@@ -1252,7 +1280,7 @@ def _filter_queue_rows(rows, entity_ids=None, limit=None):
     return selected, eligible, eligible - len(selected)
 
 
-def crawl(limit=None, entity_ids=None, resolve_limit=50, workers=8, browser_fallback=False, stream=False, focus_only=False):
+def crawl(limit=None, entity_ids=None, resolve_limit=50, workers=8, browser_fallback=False, stream=False, focus_only=False, retry_limit=None):
     db = _db()
     accepted = review = out_period = errors = downloaded = resolved = complete_fields = 0
     error_counts, error_samples = {}, []
@@ -1260,7 +1288,14 @@ def crawl(limit=None, entity_ids=None, resolve_limit=50, workers=8, browser_fall
     browser = None
     try:
         lane = "live" if stream else "research"
-        rows = db.execute("SELECT url,resolved_url,subject_ids,source_name,source_kind,attempts,rss_abstract,research_lane FROM urls WHERE state IN ('discovered','error') AND research_lane=? ORDER BY CASE WHEN attempts=0 THEN 0 ELSE 1 END,discovered_at", (lane,)).fetchall()
+        today = datetime.now(VN_TZ).date().isoformat()
+        rows = db.execute("""
+            SELECT url,resolved_url,subject_ids,source_name,source_kind,attempts,rss_abstract,research_lane,
+                   state,date(updated_at,'+7 hours') >= ? AS tried_today
+            FROM urls WHERE state IN ('discovered','error') AND research_lane=?
+            ORDER BY CASE WHEN attempts=0 THEN 0 ELSE 1 END,
+                     CASE WHEN ? AND state='error' THEN updated_at ELSE discovered_at END
+        """, (today, lane, retry_limit is not None)).fetchall()
         live_urls = {row[0] for row in rows if row[7] == "live"}
         if focus_only and not entity_ids:
             focus_ids = focus_entity_ids(include_watchlist=True)
@@ -1269,9 +1304,17 @@ def crawl(limit=None, entity_ids=None, resolve_limit=50, workers=8, browser_fall
                 if not (row[2] or "").strip() or focus_ids.intersection(x for x in re.split(r"[,|]", row[2] or "") if x)
             ]
         selected_entities = set(entity_ids or [])
-        rows, eligible_count, deferred_limit = _filter_queue_rows(rows, entity_ids, limit)
+        rows, _, _ = _filter_queue_rows(rows, entity_ids)
+        deferred_retries = 0
+        if retry_limit is not None:
+            fresh = [row for row in rows if row[8] == "discovered"]
+            retries = [row for row in rows if row[8] == "error" and not row[9]]
+            retries = retries[:max(0, retry_limit)]
+            deferred_retries = len(rows) - len(fresh) - len(retries)
+            rows = fresh + retries
+        rows, eligible_count, deferred_limit = _filter_queue_rows(rows, limit=limit)
         tasks, deferred = [], 0
-        for original, previously_resolved, subjects, source_name, source_kind, attempts, rss_abstract, _research_lane in rows:
+        for original, previously_resolved, subjects, source_name, source_kind, attempts, rss_abstract, _research_lane, *_ in rows:
             tasks.append((original, previously_resolved, subjects, source_name, source_kind, rss_abstract))
         # Apply resolve budget after limit so a small crawl does not reserve resolution slots for deferred URLs.
         resolve_budget = len(tasks) if resolve_limit is None else max(0, resolve_limit)
@@ -1348,7 +1391,7 @@ def crawl(limit=None, entity_ids=None, resolve_limit=50, workers=8, browser_fall
                 if processed % max(1, workers * 4) == 0 or processed == len(selected_tasks):
                     if records: _save_docs(records); records.clear()
                     db.commit()
-        report = {"selected": len(selected_tasks), "eligible_before_limit": eligible_count, "deferred_by_limit": deferred_limit, "deferred_by_resolve_limit": deferred, "processed_this_run": processed, "publisher_pages_fetched": downloaded, "complete_fields": complete_fields, "accepted_for_analysis": accepted, "missing_fields_or_review": review, "missing_field_counts": missing_field_counts, "out_of_period": out_period, "resolved_links": resolved, "errors": errors, "error_steps": error_steps, "error_counts": error_counts, "error_samples": error_samples[:100], "workers": max(1, workers), "browser_fallback": browser_fallback}
+        report = {"selected": len(selected_tasks), "eligible_before_limit": eligible_count, "deferred_by_limit": deferred_limit, "deferred_by_resolve_limit": deferred, "deferred_retries": deferred_retries, "processed_this_run": processed, "publisher_pages_fetched": downloaded, "complete_fields": complete_fields, "accepted_for_analysis": accepted, "missing_fields_or_review": review, "missing_field_counts": missing_field_counts, "out_of_period": out_period, "resolved_links": resolved, "errors": errors, "error_steps": error_steps, "error_counts": error_counts, "error_samples": error_samples[:100], "workers": max(1, workers), "browser_fallback": browser_fallback}
         INTERIM_DIR.mkdir(parents=True, exist_ok=True)
         report_path = INTERIM_DIR / ("web_live_crawl_report.json" if stream else "web_crawl_report.json")
         report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")

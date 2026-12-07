@@ -72,7 +72,7 @@ def _input_documents() -> list[dict]:
             content = (row.get("content") or row.get("title") or "").strip()
             if document_id and content:
                 documents[document_id] = {"document_id": document_id, "title": row.get("title") or "", "url": row.get("url") or "", "source": row.get("source_name") or "", "published_at": row.get("published_at") or "", "content": content}
-    return list(documents.values())
+    return sorted(documents.values(), key=lambda row: row["published_at"], reverse=True)
 
 
 def classify_pending(limit: int | None = None) -> dict:
@@ -102,6 +102,8 @@ def classify_pending(limit: int | None = None) -> dict:
     if "openrouter.ai" in base_url:
         headers["HTTP-Referer"] = os.getenv("OPENROUTER_HTTP_REFERER", "http://localhost")
         headers["X-Title"] = os.getenv("OPENROUTER_APP_TITLE", "VN Music Radar")
+    attempted = 0
+    blocked = False
     for doc, content_hash, key in pending[:budget]:
         text = doc["content"][:14000]
         row = {"document_id": doc["document_id"], "title": doc["title"], "url": doc["url"], "source": doc["source"], "published_at": doc["published_at"], "content_hash": content_hash, "model_version": model, "status": "error", "topics": "", "sentiment": "", "quote": "", "error": "", "classified_at": datetime.now(VN_TZ).isoformat(timespec="seconds")}
@@ -123,13 +125,23 @@ def classify_pending(limit: int | None = None) -> dict:
             row.update({"status": "ready", "topics": "|".join(parsed["topics"]), "sentiment": parsed["sentiment"], "quote": parsed["quote"]})
             result["classified"] += 1
         except Exception as exc:
-            row["error"] = f"{type(exc).__name__}: {str(exc)[:300]}"
+            status_code = exc.response.status_code if isinstance(exc, requests.HTTPError) and exc.response is not None else None
+            if status_code in {401, 402, 403}:
+                blocked = True
+                row["error"] = f"HTTP {status_code}: kiểm tra khóa, hạn mức và quyền dùng model."
+                result["auth_blocked"] = True
+                result["message"] = row["error"]
+            else:
+                row["error"] = f"{type(exc).__name__}: {str(exc)[:300]}"
             result["failed"] += 1
         records.append(row)
         latest[key] = row
+        attempted += 1
         _write_status({**result, "status": "running", "last_document_id": doc["document_id"]})
-    result["remaining"] = max(0, len(pending) - budget)
-    result["status"] = "ok" if not result["failed"] and result["remaining"] == 0 else ("partial" if result["classified"] or result["failed"] else "budget_limited")
+        if blocked:
+            break
+    result["remaining"] = max(0, len(pending) - attempted)
+    result["status"] = "auth_blocked" if blocked else "ok" if not result["failed"] and result["remaining"] == 0 else ("partial" if result["classified"] or result["failed"] else "budget_limited")
     if not pending:
         result["status"] = "ok"
     _atomic_csv(records)

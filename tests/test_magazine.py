@@ -54,6 +54,45 @@ class MagazineTests(unittest.TestCase):
     def test_counts_and_roster_status(self):
         test_magazine_counts_documents_once_and_keeps_roster_status()
 
+    def test_web_url_duplicates_merge_before_filtering_and_pagination(self):
+        today = datetime.now(VN_TZ).date().isoformat()
+        url = "https://vietnamnet.vn/article.html"
+        row = {
+            "document_id": "DOC_1", "title": "Cùng tiêu đề", "url": url, "source": "VietNamNet",
+            "platform": "web", "published_at": today, "artist_id": "SOOBIN", "artist_name": "SOOBIN",
+            "relation": "COLLABORATED_WITH", "relation_id": "REL_1", "related_name": "Binz", "quote": "Trích dẫn 1",
+        }
+
+        def fake_run(query, **params):
+            if "CONTESTANT_ON" in query:
+                return [
+                    {"id": artist, "name": name, "show_name": "Anh Trai Vượt Ngàn Chông Gai 2024"}
+                    for artist, name in (("SOOBIN", "SOOBIN"), ("BINZ", "Binz"))
+                ]
+            return [
+                dict(row, document_id="DOC_2", url=url + "?utm_source=rss#top", quote="Trích dẫn 2"),
+                dict(row, document_id="DOC_2", url=url + "?utm_source=rss#top", artist_id="BINZ",
+                     artist_name="Binz", relation="PERFORMED", relation_id="REL_2", quote="Trích dẫn 3"),
+                dict(row, document_id="DOC_3", url=url + "?article_id=other"),
+                row,
+            ]
+
+        routes = {route.path: route.endpoint for route in create_router(fake_run).routes}
+        articles = routes["/api/magazine/articles"]
+        first_page = articles(days=30, limit=1, offset=0)
+        second_page = articles(days=30, limit=1, offset=1)
+        self.assertEqual(first_page["total"], 2)
+        self.assertEqual(first_page["daily"][-1]["documents"], 2)
+        self.assertEqual(first_page["items"][0]["document_id"], "DOC_3")
+        merged = second_page["items"][0]
+        self.assertEqual(merged["document_id"], "DOC_1")
+        self.assertEqual({artist["id"] for artist in merged["artists"]}, {"SOOBIN", "BINZ"})
+        self.assertEqual({relation["quote"] for relation in merged["relations"]}, {
+            "Trích dẫn 1", "Trích dẫn 2", "Trích dẫn 3",
+        })
+        self.assertEqual(articles(days=30, activity="Tác phẩm", limit=1, offset=0)["items"], [merged])
+        self.assertEqual(routes["/api/magazine/articles/{document_id}"]("DOC_2"), merged)
+
     def test_guest_credit_in_old_graph_is_excluded_from_contestant_roster(self):
         def fake_run(query, **params):
             return [

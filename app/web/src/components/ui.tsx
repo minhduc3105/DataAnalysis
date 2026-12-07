@@ -55,9 +55,8 @@ export function Chip({ children, onClick, active = false }: { children: ReactNod
     <button
       type="button"
       onClick={onClick}
-      className={`rounded-full border px-3 py-1 text-xs font-medium transition ${
-        active ? 'border-slate-900 bg-slate-900 text-white' : 'border-slate-200 bg-white text-slate-600 hover:border-slate-400 hover:bg-slate-50'
-      }`}
+      aria-pressed={active}
+      className="filter-chip rounded-full border px-3 py-1"
     >
       {children}
     </button>

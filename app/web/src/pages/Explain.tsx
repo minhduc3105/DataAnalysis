@@ -1,4 +1,4 @@
-import { ArrowDown, ExternalLink } from 'lucide-react'
+import { ArrowDown, ArrowRight, ExternalLink } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { api, type PathResult, type SearchHit } from '../api'
@@ -22,6 +22,8 @@ export function ExplainPage() {
     setRes({ loading: true })
     api.explain({ source: a.id, target: b.id, max_hops: hops, relation_types: relationTypes.length ? relationTypes : undefined, date_from: dateFrom || undefined, date_to: dateTo || undefined }).then((data) => setRes({ data }), (error) => setRes({ error }))
   }
+
+  const path = res.data
 
   return (
     <div className="space-y-6">
@@ -52,7 +54,7 @@ export function ExplainPage() {
           </label>
           <label className="text-xs font-medium text-slate-500">Từ ngày<input type="date" value={dateFrom} onChange={(e) => setDateFrom(e.target.value)} className="mt-1 block w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm" /></label>
           <label className="text-xs font-medium text-slate-500">Đến ngày<input type="date" value={dateTo} onChange={(e) => setDateTo(e.target.value)} className="mt-1 block w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm" /></label>
-          <button type="button" disabled={!a || !b} onClick={run} className="rounded-xl bg-brand-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-brand-700 disabled:opacity-40">
+          <button type="button" disabled={!a || !b} onClick={run} className="explain-search-button rounded-xl px-4 py-2 text-sm font-semibold">
             Tìm đường nối
           </button>
         </div>
@@ -71,7 +73,41 @@ export function ExplainPage() {
       {res.error ? <ErrorBox error={res.error} /> : null}
       {res.data && !res.data.found && <Card>Không tìm thấy đường nối trong {hops} bước.</Card>}
       {res.data?.found && (
-        <Card title={`Liên quan qua ${res.data.hops} bước`} subtitle="Đọc từ trên xuống; mỗi mũi tên là một quan hệ có nguồn">
+        <Card title={`Liên quan qua ${res.data.hops} bước`}>
+          {path && <figure className="explain-path">
+            <figcaption>
+              <h3>Sơ đồ đường nối</h3>
+              <p>Chọn một quan hệ để xem bằng chứng.</p>
+            </figcaption>
+            <ol className="explain-path-chain">
+              {path.nodes.map((node, index) => {
+                const edge = path.edges[index]
+                const label = edge && (RELATION_LABEL[edge.relation] ?? edge.relation)
+                const symmetric = edge?.relation === 'COLLABORATED_WITH'
+                return (
+                  <li key={node.id}>
+                    <Link className="explain-path-node" to={`/entity/${node.id}`}>
+                      <TypeBadge type={node.type} />
+                      <strong>{node.name}</strong>
+                    </Link>
+                    {edge && (
+                      <button
+                        type="button"
+                        className="explain-path-edge"
+                        data-direction={symmetric ? 'both' : edge.source === node.id ? 'forward' : 'reverse'}
+                        aria-label={`Xem bằng chứng: ${path.nodes.find((item) => item.id === edge.source)?.name ?? edge.source} ${label} ${path.nodes.find((item) => item.id === edge.target)?.name ?? edge.target}`}
+                        onClick={() => document.getElementById(`explain-evidence-${index}`)?.focus()}
+                      >
+                        <span>{label}</span>
+                        {symmetric ? <span aria-hidden="true" className="explain-path-arrow">↔</span> : <ArrowRight aria-hidden="true" className="explain-path-arrow" />}
+                      </button>
+                    )}
+                  </li>
+                )
+              })}
+            </ol>
+          </figure>}
+          <h3 className="mb-2 text-sm font-semibold">Bằng chứng theo từng bước</h3>
           <ol className="space-y-1">
             {res.data.nodes.map((n, i) => {
               const edge = res.data!.edges[i]
@@ -85,7 +121,7 @@ export function ExplainPage() {
                     </Link>
                   </div>
                   {edge && (
-                    <div className="ml-6 flex gap-3 border-l-2 border-brand-100 py-2 pl-5">
+                    <div id={`explain-evidence-${i}`} tabIndex={-1} className="explain-path-evidence ml-6 flex gap-3 border-l-2 border-brand-100 py-2 pl-5">
                       <ArrowDown className="mt-0.5 h-4 w-4 shrink-0 text-brand-500" />
                       <div className="text-sm">
                         <div className="text-slate-700">

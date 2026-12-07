@@ -2,7 +2,7 @@ import csv
 from collections import Counter
 
 from .common import iter_jsonl, now_iso
-from .config import INTERIM_DIR, RAW_DIR, social_period_end
+from .config import INTERIM_DIR, PERIOD_END, RAW_DIR
 from .scope import Scope
 from .shows import read_shows
 
@@ -59,7 +59,7 @@ def _youtube_docs(verified_channels: dict[str, str], seed_ids: set[str], show_id
         if verified is None and verified_channels.get(r.get("channel_id")) in {"có", "thủ công"}:
             account_verified = "có"
         description = (r.get("description") or "").strip()
-        lane = "live" if (r.get("published_at") or "")[:10] > social_period_end().isoformat() else "research"
+        lane = "live" if (r.get("published_at") or "")[:10] > PERIOD_END.isoformat() else "research"
         docs[vid] = {
             "document_id": f"DOC_YT_{vid}",
             "url": r["url"],
@@ -169,16 +169,10 @@ def build(seeds: list[dict]) -> int:
 
 
 def build_live(seeds: list[dict]) -> int:
-    """Refresh post-cutoff YouTube and Spotify documents without rewriting research documents."""
+    """Refresh post-cutoff YouTube documents without rewriting research documents."""
     verified_channels = {s["youtube_channel_id"]: s.get("youtube_verified", "") for s in seeds if s.get("youtube_channel_id")}
     show_ids = {s["show_id"] for s in read_shows()}
     live = [d for d in _youtube_docs(verified_channels, {s["seed_id"] for s in seeds}, show_ids).values() if d.get("research_lane") == "live"]
-    for row in _spotify_docs().values():
-        if (row.get("published_at") or "")[:10] > social_period_end().isoformat():
-            row["research_lane"] = "live"
-            row["content_tag"] = "release"
-            row["document_status"] = PENDING
-            live.append(row)
     INTERIM_DIR.mkdir(parents=True, exist_ok=True)
     target = INTERIM_DIR / "live_documents.csv"
     with target.open("w", encoding="utf-8-sig", newline="") as f:

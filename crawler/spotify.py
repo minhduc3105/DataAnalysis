@@ -337,11 +337,15 @@ def crawl_live(client: SpotifyClient, seeds: list[dict], max_calls: int = 40) ->
     errors = []
     new_albums = 0
     listed_artists = 0
+    attempted_artists = 0
+    auth_error = False
+    forbidden_error = False
     for seed in (item for item in seeds if item.get("spotify_artist_id")):
         if client.calls >= max_calls:
             break
+        attempted_artists += 1
         try:
-            page = client.get(f"/artists/{seed['spotify_artist_id']}/albums", {"include_groups": INCLUDE_GROUPS, "market": client.market, "limit": 20})
+            page = client.get(f"/artists/{seed['spotify_artist_id']}/albums", {"include_groups": INCLUDE_GROUPS, "market": client.market, "limit": 10})
             releases = []
             while page:
                 for album in page.get("items", []):
@@ -374,5 +378,10 @@ def crawl_live(client: SpotifyClient, seeds: list[dict], max_calls: int = 40) ->
         except Exception as exc:
             errors.append({"seed_id": seed.get("seed_id"), "error": f"{type(exc).__name__}: {str(exc)[:250]}"})
             log_run("spotify", seed.get("seed_id", ""), seed.get("spotify_artist_id", ""), "error", message=str(exc))
-    result = {"status": "partial" if errors else "ok", "artists_checked": listed_artists, "new_releases": new_albums, "calls": client.calls, "budget": max_calls, "errors": errors, "checkpoint_advanced": not errors and listed_artists > 0}
+            status_code = exc.response.status_code if isinstance(exc, requests.HTTPError) and exc.response is not None else None
+            if isinstance(exc, (RateLimited, QuotaExceeded)) or status_code in {401, 403}:
+                auth_error = status_code == 401
+                forbidden_error = status_code == 403
+                break
+    result = {"status": "auth_error" if auth_error else "forbidden" if forbidden_error else "partial" if errors else "ok", "artists_checked": listed_artists, "artists_attempted": attempted_artists, "new_releases": new_albums, "calls": client.calls, "budget": max_calls, "errors": errors, "auth_error": auth_error, "forbidden_error": forbidden_error, "checkpoint_advanced": not errors and listed_artists > 0}
     return result

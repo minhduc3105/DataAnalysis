@@ -267,13 +267,17 @@ def cmd_stage2(args) -> None:
 
 
 def cmd_news(args) -> None:
-    from crawler import news_scheduler, web_clean
+    from crawler import live_graph, news_scheduler, web_clean
     if args.action == "schedule":
         news_scheduler.run()
     elif args.action == "once":
         news_scheduler.run_once(args.date_from, args.date_to, args.limit, args.search_limit)
     elif args.action == "clean-live":
         web_clean.clean(lane="live")
+    elif args.action == "review-export":
+        print(f"Bảng hậu kiểm: {live_graph.export_review_queue()}")
+    elif args.action == "review-import":
+        print(live_graph.import_manual_decisions())
 
 
 def cmd_daily(args) -> None:
@@ -440,7 +444,7 @@ def main() -> None:
     st.set_defaults(func=cmd_stage2)
 
     nw = sub.add_parser("news", help="Luồng báo chí mới, tách khỏi snapshot nghiên cứu")
-    nw.add_argument("action", choices=["once", "schedule", "clean-live"])
+    nw.add_argument("action", choices=["once", "schedule", "clean-live", "review-export", "review-import"])
     nw.add_argument("--from", dest="date_from", help="Ngày bắt đầu YYYY-MM-DD; mặc định từ ngày chạy trước")
     nw.add_argument("--to", dest="date_to", help="Ngày kết thúc YYYY-MM-DD; mặc định hôm nay")
     nw.add_argument("--limit", type=int, default=300)

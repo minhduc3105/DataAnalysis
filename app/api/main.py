@@ -17,7 +17,7 @@ from pydantic import BaseModel, Field
 from crawler.analysis import OUT as ANALYSIS_DIR
 from crawler.graphdb import connect
 from crawler.model_contract import RELATION_SIGNATURES
-from crawler import retrieval
+from crawler import guardrails, retrieval
 from crawler.config import VN_TZ, RAW_DIR, INTERIM_DIR
 from app.api.magazine import create_router as create_magazine_router
 
@@ -129,7 +129,7 @@ def update_status() -> dict:
         for name in (
             "web_discovery", "web_crawl", "normalize_and_review", "youtube", "spotify",
             "live_documents", "content_classification", "relation_extraction", "validation",
-            "relation_review", "import_approved",
+            "relation_review", "import_approved", "artist_resolution",
         )
     }
     default_steps["research_snapshot"] = {"status": "preserved"}
@@ -150,6 +150,8 @@ def update_status() -> dict:
             return {"status": "not_run"}
         if checkpoint.get("status") in {"skipped_missing_credentials", "skipped_no_api_key"}:
             return {"status": "not_configured", "detail": checkpoint["status"], "updated_at": checkpoint.get(success_marker)}
+        if checkpoint.get("status") in {"partial", "auth_error", "forbidden"}:
+            return {"status": "partial" if checkpoint.get("status") == "partial" else "failed", "detail": checkpoint.get("status"), "updated_at": checkpoint.get(success_marker)}
         if checkpoint.get("checkpoint_advanced") is False:
             return {"status": "partial", "detail": checkpoint.get("status", "checkpoint_not_advanced"), "updated_at": checkpoint.get(success_marker)}
         return {"status": "ok", "updated_at": checkpoint.get(success_marker)}
@@ -161,7 +163,7 @@ def update_status() -> dict:
     }
     return {
         "timezone": "Asia/Ho_Chi_Minh",
-        "schedule": {"web": "07:00 daily", "youtube": "07:00 daily", "spotify": "Monday 07:00"},
+        "schedule": {"web": "07:00 daily", "youtube": "07:00 daily", "spotify": "07:00 daily"},
         "checkpoints": checkpoints,
         "sources": sources,
         "reports": reports,
@@ -494,9 +496,10 @@ ENTITY_FIELDS = "n.entity_id AS id, n.name AS name, [l IN labels(n) WHERE l <> '
 
 @app.get("/api/entity/{entity_id}")
 def entity(entity_id: str, limit: int = Query(60, le=300)) -> dict:
-    found = run(f"MATCH (n:Entity {{entity_id: $id}}) RETURN {ENTITY_FIELDS}, properties(n) AS props", id=entity_id)
+    found = run(f"MATCH (n:Entity) WHERE n.entity_id=$id OR $id IN coalesce(n.retired_ids,[]) RETURN {ENTITY_FIELDS}, properties(n) AS props", id=entity_id)
     if not found:
         raise HTTPException(404, "Không có thực thể này")
+    entity_id = found[0]["id"]
     neighbors = run(
         """
         MATCH (n:Entity {entity_id: $id})-[r]-(m:Entity)
@@ -530,7 +533,9 @@ def path(source: str, target: str, max_hops: int = Query(3, ge=1, le=3)) -> dict
     """Đường đi ngắn nhất giữa hai thực thể, mỗi bước kèm một câu bằng chứng (nền của màn hình Vì sao liên quan)."""
     rows = run(
         f"""
-        MATCH (a:Entity {{entity_id: $s}}), (b:Entity {{entity_id: $t}})
+        MATCH (a:Entity), (b:Entity)
+        WHERE (a.entity_id=$s OR $s IN coalesce(a.retired_ids,[]))
+          AND (b.entity_id=$t OR $t IN coalesce(b.retired_ids,[]))
         MATCH p = (a)-[:{'|'.join(sorted(RELATION_SIGNATURES))}*1..{max_hops}]-(b)
         WHERE all(r IN relationships(p) WHERE type(r) IN $types AND EXISTS {{
             MATCH (ev:Evidence {{relation_id:r.relation_id}})-[:FROM_DOCUMENT]->(:Document)
@@ -854,7 +859,9 @@ def explain(body: ExplainRequest) -> dict:
         raise HTTPException(400, "relation_types có giá trị không hợp lệ")
     max_hops = min(body.max_hops, 3)
     rows = run(f"""
-        MATCH (a:Entity {{entity_id:$source}}),(b:Entity {{entity_id:$target}})
+        MATCH (a:Entity),(b:Entity)
+        WHERE (a.entity_id=$source OR $source IN coalesce(a.retired_ids,[]))
+          AND (b.entity_id=$target OR $target IN coalesce(b.retired_ids,[]))
         MATCH p=(a)-[:{'|'.join(sorted(allowed))}*1..{max_hops}]-(b)
         WHERE all(r IN relationships(p) WHERE type(r) IN $types AND EXISTS {{
             MATCH (ev:Evidence {{relation_id:r.relation_id}})-[:FROM_DOCUMENT]->(d:Document)
@@ -888,9 +895,19 @@ def ask(body: AskRequest) -> dict:
         raise HTTPException(400, "method phải là graph hoặc vector")
     if body.relation_types and any(r not in RELATION_SIGNATURES for r in body.relation_types):
         raise HTTPException(400, "relation_types có giá trị không hợp lệ")
+    question = guardrails.normalize(body.question)
+    if not 4 <= len(question) <= 1200 or guardrails.unsafe(question) or guardrails.OFF_TOPIC.search(guardrails.folded(question)):
+        retrieval.logger.info("Ask blocked: invalid_or_unsafe_input")
+        raise HTTPException(400, guardrails.REFUSAL)
     with DRIVER["neo4j"].session() as session:
+        seeds, artist_intent, direct = retrieval.resolve_question(session, question)
+        if not guardrails.question_allowed(question, has_entity=bool(seeds) or artist_intent):
+            retrieval.logger.info("Ask blocked: topic")
+            raise HTTPException(400, guardrails.REFUSAL)
+        if direct:
+            return direct
         if body.method == "graph":
-            evidence_bundle = retrieval.retrieve_graph(session, body.question, body.max_hops, body.relation_types, body.date_from, body.date_to)
+            evidence_bundle = retrieval.retrieve_graph(session, question, body.max_hops, body.relation_types, body.date_from, body.date_to, seeds=seeds)
         else:
-            evidence_bundle = retrieval.retrieve_vector(session, body.question, date_from=body.date_from, date_to=body.date_to)
-    return retrieval.answer(body.question, evidence_bundle, body.method)
+            evidence_bundle = retrieval.retrieve_vector(session, question, date_from=body.date_from, date_to=body.date_to, seeds=seeds)
+    return retrieval.answer(question, evidence_bundle, body.method)

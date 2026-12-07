@@ -364,3 +364,144 @@ button { color: inherit; }
   .trend-result-summary > div strong { font-size: 15px; }
   .trend-detail-grid { grid-template-columns: 1fr; gap: 12px; }
 }
+
+.filter-chip {
+  min-height: 36px;
+  border-color: var(--control);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: .8125rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.filter-chip:hover { background: var(--surface-raised); }
+
+.filter-chip[aria-pressed="true"] {
+  border-color: var(--accent-strong);
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-weight: 600;
+}
+
+.ask-submit {
+  background: var(--ink);
+  color: var(--surface);
+  font-size: .875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ask-submit:enabled:hover { background: var(--accent-strong); }
+.ask-submit:disabled { background: var(--surface-raised); color: var(--muted); cursor: not-allowed; }
+.ask-submit[aria-busy="true"] { cursor: wait; }
+
+:root:not([data-theme="dark"]) .ask-methods .filter-chip[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #fff;
+}
+
+:root:not([data-theme="dark"]) .ask-submit { color: #fff; }
+:root:not([data-theme="dark"]) .ask-submit:disabled { background: var(--muted); }
+
+.ask-example { color: var(--accent-strong); font-size: .8125rem; cursor: pointer; }
+.ask-example:hover { text-decoration-thickness: 2px; }
+
+.explain-search-button {
+  background-color: var(--color-brand-600);
+  color: #fff;
+}
+
+.explain-search-button:enabled {
+  cursor: pointer;
+}
+
+.explain-search-button:enabled:hover {
+  background-color: var(--color-brand-700);
+  box-shadow: 0 3px 9px rgb(24 85 65 / 32%);
+}
+
+.explain-search-button:focus-visible {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: 3px;
+}
+
+.explain-search-button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .explain-search-button {
+    transition: background-color 150ms ease, box-shadow 150ms ease;
+  }
+}
+
+.explain-path {
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: .75rem;
+  background: var(--surface-soft);
+}
+
+.explain-path h3 { font-size: .875rem; font-weight: 700; }
+.explain-path figcaption p { margin-top: .25rem; color: var(--muted); font-size: .75rem; }
+
+.explain-path-chain {
+  display: flex;
+  flex-direction: column;
+  margin-top: 1rem;
+}
+
+.explain-path-chain > li { display: flex; flex-direction: column; min-width: 0; }
+
+.explain-path-node {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  min-height: 4rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .25rem;
+  border: 1px solid var(--control);
+  border-radius: .75rem;
+  padding: .65rem;
+  background: var(--surface);
+  color: var(--ink);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.explain-path-edge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  padding: .35rem .6rem;
+  color: var(--positive);
+  font-size: .75rem;
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+}
+
+.explain-path-arrow { width: 1rem; height: 1rem; flex: none; rotate: 90deg; }
+.explain-path-edge[data-direction="reverse"] .explain-path-arrow { rotate: -90deg; }
+.explain-path-edge:hover { background: var(--surface-raised); text-decoration: underline; }
+.explain-path-node:hover { border-color: var(--positive); text-decoration: underline; }
+.explain-path-node:focus-visible,
+.explain-path-edge:focus-visible,
+.explain-path-evidence:focus { outline: 2px solid var(--positive); outline-offset: 2px; }
+.explain-path-evidence { scroll-margin-block-start: 5rem; }
+
+@media (min-width: 64rem) {
+  .explain-path-chain, .explain-path-chain > li { flex-direction: row; }
+  .explain-path-chain > li { flex: 1.65; }
+  .explain-path-chain > li:last-child { flex: 1; }
+  .explain-path-edge { width: 40%; flex: none; flex-direction: column; }
+  .explain-path-arrow { rotate: none; }
+  .explain-path-edge[data-direction="reverse"] .explain-path-arrow { rotate: 180deg; }
+}

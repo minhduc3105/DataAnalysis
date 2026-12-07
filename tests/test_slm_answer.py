@@ -67,6 +67,18 @@ class DucConsumerTest(unittest.TestCase):
             out = retrieval.answer("Ai sáng tác Người Tình Của Nắng?", bundle, "vector")
         self.assertEqual((out["status"], out["source_ids"]), ("ok", ["EV_1"]))
 
+    def test_openrouter_timeout_returns_retrieved_sources_without_claiming_citations(self):
+        from crawler import retrieval
+
+        bundle = {"status": "ok", "items": [{
+            "edges": [{"evidence": [{"evidence_id": "EV_1", "quote": "Bằng chứng", "published_at": "2026-12-15"}]}],
+        }]}
+        with mock.patch.dict("os.environ", {"ASK_ANSWER_BACKEND": "openrouter"}), \
+                mock.patch.object(slm_answer, "answer_openrouter", side_effect=slm_answer.requests.Timeout):
+            out = retrieval.answer("Câu hỏi?", bundle, "graph")
+        self.assertEqual((out["status"], out["source_ids"]), ("answer_unavailable", []))
+        self.assertEqual(out["sources"][0]["published_at"], "2026-12-15")
+
 
 if __name__ == "__main__":
     unittest.main()

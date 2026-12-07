@@ -58,7 +58,7 @@ def _write_csv(path: Path, rows: list[dict[str, Any]], fields: list[str] | None 
 
 
 def _preserve_review_fields(rows: list[dict[str, Any]], path: Path, key_fields: tuple[str, ...]) -> None:
-    review_fields = ("decision", "reviewed_by", "reviewed_at", "decision_note", "linked_entity_id")
+    review_fields = ("decision", "reviewed_by", "reviewed_at", "decision_note", "linked_entity_id", "auto_verdict", "auto_reason", "auto_model", "manual_decision", "manual_reviewer", "manual_reviewed_at", "manual_note")
     old_rows = _read_csv(path)
     old_by_key = {tuple(row.get(field, "") for field in key_fields): row for row in old_rows}
     for row in rows:
@@ -275,13 +275,21 @@ def validate_file(path: Path = EXTRACTIONS) -> int:
     return len(errors)
 
 
-def _type_inventory() -> tuple[dict[str, dict], dict[tuple[str, str], list[dict]]]:
+def _type_inventory(artist_catalog=None) -> tuple[dict[str, dict], dict[tuple[str, str], list[dict]]]:
     by_id = {}
     by_name: dict[tuple[str, str], list[dict]] = defaultdict(list)
     existing = _read_csv(ENTITIES) + _read_csv(APPROVED_ENTITIES)
     ids = {row["entity_id"] for row in existing}
     roster = [row for row in _read_csv(ROSTER_ENTITIES_PATH) if row["entity_id"] not in ids]
-    for row in existing + roster:
+    inventory = existing + roster
+    if artist_catalog is not None:
+        artists, retired = artist_catalog
+        current = {row["entity_id"]: row for row in inventory if row["entity_id"] not in retired}
+        for artist in artists:
+            prior = current.get(artist["entity_id"], {})
+            current[artist["entity_id"]] = {**prior, **artist}
+        inventory = list(current.values())
+    for row in inventory:
         by_id[row["entity_id"]] = row
         for name in [row.get("canonical_name", ""), *re.split(r"[|;,]", row.get("aliases", ""))]:
             key = normalize_name(name)
@@ -297,26 +305,39 @@ def _cosine(left: list[float], right: list[float]) -> float:
     return sum(a * b for a, b in zip(left, right)) / denominator if denominator else 0.0
 
 
-def link(use_embeddings: bool = False) -> tuple[Path, Path]:
+def link(use_embeddings: bool = False, suggest_fuzzy: bool = True, artist_catalog=None) -> tuple[Path, Path]:
     errors = validate_file()
     if errors:
         raise RuntimeError(f"{errors} lỗi hợp đồng; xem {MODEL_DIR / 'validation_errors.json'}")
-    _, names = _type_inventory()
+    _, names = _type_inventory(artist_catalog) if artist_catalog is not None else _type_inventory()
     catalog_by_type: dict[str, dict[str, dict]] = defaultdict(dict)
     for (etype, _), rows in names.items():
         for entity in rows:
             catalog_by_type[etype][entity["entity_id"]] = entity
+    catalog_names = {
+        etype: [(normalize_name(entity["canonical_name"]), entity) for entity in catalog.values()]
+        for etype, catalog in catalog_by_type.items()
+    }
     raw_rows = [json.loads(line) for line in EXTRACTIONS.read_text(encoding="utf-8").splitlines() if line.strip()]
     raw_rows = [row for row in raw_rows if not row.get("is_fixture")]
+    documents = {r.get("document_id", ""): r for path in (READY, LIVE_READY, LIVE_YOUTUBE) for r in _read_csv(path)}
     mention_data: dict[tuple[str, str], dict] = {}
     for row in raw_rows:
         for mention in row["entities"]:
             key = (mention["type"], normalize_name(mention["text"]))
             if key not in mention_data:
                 exact = names.get(key, [])
-                catalog = list(catalog_by_type[mention["type"]].values())
-                ranked = sorted(catalog, key=lambda e: SequenceMatcher(None, key[1], normalize_name(e["canonical_name"])).ratio(), reverse=True)
-                mention_data[key] = {"text": mention["text"], "exact": exact, "candidates": exact or ranked[:30]}
+                candidates = exact
+                if not exact and (suggest_fuzzy or use_embeddings or (artist_catalog is not None and mention["type"] == "Person")):
+                    catalog = catalog_names.get(mention["type"], [])
+                    ranked = sorted(catalog, key=lambda item: SequenceMatcher(None, key[1], item[0]).ratio(), reverse=True)
+                    candidates = [
+                        entity for candidate_key, entity in ranked[:30]
+                        if suggest_fuzzy or use_embeddings or
+                        candidate_key.startswith(key[1] + " ") or key[1].startswith(candidate_key + " ") or
+                        SequenceMatcher(None, key[1], candidate_key).ratio() >= .84
+                    ]
+                mention_data[key] = {"text": mention["text"], "exact": exact, "candidates": candidates}
     embedding_model = ""
     if use_embeddings:
         client = ModelClient(timeout=float(os.getenv("MODEL_API_TIMEOUT", "120")))
@@ -354,9 +375,25 @@ def link(use_embeddings: bool = False) -> tuple[Path, Path]:
             link_rows.append({"document_id": row["document_id"], "mention_id": mention["mention_id"], "mention": text, "entity_type": etype, "candidate_entity_ids": "|".join(e["entity_id"] for e in candidates), "candidate_names": "|".join(e["canonical_name"] for e in candidates), "match_status": status, "linked_entity_id": linked, "embedding_model_version": embedding_model, "decision": "", "reviewed_by": "", "reviewed_at": "", "decision_note": ""})
         for relation in row["relations"]:
             head, tail = entity_map[relation["head_mention_id"]], entity_map[relation["tail_mention_id"]]
-            relation_rows.append({"document_id": row["document_id"], "model_version": row["model_version"], "head_mention_id": relation["head_mention_id"], "head_text": head["text"], "head_type": head["type"], "head_entity_id": head["linked"], "relation_type": relation["type"], "tail_mention_id": relation["tail_mention_id"], "tail_text": tail["text"], "tail_type": tail["type"], "tail_entity_id": tail["linked"], "evidence": relation["evidence"], "confidence": relation["confidence"], "decision": "", "reviewed_by": "", "reviewed_at": "", "decision_note": ""})
+            document = documents.get(row["document_id"], {})
+            relation_rows.append({"document_id": row["document_id"], "source_title": document.get("title", ""), "source_name": document.get("source_name", ""), "source_url": document.get("final_url") or document.get("resolved_url") or document.get("url", ""), "published_at": document.get("published_at", ""), "model_version": row["model_version"], "head_mention_id": relation["head_mention_id"], "head_text": head["text"], "head_type": head["type"], "head_entity_id": head["linked"], "relation_type": relation["type"], "tail_mention_id": relation["tail_mention_id"], "tail_text": tail["text"], "tail_type": tail["type"], "tail_entity_id": tail["linked"], "evidence": relation["evidence"], "confidence": relation["confidence"], "decision": "", "reviewed_by": "", "reviewed_at": "", "decision_note": "", "auto_verdict": "", "auto_reason": "", "auto_model": "", "manual_decision": "", "manual_reviewer": "", "manual_reviewed_at": "", "manual_note": ""})
     _preserve_review_fields(link_rows, LINK_REVIEW, ("document_id", "mention_id", "mention", "entity_type"))
     _preserve_review_fields(relation_rows, RELATION_REVIEW, ("document_id", "head_mention_id", "relation_type", "tail_mention_id", "evidence"))
+    if artist_catalog is not None:
+        retired = artist_catalog[1]
+        safe_links = {}
+        for row in link_rows:
+            linked = row.get("linked_entity_id", "")
+            row["linked_entity_id"] = retired.get(linked, linked)
+            safe_links[(row["document_id"], row["mention_id"])] = row["linked_entity_id"]
+        for row in relation_rows:
+            row["head_entity_id"] = safe_links[(row["document_id"], row["head_mention_id"])]
+            row["tail_entity_id"] = safe_links[(row["document_id"], row["tail_mention_id"])]
+            if (row["auto_verdict"] == "uncertain" and not row["decision"]
+                    and row["head_entity_id"] and row["tail_entity_id"]
+                    and row["auto_reason"] in {"Thực thể có nhiều ứng viên liên kết; không tự chọn nút.",
+                                               "Thực thể chưa được liên kết duy nhất"}):
+                row.update(auto_verdict="", auto_reason="", auto_model="")
     _write_csv(LINK_REVIEW, link_rows)
     _write_csv(RELATION_REVIEW, relation_rows)
     print(f"Liên kết: {len(link_rows)} mention ({sum(r['match_status']=='linked_exact' for r in link_rows)} khớp duy nhất); {len(relation_rows)} quan hệ cần kiểm tra/duyệt.")
@@ -418,10 +455,11 @@ def _graph_quality(session) -> dict[str, Any]:
     }
 
 
-def apply_approved(dry_run: bool = False) -> dict[str, int]:
+def apply_approved(dry_run: bool = False, artist_catalog=None) -> dict[str, int]:
     if not LINK_REVIEW.exists() or not RELATION_REVIEW.exists():
         raise FileNotFoundError("Chạy `stage2 link` và điền bảng duyệt trước")
-    entities, _ = _type_inventory()
+    entities, _ = _type_inventory(artist_catalog) if artist_catalog is not None else _type_inventory()
+    retired = artist_catalog[1] if artist_catalog is not None else {}
     mentions = {(r["document_id"], r["mention_id"]): r for r in _read_csv(LINK_REVIEW)}
     docs = {r.get("document_id", ""): r for path in (READY, LIVE_READY, LIVE_YOUTUBE) for r in _read_csv(path)}
     model_by_doc = {}
@@ -460,11 +498,18 @@ def apply_approved(dry_run: bool = False) -> dict[str, int]:
             if not mention.get("linked_entity_id") and mention.get("decision", "").lower() == "accepted_new":
                 etype = mention["entity_type"]
                 entity_id = _stable_id(PREFIX[etype], f"{etype}:{normalize_name(mention['mention'])}")
-                mention["linked_entity_id"] = entity_id
+                mention["linked_entity_id"] = retired.get(entity_id, entity_id)
+                if entity_id in retired:
+                    continue
                 new_entities[entity_id] = {"entity_id": entity_id, "entity_type": etype, "canonical_name": mention["mention"], "aliases": "", "verification_status": "chờ kiểm tra", "notes": "Tạo từ kết quả trích xuất đã duyệt", "seed_id": ""}
         source, target = head.get("linked_entity_id", ""), tail.get("linked_entity_id", "")
         if not source or not target:
             raise ValueError(f"Chưa liên kết đủ hai đầu quan hệ ở {row['document_id']}")
+        was_remapped = source in retired or target in retired
+        source, target = retired.get(source, source), retired.get(target, target)
+        if source == target and was_remapped:
+            rejected += 1
+            continue
         if source == target:
             raise ValueError("Quan hệ tự nối không hợp lệ")
         if row["relation_type"] not in RELATION_SIGNATURES:
@@ -488,7 +533,7 @@ def apply_approved(dry_run: bool = False) -> dict[str, int]:
         evidence_key = (relation_id, row["document_id"], normalize_name(row["evidence"]))
         evidence_id = existing_evidence_ids.get(evidence_key) or "E2_" + hashlib.sha256("|".join(evidence_key).encode()).hexdigest()[:20]
         model_version = model_by_doc.get(row["document_id"], "unknown")
-        review_event_id = "REV_" + hashlib.sha256("|".join((relation_id, evidence_id, reviewer, timestamp.isoformat(), row.get("decision_note", ""))).encode("utf-8")).hexdigest()[:20]
+        review_event_id = "REV_" + hashlib.sha256("|".join((relation_id, evidence_id, "accepted", reviewer, timestamp.isoformat(), row.get("decision_note", ""))).encode("utf-8")).hexdigest()[:20]
         approved.append({**row, "source_entity_id": source, "target_entity_id": target, "relation_id": relation_id, "evidence_id": evidence_id, "model_version": model_version, "reviewer": reviewer, "reviewed_at": timestamp.isoformat(), "decision_note": row.get("decision_note", ""), "review_event_id": review_event_id, "source_name": head.get("mention", ""), "target_name": tail.get("mention", ""), "document": doc})
 
     real_extraction_lines = []
@@ -545,28 +590,49 @@ def apply_approved(dry_run: bool = False) -> dict[str, int]:
                         d.collected_at=coalesce(d.collected_at,$collected)
                 """, docid=doc["document_id"], url=doc_url, title=doc.get("title", ""), source=doc.get("source_name", ""), source_type=doc_source_type, published=doc_published, platform=doc_platform, tag=doc_tag, collected=doc.get("collected_at") or now_iso()).consume()
                 rtype = row["relation_type"]
+                if artist_catalog is not None:
+                    direction = "-" if rtype in UNDIRECTED else "->"
+                    existing = session.run(f"""
+                        MATCH (a:Entity {{entity_id:$source}})-[r:{rtype}]{direction}(b:Entity {{entity_id:$target}})
+                        WHERE r.relation_id IS NOT NULL
+                        OPTIONAL MATCH (e:Evidence {{relation_id:r.relation_id}})-[:FROM_DOCUMENT]->(:Document {{document_id:$doc}})
+                        WITH r, collect({{id:e.evidence_id,quote:e.quote}}) AS evidence
+                        RETURN r.relation_id AS id,startNode(r).entity_id AS source,evidence
+                        ORDER BY r.relation_id=$rid DESC, r.relation_id LIMIT 1
+                    """, source=row["source_entity_id"], target=row["target_entity_id"], doc=doc["document_id"], rid=row["relation_id"]).single()
+                    if existing:
+                        if existing["source"] != row["source_entity_id"]:
+                            row["source_entity_id"], row["target_entity_id"] = row["target_entity_id"], row["source_entity_id"]
+                        same = next((e["id"] for e in existing["evidence"] if e["id"] and normalize_name(e["quote"]) == normalize_name(row["evidence"])), None)
+                        if existing["id"] != row["relation_id"] or same:
+                            row["relation_id"] = existing["id"]
+                            row["evidence_id"] = same or "E2_" + hashlib.sha256("|".join((existing["id"], doc["document_id"], normalize_name(row["evidence"]))).encode()).hexdigest()[:20]
+                            row["review_event_id"] = "REV_" + hashlib.sha256("|".join((row["relation_id"], row["evidence_id"], "accepted", row["reviewer"], row["reviewed_at"], row["decision_note"])).encode()).hexdigest()[:20]
                 session.run(f"""
                     MATCH (a:Entity {{entity_id:$source}}), (b:Entity {{entity_id:$target}})
                     MERGE (a)-[r:{rtype} {{relation_id:$rid}}]->(b)
                     ON CREATE SET r.verification_status='đã xác minh', r.n_documents=0, r.first_year=toInteger(substring($published,0,4)), r.confidence=toFloat($confidence), r.model_version=$model, r.model_versions=[$model], r.stage2=true
-                    WITH r,$model AS model
+                    WITH r,$model AS model,$event AS event
                     SET r.model_versions=CASE WHEN model IN coalesce(r.model_versions,[]) THEN coalesce(r.model_versions,[]) ELSE coalesce(r.model_versions,[])+[model] END
+                    SET r.verification_status=CASE WHEN event.reviewer STARTS WITH 'auto:' THEN 'auto_verified' ELSE 'human_verified' END
                     WITH r
                     MATCH (d:Document {{document_id:$docid}})
                     MERGE (e:Evidence {{evidence_id:$eid}})
                     ON CREATE SET e.relation_id=$rid, e.quote=$quote, e.sentence_location='', e.extraction_method='SLM:'+$model, e.review_status='accepted', e.confidence_score=toFloat($confidence), e.model_version=$model, e.model_versions=[$model], e.stage2=true
                     WITH r,e,d,$model AS model
-                    SET e.model_versions=CASE WHEN model IN coalesce(e.model_versions,[]) THEN coalesce(e.model_versions,[]) ELSE coalesce(e.model_versions,[])+[model] END,e.stage2=true
+                    SET e.model_versions=CASE WHEN model IN coalesce(e.model_versions,[]) THEN coalesce(e.model_versions,[]) ELSE coalesce(e.model_versions,[])+[model] END,e.stage2=true,e.review_status='accepted'
                     WITH r,e,d,$event AS event
                     MERGE (e)-[:FROM_DOCUMENT]->(d)
                     MERGE (v:ReviewEvent {{event_id:event.id}})
-                    ON CREATE SET v.document_id=event.document_id,v.relation_id=event.relation_id,v.evidence_id=event.evidence_id,v.decision='accepted',v.reviewer=event.reviewer,v.reviewed_at=event.reviewed_at,v.decision_note=event.decision_note,v.model_version=event.model_version,v.schema_version=event.schema_version,v.extraction_batch_version=event.extraction_batch_version,v.source_url=event.source_url,v.source_name=event.source_name
+                    ON CREATE SET v.document_id=event.document_id,v.relation_id=event.relation_id,v.evidence_id=event.evidence_id,v.decision='accepted',v.decision_origin=CASE WHEN event.reviewer STARTS WITH 'auto:' THEN 'llm' ELSE 'human' END,v.reviewer=event.reviewer,v.reviewed_at=event.reviewed_at,v.decision_note=event.decision_note,v.model_version=event.model_version,v.verification_model=CASE WHEN event.reviewer STARTS WITH 'auto:' THEN substring(event.reviewer,5) ELSE '' END,v.schema_version=event.schema_version,v.extraction_batch_version=event.extraction_batch_version,v.source_url=event.source_url,v.source_name=event.source_name
                     MERGE (v)-[:REVIEWS]->(e)
                     WITH r
                     MATCH (x:Evidence {{relation_id:$rid}})-[:FROM_DOCUMENT]->(source:Document)
                     WITH r,count(DISTINCT source) AS document_count
                     SET r.n_documents=document_count
                 """, source=row["source_entity_id"], target=row["target_entity_id"], rid=row["relation_id"], published=doc.get("published_at", ""), confidence=float(row["confidence"]), model=row["model_version"], docid=doc["document_id"], eid=row["evidence_id"], quote=row["evidence"], event={"id": row["review_event_id"], "document_id": doc["document_id"], "relation_id": row["relation_id"], "evidence_id": row["evidence_id"], "reviewer": row["reviewer"], "reviewed_at": row["reviewed_at"], "decision_note": row["decision_note"], "model_version": row["model_version"], "schema_version": SCHEMA_VERSION, "extraction_batch_version": report["extraction_batch_version"], "source_url": doc.get("final_url") or doc.get("url", ""), "source_name": doc.get("source_name", "")}).consume()
+            for event, row in zip(report["review_events"], approved):
+                event.update(event_id=row["review_event_id"], relation_id=row["relation_id"], evidence_id=row["evidence_id"])
             counts = session.run("MATCH (n:Entity) RETURN count(n) AS entities").single().data()
             report["graph_entities_after"] = counts["entities"]
             report["quality_after"] = _graph_quality(session)

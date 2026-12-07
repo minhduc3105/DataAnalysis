@@ -263,6 +263,16 @@ uv run python main.py web apply-semantic-review
 
 Lệnh áp dụng chuyển tín hiệu hỗ trợ quan hệ `invalid` thành `rejected`, `uncertain` thành `unverified`, giữ quyết định với `valid`, rồi dựng lại đồ thị. Kết quả rà soát cũ được lưu thành bản archive.
 
+## Luồng tin mới hằng ngày
+
+`news schedule` chạy bù ngay khi service khởi động, sau đó chạy lúc 07:00 giờ Việt Nam. Lượt đầu lấy ngày mới nhất trong Neo4j, lùi một ngày để tránh sót bản ghi cùng ngày, rồi thu thập báo, YouTube và Spotify tới hiện tại. Các lượt sau tiếp tục từ checkpoint. Tiến độ phân trang YouTube được lưu theo channel ID trong `data/raw/web/live_checkpoint.json`; Spotify xoay vòng nghệ sĩ theo ngân sách API hằng ngày (`SPOTIFY_DAILY_MAX_CALLS`, mặc định 40).
+
+Sau crawl, `LIVE_EXTRACTION_BACKEND` chọn model API, OpenRouter hoặc Ollama theo cấu hình hiện có. Mặc định, `LIVE_RELATION_REVIEW_BACKEND=local` kiểm chứng offline: trích dẫn phải khớp nguyên văn, nêu cả hai thực thể trong cùng câu, có cụm từ rõ cho đúng loại quan hệ, confidence trích xuất đạt ít nhất 0.85 và thực thể phải liên kết duy nhất hoặc không có ứng viên nhập nhằng. Nút mới được tạo ở trạng thái chờ kiểm tra. Bằng chứng mơ hồ không được ghi vào đồ thị. Có thể đặt `LIVE_RELATION_REVIEW_FROM=YYYY-MM-DD` để giới hạn ngày bắt đầu rà soát. Chỉ đặt backend review thành `api` nếu muốn dùng endpoint OpenAI-compatible để thẩm định ngữ nghĩa.
+
+Để xuất CSV hậu kiểm, chạy `uv run python main.py news review-export`. Điền `manual_decision` là `accepted` hoặc `rejected`, `manual_reviewer`, `manual_reviewed_at` theo ISO-8601 có múi giờ và `manual_note`, rồi chạy `uv run python main.py news review-import`. Với tên nhập nhằng, điền ID thực thể đúng vào `manual_head_entity_id` hoặc `manual_tail_entity_id` từ danh sách ứng viên. Nếu xác nhận đó là thực thể mới, đặt `manual_head_new` hoặc `manual_tail_new` thành `1`. Từ chối sẽ gỡ cạnh nếu không còn bằng chứng được chấp nhận, đồng thời giữ lại nút bằng chứng và sự kiện duyệt trong Neo4j.
+
+`LIVE_EXTRACTION_LIMIT` mặc định là 100 tài liệu mỗi lượt và `LIVE_RELATION_REVIEW_LIMIT` là 25 quan hệ mỗi lượt. Tăng giới hạn để xử lý đợt backfill nhanh hơn khi endpoint model đủ công suất.
+
 ## Neo4j và phân tích mạng
 
 Khởi động database Neo4j, cài plugin Graph Data Science và cấu hình các biến `NEO4J_*` trước khi chạy.

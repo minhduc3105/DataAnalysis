@@ -159,11 +159,32 @@ export interface AnswerResult {
   status: string
   answer: string
   source_ids: string[]
-  sources?: { source_id: string; text: string; url: string; title: string }[]
+  sources?: { source_id: string; text: string; url: string; title: string; published_at?: string | null }[]
   retrieval?: Record<string, unknown>
 }
 
 export type NetworkBundle = Record<string, Row[]>
+
+const sourceTextFields = new Set(['title', 'summary', 'quote', 'text'])
+
+async function readSourceJson<T>(response: Response): Promise<T> {
+  const decoder = document.createElement('textarea')
+  return JSON.parse(await response.text(), (key, value: unknown) => {
+    if (!sourceTextFields.has(key) || typeof value !== 'string') return value
+
+    // Decode only entity tokens. The resulting strings are rendered as React text.
+    let decoded = value
+    for (let pass = 0; pass < 3; pass++) {
+      const next = decoded.replace(/&(?:#(?:[0-9]{1,8}|x[0-9a-f]{1,8})|[a-z][a-z0-9]{1,31});/gi, (entity) => {
+        decoder.innerHTML = entity
+        return decoder.value
+      })
+      if (next === decoded) break
+      decoded = next
+    }
+    return decoded
+  }) as T
+}
 
 async function get<T>(path: string, params: Record<string, string | number | string[] | undefined> = {}): Promise<T> {
   const qs = new URLSearchParams()
@@ -174,7 +195,7 @@ async function get<T>(path: string, params: Record<string, string | number | str
   })
   const res = await fetch(`/api${path}${qs.size ? `?${qs}` : ''}`)
   if (!res.ok) throw new Error((await res.json().catch(() => null))?.detail ?? res.statusText)
-  return res.json()
+  return readSourceJson<T>(res)
 }
 
 export const api = {
@@ -199,11 +220,14 @@ export const api = {
   explain: (body: { source: string; target: string; max_hops: number; relation_types?: string[]; date_from?: string; date_to?: string }) =>
     fetch('/api/explain', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).then(async (res) => {
       if (!res.ok) throw new Error((await res.json().catch(() => null))?.detail ?? res.statusText)
-      return (await res.json()) as PathResult
+      return readSourceJson<PathResult>(res)
     }),
   ask: (body: { question: string; method: 'graph' | 'vector'; max_hops: number; relation_types?: string[]; date_from?: string; date_to?: string }) =>
-    fetch('/api/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).then(async (res) => {
-      if (!res.ok) throw new Error((await res.json().catch(() => null))?.detail ?? res.statusText)
-      return (await res.json()) as AnswerResult
+    fetch('/api/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout(50_000) }).then(async (res) => {
+      if (!res.ok) {
+        const detail: unknown = (await res.json().catch(() => null))?.detail
+        throw new Error(typeof detail === 'string' && detail ? detail : 'Máy chủ chưa xử lý được câu hỏi. Bạn có thể thử lại.')
+      }
+      return readSourceJson<AnswerResult>(res)
     }),
 }

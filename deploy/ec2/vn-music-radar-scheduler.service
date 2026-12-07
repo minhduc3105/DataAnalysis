@@ -1,0 +1,23 @@
+[Unit]
+Description=VN Music Radar daily collection scheduler
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=vn-music-radar
+Group=vn-music-radar
+WorkingDirectory=/opt/vn-music-radar
+EnvironmentFile=/etc/vn-music-radar/app.env
+Environment=PYTHONUNBUFFERED=1
+Environment=PLAYWRIGHT_BROWSERS_PATH=/opt/vn-music-radar/.uv/browsers
+ExecStart=/opt/vn-music-radar/.venv/bin/python main.py news schedule
+Restart=on-failure
+RestartSec=60
+NoNewPrivileges=true
+ProtectSystem=full
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

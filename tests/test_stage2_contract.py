@@ -162,7 +162,9 @@ class Stage2ContractTests(unittest.TestCase):
                 raise AssertionError(query)
 
         session = Session()
-        result = retrieval.retrieve_graph(session, "Artist", max_hops=8, date_from="2024-01-01", date_to="2024-12-31")
+        seeds = [{"id": "PER_1", "name": "Artist", "pagerank": 0.8}]
+        with patch.object(retrieval, "_entity_hits", return_value=seeds):
+            result = retrieval.retrieve_graph(session, "Artist", max_hops=8, date_from="2024-01-01", date_to="2024-12-31")
         self.assertEqual(result["status"], "ok")
         self.assertIn("*1..3]", session.path_query)
         self.assertIn("EXISTS {", session.path_query)

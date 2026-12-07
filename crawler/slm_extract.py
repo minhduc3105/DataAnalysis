@@ -26,6 +26,7 @@ CONFIDENCE_VERBATIM, CONFIDENCE_REPAIRED = 0.9, 0.6
 REVIEW_ENTITY_DOCS, REVIEW_RELATIONS = 5, 50
 RETRIES, RETRY_WAIT = 2, 5
 LOOP_REASON = {"length": "SLM lặp, chạm giới hạn token đầu ra", "repeat": "SLM lặp một token, Ollama tự ngắt"}
+_LIVE_AUTH_BLOCKED = False
 
 
 def model_version(model: str = MODEL) -> str:
@@ -70,6 +71,8 @@ class SentenceCache:
                 out = {"key": key, "sentence": sentence, "runtime": self.runtime, **res}
                 break
             except requests.RequestException as exc:
+                if isinstance(exc, requests.HTTPError) and exc.response is not None and exc.response.status_code in {401, 402, 403}:
+                    raise
                 if attempt == RETRIES:
                     return {"parsed": {"entities": [], "relations": []}, "valid": False, "error": f"{type(exc).__name__}: {exc}"[:400]}
                 time.sleep(RETRY_WAIT * (attempt + 1))
@@ -202,7 +205,7 @@ def run(docs: int | None = 20, seed: int = SEED, model: str = MODEL, recent: int
         raise SystemExit(1)
 
 
-def merge_extractions(include_baseline_all: bool = True) -> Path:
+def merge_extractions(include_baseline_all: bool = True, valid_live_only: bool = False) -> Path:
     """Hợp nhất extractions_all.jsonl (nếu bật) và extractions_live.jsonl vào extractions.jsonl không trùng document_id."""
     from . import stage2
 
@@ -220,6 +223,8 @@ def merge_extractions(include_baseline_all: bool = True) -> Path:
                 continue
             doc_id = str(row.get("document_id", ""))
             if doc_id and doc_id in docs:
+                if valid_live_only and src == LIVE_EXTRACTIONS and validate_extraction(row, docs):
+                    continue
                 merged[doc_id] = row
     MERGED_EXTRACTIONS.parent.mkdir(parents=True, exist_ok=True)
     temp = MERGED_EXTRACTIONS.with_suffix(".tmp")
@@ -275,8 +280,10 @@ def run_live(
     merge_all: bool = True,
 ) -> dict:
     """Trích xuất quan hệ bằng SLM cho bài báo luồng mới (`web_live_documents.csv`) và hợp nhất cho `stage2`."""
+    global _LIVE_AUTH_BLOCKED
     from . import web
 
+    _LIVE_AUTH_BLOCKED = False
     selected_backend, selected_model = _resolve_live_backend(backend, model)
     focus_ids = web.focus_entity_ids(include_watchlist=True) if focus_only else None
     articles, everything = load_live_articles(docs=None, focus_ids=focus_ids)
@@ -290,15 +297,17 @@ def run_live(
             if row.get("document_id"):
                 existing[row["document_id"]] = row
 
-    pending_df = articles if force else articles[~articles.document_id.isin(set(existing))]
+    texts = dict(zip(articles.document_id, articles.text)) if not articles.empty else {}
+    complete = {doc_id for doc_id, row in existing.items()
+                if doc_id in texts and not validate_extraction(row, texts)}
+    pending_df = articles if force else articles[~articles.document_id.isin(complete)]
     if limit is not None:
         pending_df = pending_df.head(max(0, limit))
     pending_rows = list(pending_df.itertuples())
-    texts = dict(zip(articles.document_id, articles.text)) if not articles.empty else {}
 
     if not pending_rows:
         print(f"Không có bài mới cần trích xuất (đã có {len(existing)} bài trong {LIVE_EXTRACTIONS.name}).")
-        merged = merge_extractions(include_baseline_all=merge_all)
+        merged = merge_extractions(include_baseline_all=merge_all, valid_live_only=not merge_all)
         return {
             "backend": selected_backend, "model": selected_model,
             "total_live": len(articles), "processed": 0, "skipped_existing": len(existing),
@@ -318,44 +327,64 @@ def run_live(
     t0 = time.time()
     max_workers = 1 if selected_backend == "ollama" else max(1, workers)
     print(f"Trích xuất SLM live ({selected_backend}, model={selected_model}): {len(pending_rows)} bài (workers={max_workers})…", flush=True)
+    stop_after_auth_error = threading.Event()
 
     def _process(row) -> tuple[str, dict | None, str]:
+        if stop_after_auth_error.is_set():
+            return row.document_id, None, "stopped_after_auth_error"
         try:
             if selected_backend == "model-api":
                 assert client is not None
                 res = client.extract(row.document_id, row.text)
             else:
                 assert ctx is not None and cache is not None
-                res, _log = extract_document(row.document_id, row.text, ctx, cache, min_known=1, max_len=450)
+                res, log = extract_document(row.document_id, row.text, ctx, cache, min_known=1, max_len=450)
+                if any(entry.get("retryable") for entry in log):
+                    return row.document_id, None, "Có câu chưa trích xuất do lỗi API; sẽ thử lại"
             contract_errs = validate_extraction(res, texts)
             if contract_errs:
                 return row.document_id, None, "; ".join(contract_errs)
             return row.document_id, res, ""
         except Exception as exc:
+            status_code = exc.response.status_code if isinstance(exc, requests.HTTPError) and exc.response is not None else None
+            if selected_backend == "openrouter" and status_code in {401, 402, 403}:
+                stop_after_auth_error.set()
+                return row.document_id, None, f"AUTH_HTTP_{status_code}"
             return row.document_id, None, f"{type(exc).__name__}: {str(exc)[:300]}"
 
     with ThreadPoolExecutor(max_workers=max_workers) as pool:
         futures = [pool.submit(_process, row) for row in pending_rows]
-        for idx, future in enumerate(as_completed(futures), 1):
+        processed = 0
+        for future in as_completed(futures):
+            if future.cancelled():
+                continue
             doc_id, res, err = future.result()
             if res is not None:
                 existing[doc_id] = res
                 results.append(res)
+            elif err == "stopped_after_auth_error":
+                continue
+            elif err.startswith("AUTH_HTTP_"):
+                _LIVE_AUTH_BLOCKED = True
+                errors.append({"document_id": doc_id, "error": f"HTTP {err.removeprefix('AUTH_HTTP_')}: kiểm tra khóa, hạn mức và quyền dùng model."})
+                for queued in futures:
+                    queued.cancel()
             else:
                 errors.append({"document_id": doc_id, "error": err})
-            if idx % 10 == 0 or idx == len(pending_rows):
-                print(f"  Tiến độ SLM live: {idx}/{len(pending_rows)} | thành công {len(results)}, lỗi {len(errors)} ({time.time() - t0:.1f}s)", flush=True)
+            processed += 1
+            if processed % 10 == 0 or processed == len(pending_rows) or _LIVE_AUTH_BLOCKED:
+                print(f"  Tiến độ SLM live: {processed}/{len(pending_rows)} | thành công {len(results)}, lỗi {len(errors)} ({time.time() - t0:.1f}s)", flush=True)
 
     LIVE_EXTRACTIONS.parent.mkdir(parents=True, exist_ok=True)
     temp = LIVE_EXTRACTIONS.with_suffix(".tmp")
     temp.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in existing.values()), encoding="utf-8")
     temp.replace(LIVE_EXTRACTIONS)
-    merged = merge_extractions(include_baseline_all=merge_all)
+    merged = merge_extractions(include_baseline_all=merge_all, valid_live_only=not merge_all)
     n_rels = sum(len(r.get("relations", [])) for r in results)
     print(f"Hoàn tất SLM live: {len(results)} bài mới ({n_rels} quan hệ), lỗi {len(errors)} → {LIVE_EXTRACTIONS}")
     return {
         "backend": selected_backend, "model": selected_model,
         "total_live": len(articles), "processed": len(results), "relations": n_rels,
         "skipped_existing": len(existing) - len(results), "errors": len(errors),
-        "error_samples": errors[:20], "output": str(LIVE_EXTRACTIONS), "merged": str(merged),
+        "auth_error": _LIVE_AUTH_BLOCKED, "error_samples": errors[:20], "output": str(LIVE_EXTRACTIONS), "merged": str(merged),
     }
