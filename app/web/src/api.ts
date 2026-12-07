@@ -73,7 +73,8 @@ export interface MagazineArticle {
 }
 export interface MagazineBundle {
   shows: MagazineShow[]; items: MagazineArticle[]; total: number; period: { from: string; to: string; days: number }
-  daily: { date: string; documents: number }[]; top_artists: { id: string; name: string; documents: number }[]
+  daily: { date: string; documents: number }[]; platforms?: { platform: string; documents: number }[]
+  top_artists: { id: string; name: string; documents: number }[]
   activity: { name: string; documents: number }[]; roster_status: 'confirmed' | 'needs_review'
 }
 
@@ -186,7 +187,7 @@ async function get<T>(path: string, params: Record<string, string | number | str
 export const api = {
   magazineShows: () => get<MagazineShow[]>('/magazine/shows'),
   magazineArtists: (show_id?: string) => get<MagazineArtist[]>('/magazine/artists', { show_id }),
-  magazineArticles: (params: { days?: number; show_id?: string; artist_id?: string; source?: string; activity?: string; date_from?: string; date_to?: string; limit?: number; offset?: number } = {}) => get<MagazineBundle>('/magazine/articles', params),
+  magazineArticles: (params: { days?: number; show_id?: string; artist_id?: string; source?: string; activity?: string; date_from?: string; date_to?: string; platform?: string; limit?: number; offset?: number } = {}) => get<MagazineBundle>('/magazine/articles', params),
   magazineArticle: (documentId: string) => get<MagazineArticle>(`/magazine/articles/${encodeURIComponent(documentId)}`),
   network: (graph_version?: string) => get<NetworkBundle>('/network', { graph_version }),
   snapshots: () => get<AnalysisSnapshot[]>('/analysis/snapshots'),
@@ -196,7 +197,7 @@ export const api = {
   entity: (id: string, limit = 60) => get<EntityDetail>(`/entity/${encodeURIComponent(id)}`, { limit }),
   evidence: (relationId: string) => get<Evidence[]>(`/evidence/${encodeURIComponent(relationId)}`),
   path: (source: string, target: string, maxHops = 3) => get<PathResult>('/path', { source, target, max_hops: maxHops }),
-  feed: (params: { entity_id?: string; source?: string; date_from?: string; date_to?: string; limit?: number; offset?: number }) => get<FeedItem[]>('/feed', params),
+  feed: (params: { entity_id?: string; source?: string; platform?: string; date_from?: string; date_to?: string; limit?: number; offset?: number }) => get<FeedItem[]>('/feed', params),
   watchlists: () => get<WatchedEntity[]>('/watchlists'),
   alerts: (scopeSteps = 1, eventTypes?: string[]) => get<AlertItem[]>('/alerts', { scope_steps: scopeSteps, event_types: eventTypes }),
   addWatch: async (entity_id: string) => {

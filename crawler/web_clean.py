@@ -1,5 +1,6 @@
 """Normalize, de-duplicate, and period-filter downloaded web documents."""
 
+import hashlib
 import json
 import re
 import urllib.parse
@@ -7,6 +8,7 @@ import unicodedata
 from datetime import date, datetime
 
 import pandas as pd
+import trafilatura
 
 from . import web
 from .common import normalize_name
@@ -72,6 +74,18 @@ def clean(lane: str = "research"):
         url, content, title = row.get("url", ""), row.get("content", ""), row.get("title", "")
         published = web._date(row.get("published_at", ""))
         raw_path = row.get("raw_html_path", "")
+        if raw_path and len(content) < 400:
+            html_file_path = web.ROOT / raw_path
+            if html_file_path.is_file():
+                try:
+                    raw_html_full = html_file_path.read_text(encoding="utf-8", errors="replace")
+                    extracted_full = _clean_text(trafilatura.extract(raw_html_full, include_comments=False, include_tables=False, output_format="txt") or "")
+                    if len(extracted_full) > len(content):
+                        content = extracted_full
+                        row["content"] = content
+                        row["content_hash"] = hashlib.sha256(content.encode("utf-8")).hexdigest()
+                except (OSError, ValueError):
+                    pass
         source_present = bool(row.get("published_at_source")) and not str(row.get("published_at_source", "")).startswith("Google News RSS")
         conflict = row.get("published_at_conflict", "")
         day = date.fromisoformat(published) if published else None

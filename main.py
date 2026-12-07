@@ -81,9 +81,9 @@ def cmd_web(args) -> None:
     elif args.action == "add-urls":
         web.add_urls(args.url, args.entity)
     elif args.action == "discover":
-        web.discover(args.entity, args.limit_per_source, args.search_limit, args.dry_run, args.date_from, args.date_to, args.force, args.stream)
+        web.discover(args.entity, args.limit_per_source, args.search_limit, args.dry_run, args.date_from, args.date_to, args.force, args.stream, args.focus_web)
     elif args.action == "crawl":
-        web.crawl(args.limit, args.entity, args.resolve_limit, args.workers, args.browser_fallback, args.stream)
+        web.crawl(args.limit, args.entity, args.resolve_limit, args.workers, args.browser_fallback, args.stream, args.focus_web)
     elif args.action == "clean":
         web.clean()
     elif args.action == "signals":
@@ -195,6 +195,24 @@ def cmd_slm(args) -> None:
         from crawler import slm_summarize
 
         slm_summarize.run(Path(args.input) if args.input else slm_summarize.PACKAGE, model=(args.models or [slm_summarize.MODEL])[0], limit=args.limit)
+        return
+    if args.action == "extract-live":
+        from crawler import slm_extract
+
+        slm_extract.run_live(
+            backend=args.backend,
+            model=(args.models[0] if args.models else None),
+            limit=args.limit,
+            focus_only=args.focus_web,
+            workers=args.workers,
+            force=args.force,
+            merge_all=not args.no_merge_all,
+        )
+        return
+    if args.action == "merge-handoff":
+        from crawler import slm_extract
+
+        slm_extract.merge_extractions(include_baseline_all=not args.no_merge_all)
         return
     from crawler import slm
 
@@ -349,6 +367,7 @@ def main() -> None:
     web_parser.add_argument("--workers", type=int, default=8, help="Số URL tải song song tối đa; request cùng host vẫn được giãn nhịp")
     web_parser.add_argument("--browser-fallback", action="store_true", help="Dùng Chromium khi HTTP chưa giải được Google News hoặc thiếu dữ liệu trong HTML ban đầu")
     web_parser.add_argument("--stream", action="store_true", help="Khám phá/crawl lane tin mới; discover yêu cầu --from sau 21/10/2026")
+    web_parser.add_argument("--focus-web", action="store_true", help="Chỉ ưu tiên/lọc thực thể trọng tâm đang theo dõi trên web (226 nghệ sĩ + 9 show + Watchlist)")
     web_parser.add_argument("--url", nargs="+", help="URL bài gốc cho action add-urls")
     web_parser.add_argument("--signal-id", help="ID tín hiệu cho action decide-relation")
     web_parser.add_argument("--decision", choices=["accepted", "rejected", "unverified"], help="Quyết định duyệt bằng chứng quan hệ")
@@ -376,16 +395,21 @@ def main() -> None:
     gd.add_argument("--force", action="store_true", help="Tạo lại file đã có (xóa nhãn đã gán)")
     gd.add_argument("--count", type=int, default=15, help="Số câu hỏi ứng viên 2–3 bước, tối đa 100")
     gd.set_defaults(func=cmd_gold)
-    sl = sub.add_parser("slm", help="bench: benchmark SLM trên gold_sentences.csv; extract: trích thực thể + quan hệ theo hợp đồng vn-music-radar.v1")
-    sl.add_argument("action", choices=["bench", "extract", "summarize"])
+    sl = sub.add_parser("slm", help="bench: benchmark SLM; extract/extract-live: trích thực thể + quan hệ theo hợp đồng vn-music-radar.v1; summarize: tóm tắt cộng đồng")
+    sl.add_argument("action", choices=["bench", "extract", "extract-live", "merge-handoff", "summarize"])
     sl.add_argument("--input", help="summarize: đường dẫn communities_for_summary.json (mặc định trong model_handoff)")
-    sl.add_argument("--limit", type=int, help="summarize: chỉ chạy N cộng đồng đầu để thử")
-    sl.add_argument("--models", nargs="+", help="bench mặc định qwen3:4b qwen3:8b; extract dùng mô hình đầu tiên, mặc định qwen3:8b")
+    sl.add_argument("--models", nargs="+", help="bench mặc định qwen3:4b qwen3:8b; extract/extract-live/summarize dùng mô hình đầu tiên")
     sl.add_argument("--docs", type=int, default=20, help="extract: số bài lấy ngẫu nhiên (seed 42, cùng 20 bài với prep run)")
     sl.add_argument("--recent", type=int, help="extract: lấy N bài có ngày đăng mới nhất thay cho mẫu ngẫu nhiên")
     sl.add_argument("--all", action="store_true", help="extract: toàn bộ articles_ready.csv (nên lấp cache trước bằng crawler.slm_fill)")
     sl.add_argument("--split", choices=["dev", "test"], help="Chỉ chạy và chấm một tập; chỉnh prompt thì chỉ dùng dev")
     sl.add_argument("--num-ctx", type=int, default=4096)
+    sl.add_argument("--backend", choices=["auto", "model-api", "openrouter", "ollama"], default="auto", help="extract-live: nguồn SLM")
+    sl.add_argument("--limit", type=int, help="extract-live: giới hạn số bài chạy trong lượt; summarize: chỉ chạy N cộng đồng đầu")
+    sl.add_argument("--workers", type=int, default=4, help="extract-live: số luồng gọi API song song")
+    sl.add_argument("--focus-web", action="store_true", help="extract-live: chỉ trích xuất bài thuộc nhóm nghệ sĩ/show trọng tâm trên web")
+    sl.add_argument("--force", action="store_true", help="extract-live: chạy lại cả bài đã có trong extractions_live.jsonl")
+    sl.add_argument("--no-merge-all", action="store_true", help="extract-live/merge-handoff: không ghép extractions_all.jsonl vào extractions.jsonl")
     sl.set_defaults(func=cmd_slm)
     ma = sub.add_parser("model-api", help="Chạy API mô hình /extract, /embed (hợp đồng vn-music-radar.v1) cho backend của Đức")
     ma.add_argument("--host", default="127.0.0.1")
@@ -412,8 +436,8 @@ def main() -> None:
     nw.add_argument("action", choices=["once", "schedule", "clean-live"])
     nw.add_argument("--from", dest="date_from", help="Ngày bắt đầu YYYY-MM-DD; mặc định từ ngày chạy trước")
     nw.add_argument("--to", dest="date_to", help="Ngày kết thúc YYYY-MM-DD; mặc định hôm nay")
-    nw.add_argument("--limit", type=int, default=200)
-    nw.add_argument("--search-limit", type=int, default=50)
+    nw.add_argument("--limit", type=int, default=300)
+    nw.add_argument("--search-limit", type=int, default=260)
     nw.set_defaults(func=cmd_news)
 
     dy = sub.add_parser("daily", help="Cập nhật YouTube hằng ngày: crawl video mới → graph → nạp thêm Neo4j → đề xuất seed")

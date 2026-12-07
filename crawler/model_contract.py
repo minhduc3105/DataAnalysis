@@ -136,6 +136,9 @@ class ModelClient:
             raise ModelServiceError("/embed phải trả vector chỉ gồm số hữu hạn")
         return model, dimensions, [[float(x) for x in vector] for vector in vectors]
 
+    def extract(self, document_id: str, text: str) -> dict[str, Any]:
+        return self.post("extract", {"document_id": document_id, "schema_version": SCHEMA_VERSION, "text": text})
+
 
 def load_contract() -> dict[str, Any]:
     path = Path(__file__).resolve().parents[1] / "schemas" / "model_contract_v1.json"

@@ -8,6 +8,8 @@ from .config import INTERIM_DIR
 from .gold import ARTICLES, GRAPH_DIR, SEED, _dictionary, _tokens, match_spans
 
 OUT_DIR = INTERIM_DIR / "model_handoff" / "preprocess"
+LIVE_ARTICLES = INTERIM_DIR / "web_live_documents.csv"
+LIVE_ENTITIES = INTERIM_DIR / "web_live_document_entities.csv"
 # Cùng ngưỡng với lúc lấy mẫu gold_sentences, để F1 benchmark đại diện cho đúng tập câu được gửi vào SLM.
 MIN_LEN, MAX_LEN, MIN_KNOWN = 40, 400, 2
 ARTIST_TYPES = {"Person", "Group"}
@@ -93,7 +95,7 @@ def split_sentences(text: str) -> list[tuple[int, int, str]]:
     return out
 
 
-def preprocess_document(document_id: str, text: str, vocab: dict, reject=None, allow_lower: frozenset = frozenset()) -> tuple[list[dict], list[dict]]:
+def preprocess_document(document_id: str, text: str, vocab: dict, reject=None, allow_lower: frozenset = frozenset(), min_known: int = MIN_KNOWN, max_len: int = MAX_LEN) -> tuple[list[dict], list[dict]]:
     sentences, mentions = [], []
     for i, (s, e, sentence) in enumerate(split_sentences(text), 1):
         sid = f"{document_id}:s{i:04d}"
@@ -102,7 +104,7 @@ def preprocess_document(document_id: str, text: str, vocab: dict, reject=None, a
         sentences.append({
             "document_id": document_id, "sentence_id": sid, "start": s, "end": e, "sentence": sentence,
             "n_known": len(known), "has_artist": any(t in ARTIST_TYPES for _, t in known),
-            "is_candidate": MIN_LEN <= len(sentence) <= MAX_LEN and len(known) >= MIN_KNOWN and any(t in ARTIST_TYPES for _, t in known),
+            "is_candidate": MIN_LEN <= len(sentence) <= max_len and len(known) >= min_known and any(t in ARTIST_TYPES for _, t in known),
         })
         for ms, me, (canonical, etype) in hits:
             mentions.append({
@@ -130,6 +132,49 @@ def load_articles(docs: int | None = None, seed: int = SEED, recent: int | None 
     else:
         chosen = articles
     return chosen, articles
+
+
+def load_live_articles(docs: int | None = None, focus_ids: set[str] | None = None) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Đọc bài báo luồng live (`web_live_documents.csv`) và ghép thêm kho bài nghiên cứu để tính từ thường ổn định."""
+    empty_cols = ["document_id", "text", "published_at_iso"]
+    if LIVE_ARTICLES.exists():
+        live = pd.read_csv(LIVE_ARTICLES, encoding="utf-8-sig", dtype=str).fillna("")
+    else:
+        live = pd.DataFrame(columns=empty_cols)
+    if not live.empty:
+        body = live["body_text"] if "body_text" in live.columns else pd.Series([""] * len(live), index=live.index)
+        content = live["content"] if "content" in live.columns else pd.Series([""] * len(live), index=live.index)
+        lead = live["article_lead"] if "article_lead" in live.columns else pd.Series([""] * len(live), index=live.index)
+        title = live["title"] if "title" in live.columns else pd.Series([""] * len(live), index=live.index)
+        live["text"] = body.where(body != "", content).where(lambda s: s != "", lead).where(lambda s: s != "", title)
+        if "published_at_iso" not in live.columns:
+            live["published_at_iso"] = live.get("published_at", "")
+        else:
+            pub = live["published_at"] if "published_at" in live.columns else ""
+            live["published_at_iso"] = live["published_at_iso"].where(live["published_at_iso"] != "", pub)
+        if focus_ids:
+            linked_docs: set[str] = set()
+            if LIVE_ENTITIES.exists():
+                links = pd.read_csv(LIVE_ENTITIES, encoding="utf-8-sig", dtype=str).fillna("")
+                if not links.empty and {"document_id", "entity_id"} <= set(links.columns):
+                    linked_docs = set(links.loc[links.entity_id.isin(focus_ids), "document_id"])
+
+            def _is_focus_row(row) -> bool:
+                if row.get("document_id", "") in linked_docs:
+                    return True
+                ids = set(re.split(r"[,|]", f"{row.get('query_entity_ids', '')},{row.get('seed_ids', '')}"))
+                return bool(ids & focus_ids)
+
+            live = live[live.apply(_is_focus_row, axis=1)].copy()
+        live = live[live["text"].str.strip() != ""].sort_values(["published_at_iso", "document_id"], ascending=[False, True])
+    chosen = live.head(docs) if docs else live
+    if ARTICLES.exists():
+        base = pd.read_csv(ARTICLES, encoding="utf-8-sig", dtype=str).fillna("")
+        base["text"] = base["body_text"].where(base["body_text"] != "", base["content"])
+        everything = pd.concat([base[["document_id", "text"]], live[["document_id", "text"]]], ignore_index=True)
+    else:
+        everything = live[["document_id", "text"]] if not live.empty else pd.DataFrame(columns=["document_id", "text"])
+    return chosen, everything
 
 
 def load_dictionary(all_texts) -> tuple[dict, object, frozenset, set[str]]:

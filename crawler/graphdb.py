@@ -12,9 +12,16 @@ ENTITY_TYPES = {"Person", "Group", "Song", "Album", "Company", "Brand", "Show", 
 ARTIST_ROLES = {"PERFORMED", "FEATURED_ON"}
 
 
+def normalize_neo4j_uri(value: str | None = None) -> str:
+    uri = (value if value is not None else os.getenv("NEO4J_URI", "")).strip() or "neo4j://localhost:7687"
+    if "://" not in uri:
+        uri = f"neo4j://{uri}"
+    return uri
+
+
 def connect():
-    uri = os.getenv("NEO4J_URI", "neo4j://localhost:7687")
-    user = os.getenv("NEO4J_USER", "neo4j")
+    uri = normalize_neo4j_uri()
+    user = (os.getenv("NEO4J_USER") or "").strip() or "neo4j"
     password = os.getenv("NEO4J_PASSWORD", "")
     if not password:
         raise SystemExit("Thiếu NEO4J_PASSWORD trong .env (mật khẩu đặt khi tạo database trong Neo4j Desktop)")

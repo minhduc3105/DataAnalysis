@@ -152,6 +152,92 @@ def chat(model: str, sentence: str, timeout: int = 300, num_ctx: int = NUM_CTX) 
     }
 
 
+def _strip_json_fences(raw: str) -> str:
+    text = (raw or "").strip()
+    text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text, flags=re.IGNORECASE)
+    return text.strip()
+
+
+def chat_openrouter(model: str, sentence: str, timeout: int = 120) -> dict:
+    """Gọi OpenRouter / OpenAI-compatible chat completions theo cùng prompt & schema trích xuất."""
+    api_key = os.getenv("OPENROUTER_API_KEY", "").strip() or os.getenv("OPENAI_API_KEY", "").strip()
+    if not api_key:
+        raise RuntimeError("Thiếu OPENROUTER_API_KEY hoặc OPENAI_API_KEY trong .env")
+    base_url = (
+        os.getenv("OPENROUTER_BASE_URL", "").strip()
+        or os.getenv("OPENAI_BASE_URL", "").strip()
+        or "https://openrouter.ai/api/v1"
+    ).rstrip("/")
+    messages = [{"role": "system", "content": SYSTEM}]
+    for s, out in FEW_SHOT:
+        messages += [{"role": "user", "content": s}, {"role": "assistant", "content": json.dumps(out, ensure_ascii=False)}]
+    messages.append({"role": "user", "content": sentence})
+    headers = {"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"}
+    if "openrouter.ai" in base_url:
+        referer = os.getenv("OPENROUTER_HTTP_REFERER", "").strip()
+        title = os.getenv("OPENROUTER_APP_TITLE", "VN Music Radar SLM Extraction").strip()
+        if referer:
+            headers["HTTP-Referer"] = referer
+        if title:
+            headers["X-Title"] = title
+    payload = {
+        "model": model,
+        "temperature": 0,
+        "max_tokens": NUM_PREDICT,
+        "response_format": {"type": "json_object"},
+        "messages": messages,
+    }
+    t0 = time.time()
+    r = requests.post(f"{base_url}/chat/completions", headers=headers, json=payload, timeout=timeout)
+    if r.status_code == 400 and "response_format" in payload:
+        payload.pop("response_format", None)
+        r = requests.post(f"{base_url}/chat/completions", headers=headers, json=payload, timeout=timeout)
+    if not r.ok:
+        raise requests.HTTPError(f"{r.status_code} sau {time.time() - t0:.0f}s: {r.text[:300]}", response=r)
+    data = r.json()
+    choice = (data.get("choices") or [{}])[0]
+    raw = str((choice.get("message") or {}).get("content") or "")
+    cleaned = _strip_json_fences(raw)
+    valid = False
+    parsed = {"entities": [], "relations": []}
+    try:
+        candidate = json.loads(cleaned)
+        if not isinstance(candidate, dict):
+            match = re.search(r"\{.*\}", cleaned, flags=re.S)
+            candidate = json.loads(match.group()) if match else None
+        if isinstance(candidate, dict) and isinstance(candidate.get("entities"), list) and isinstance(candidate.get("relations"), list):
+            valid_ents = [
+                e for e in candidate["entities"]
+                if isinstance(e, dict) and isinstance(e.get("text"), str) and e.get("type") in ENTITY_TYPES
+            ]
+            valid_rels = [
+                rel for rel in candidate["relations"]
+                if isinstance(rel, dict)
+                and isinstance(rel.get("head"), str)
+                and isinstance(rel.get("tail"), str)
+                and rel.get("type") in RELATION_TYPES
+                and isinstance(rel.get("evidence"), str)
+            ]
+            parsed = {"entities": valid_ents, "relations": valid_rels}
+            valid = True
+    except (json.JSONDecodeError, TypeError, ValueError):
+        pass
+    usage = data.get("usage") or {}
+    elapsed = max(time.time() - t0, 1e-6)
+    out_tokens = int(usage.get("completion_tokens") or 0)
+    return {
+        "raw": raw,
+        "parsed": parsed,
+        "valid": valid,
+        "done_reason": str(choice.get("finish_reason") or ""),
+        "seconds": round(elapsed, 2),
+        "tokens_per_second": round(out_tokens / elapsed, 1) if out_tokens else 0.0,
+        "prompt_tokens": int(usage.get("prompt_tokens") or 0),
+        "output_tokens": out_tokens,
+        "ctx_overflow": False,
+    }
+
+
 def adhoc_groups(parsed: dict, sentence: str) -> set[str]:
     """Đội lập tạm trong show ("Nhà Hoa Lửa", "team Nắng", "đội BigDaddy") mà SLM gán Group; không bắt "nhóm X" vì hay là nhóm thật."""
     out = set()
