@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import json
 import os
+import re
+import unicodedata
 from collections import defaultdict
 from typing import Any
 
@@ -115,7 +117,59 @@ def embed_entities(batch_size: int = 48) -> dict[str, int]:
     return {"embedded": done, "errors": 0}
 
 
+_NAME_INDEX: dict[str, Any] = {"count": -1, "entries": []}
+QUESTION_WORDS = {
+    "bài", "hát", "bài hát", "nào", "ai", "gì", "do", "và", "mà", "là", "có", "của", "cho", "với", "trong", "được", "đã", "từng",
+    "những", "một", "các", "sáng tác", "trình bày", "phát hành", "công ty", "sản xuất", "song ca", "hát cùng", "album", "nghệ sĩ",
+}
+QUESTION_WORDS |= {w for phrase in QUESTION_WORDS for w in phrase.split()}
+SHORT_NAME_TYPES = {"Person", "Group", "Company"}
+WORK_TYPES = {"Song", "Album"}
+EXPANSION_ORDER = {"RELEASED_BY": 0, "PERFORMED": 1, "FEATURED_ON": 2, "COMPOSED": 3, "PRODUCED": 4, "TRACK_OF": 5}
+MAX_EXPANSIONS = 4
+
+
+def _name_key(text: str) -> str:
+    return " ".join(re.findall(r"\w+", unicodedata.normalize("NFC", str(text)).casefold()))
+
+
+def _name_index(session) -> list[tuple[str, dict[str, Any]]]:
+    count = session.run("MATCH (n:Entity) RETURN count(n) AS n").single()["n"]
+    if count != _NAME_INDEX["count"]:
+        entries = []
+        for r in session.run("MATCH (n:Entity) RETURN n.entity_id AS id,n.name AS name,n.pagerank AS pagerank,[l IN labels(n) WHERE l<>'Entity'][0] AS type,coalesce(n.aliases,[]) AS aliases"):
+            row = {"id": r["id"], "name": r["name"], "pagerank": r["pagerank"], "type": r["type"]}
+            for key in {_name_key(x) for x in [r["name"], *r["aliases"]] if x}:
+                if len(key) < 3 or key in QUESTION_WORDS or (row["type"] not in SHORT_NAME_TYPES and len(key) < 4):
+                    continue
+                entries.append((key, row))
+        _NAME_INDEX.update(count=count, entries=entries)
+    return _NAME_INDEX["entries"]
+
+
+def _mentioned_entities(session, question: str, limit: int) -> list[dict[str, Any]]:
+    padded = f" {_name_key(question)} "
+    found = []
+    for key, row in _name_index(session):
+        start = padded.find(f" {key} ")
+        while start >= 0:
+            found.append((start, start + len(key) + 1, row))
+            start = padded.find(f" {key} ", start + 1)
+    # Cụm dài nhất thắng: "VƯƠNG ANH TÚ" không kéo theo "Anh Tú", "Bùi Công Nam" không kéo theo "Nam".
+    found.sort(key=lambda f: (f[0] - f[1], -(f[2]["pagerank"] or 0)))
+    spans, hits = [], {}
+    for start, end, row in found:
+        if any((start, end) != s and start < s[1] and s[0] < end for s in spans):
+            continue
+        spans.append((start, end))
+        hits.setdefault(row["id"], {"id": row["id"], "name": row["name"], "pagerank": row["pagerank"]})
+    return list(hits.values())[:limit]
+
+
 def _entity_hits(session, question: str, limit: int = 8) -> list[dict[str, Any]]:
+    mentioned = _mentioned_entities(session, question, limit)
+    if mentioned:
+        return mentioned
     exact = [r.data() for r in session.run("""
         MATCH (n:Entity)
         WHERE toLower(n.name) CONTAINS toLower($q) OR any(a IN coalesce(n.aliases,[]) WHERE toLower(a) CONTAINS toLower($q))
@@ -147,17 +201,36 @@ def retrieve_graph(session, question: str, max_hops: int = 3, relation_types: li
         return {"method": "graph", "status": "no_entity_match", "seeds": [], "items": []}
     params = {"ids": [r["id"] for r in seeds], "types": relation_types, "date_from": date_from, "date_to": date_to, "limit": max(100, min(limit * 8, 240))}
     path_types = "|".join(sorted(relation_types))
-    rows = [r.data() for r in session.run(f"""
-        MATCH (a:Entity) WHERE a.entity_id IN $ids
-        MATCH p=(a)-[:{path_types}*1..{max_hops}]-(b:Entity)
-        WHERE all(r IN relationships(p) WHERE type(r) IN $types AND EXISTS {{
-            MATCH (ev:Evidence {{relation_id:r.relation_id}})-[:FROM_DOCUMENT]->(d:Document)
+    supported = """all(r IN relationships(p) WHERE type(r) IN $types AND EXISTS {
+            MATCH (ev:Evidence {relation_id:r.relation_id})-[:FROM_DOCUMENT]->(d:Document)
             WHERE ($date_from IS NULL OR d.published_at >= $date_from) AND ($date_to IS NULL OR d.published_at <= $date_to)
-        }})
-        RETURN [n IN nodes(p) | {{id:n.entity_id,name:n.name,type:labels(n)[1],pagerank:n.pagerank}}] AS nodes,
-               [r IN relationships(p) | {{relation:type(r),relation_id:r.relation_id,source:startNode(r).entity_id,target:endNode(r).entity_id,first_year:r.first_year,weight:r.weight}}] AS edges
-        ORDER BY length(p) LIMIT $limit
-    """, **params)]
+        })"""
+    returns = """RETURN [n IN nodes(p) | {id:n.entity_id,name:n.name,type:[l IN labels(n) WHERE l<>'Entity'][0],pagerank:n.pagerank}] AS nodes,
+               [r IN relationships(p) | {relation:type(r),relation_id:r.relation_id,source:startNode(r).entity_id,target:endNode(r).entity_id,first_year:r.first_year,weight:r.weight}] AS edges"""
+    rows: list[dict] = []
+    # Câu hỏi nhiều bước nêu ≥2 thực thể: đường nối giữa chúng quan trọng hơn hàng xóm của nghệ sĩ nhiều cạnh.
+    if len(params["ids"]) >= 2:
+        for pattern in [f"(a)-[:{path_types}]-(b)", f"(a)-[:{path_types}]-(:Entity)-[:{path_types}]-(b)"][:max_hops]:
+            rows += [{**r.data(), "stage": 0} for r in session.run(f"""
+                MATCH (a:Entity) WHERE a.entity_id IN $ids
+                MATCH (b:Entity) WHERE b.entity_id IN $ids AND a.entity_id < b.entity_id
+                MATCH p={pattern} WHERE {supported}
+                {returns} LIMIT $limit
+            """, **params)]
+        middle = sorted({n["id"] for r in rows for n in r["nodes"][1:-1] if n["type"] in WORK_TYPES})
+        if middle and max_hops >= 3:
+            rows += [{**r.data(), "stage": 1} for r in session.run(f"""
+                MATCH (m:Entity) WHERE m.entity_id IN $middle
+                MATCH p=(m)-[:{path_types}]-(:Entity) WHERE {supported}
+                {returns} LIMIT $limit
+            """, middle=middle, **params)]
+    if not rows:
+        rows = [{**r.data(), "stage": 2} for r in session.run(f"""
+            MATCH (a:Entity) WHERE a.entity_id IN $ids
+            MATCH p=(a)-[:{path_types}*1..{max_hops}]-(b:Entity)
+            WHERE {supported}
+            {returns} ORDER BY length(p) LIMIT $limit
+        """, **params)]
     best: dict[tuple[str, ...], dict] = {}
     for row in rows:
         ids = tuple(n["id"] for n in row["nodes"])
@@ -185,7 +258,34 @@ def retrieve_graph(session, question: str, max_hops: int = 3, relation_types: li
         row["has_evidence"] = all(bool(edge["evidence"]) for edge in row["edges"])
         if row["has_evidence"]:
             best[canonical] = row
-    items = sorted(best.values(), key=lambda r: (-r["hop_count"], r["pagerank_sum"], r["last_evidence_at"]), reverse=True)[:limit]
+    expansions: dict[str, list[dict]] = defaultdict(list)
+    for row in best.values():
+        if row["stage"] == 1:
+            expansions[row["nodes"][0]["id"]].append(row)
+    for rows_of_middle in expansions.values():
+        rows_of_middle.sort(key=lambda r: EXPANSION_ORDER.get(r["edges"][0]["relation"], len(EXPANSION_ORDER)))
+    items = [r for r in best.values() if r["stage"] != 1]
+    for item in items:
+        # Gắn công ty phát hành/người song ca vào ngay đường đi của bài, để không bị cắt khỏi ngữ cảnh 40 nguồn.
+        seen_edges = {e["relation_id"] for e in item["edges"]}
+        seen_nodes = {n["id"] for n in item["nodes"]}
+        for node in item["nodes"][1:item["hop_count"]]:
+            added = 0
+            for extra in expansions.get(node["id"], []):
+                edge, far = extra["edges"][0], extra["nodes"][-1]
+                if edge["relation_id"] in seen_edges:
+                    continue
+                if added >= MAX_EXPANSIONS:
+                    break
+                added += 1
+                item["edges"].append(edge)
+                seen_edges.add(edge["relation_id"])
+                if far["id"] not in seen_nodes:
+                    item["nodes"].append(far)
+                    seen_nodes.add(far["id"])
+        item["person_middles"] = sum(1 for n in item["nodes"][1:item["hop_count"]] if n["type"] not in WORK_TYPES)
+    items.sort(key=lambda r: r["last_evidence_at"], reverse=True)
+    items = sorted(items, key=lambda r: (r["stage"], r["hop_count"] > 1 and r["person_middles"] > 0, r["hop_count"], -r["pagerank_sum"]))[:limit]
     return {"method": "graph", "status": "ok" if items else "no_supported_path", "seeds": seeds, "items": items}
 
 
@@ -218,7 +318,8 @@ def answer(question: str, retrieval: dict[str, Any], method: str) -> dict[str, A
             names = {node.get("id"): node.get("name", node.get("id", "")) for node in item.get("nodes", [])}
             graph_path = [{"relation": edge.get("relation"), "source": edge.get("source"), "source_name": names.get(edge.get("source")), "target": edge.get("target"), "target_name": names.get(edge.get("target"))} for edge in item.get("edges", [])]
             for edge in item.get("edges", []):
-                for ev in edge.get("evidence", []):
+                # Một câu/cạnh là đủ để SLM thấy quan hệ; lấy cả 3 thì ngữ cảnh 40 nguồn chỉ chứa được 2–3 đường đi.
+                for ev in edge.get("evidence", [])[:1]:
                     context.append({"source_id": ev.get("evidence_id") or ev.get("relation_id"), "text": ev.get("quote", ""), "url": ev.get("url", ""), "title": ev.get("title", ""), "graph_path": graph_path, "path_rank": {"hops": item.get("hop_count"), "pagerank_sum": item.get("pagerank_sum"), "last_evidence_at": item.get("last_evidence_at")}})
         else:
             context.append({"source_id": item.get("evidence_id", f"vector-{i}"), "text": item.get("quote", ""), "url": item.get("url", ""), "title": item.get("title", "")})
@@ -233,6 +334,8 @@ def answer(question: str, retrieval: dict[str, Any], method: str) -> dict[str, A
     result = ModelClient(timeout=float(os.getenv("MODEL_API_TIMEOUT", "120"))).post("answer", payload)
     if result.get("schema_version") != SCHEMA_VERSION or not str(result.get("model_version", "")).strip():
         return {"status": "model_contract_error", "answer": "Dịch vụ trả lời thiếu schema_version hoặc model_version theo hợp đồng v1.", "source_ids": [], "retrieval": retrieval}
+    if result.get("status") == "insufficient_evidence":
+        return {"status": "insufficient_evidence", "answer": str(result.get("answer") or "Các nguồn tìm được chưa đủ để trả lời câu hỏi."), "source_ids": [], "retrieval": retrieval, "model_version": result.get("model_version", "")}
     allowed = {c["source_id"] for c in payload["context"]}
     returned_ids = result.get("source_ids", [])
     if not isinstance(returned_ids, list):

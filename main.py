@@ -173,6 +173,10 @@ def cmd_gold(args) -> None:
         from crawler import gold_eval
 
         gold_eval.split(force=args.force)
+    elif args.action == "multihop-eval":
+        from crawler import multihop_eval
+
+        multihop_eval.run(limit=args.limit)
     else:
         gold.multi_hop_duc(args.count, args.force)
 
@@ -354,7 +358,8 @@ def main() -> None:
     dc.add_argument("--model", action="store_true", help="Gọi API /embed để xác minh hợp đồng mô hình")
     dc.set_defaults(func=cmd_doctor)
     gd = sub.add_parser("gold", help="Lấy mẫu bộ gold (cạnh đồ thị + câu báo chí) để gán nhãn tay vào data/gold/")
-    gd.add_argument("action", choices=["sample", "check", "score", "split", "multi-hop"])
+    gd.add_argument("action", choices=["sample", "check", "score", "split", "multi-hop", "multihop-eval"])
+    gd.add_argument("--limit", type=int, help="multihop-eval: chỉ chạy N câu đầu để thử")
     gd.add_argument("--force", action="store_true", help="Tạo lại file đã có (xóa nhãn đã gán)")
     gd.add_argument("--count", type=int, default=15, help="Số câu hỏi ứng viên 2–3 bước, tối đa 100")
     gd.set_defaults(func=cmd_gold)

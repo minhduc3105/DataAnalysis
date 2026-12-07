@@ -49,7 +49,8 @@ export function AskPage() {
       {result && <Card title={result.status === 'ok' ? 'Trả lời' : 'Chưa đủ cơ sở'} subtitle={method === 'graph' ? 'Đường đi trên đồ thị tối đa ba bước' : 'Các câu bằng chứng gần nhất theo embedding'}>
         <p className="whitespace-pre-wrap text-sm leading-6 text-slate-800">{result.answer}</p>
         {result.sources?.length ? <div className="mt-5 border-t border-slate-200 pt-4"><h3 className="text-xs font-medium text-slate-500">Nguồn được trích</h3><ul className="mt-2 space-y-3">{result.sources.map((source) => <li key={source.source_id} className="text-sm"><p className="text-slate-700">“{source.text}”</p><a href={source.url} target="_blank" rel="noreferrer" className="mt-1 inline-flex items-center gap-1 text-xs text-blue-800 hover:underline">{source.title || source.source_id}<ExternalLink className="h-3 w-3" /></a></li>)}</ul></div> : null}
-        {result.status !== 'ok' && <p className="mt-3 text-xs text-slate-500">Kiểm tra Ollama/API mô hình, chỉ mục vector và đồ thị đã nạp bằng chứng.</p>}
+        {result.status === 'insufficient_evidence' && <p className="mt-3 text-xs text-slate-500">Mô hình đã đọc các nguồn tìm được nhưng không thấy câu trả lời trong đó. Thử hỏi cụ thể hơn hoặc đổi cách truy xuất.</p>}
+        {result.status !== 'ok' && result.status !== 'insufficient_evidence' && <p className="mt-3 text-xs text-slate-500">Kiểm tra Ollama/API mô hình, chỉ mục vector và đồ thị đã nạp bằng chứng.</p>}
       </Card>}
     </div>
   )
