@@ -492,22 +492,29 @@ def search(q: str = Query(..., min_length=1), limit: int = Query(15, le=50)) -> 
 ENTITY_FIELDS = "n.entity_id AS id, n.name AS name, [l IN labels(n) WHERE l <> 'Entity'][0] AS type"
 
 
+RECENT_NEIGHBORS = 12
+
+
 @app.get("/api/entity/{entity_id}")
 def entity(entity_id: str, limit: int = Query(60, le=300)) -> dict:
     found = run(f"MATCH (n:Entity {{entity_id: $id}}) RETURN {ENTITY_FIELDS}, properties(n) AS props", id=entity_id)
     if not found:
         raise HTTPException(404, "Không có thực thể này")
-    neighbors = run(
+    rows = run(
         """
         MATCH (n:Entity {entity_id: $id})-[r]-(m:Entity)
+        CALL (r) { MATCH (:Evidence {relation_id: r.relation_id})-[:FROM_DOCUMENT]->(d:Document) RETURN max(d.published_at) AS last_seen }
         RETURN m.entity_id AS id, m.name AS name, [l IN labels(m) WHERE l <> 'Entity'][0] AS type, type(r) AS relation,
                startNode(r) = n AS outgoing, r.relation_id AS relation_id, r.n_documents AS n_documents, r.first_year AS first_year,
-               r.weight AS weight, m.pagerank AS pagerank, m.community AS community
+               r.weight AS weight, m.pagerank AS pagerank, m.community AS community, last_seen
         ORDER BY coalesce(m.pagerank, 0) DESC, coalesce(r.n_documents, 0) DESC
-        LIMIT $limit
         """,
-        id=entity_id, limit=limit,
+        id=entity_id,
     )
+    top = rows[:limit]
+    # Bài mới chưa có PageRank và mới 1 tài liệu nên luôn rơi khỏi top; giữ thêm các quan hệ mới nhất.
+    newest = sorted(rows[limit:], key=lambda row: row["last_seen"] or "", reverse=True)[:RECENT_NEIGHBORS]
+    neighbors = top + newest
     counts = run("MATCH (n:Entity {entity_id: $id})-[r]-(:Entity) RETURN type(r) AS relation, count(*) AS n ORDER BY n DESC", id=entity_id)
     return {**found[0], "neighbors": neighbors, "relation_counts": counts}
 

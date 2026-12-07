@@ -275,8 +275,6 @@ def cmd_daily(args) -> None:
     from crawler import daily
     if args.action == "schedule":
         daily.schedule(args.at)
-    elif args.action == "suggest":
-        print(json.dumps(daily.suggest_seeds(), ensure_ascii=False, indent=2))
     else:
         daily.run_once(skip_crawl=args.skip_crawl, dry_run=args.dry_run)
 
@@ -440,8 +438,8 @@ def main() -> None:
     nw.add_argument("--search-limit", type=int, default=260)
     nw.set_defaults(func=cmd_news)
 
-    dy = sub.add_parser("daily", help="Cập nhật YouTube hằng ngày: crawl video mới → graph → nạp thêm Neo4j → đề xuất seed")
-    dy.add_argument("action", choices=["once", "schedule", "suggest"])
+    dy = sub.add_parser("daily", help="Cập nhật YouTube hằng ngày cho seed sẵn có: crawl video mới → graph → nạp thêm Neo4j")
+    dy.add_argument("action", choices=["once", "schedule"])
     dy.add_argument("--dry-run", action="store_true", help="once: crawl và dựng lại CSV nhưng chưa ghi Neo4j")
     dy.add_argument("--skip-crawl", action="store_true", help="once: bỏ bước gọi YouTube API, chỉ dựng lại từ dữ liệu thô")
     dy.add_argument("--at", default="07:00", help="schedule: giờ chạy hằng ngày HH:MM (giờ VN)")
