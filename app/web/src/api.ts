@@ -78,13 +78,6 @@ export interface MagazineBundle {
   activity: { name: string; documents: number }[]; roster_status: 'confirmed' | 'needs_review'
 }
 
-export interface WatchedEntity {
-  entity_id: string
-  name: string
-  type: string
-  pagerank?: number | null
-}
-
 export interface AlertItem {
   entity_id: string
   name: string
@@ -198,17 +191,7 @@ export const api = {
   evidence: (relationId: string) => get<Evidence[]>(`/evidence/${encodeURIComponent(relationId)}`),
   path: (source: string, target: string, maxHops = 3) => get<PathResult>('/path', { source, target, max_hops: maxHops }),
   feed: (params: { entity_id?: string; source?: string; platform?: string; date_from?: string; date_to?: string; limit?: number; offset?: number }) => get<FeedItem[]>('/feed', params),
-  watchlists: () => get<WatchedEntity[]>('/watchlists'),
   alerts: (scopeSteps = 1, eventTypes?: string[]) => get<AlertItem[]>('/alerts', { scope_steps: scopeSteps, event_types: eventTypes }),
-  addWatch: async (entity_id: string) => {
-    const res = await fetch('/api/watchlists', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ entity_id }) })
-    if (!res.ok) throw new Error((await res.json().catch(() => null))?.detail ?? res.statusText)
-    return res.json() as Promise<WatchedEntity>
-  },
-  removeWatch: async (entity_id: string) => {
-    const res = await fetch(`/api/watchlists/${encodeURIComponent(entity_id)}`, { method: 'DELETE' })
-    if (!res.ok) throw new Error((await res.json().catch(() => null))?.detail ?? res.statusText)
-  },
   trends: (days = 30, entity_id?: string, source?: string, community_id?: string, topic?: string, sentiment?: string) => get<TrendBundle>('/trends', { days, entity_id, source, community_id, topic, sentiment }),
   overview: (days = 7, source?: string) => get<OverviewBundle>('/overview', { days, source }),
   classifications: (limit = 10, offset = 0) => get<ClassificationBundle>('/classifications', { limit, offset }),

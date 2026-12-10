@@ -5,7 +5,7 @@ import { EntitySearch } from './EntitySearch'
 
 const NAV = [
   { to: '/', label: 'Trang chủ' }, { to: '/feed', label: 'Tin mới' }, { to: '/artists', label: 'Nghệ sĩ' },
-  { to: '/trends', label: 'Xu hướng' }, { to: '/watch', label: 'Theo dõi' },
+  { to: '/trends', label: 'Xu hướng' },
 ]
 const EXPLORE = [
   { to: '/explain', label: 'Vì sao liên quan?' }, { to: '/ask', label: 'Hỏi đáp có nguồn' }, { to: '/network', label: 'Mạng âm nhạc' },

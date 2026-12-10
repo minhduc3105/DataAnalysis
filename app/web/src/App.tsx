@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react'
-import { Route, Routes } from 'react-router-dom'
+import { Navigate, Route, Routes } from 'react-router-dom'
 import { Layout } from './components/Layout'
 
 const EntityPage = lazy(() => import('./pages/Entity').then((module) => ({ default: module.EntityPage })))
@@ -11,7 +11,6 @@ const MagazineTrends = lazy(() => import('./pages/Magazine').then((module) => ({
 const MagazineArtists = lazy(() => import('./pages/Magazine').then((module) => ({ default: module.MagazineArtists })))
 const MagazineArtistPage = lazy(() => import('./pages/Magazine').then((module) => ({ default: module.MagazineArtistPage })))
 const MagazineArticlePage = lazy(() => import('./pages/Magazine').then((module) => ({ default: module.MagazineArticlePage })))
-const WatchPage = lazy(() => import('./pages/Watch').then((module) => ({ default: module.WatchPage })))
 const AskPage = lazy(() => import('./pages/Ask').then((module) => ({ default: module.AskPage })))
 
 export default function App() {
@@ -24,7 +23,7 @@ export default function App() {
           <Route path="article/:id" element={<MagazineArticlePage />} />
           <Route path="artists" element={<MagazineArtists />} />
           <Route path="artists/:id" element={<MagazineArtistPage />} />
-          <Route path="watch" element={<WatchPage />} />
+          <Route path="watch" element={<Navigate to="/feed" replace />} />
           <Route path="trends" element={<MagazineTrends />} />
           <Route path="ask" element={<AskPage />} />
           <Route path="explain" element={<ExplainPage />} />

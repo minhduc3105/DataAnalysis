@@ -239,18 +239,6 @@ button { color: inherit; }
 .secondary-action:disabled { opacity: .45; cursor: not-allowed; }
 .feed-pagination { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; }
 .feed-pagination > span { color: var(--muted); font-size: 10px; text-align: center; }
-.watch-page { display: grid; gap: 18px; }
-.watch-page > .mb-6 { margin-bottom: 0; }
-.watch-page h1 { margin: 0; color: var(--ink); font-size: 25px; font-weight: 600; letter-spacing: -.035em; }
-.watch-page > .mb-6 p { margin-top: 6px; color: var(--muted); font-size: 13px; }
-.watch-filters { display: grid; grid-template-columns: minmax(210px, .7fr) minmax(0, 2fr); gap: 14px; padding: 13px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); }
-.watch-filters > label { display: grid; align-content: start; gap: 5px; color: var(--muted); font-size: 10px; font-weight: 500; }
-.watch-filters select { width: 100%; min-height: 36px; padding: 0 9px; border: 1px solid var(--control); border-radius: 6px; background: var(--surface); color: var(--ink); font-size: 11px; }
-.watch-filters fieldset { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; min-width: 0; margin: 0; padding: 0; border: 0; }
-.watch-filters legend { margin-bottom: 6px; color: var(--muted); font-size: 10px; font-weight: 500; }
-.watch-filters fieldset label { display: inline-flex; align-items: center; gap: 5px; color: var(--ink); font-size: 10px; }
-.watch-filters fieldset input { accent-color: var(--accent); }
-.watch-filters fieldset small { flex-basis: 100%; color: var(--faint); font-size: 9px; }
 .entity-doc-count.is-rising { color: var(--positive); font-weight: 600; }
 
 @media (max-width: 1100px) {
@@ -295,8 +283,6 @@ button { color: inherit; }
   .feed-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .feed-context { position: static; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .feed-context .context-link { grid-column: 1 / -1; }
-  .watch-filters { grid-template-columns: minmax(0, 1fr); }
-  .watch-filters fieldset { gap: 9px 12px; }
 }
 @media (max-width: 480px) {
   .app-topbar { min-height: 51px; padding: 0 12px; }
@@ -319,7 +305,6 @@ button { color: inherit; }
   .feed-context .context-link { grid-column: auto; }
   .feed-pagination { flex-wrap: wrap; }
   .feed-pagination > span { order: -1; width: 100%; }
-  .watch-page h1 { font-size: 22px; }
   .evidence-document { padding: 12px; }
   .document-meta { gap: 5px 8px; }
   .document-meta time { font-size: 9px; }
