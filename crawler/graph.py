@@ -658,13 +658,17 @@ def _prune(g: Graph, mentions: list[dict], vn_docs: set[str], in_press: set[str]
 
     # HLV/giám khảo của một show ("Team Rhymastic") không đồng thời là thí sinh của show đó.
     # HLV/giám khảo ở bất kỳ mùa nào của cùng chương trình (theo "Team X" hoặc seeds/show_roles.csv) không phải thí sinh.
-    show_family = {eid: normalize_name(re.sub(r"\s+(?:mùa \d+|\d{4})$", "", g.names[eid].most_common(1)[0][0])) for eid, e in g.entities.items() if e["entity_type"] in {"Show", "Event"}}
+    show_names = {eid: g.names[eid].most_common(1)[0][0] for eid, e in g.entities.items() if e["entity_type"] in {"Show", "Event"}}
+    show_family = {eid: normalize_name(re.sub(r"\s+(?:mùa \d+|\d{4})$", "", name)) for eid, name in show_names.items()}
+    show_keys = {eid: normalize_name(name) for eid, name in show_names.items()}
     roles = load_show_roles()
     judge_keys = {(g.keys.get(src), show_family.get(tgt)) for (src, rtype, tgt) in g.relations if rtype == "JUDGE_ON"}
     judge_keys |= {k for k, role in roles.items() if role != GUEST_ROLE}
     guest_keys = {k for k, role in roles.items() if role == GUEST_ROLE}
     renamed: dict[str, str] = {}
-    for k in [k for k in g.relations if k[1] == "CONTESTANT_ON" and (g.keys.get(k[0]), show_family.get(k[2])) in guest_keys]:
+    for k in [k for k in g.relations if k[1] == "CONTESTANT_ON" and (
+        (g.keys.get(k[0]), show_keys.get(k[2])) in guest_keys or (g.keys.get(k[0]), show_family.get(k[2])) in guest_keys
+    )]:
         rel = g.relations.pop(k)
         new_key = (k[0], "PERFORMED_AT", k[2])
         if new_key in g.relations:

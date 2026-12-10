@@ -35070,7 +35070,6 @@ REL_040544,PER_0007,CONTESTANT_ON,SHO_0013,chờ kiểm tra,không,,,tiết mụ
 REL_040545,PER_0123,PERFORMED_AT,SHO_0021,chờ kiểm tra,không,,,biểu diễn trong chương trình/concert (tiêu đề video/album ghi tên chương trình),,Anh Tú Atus,Biển Của Hy Vọng mùa 1,1
 REL_040546,PER_3982,CONTESTANT_ON,SHO_0004,chờ kiểm tra,không,,,tiết mục trong chương trình (tiêu đề video/album ghi tên chương trình),,(S)TRONG,Anh Trai Vượt Ngàn Chông Gai 2024,9
 REL_040547,PER_3984,CONTESTANT_ON,SHO_0004,chờ kiểm tra,không,,,tiết mục trong chương trình (tiêu đề video/album ghi tên chương trình),,Duy Khánh 周周,Anh Trai Vượt Ngàn Chông Gai 2024,10
-REL_040548,PER_3983,CONTESTANT_ON,SHO_0004,chờ kiểm tra,không,,,tiết mục trong chương trình (tiêu đề video/album ghi tên chương trình),,Đinh Nhật Minh Flute,Anh Trai Vượt Ngàn Chông Gai 2024,1
 REL_040550,PER_4233,CONTESTANT_ON,SHO_0004,chờ kiểm tra,không,,,tiết mục trong chương trình (tiêu đề video/album ghi tên chương trình),,Hồ Nga,Anh Trai Vượt Ngàn Chông Gai 2024,1
 REL_040552,PER_4235,CONTESTANT_ON,SHO_0004,chờ kiểm tra,không,,,tiết mục trong chương trình (tiêu đề video/album ghi tên chương trình),,NSND Hữu Quốc,Anh Trai Vượt Ngàn Chông Gai 2024,1
 REL_040553,PER_4236,CONTESTANT_ON,SHO_0004,chờ kiểm tra,không,,,tiết mục trong chương trình (tiêu đề video/album ghi tên chương trình),,NSND Thu Huyền,Anh Trai Vượt Ngàn Chông Gai 2024,1
@@ -35581,3 +35580,4 @@ REL_041058,PER_4350,PERFORMED,SON_7083,chờ kiểm tra,không,,,trình bày,,Xu
 REL_041059,PER_0013,COLLABORATED_WITH,PER_4350,chờ kiểm tra,có,,,cùng trình bày một bài,,Quang Hùng MasterD,Xuân Định K.Y,2
 REL_041060,PER_3913,COLLABORATED_WITH,PER_4350,chờ kiểm tra,có,,,cùng trình bày một bài,,Orinn,Xuân Định K.Y,1
 REL_041061,PER_4350,PERFORMED,SON_7114,chờ kiểm tra,không,,,trình bày,,Xuân Định K.Y,TOGETHER WE SHINE,1
+REL_041062,PER_3983,PERFORMED_AT,SHO_0004,chờ kiểm tra,không,,,khách mời biểu diễn (seeds/show_roles.csv),,Đinh Nhật Minh Flute,Anh Trai Vượt Ngàn Chông Gai 2024,1

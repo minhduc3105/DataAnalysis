@@ -6,16 +6,23 @@ import { TypeBadge } from './ui'
 
 export function EntitySearch({ onSelect, placeholder = 'Tìm nghệ sĩ, bài hát, công ty…', initialValue = '' }: { onSelect: (hit: SearchHit) => void; placeholder?: string; initialValue?: string }) {
   const [q, setQ] = useState(initialValue)
-  const [hits, setHits] = useState<SearchHit[]>([])
+  const [result, setResult] = useState<{ query: string; hits: SearchHit[]; failed: boolean } | null>(null)
   const [open, setOpen] = useState(false)
   const debounced = useDebounced(q)
-  const visibleHits = debounced.trim() && debounced !== initialValue ? hits : []
+  const query = q.trim()
+  const active = result?.query === query ? result : null
+  const visibleHits = active?.hits ?? []
+  const showOptions = open && query !== '' && query !== initialValue.trim()
   const box = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    if (!debounced.trim() || debounced === initialValue) return
+    const query = debounced.trim()
+    if (!query || query === initialValue.trim()) return
     let alive = true
-    api.search(debounced).then((h) => alive && setHits(h), () => alive && setHits([]))
+    api.search(query).then(
+      (hits) => { if (alive) setResult({ query, hits, failed: false }) },
+      () => { if (alive) setResult({ query, hits: [], failed: true }) },
+    )
     return () => {
       alive = false
     }
@@ -37,11 +44,17 @@ export function EntitySearch({ onSelect, placeholder = 'Tìm nghệ sĩ, bài h�
           setOpen(true)
         }}
         onFocus={() => setOpen(true)}
+        onKeyDown={(event) => { if (event.key === 'Escape') setOpen(false) }}
         placeholder={placeholder}
         className="w-full rounded-xl border border-slate-200 bg-white py-2 pl-9 pr-3 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
       />
-      {open && visibleHits.length > 0 && (
-        <ul className="absolute z-30 mt-1 max-h-80 w-full overflow-auto rounded-xl border border-slate-200 bg-white py-1 shadow-lg">
+      {showOptions && (
+        <ul className="entity-search-results absolute z-30 mt-1 max-h-80 w-full overflow-auto rounded-xl border border-slate-200 bg-white py-1 shadow-lg">
+          {visibleHits.length === 0 && (
+            <li role="status" className="px-3 py-2 text-sm text-slate-600">
+              {!active ? 'Đang tìm…' : active.failed ? 'Tìm kiếm gặp lỗi. Hãy thử lại.' : 'Không tìm thấy thực thể.'}
+            </li>
+          )}
           {visibleHits.map((h) => (
             <li key={h.id}>
               <button
@@ -53,7 +66,7 @@ export function EntitySearch({ onSelect, placeholder = 'Tìm nghệ sĩ, bài h�
                 }}
                 className="flex w-full items-center justify-between gap-3 px-3 py-2 text-left text-sm hover:bg-slate-50"
               >
-                <span className="truncate font-medium text-slate-800">{h.name}</span>
+                <span className="entity-search-name truncate font-medium text-slate-800">{h.name}</span>
                 <span className="flex shrink-0 items-center gap-2 text-xs text-slate-400">
                   {h.degree} liên kết <TypeBadge type={h.type} />
                 </span>

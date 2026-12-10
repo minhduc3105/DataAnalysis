@@ -1,174 +1,82 @@
 {
-  "selected": 6637,
-  "eligible_before_limit": 6637,
+  "selected": 1369,
+  "eligible_before_limit": 1369,
   "deferred_by_limit": 0,
-  "deferred_by_resolve_limit": 4577,
-  "processed_this_run": 6637,
-  "publisher_pages_fetched": 2043,
-  "complete_fields": 1886,
-  "accepted_for_analysis": 1455,
-  "missing_fields_or_review": 588,
+  "deferred_by_resolve_limit": 1319,
+  "processed_this_run": 1369,
+  "publisher_pages_fetched": 44,
+  "complete_fields": 31,
+  "accepted_for_analysis": 23,
+  "missing_fields_or_review": 21,
   "missing_field_counts": {
-    "published_at": 157,
+    "published_at": 13,
     "title": 1
   },
   "out_of_period": 0,
-  "resolved_links": 483,
-  "errors": 17,
+  "resolved_links": 44,
+  "errors": 6,
   "error_steps": {
-    "resolve_browser": 17
+    "resolve_http": 4,
+    "resolve_browser": 2
   },
   "error_counts": {
-    "trang trung gian/consent/đăng nhập/CAPTCHA; chưa tới trang bài báo": 1,
-    "redirect chưa ổn định sau 30 giây; URL cuối quan sát được: https://news.google.com/rss/articles/CBMieEFVX3lxTFBDcjdrMTJpU0dnVlpoaVYyOUdUUzJvcjA3VE5xalJZR1NKbHJpLUwydUJ4ZjlIay1Pd2Jfdkd1c0M3LUFQdDhNMEN2ODVQdWx6QVZTZHVJLUhFTzhkV1VSOXdJd2ZLeGpVelg0MWVyOGUyY3BNQUdWVQ?oc=5": 1,
-    "": 7,
-    "redirect chưa ổn định sau 30 giây; URL cuối quan sát được: https://news.google.com/rss/articles/CBMid0FVX3lxTE9VclZ1YUVYRlBXemVLOTQ1S2RmeWdnblp5RUhOcUFSWGFndGRLZzZpUndyTDBBc3BtUERjSmRJVjZIdnlaU1k2bnBJeFlMejR4NGNHaDBJUTFINUFLdlJCQnFPaGRlczFHQzdkUGp0aS1ERXc4bXRV?oc=5": 1,
-    "redirect chưa ổn định sau 30 giây; URL cuối quan sát được: https://news.google.com/rss/articles/CBMivgFBVV95cUxNSUJlUlhDUnlHZ0dibmc1Q3V5V0hud2hSajRyNUR4Q0ZaTHpaS1UzY1NIdmhIaE94NXNTQWQtV1RRR25QT3l1NXVuaW4tTGV6dC1CWXprWEdBdHU0dHpvUDl2VGp5UlpHdjB1d0dLN0FwYlBISmJrcy1JSVNRWkRxM2ppQjlEaEFUS3g5cDFObTNKV0NkY3ByX2pxY19zYU10ZkFRd0RZXzZHekRRR3Y2ZnlzZGszQ19udW85Rmln?oc=5": 1,
-    "redirect chưa ổn định sau 30 giây; URL cuối quan sát được: https://news.google.com/rss/articles/CBMirgFBVV95cUxNSkNEWllRNGxpbjByUDRFRzFiVUdxbUFWbWluUFQ3RjczNlRyTkpnZUozVDNpLXVNQlVHaUp6Q1JpUWc5M0d5SERBMW83bnE5cTV0dW5WdF9jR3IxUE0zQjBzX1R3REMxSm9zRHptd1htZFVGRS15MzkwSE93UFVzOHJIaHNnZTV2dnZXLVNUYnp0YTRBV1N4S01nTnljT0RibUhFRnJ1RUZsVk42WHc?oc=5&hl=en-US&gl=US&ceid=US:en": 1,
-    "redirect chưa ổn định sau 30 giây; URL cuối quan sát được: https://news.google.com/rss/articles/CBMipgFBVV95cUxNUEpwb09uZmhUbEZxc1lrYUx5eFFaZ3o0VVU3WTMwbTVCd1J4MWVzZzF6OC1wRVgxNWJSZ1Zmal93dDZ0VkpWREpxdWd3bjRMVW9tN0d6TkxvODB0R2czQ0twb1VpSC1tWDRIYVRfSkRPQnZtdjlpU0dGUGpBdFc2ZHhDQ0ZCT3l2ajQxb2UtVGZCUWN5ZWYyT0RhLWNDSXhOR3hjLTdn?oc=5&hl=en-US&gl=US&ceid=US:en": 1,
-    "redirect chưa ổn định sau 30 giây; URL cuối quan sát được: https://news.google.com/rss/articles/CBMiSEFVX3lxTE80NFpDT0pzTjNMWG1ra3FYM0hUNUFFQzZmSHJJVG40LWtyTV8zbXo1MXJmMGg2Y2RwLUJvTHJ1dmV4SV93TDkxNQ?oc=5&hl=en-US&gl=US&ceid=US:en": 1,
-    "redirect chưa ổn định sau 30 giây; URL cuối quan sát được: https://news.google.com/rss/articles/CBMi1wFBVV95cUxPbU01SFlVeFprdmh5NFg1UV94Yl9qREtOajdGM0pxMUR1SkZqNXAxMWFkd2Z2YzhZNGFtck1ocF9TbnhKTHBIMnhVVG91VkpFSW1Tdy1nNnJVRncxdkExNkpZMFhCVjczZUptRTlmeUFXdzA0TGx1Ymc5dk5QVEFzMUFDMmUwVmE0R2pRTnAyWDhPMGNKU283aXEtNk5IS0ltQTRrd2UtNy1tZjZYS1gwS3pVUzlnRWtkN1NOdERZZUF1MjZWQ1lGMHo0YnFjM3RoYXgzWC1Hdw?oc=5": 1,
-    "redirect chưa ổn định sau 30 giây; URL cuối quan sát được: https://news.google.com/rss/articles/CBMidkFVX3lxTFB1QkJGWllVakNlOUlCekh5TVBhaWRwSkJKNVNwOVVhUHdqNWJ2RzN3TnVWN0JCQllOTU4ybk9paHdsZEJBaUhkZ2JDRWFNS2FfYXpOZjNGcnp2SE9DWnhJaTM3dkRVRmkxN052NVpCelF6T0JzSnc?oc=5": 1,
-    "redirect chưa ổn định sau 30 giây; URL cuối quan sát được: https://news.google.com/rss/articles/CBMimAFBVV95cUxPby1FNkFEVFcxbmtHc0NNdVhLQzBCdENqb09PODE2SGw2UzlvQU5sOGRCWXNRSkJrYllERC1VOWdzMGtxWWRYUlVUNGRxajg4YW10TXRCdnJaVjVZY1RLYVdIalNYaHFSVWg2SnZYOTZaOVNrOC1KeXVsTjlkQmlzbVQ0Ty1JV3dGcGg0bFJXbFlqTmRGdldJMw?oc=5&hl=en-US&gl=US&ceid=US:en": 1
+    "429 Client Error: Too Many Requests for url: https://news.google.com/rss/articles/CBMirgFBVV95cUxOanlCWnFlbXczRVRVYWV3YTYxQkZRQWg0MUFOb2Z5VERHbWdrdjN0UkZkdG0zc3JtSHZXa2VKRWl6QVdYd2dIbmNFNU83UnYwT3puQ05FTUpsbmpfV2kxOVhmQ0lRTGstS1ZLYXVpdlJFVmFsVzdoMkpudnNCeWJxUWxleV9YYmxseVRvT1FqaUJqSVRtNkVWSFZEaFBVOUVKeEdldlJrV1dJWFQ0REE?oc=5": 1,
+    "429 Client Error: Too Many Requests for url: https://news.google.com/rss/articles/CBMiwgFBVV95cUxNbFdVUnBmRDdwamNMb0xWZ1cydi0yS2FtWHNwTFgzNWk2QS1EXzVCRWFuUFlqc0lEX050c1piWktRZncyN29CN2VjamZUQzNxc0dkZG80b1pwRmFTUGtvZjJSaHRtanZBU2tjdHZvVFJMTHZaNlhTMEd5RW02M0NvTkRtM2NmMEhRUFhyRnBaRUFwdVRuLVNIMVJpMGJZZG1uajhFVGNGUGk1WENKaFRWUFg2MGIydGE2TUYxaUdGVWlFZw?oc=5&hl=en-US&gl=US&ceid=US:en": 1,
+    "429 Client Error: Too Many Requests for url: https://news.google.com/rss/articles/CBMiugFBVV95cUxOTXVnckNpa0VobEtoRXNwb3QyOFJ4MHJRMGs1ZFBna1lnTkJWR0hQVV9nWWFKN09LajdQWFZBc1lTcnZfNzZRODlXLUhRUmJRWUNTaWpIOENnN0ZqTlhrNURpdEttcE1fNjA2V1hOYjl5Umd1N0hmUWxsdGdESGFlNklSaXlrUGpWSzVpQUlHcWtvYmJnSUFFS1hfbmpVV2xNdjFEOWoxd3Z4LV9hbWpHMkUxOW5abzJMV1E?oc=5&hl=en-US&gl=US&ceid=US:en": 1,
+    "429 Client Error: Too Many Requests for url: https://news.google.com/rss/articles/CBMiwwFBVV95cUxPMEVybFl2ODhLNTVLVXdXdXhJVDFaQTgtZl9yNXdMRzltNVJZN2lIdEg3UXhhMWxkU1g5bEdibS15RlFuZEZ6c3ZyYXZCOE5WbTlwUWQxc3M1Y0JJdFRaNVBmUHo5WlNFUjR0RUl1VVhFZWZqeEs4UnphOGFxNDV1eTdPaHNxX3JiTnN6SzhtbzB3SS1FRkpLQzdEdnpjZkVLVkUyUEFMV1U0amVheFoxQjBVSC1sUkF1WTc5X0FZY3MwejQ?oc=5&hl=en-US&gl=US&ceid=US:en": 1,
+    "redirect chưa ổn định sau 30 giây; URL cuối quan sát được: https://news.google.com/rss/articles/CBMi7wFBVV95cUxOb3BOb1lqV2FBdWxjYjRPaUt4SVNCTGNoRHVaTW1ZZml6dkFEdzlNV24tNDUxcVFOVWh6RUdzT2NHTXJZOVpyamkzWXlEdFQ5UGdfc2ltNkNvRS13Wjg5UkhORlhhb2x4cTN6ZWZ3TTVpY0JYS1pTNVlyTWlZMnotU0tpaFp1cWE4bU40RWM4VDNiMHRqWVNXd1lQalJYQi1jUVJLTmdXS1N0NzFIbDV5YTdXM28tT1JBNlB2ZU1EamhSaEJ5OVRJdTI1Ni1Gb1IxVmdrbEExM3VzeGlKMVZVUnE5SElWSVRkWTVLRFlIcw?oc=5": 1,
+    "redirect chưa ổn định sau 30 giây; URL cuối quan sát được: https://news.google.com/rss/articles/CBMipwFBVV95cUxOY1M0UzBiZ2JjYVIyemRESkU1cGpvaGMzSVdwMm5hYTdFamJKYnhaZi1lc0ZRSWNiR0w5OFRuMXF1NWZtdjRSRzl3V3dpcnRVMmFUOW5lZGZBVldXWVUtYTV3UFliUzktY1hzOHc3SFYtMlV2SkxtN1FsdHVtZ0RXVFIwMTBJaDlLYkZ4endxZmoxZGpISW1FVHBIQkZzRjdYT28yMTZ2NA?oc=5&hl=en-US&gl=US&ceid=US:en": 1
   },
   "error_samples": [
     {
-      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBfbGpFZUUzWkJUUUl0by1rSV9mZzdfWUNGX2FhakRYN3V1eXBFSE8xTHJuSlh3cDg1YUdLVklJZzRpNTlSQVc0ZXRUd1RzblQxb2cxdlYyUldVYTluanBQT1lZaFpXN1MyUFk2cXJkZTZ1VDNHVDlaQnBLVnd0VlE?oc=5",
-      "error": "trang trung gian/consent/đăng nhập/CAPTCHA; chưa tới trang bài báo",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOanlCWnFlbXczRVRVYWV3YTYxQkZRQWg0MUFOb2Z5VERHbWdrdjN0UkZkdG0zc3JtSHZXa2VKRWl6QVdYd2dIbmNFNU83UnYwT3puQ05FTUpsbmpfV2kxOVhmQ0lRTGstS1ZLYXVpdlJFVmFsVzdoMkpudnNCeWJxUWxleV9YYmxseVRvT1FqaUJqSVRtNkVWSFZEaFBVOUVKeEdldlJrV1dJWFQ0REE?oc=5",
+      "error": "429 Client Error: Too Many Requests for url: https://news.google.com/rss/articles/CBMirgFBVV95cUxOanlCWnFlbXczRVRVYWV3YTYxQkZRQWg0MUFOb2Z5VERHbWdrdjN0UkZkdG0zc3JtSHZXa2VKRWl6QVdYd2dIbmNFNU83UnYwT3puQ05FTUpsbmpfV2kxOVhmQ0lRTGstS1ZLYXVpdlJFVmFsVzdoMkpudnNCeWJxUWxleV9YYmxseVRvT1FqaUJqSVRtNkVWSFZEaFBVOUVKeEdldlJrV1dJWFQ0REE?oc=5",
+      "step": "resolve_http",
+      "http_status": 429,
+      "final_url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOanlCWnFlbXczRVRVYWV3YTYxQkZRQWg0MUFOb2Z5VERHbWdrdjN0UkZkdG0zc3JtSHZXa2VKRWl6QVdYd2dIbmNFNU83UnYwT3puQ05FTUpsbmpfV2kxOVhmQ0lRTGstS1ZLYXVpdlJFVmFsVzdoMkpudnNCeWJxUWxleV9YYmxseVRvT1FqaUJqSVRtNkVWSFZEaFBVOUVKeEdldlJrV1dJWFQ0REE?oc=5",
+      "response_snippet": "Sorry... body { font-family: verdana, arial, sans-serif; background-color: #fff; color: #000; } G o o g l e Sorry... We're sorry... ... but your computer or network may be sending automated queries. To protect our users, we can't process your request right now. See Google Help for more information. Google Home"
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNbFdVUnBmRDdwamNMb0xWZ1cydi0yS2FtWHNwTFgzNWk2QS1EXzVCRWFuUFlqc0lEX050c1piWktRZncyN29CN2VjamZUQzNxc0dkZG80b1pwRmFTUGtvZjJSaHRtanZBU2tjdHZvVFJMTHZaNlhTMEd5RW02M0NvTkRtM2NmMEhRUFhyRnBaRUFwdVRuLVNIMVJpMGJZZG1uajhFVGNGUGk1WENKaFRWUFg2MGIydGE2TUYxaUdGVWlFZw?oc=5",
+      "error": "429 Client Error: Too Many Requests for url: https://news.google.com/rss/articles/CBMiwgFBVV95cUxNbFdVUnBmRDdwamNMb0xWZ1cydi0yS2FtWHNwTFgzNWk2QS1EXzVCRWFuUFlqc0lEX050c1piWktRZncyN29CN2VjamZUQzNxc0dkZG80b1pwRmFTUGtvZjJSaHRtanZBU2tjdHZvVFJMTHZaNlhTMEd5RW02M0NvTkRtM2NmMEhRUFhyRnBaRUFwdVRuLVNIMVJpMGJZZG1uajhFVGNGUGk1WENKaFRWUFg2MGIydGE2TUYxaUdGVWlFZw?oc=5&hl=en-US&gl=US&ceid=US:en",
+      "step": "resolve_http",
+      "http_status": 429,
+      "final_url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNbFdVUnBmRDdwamNMb0xWZ1cydi0yS2FtWHNwTFgzNWk2QS1EXzVCRWFuUFlqc0lEX050c1piWktRZncyN29CN2VjamZUQzNxc0dkZG80b1pwRmFTUGtvZjJSaHRtanZBU2tjdHZvVFJMTHZaNlhTMEd5RW02M0NvTkRtM2NmMEhRUFhyRnBaRUFwdVRuLVNIMVJpMGJZZG1uajhFVGNGUGk1WENKaFRWUFg2MGIydGE2TUYxaUdGVWlFZw?oc=5&hl=en-US&gl=US&ceid=US:en",
+      "response_snippet": "Sorry... body { font-family: verdana, arial, sans-serif; background-color: #fff; color: #000; } G o o g l e Sorry... We're sorry... ... but your computer or network may be sending automated queries. To protect our users, we can't process your request right now. See Google Help for more information. Google Home"
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOTXVnckNpa0VobEtoRXNwb3QyOFJ4MHJRMGs1ZFBna1lnTkJWR0hQVV9nWWFKN09LajdQWFZBc1lTcnZfNzZRODlXLUhRUmJRWUNTaWpIOENnN0ZqTlhrNURpdEttcE1fNjA2V1hOYjl5Umd1N0hmUWxsdGdESGFlNklSaXlrUGpWSzVpQUlHcWtvYmJnSUFFS1hfbmpVV2xNdjFEOWoxd3Z4LV9hbWpHMkUxOW5abzJMV1E?oc=5",
+      "error": "429 Client Error: Too Many Requests for url: https://news.google.com/rss/articles/CBMiugFBVV95cUxOTXVnckNpa0VobEtoRXNwb3QyOFJ4MHJRMGs1ZFBna1lnTkJWR0hQVV9nWWFKN09LajdQWFZBc1lTcnZfNzZRODlXLUhRUmJRWUNTaWpIOENnN0ZqTlhrNURpdEttcE1fNjA2V1hOYjl5Umd1N0hmUWxsdGdESGFlNklSaXlrUGpWSzVpQUlHcWtvYmJnSUFFS1hfbmpVV2xNdjFEOWoxd3Z4LV9hbWpHMkUxOW5abzJMV1E?oc=5&hl=en-US&gl=US&ceid=US:en",
+      "step": "resolve_http",
+      "http_status": 429,
+      "final_url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOTXVnckNpa0VobEtoRXNwb3QyOFJ4MHJRMGs1ZFBna1lnTkJWR0hQVV9nWWFKN09LajdQWFZBc1lTcnZfNzZRODlXLUhRUmJRWUNTaWpIOENnN0ZqTlhrNURpdEttcE1fNjA2V1hOYjl5Umd1N0hmUWxsdGdESGFlNklSaXlrUGpWSzVpQUlHcWtvYmJnSUFFS1hfbmpVV2xNdjFEOWoxd3Z4LV9hbWpHMkUxOW5abzJMV1E?oc=5&hl=en-US&gl=US&ceid=US:en",
+      "response_snippet": "Sorry... body { font-family: verdana, arial, sans-serif; background-color: #fff; color: #000; } G o o g l e Sorry... We're sorry... ... but your computer or network may be sending automated queries. To protect our users, we can't process your request right now. See Google Help for more information. Google Home"
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPMEVybFl2ODhLNTVLVXdXdXhJVDFaQTgtZl9yNXdMRzltNVJZN2lIdEg3UXhhMWxkU1g5bEdibS15RlFuZEZ6c3ZyYXZCOE5WbTlwUWQxc3M1Y0JJdFRaNVBmUHo5WlNFUjR0RUl1VVhFZWZqeEs4UnphOGFxNDV1eTdPaHNxX3JiTnN6SzhtbzB3SS1FRkpLQzdEdnpjZkVLVkUyUEFMV1U0amVheFoxQjBVSC1sUkF1WTc5X0FZY3MwejQ?oc=5",
+      "error": "429 Client Error: Too Many Requests for url: https://news.google.com/rss/articles/CBMiwwFBVV95cUxPMEVybFl2ODhLNTVLVXdXdXhJVDFaQTgtZl9yNXdMRzltNVJZN2lIdEg3UXhhMWxkU1g5bEdibS15RlFuZEZ6c3ZyYXZCOE5WbTlwUWQxc3M1Y0JJdFRaNVBmUHo5WlNFUjR0RUl1VVhFZWZqeEs4UnphOGFxNDV1eTdPaHNxX3JiTnN6SzhtbzB3SS1FRkpLQzdEdnpjZkVLVkUyUEFMV1U0amVheFoxQjBVSC1sUkF1WTc5X0FZY3MwejQ?oc=5&hl=en-US&gl=US&ceid=US:en",
+      "step": "resolve_http",
+      "http_status": 429,
+      "final_url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPMEVybFl2ODhLNTVLVXdXdXhJVDFaQTgtZl9yNXdMRzltNVJZN2lIdEg3UXhhMWxkU1g5bEdibS15RlFuZEZ6c3ZyYXZCOE5WbTlwUWQxc3M1Y0JJdFRaNVBmUHo5WlNFUjR0RUl1VVhFZWZqeEs4UnphOGFxNDV1eTdPaHNxX3JiTnN6SzhtbzB3SS1FRkpLQzdEdnpjZkVLVkUyUEFMV1U0amVheFoxQjBVSC1sUkF1WTc5X0FZY3MwejQ?oc=5&hl=en-US&gl=US&ceid=US:en",
+      "response_snippet": "Sorry... body { font-family: verdana, arial, sans-serif; background-color: #fff; color: #000; } G o o g l e Sorry... We're sorry... ... but your computer or network may be sending automated queries. To protect our users, we can't process your request right now. See Google Help for more information. Google Home"
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxOb3BOb1lqV2FBdWxjYjRPaUt4SVNCTGNoRHVaTW1ZZml6dkFEdzlNV24tNDUxcVFOVWh6RUdzT2NHTXJZOVpyamkzWXlEdFQ5UGdfc2ltNkNvRS13Wjg5UkhORlhhb2x4cTN6ZWZ3TTVpY0JYS1pTNVlyTWlZMnotU0tpaFp1cWE4bU40RWM4VDNiMHRqWVNXd1lQalJYQi1jUVJLTmdXS1N0NzFIbDV5YTdXM28tT1JBNlB2ZU1EamhSaEJ5OVRJdTI1Ni1Gb1IxVmdrbEExM3VzeGlKMVZVUnE5SElWSVRkWTVLRFlIcw?oc=5",
+      "error": "redirect chưa ổn định sau 30 giây; URL cuối quan sát được: https://news.google.com/rss/articles/CBMi7wFBVV95cUxOb3BOb1lqV2FBdWxjYjRPaUt4SVNCTGNoRHVaTW1ZZml6dkFEdzlNV24tNDUxcVFOVWh6RUdzT2NHTXJZOVpyamkzWXlEdFQ5UGdfc2ltNkNvRS13Wjg5UkhORlhhb2x4cTN6ZWZ3TTVpY0JYS1pTNVlyTWlZMnotU0tpaFp1cWE4bU40RWM4VDNiMHRqWVNXd1lQalJYQi1jUVJLTmdXS1N0NzFIbDV5YTdXM28tT1JBNlB2ZU1EamhSaEJ5OVRJdTI1Ni1Gb1IxVmdrbEExM3VzeGlKMVZVUnE5SElWSVRkWTVLRFlIcw?oc=5",
       "step": "resolve_browser",
       "http_status": 200,
-      "final_url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBfbGpFZUUzWkJUUUl0by1rSV9mZzdfWUNGX2FhakRYN3V1eXBFSE8xTHJuSlh3cDg1YUdLVklJZzRpNTlSQVc0ZXRUd1RzblQxb2cxdlYyUldVYTluanBQT1lZaFpXN1MyUFk2cXJkZTZ1VDNHVDlaQnBLVnd0VlE?oc=5&hl=en-US&gl=US&ceid=US:en",
-      "response_snippet": "window.WIZ_global_data = {\"AfY8Hf\":false,\"Dftppe\":\"%.@.]\",\"DpimGf\":false,\"EP1ykd\":[\"/_/*\",\"/_/SubscribewithgoogleClientUi\",\"/_/SubscribewithgoogleClientUi/*\",\"/_nm\",\"/_nm/\",\"/_nm/*\",\"/accounts/*\",\"/debug\",\"/debug/\",\"/debug/*\",\"/eval\",\"/eval/*\",\"/swg\",\"/swg/\",\"/swg/*\"],\"FL1an\":false,\"FdrFJe\":\"-762101860830885589\",\"Fwhl2e\":\"%.@.[\\\"en-US\\\",\\\"US\\\",[\\\"FINANCE_TOP_INDICES\\\",\\\"GENESIS_PUBLISHER_SECTION\\\",\\\"WEB_TEST_1_0_0\\\"],null,null,1,1,\\\"US:en\\\",null,null,null,null,null,null,null,false,5],\\\"en-US\\\",\\\"US\\\",true,[3,5,9,17],1,true,\\\"1033341922\\\",null,null,null,false]\",\"GASP4\":1333,\"Guyvcf\":\"/home\",\"HiPsbb\":1,\"Im6cmf\":\"/_/DotsSplashUi\",\"JgLEj\":0,\"LVIXXb\":1,\"LoQv7e\":false,\"MT7f9b\":[],\"MUE6Ne\":\"dots-splash\",\"MZbqOb\":\"//www.google.com/setprefs?cs\\u003d2\\u0026sig\\u003d0_FbSGtmDELlngDhaxjRm440cTaKk%3D\\u"
+      "final_url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxOb3BOb1lqV2FBdWxjYjRPaUt4SVNCTGNoRHVaTW1ZZml6dkFEdzlNV24tNDUxcVFOVWh6RUdzT2NHTXJZOVpyamkzWXlEdFQ5UGdfc2ltNkNvRS13Wjg5UkhORlhhb2x4cTN6ZWZ3TTVpY0JYS1pTNVlyTWlZMnotU0tpaFp1cWE4bU40RWM4VDNiMHRqWVNXd1lQalJYQi1jUVJLTmdXS1N0NzFIbDV5YTdXM28tT1JBNlB2ZU1EamhSaEJ5OVRJdTI1Ni1Gb1IxVmdrbEExM3VzeGlKMVZVUnE5SElWSVRkWTVLRFlIcw?oc=5&hl=en-US&gl=US&ceid=US:en",
+      "response_snippet": "window.WIZ_global_data = {\"AfY8Hf\":false,\"Dftppe\":\"%.@.]\",\"DpimGf\":false,\"EP1ykd\":[\"/_/*\",\"/_/SubscribewithgoogleClientUi\",\"/_/SubscribewithgoogleClientUi/*\",\"/_nm\",\"/_nm/\",\"/_nm/*\",\"/accounts/*\",\"/debug\",\"/debug/\",\"/debug/*\",\"/eval\",\"/eval/*\",\"/swg\",\"/swg/\",\"/swg/*\"],\"FL1an\":false,\"FdrFJe\":\"9139712320134931571\",\"Fwhl2e\":\"%.@.[\\\"en-US\\\",\\\"US\\\",[\\\"FINANCE_TOP_INDICES\\\",\\\"GENESIS_PUBLISHER_SECTION\\\",\\\"WEB_TEST_1_0_0\\\"],null,null,1,1,\\\"US:en\\\",null,null,null,null,null,null,null,false,5],\\\"en-US\\\",\\\"US\\\",true,[3,5,9,17],1,true,\\\"1038678624\\\",null,null,null,false]\",\"GASP4\":1333,\"Guyvcf\":\"/home\",\"HiPsbb\":1,\"Im6cmf\":\"/_/DotsSplashUi\",\"JgLEj\":0,\"LVIXXb\":1,\"LoQv7e\":false,\"MT7f9b\":[],\"MUE6Ne\":\"dots-splash\",\"MZbqOb\":\"//www.google.com/setprefs?cs\\u003d2\\u0026sig\\u003d0_N6FrnPUMIVxTyOJmSFsLNsrUJBg%3D\\u"
     },
     {
-      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBDcjdrMTJpU0dnVlpoaVYyOUdUUzJvcjA3VE5xalJZR1NKbHJpLUwydUJ4ZjlIay1Pd2Jfdkd1c0M3LUFQdDhNMEN2ODVQdWx6QVZTZHVJLUhFTzhkV1VSOXdJd2ZLeGpVelg0MWVyOGUyY3BNQUdWVQ?oc=5",
-      "error": "redirect chưa ổn định sau 30 giây; URL cuối quan sát được: https://news.google.com/rss/articles/CBMieEFVX3lxTFBDcjdrMTJpU0dnVlpoaVYyOUdUUzJvcjA3VE5xalJZR1NKbHJpLUwydUJ4ZjlIay1Pd2Jfdkd1c0M3LUFQdDhNMEN2ODVQdWx6QVZTZHVJLUhFTzhkV1VSOXdJd2ZLeGpVelg0MWVyOGUyY3BNQUdWVQ?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOY1M0UzBiZ2JjYVIyemRESkU1cGpvaGMzSVdwMm5hYTdFamJKYnhaZi1lc0ZRSWNiR0w5OFRuMXF1NWZtdjRSRzl3V3dpcnRVMmFUOW5lZGZBVldXWVUtYTV3UFliUzktY1hzOHc3SFYtMlV2SkxtN1FsdHVtZ0RXVFIwMTBJaDlLYkZ4endxZmoxZGpISW1FVHBIQkZzRjdYT28yMTZ2NA?oc=5",
+      "error": "redirect chưa ổn định sau 30 giây; URL cuối quan sát được: https://news.google.com/rss/articles/CBMipwFBVV95cUxOY1M0UzBiZ2JjYVIyemRESkU1cGpvaGMzSVdwMm5hYTdFamJKYnhaZi1lc0ZRSWNiR0w5OFRuMXF1NWZtdjRSRzl3V3dpcnRVMmFUOW5lZGZBVldXWVUtYTV3UFliUzktY1hzOHc3SFYtMlV2SkxtN1FsdHVtZ0RXVFIwMTBJaDlLYkZ4endxZmoxZGpISW1FVHBIQkZzRjdYT28yMTZ2NA?oc=5&hl=en-US&gl=US&ceid=US:en",
       "step": "resolve_browser",
       "http_status": 200,
-      "final_url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBDcjdrMTJpU0dnVlpoaVYyOUdUUzJvcjA3VE5xalJZR1NKbHJpLUwydUJ4ZjlIay1Pd2Jfdkd1c0M3LUFQdDhNMEN2ODVQdWx6QVZTZHVJLUhFTzhkV1VSOXdJd2ZLeGpVelg0MWVyOGUyY3BNQUdWVQ?oc=5&hl=en-US&gl=US&ceid=US:en",
-      "response_snippet": "window.WIZ_global_data = {\"AfY8Hf\":false,\"Dftppe\":\"%.@.]\",\"DpimGf\":false,\"EP1ykd\":[\"/_/*\",\"/_/SubscribewithgoogleClientUi\",\"/_/SubscribewithgoogleClientUi/*\",\"/_nm\",\"/_nm/\",\"/_nm/*\",\"/accounts/*\",\"/debug\",\"/debug/\",\"/debug/*\",\"/eval\",\"/eval/*\",\"/swg\",\"/swg/\",\"/swg/*\"],\"FL1an\":false,\"FdrFJe\":\"1245788656480793065\",\"Fwhl2e\":\"%.@.[\\\"en-US\\\",\\\"US\\\",[\\\"FINANCE_TOP_INDICES\\\",\\\"GENESIS_PUBLISHER_SECTION\\\",\\\"WEB_TEST_1_0_0\\\"],null,null,1,1,\\\"US:en\\\",null,null,null,null,null,null,null,false,5],\\\"en-US\\\",\\\"US\\\",true,[3,5,9,17],1,true,\\\"1033341922\\\",null,null,null,false]\",\"GASP4\":1333,\"Guyvcf\":\"/home\",\"HiPsbb\":1,\"Im6cmf\":\"/_/DotsSplashUi\",\"JgLEj\":0,\"LVIXXb\":1,\"LoQv7e\":false,\"MT7f9b\":[],\"MUE6Ne\":\"dots-splash\",\"MZbqOb\":\"//www.google.com/setprefs?cs\\u003d2\\u0026sig\\u003d0_ZdZZEwntrkRYJyRfzVFeWigQj2I%3D\\u"
-    },
-    {
-      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNeDNrTWZRVGlXZjRoUzVaRHFmMWxzd2VBWFFNeVEwbU9SZlViZ2pNbDdtblNWQjRFZkZyQTByRWpLQzlRUEZwY3JveGtQSHo4Wi1iSjJvS1kwZC1FclpKbkpFRDBxbXFRMlRhQzVydDU0aWJOQmpTNmJjR21qdTdUYmgwUVowZGxTYXJkWFVuVlRTTENzY2tQLXdueHpCUXlQc3FOVzE4N04yM0lxNXJrRHR3?oc=5",
-      "error": "",
-      "step": "resolve_browser",
-      "http_status": 200,
-      "final_url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNeDNrTWZRVGlXZjRoUzVaRHFmMWxzd2VBWFFNeVEwbU9SZlViZ2pNbDdtblNWQjRFZkZyQTByRWpLQzlRUEZwY3JveGtQSHo4Wi1iSjJvS1kwZC1FclpKbkpFRDBxbXFRMlRhQzVydDU0aWJOQmpTNmJjR21qdTdUYmgwUVowZGxTYXJkWFVuVlRTTENzY2tQLXdueHpCUXlQc3FOVzE4N04yM0lxNXJrRHR3?oc=5&hl=en-US&gl=US&ceid=US:en",
-      "response_snippet": "window.WIZ_global_data = {\"AfY8Hf\":false,\"Dftppe\":\"%.@.]\",\"DpimGf\":false,\"EP1ykd\":[\"/_/*\",\"/_/SubscribewithgoogleClientUi\",\"/_/SubscribewithgoogleClientUi/*\",\"/_nm\",\"/_nm/\",\"/_nm/*\",\"/accounts/*\",\"/debug\",\"/debug/\",\"/debug/*\",\"/eval\",\"/eval/*\",\"/swg\",\"/swg/\",\"/swg/*\"],\"FL1an\":false,\"FdrFJe\":\"5366854441842521326\",\"Fwhl2e\":\"%.@.[\\\"en-US\\\",\\\"US\\\",[\\\"FINANCE_TOP_INDICES\\\",\\\"GENESIS_PUBLISHER_SECTION\\\",\\\"WEB_TEST_1_0_0\\\"],null,null,1,1,\\\"US:en\\\",null,null,null,null,null,null,null,false,5],\\\"en-US\\\",\\\"US\\\",true,[3,5,9,17],1,true,\\\"1033341922\\\",null,null,null,false]\",\"GASP4\":1333,\"Guyvcf\":\"/home\",\"HiPsbb\":1,\"Im6cmf\":\"/_/DotsSplashUi\",\"JgLEj\":0,\"LVIXXb\":1,\"LoQv7e\":false,\"MT7f9b\":[],\"MUE6Ne\":\"dots-splash\",\"MZbqOb\":\"//www.google.com/setprefs?cs\\u003d2\\u0026sig\\u003d0_tb3OWZyyIGxCvCJJ9qMliwc6B9Q%3D\\u"
-    },
-    {
-      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9VclZ1YUVYRlBXemVLOTQ1S2RmeWdnblp5RUhOcUFSWGFndGRLZzZpUndyTDBBc3BtUERjSmRJVjZIdnlaU1k2bnBJeFlMejR4NGNHaDBJUTFINUFLdlJCQnFPaGRlczFHQzdkUGp0aS1ERXc4bXRV?oc=5",
-      "error": "redirect chưa ổn định sau 30 giây; URL cuối quan sát được: https://news.google.com/rss/articles/CBMid0FVX3lxTE9VclZ1YUVYRlBXemVLOTQ1S2RmeWdnblp5RUhOcUFSWGFndGRLZzZpUndyTDBBc3BtUERjSmRJVjZIdnlaU1k2bnBJeFlMejR4NGNHaDBJUTFINUFLdlJCQnFPaGRlczFHQzdkUGp0aS1ERXc4bXRV?oc=5",
-      "step": "resolve_browser",
-      "http_status": 200,
-      "final_url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9VclZ1YUVYRlBXemVLOTQ1S2RmeWdnblp5RUhOcUFSWGFndGRLZzZpUndyTDBBc3BtUERjSmRJVjZIdnlaU1k2bnBJeFlMejR4NGNHaDBJUTFINUFLdlJCQnFPaGRlczFHQzdkUGp0aS1ERXc4bXRV?oc=5&hl=en-US&gl=US&ceid=US:en",
-      "response_snippet": "window.WIZ_global_data = {\"AfY8Hf\":false,\"Dftppe\":\"%.@.]\",\"DpimGf\":false,\"EP1ykd\":[\"/_/*\",\"/_/SubscribewithgoogleClientUi\",\"/_/SubscribewithgoogleClientUi/*\",\"/_nm\",\"/_nm/\",\"/_nm/*\",\"/accounts/*\",\"/debug\",\"/debug/\",\"/debug/*\",\"/eval\",\"/eval/*\",\"/swg\",\"/swg/\",\"/swg/*\"],\"FL1an\":false,\"FdrFJe\":\"-8951236648653234937\",\"Fwhl2e\":\"%.@.[\\\"en-US\\\",\\\"US\\\",[\\\"FINANCE_TOP_INDICES\\\",\\\"GENESIS_PUBLISHER_SECTION\\\",\\\"WEB_TEST_1_0_0\\\"],null,null,1,1,\\\"US:en\\\",null,null,null,null,null,null,null,false,5],\\\"en-US\\\",\\\"US\\\",true,[3,5,9,17],1,true,\\\"1033341922\\\",null,null,null,false]\",\"GASP4\":1333,\"Guyvcf\":\"/home\",\"HiPsbb\":1,\"Im6cmf\":\"/_/DotsSplashUi\",\"JgLEj\":0,\"LVIXXb\":1,\"LoQv7e\":false,\"MT7f9b\":[],\"MUE6Ne\":\"dots-splash\",\"MZbqOb\":\"//www.google.com/setprefs?cs\\u003d2\\u0026sig\\u003d0_xI-5x07LS64iI1w-21N8A_gV9oE%3D\\"
-    },
-    {
-      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNSUJlUlhDUnlHZ0dibmc1Q3V5V0hud2hSajRyNUR4Q0ZaTHpaS1UzY1NIdmhIaE94NXNTQWQtV1RRR25QT3l1NXVuaW4tTGV6dC1CWXprWEdBdHU0dHpvUDl2VGp5UlpHdjB1d0dLN0FwYlBISmJrcy1JSVNRWkRxM2ppQjlEaEFUS3g5cDFObTNKV0NkY3ByX2pxY19zYU10ZkFRd0RZXzZHekRRR3Y2ZnlzZGszQ19udW85Rmln?oc=5",
-      "error": "redirect chưa ổn định sau 30 giây; URL cuối quan sát được: https://news.google.com/rss/articles/CBMivgFBVV95cUxNSUJlUlhDUnlHZ0dibmc1Q3V5V0hud2hSajRyNUR4Q0ZaTHpaS1UzY1NIdmhIaE94NXNTQWQtV1RRR25QT3l1NXVuaW4tTGV6dC1CWXprWEdBdHU0dHpvUDl2VGp5UlpHdjB1d0dLN0FwYlBISmJrcy1JSVNRWkRxM2ppQjlEaEFUS3g5cDFObTNKV0NkY3ByX2pxY19zYU10ZkFRd0RZXzZHekRRR3Y2ZnlzZGszQ19udW85Rmln?oc=5",
-      "step": "resolve_browser",
-      "http_status": null,
-      "final_url": "",
-      "response_snippet": ""
-    },
-    {
-      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQY0RSNWtzbkFKOHI3SXd4SEtUckR4SkhnZV9SR0lLNXNYRzBYVVRBcWVkZDUyOWo0Y3dmcEFjRXg4LUpVWmNMVldkOTJiWVQ5MGZoOGJCd3NpbEs5YTJXZVFoMjd1ZVBBRG1HYlcwTFktNVlOWGRrbzJQVzNZWDRuMS1OeUdqbTdLNDY3ckZqUS1wZ0Z1V2FJdFAzazh1TW40UkFqWVI4ZU1xLVpVemp1QUxKS2hWTmRBVXBZ?oc=5",
-      "error": "",
-      "step": "resolve_browser",
-      "http_status": 200,
-      "final_url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQY0RSNWtzbkFKOHI3SXd4SEtUckR4SkhnZV9SR0lLNXNYRzBYVVRBcWVkZDUyOWo0Y3dmcEFjRXg4LUpVWmNMVldkOTJiWVQ5MGZoOGJCd3NpbEs5YTJXZVFoMjd1ZVBBRG1HYlcwTFktNVlOWGRrbzJQVzNZWDRuMS1OeUdqbTdLNDY3ckZqUS1wZ0Z1V2FJdFAzazh1TW40UkFqWVI4ZU1xLVpVemp1QUxKS2hWTmRBVXBZ?oc=5&hl=en-US&gl=US&ceid=US:en",
-      "response_snippet": "window.WIZ_global_data = {\"AfY8Hf\":false,\"Dftppe\":\"%.@.]\",\"DpimGf\":false,\"EP1ykd\":[\"/_/*\",\"/_/SubscribewithgoogleClientUi\",\"/_/SubscribewithgoogleClientUi/*\",\"/_nm\",\"/_nm/\",\"/_nm/*\",\"/accounts/*\",\"/debug\",\"/debug/\",\"/debug/*\",\"/eval\",\"/eval/*\",\"/swg\",\"/swg/\",\"/swg/*\"],\"FL1an\":false,\"FdrFJe\":\"-513803920182869360\",\"Fwhl2e\":\"%.@.[\\\"en-US\\\",\\\"US\\\",[\\\"FINANCE_TOP_INDICES\\\",\\\"GENESIS_PUBLISHER_SECTION\\\",\\\"WEB_TEST_1_0_0\\\"],null,null,1,1,\\\"US:en\\\",null,null,null,null,null,null,null,false,5],\\\"en-US\\\",\\\"US\\\",true,[3,5,9,17],1,true,\\\"1033341922\\\",null,null,null,false]\",\"GASP4\":1333,\"Guyvcf\":\"/home\",\"HiPsbb\":1,\"Im6cmf\":\"/_/DotsSplashUi\",\"JgLEj\":0,\"LVIXXb\":1,\"LoQv7e\":false,\"MT7f9b\":[],\"MUE6Ne\":\"dots-splash\",\"MZbqOb\":\"//www.google.com/setprefs?cs\\u003d2\\u0026sig\\u003d0_Up3DjIkiitgO2Z1LKMed47x7OZY%3D\\u"
-    },
-    {
-      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNd09IVjB4SVFrYTdWc245Ri0yYU84emFaWE9DYlI4MnRVSnZZdXNkS1ByQW9uVnFOYlF4dkJGQmpOMll0bE93bFRTNTdtbEhselEyZmVDbkdfTEV1Z2pGWTRJRWl4WnJNR0lVbjA1RUdERzhXbDRZTFJxTEVRWkNkaE4ycE9TdUtvLTA1NUE0V2UxcnV3aDJFOG93WnBiZjY3RHc?oc=5",
-      "error": "",
-      "step": "resolve_browser",
-      "http_status": 200,
-      "final_url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNd09IVjB4SVFrYTdWc245Ri0yYU84emFaWE9DYlI4MnRVSnZZdXNkS1ByQW9uVnFOYlF4dkJGQmpOMll0bE93bFRTNTdtbEhselEyZmVDbkdfTEV1Z2pGWTRJRWl4WnJNR0lVbjA1RUdERzhXbDRZTFJxTEVRWkNkaE4ycE9TdUtvLTA1NUE0V2UxcnV3aDJFOG93WnBiZjY3RHc?oc=5&hl=en-US&gl=US&ceid=US:en",
-      "response_snippet": "window.WIZ_global_data = {\"AfY8Hf\":false,\"Dftppe\":\"%.@.]\",\"DpimGf\":false,\"EP1ykd\":[\"/_/*\",\"/_/SubscribewithgoogleClientUi\",\"/_/SubscribewithgoogleClientUi/*\",\"/_nm\",\"/_nm/\",\"/_nm/*\",\"/accounts/*\",\"/debug\",\"/debug/\",\"/debug/*\",\"/eval\",\"/eval/*\",\"/swg\",\"/swg/\",\"/swg/*\"],\"FL1an\":false,\"FdrFJe\":\"6072403677978315613\",\"Fwhl2e\":\"%.@.[\\\"en-US\\\",\\\"US\\\",[\\\"FINANCE_TOP_INDICES\\\",\\\"GENESIS_PUBLISHER_SECTION\\\",\\\"WEB_TEST_1_0_0\\\"],null,null,1,1,\\\"US:en\\\",null,null,null,null,null,null,null,false,5],\\\"en-US\\\",\\\"US\\\",true,[3,5,9,17],1,true,\\\"1033341922\\\",null,null,null,false]\",\"GASP4\":1333,\"Guyvcf\":\"/home\",\"HiPsbb\":1,\"Im6cmf\":\"/_/DotsSplashUi\",\"JgLEj\":0,\"LVIXXb\":1,\"LoQv7e\":false,\"MT7f9b\":[],\"MUE6Ne\":\"dots-splash\",\"MZbqOb\":\"//www.google.com/setprefs?cs\\u003d2\\u0026sig\\u003d0_RhWgkIAFMRmLkAzyvwiA3wyYG3Q%3D\\u"
-    },
-    {
-      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNSkNEWllRNGxpbjByUDRFRzFiVUdxbUFWbWluUFQ3RjczNlRyTkpnZUozVDNpLXVNQlVHaUp6Q1JpUWc5M0d5SERBMW83bnE5cTV0dW5WdF9jR3IxUE0zQjBzX1R3REMxSm9zRHptd1htZFVGRS15MzkwSE93UFVzOHJIaHNnZTV2dnZXLVNUYnp0YTRBV1N4S01nTnljT0RibUhFRnJ1RUZsVk42WHc?oc=5",
-      "error": "redirect chưa ổn định sau 30 giây; URL cuối quan sát được: https://news.google.com/rss/articles/CBMirgFBVV95cUxNSkNEWllRNGxpbjByUDRFRzFiVUdxbUFWbWluUFQ3RjczNlRyTkpnZUozVDNpLXVNQlVHaUp6Q1JpUWc5M0d5SERBMW83bnE5cTV0dW5WdF9jR3IxUE0zQjBzX1R3REMxSm9zRHptd1htZFVGRS15MzkwSE93UFVzOHJIaHNnZTV2dnZXLVNUYnp0YTRBV1N4S01nTnljT0RibUhFRnJ1RUZsVk42WHc?oc=5&hl=en-US&gl=US&ceid=US:en",
-      "step": "resolve_browser",
-      "http_status": 200,
-      "final_url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNSkNEWllRNGxpbjByUDRFRzFiVUdxbUFWbWluUFQ3RjczNlRyTkpnZUozVDNpLXVNQlVHaUp6Q1JpUWc5M0d5SERBMW83bnE5cTV0dW5WdF9jR3IxUE0zQjBzX1R3REMxSm9zRHptd1htZFVGRS15MzkwSE93UFVzOHJIaHNnZTV2dnZXLVNUYnp0YTRBV1N4S01nTnljT0RibUhFRnJ1RUZsVk42WHc?oc=5&hl=en-US&gl=US&ceid=US:en",
-      "response_snippet": "window.WIZ_global_data = {\"AfY8Hf\":false,\"Dftppe\":\"%.@.]\",\"DpimGf\":false,\"EP1ykd\":[\"/_/*\",\"/_/SubscribewithgoogleClientUi\",\"/_/SubscribewithgoogleClientUi/*\",\"/_nm\",\"/_nm/\",\"/_nm/*\",\"/accounts/*\",\"/debug\",\"/debug/\",\"/debug/*\",\"/eval\",\"/eval/*\",\"/swg\",\"/swg/\",\"/swg/*\"],\"FL1an\":false,\"FdrFJe\":\"-6651330640344292083\",\"Fwhl2e\":\"%.@.[\\\"en-US\\\",\\\"US\\\",[\\\"FINANCE_TOP_INDICES\\\",\\\"GENESIS_PUBLISHER_SECTION\\\",\\\"WEB_TEST_1_0_0\\\"],null,null,1,1,\\\"US:en\\\",null,null,null,null,null,null,null,false,5],\\\"en-US\\\",\\\"US\\\",true,[3,5,9,17],1,true,\\\"1033341922\\\",null,null,null,false]\",\"GASP4\":1333,\"Guyvcf\":\"/home\",\"HiPsbb\":1,\"Im6cmf\":\"/_/DotsSplashUi\",\"JgLEj\":0,\"LVIXXb\":1,\"LoQv7e\":false,\"MT7f9b\":[],\"MUE6Ne\":\"dots-splash\",\"MZbqOb\":\"//www.google.com/setprefs?cs\\u003d2\\u0026sig\\u003d0_luvbZm0p0ZqFJopNFYb_VYZ1750%3D\\"
-    },
-    {
-      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPdWtMRmdYczJ0VDZDRUc4VHY2VWt3bENxV2phWVBHWDBIQkd2QWdjdVpWdjdIYllvdGVkZWJoaVNkZnk2UUpPU1ZpRkxsWE9HRHpPN3JtZVI3Q1lXdWFRdVBYNmpxOHF2eWdMLWhidENyVUZrdjNFazd2Q0VyUXdJOFFoVFpzdzBkR3pDRGxVQVJkSDhRZDNybVltOHAzTHUtSll6NVlSR3YzUUNRc1FSRThR?oc=5",
-      "error": "",
-      "step": "resolve_browser",
-      "http_status": 200,
-      "final_url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPdWtMRmdYczJ0VDZDRUc4VHY2VWt3bENxV2phWVBHWDBIQkd2QWdjdVpWdjdIYllvdGVkZWJoaVNkZnk2UUpPU1ZpRkxsWE9HRHpPN3JtZVI3Q1lXdWFRdVBYNmpxOHF2eWdMLWhidENyVUZrdjNFazd2Q0VyUXdJOFFoVFpzdzBkR3pDRGxVQVJkSDhRZDNybVltOHAzTHUtSll6NVlSR3YzUUNRc1FSRThR?oc=5&hl=en-US&gl=US&ceid=US:en",
-      "response_snippet": "window.WIZ_global_data = {\"AfY8Hf\":false,\"Dftppe\":\"%.@.]\",\"DpimGf\":false,\"EP1ykd\":[\"/_/*\",\"/_/SubscribewithgoogleClientUi\",\"/_/SubscribewithgoogleClientUi/*\",\"/_nm\",\"/_nm/\",\"/_nm/*\",\"/accounts/*\",\"/debug\",\"/debug/\",\"/debug/*\",\"/eval\",\"/eval/*\",\"/swg\",\"/swg/\",\"/swg/*\"],\"FL1an\":false,\"FdrFJe\":\"8126324761640796544\",\"Fwhl2e\":\"%.@.[\\\"en-US\\\",\\\"US\\\",[\\\"FINANCE_TOP_INDICES\\\",\\\"GENESIS_PUBLISHER_SECTION\\\",\\\"WEB_TEST_1_0_0\\\"],null,null,1,1,\\\"US:en\\\",null,null,null,null,null,null,null,false,5],\\\"en-US\\\",\\\"US\\\",true,[3,5,9,17],1,true,\\\"1033341922\\\",null,null,null,false]\",\"GASP4\":1333,\"Guyvcf\":\"/home\",\"HiPsbb\":1,\"Im6cmf\":\"/_/DotsSplashUi\",\"JgLEj\":0,\"LVIXXb\":1,\"LoQv7e\":false,\"MT7f9b\":[],\"MUE6Ne\":\"dots-splash\",\"MZbqOb\":\"//www.google.com/setprefs?cs\\u003d2\\u0026sig\\u003d0_iDEArDQfBE4BJOAv4VE49L9GkG0%3D\\u"
-    },
-    {
-      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNUEpwb09uZmhUbEZxc1lrYUx5eFFaZ3o0VVU3WTMwbTVCd1J4MWVzZzF6OC1wRVgxNWJSZ1Zmal93dDZ0VkpWREpxdWd3bjRMVW9tN0d6TkxvODB0R2czQ0twb1VpSC1tWDRIYVRfSkRPQnZtdjlpU0dGUGpBdFc2ZHhDQ0ZCT3l2ajQxb2UtVGZCUWN5ZWYyT0RhLWNDSXhOR3hjLTdn?oc=5",
-      "error": "redirect chưa ổn định sau 30 giây; URL cuối quan sát được: https://news.google.com/rss/articles/CBMipgFBVV95cUxNUEpwb09uZmhUbEZxc1lrYUx5eFFaZ3o0VVU3WTMwbTVCd1J4MWVzZzF6OC1wRVgxNWJSZ1Zmal93dDZ0VkpWREpxdWd3bjRMVW9tN0d6TkxvODB0R2czQ0twb1VpSC1tWDRIYVRfSkRPQnZtdjlpU0dGUGpBdFc2ZHhDQ0ZCT3l2ajQxb2UtVGZCUWN5ZWYyT0RhLWNDSXhOR3hjLTdn?oc=5&hl=en-US&gl=US&ceid=US:en",
-      "step": "resolve_browser",
-      "http_status": 200,
-      "final_url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNUEpwb09uZmhUbEZxc1lrYUx5eFFaZ3o0VVU3WTMwbTVCd1J4MWVzZzF6OC1wRVgxNWJSZ1Zmal93dDZ0VkpWREpxdWd3bjRMVW9tN0d6TkxvODB0R2czQ0twb1VpSC1tWDRIYVRfSkRPQnZtdjlpU0dGUGpBdFc2ZHhDQ0ZCT3l2ajQxb2UtVGZCUWN5ZWYyT0RhLWNDSXhOR3hjLTdn?oc=5&hl=en-US&gl=US&ceid=US:en",
-      "response_snippet": "window.WIZ_global_data = {\"AfY8Hf\":false,\"Dftppe\":\"%.@.]\",\"DpimGf\":false,\"EP1ykd\":[\"/_/*\",\"/_/SubscribewithgoogleClientUi\",\"/_/SubscribewithgoogleClientUi/*\",\"/_nm\",\"/_nm/\",\"/_nm/*\",\"/accounts/*\",\"/debug\",\"/debug/\",\"/debug/*\",\"/eval\",\"/eval/*\",\"/swg\",\"/swg/\",\"/swg/*\"],\"FL1an\":false,\"FdrFJe\":\"7765841637258823185\",\"Fwhl2e\":\"%.@.[\\\"en-US\\\",\\\"US\\\",[\\\"FINANCE_TOP_INDICES\\\",\\\"GENESIS_PUBLISHER_SECTION\\\",\\\"WEB_TEST_1_0_0\\\"],null,null,1,1,\\\"US:en\\\",null,null,null,null,null,null,null,false,5],\\\"en-US\\\",\\\"US\\\",true,[3,5,9,17],1,true,\\\"1033341922\\\",null,null,null,false]\",\"GASP4\":1333,\"Guyvcf\":\"/home\",\"HiPsbb\":1,\"Im6cmf\":\"/_/DotsSplashUi\",\"JgLEj\":0,\"LVIXXb\":1,\"LoQv7e\":false,\"MT7f9b\":[],\"MUE6Ne\":\"dots-splash\",\"MZbqOb\":\"//www.google.com/setprefs?cs\\u003d2\\u0026sig\\u003d0_tTvuePE-cBsTFNomx898dsp0CE4%3D\\u"
-    },
-    {
-      "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE80NFpDT0pzTjNMWG1ra3FYM0hUNUFFQzZmSHJJVG40LWtyTV8zbXo1MXJmMGg2Y2RwLUJvTHJ1dmV4SV93TDkxNQ?oc=5",
-      "error": "redirect chưa ổn định sau 30 giây; URL cuối quan sát được: https://news.google.com/rss/articles/CBMiSEFVX3lxTE80NFpDT0pzTjNMWG1ra3FYM0hUNUFFQzZmSHJJVG40LWtyTV8zbXo1MXJmMGg2Y2RwLUJvTHJ1dmV4SV93TDkxNQ?oc=5&hl=en-US&gl=US&ceid=US:en",
-      "step": "resolve_browser",
-      "http_status": 200,
-      "final_url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE80NFpDT0pzTjNMWG1ra3FYM0hUNUFFQzZmSHJJVG40LWtyTV8zbXo1MXJmMGg2Y2RwLUJvTHJ1dmV4SV93TDkxNQ?oc=5&hl=en-US&gl=US&ceid=US:en",
-      "response_snippet": "window.WIZ_global_data = {\"AfY8Hf\":false,\"Dftppe\":\"%.@.]\",\"DpimGf\":false,\"EP1ykd\":[\"/_/*\",\"/_/SubscribewithgoogleClientUi\",\"/_/SubscribewithgoogleClientUi/*\",\"/_nm\",\"/_nm/\",\"/_nm/*\",\"/accounts/*\",\"/debug\",\"/debug/\",\"/debug/*\",\"/eval\",\"/eval/*\",\"/swg\",\"/swg/\",\"/swg/*\"],\"FL1an\":false,\"FdrFJe\":\"-6650629927121238530\",\"Fwhl2e\":\"%.@.[\\\"en-US\\\",\\\"US\\\",[\\\"FINANCE_TOP_INDICES\\\",\\\"GENESIS_PUBLISHER_SECTION\\\",\\\"WEB_TEST_1_0_0\\\"],null,null,1,1,\\\"US:en\\\",null,null,null,null,null,null,null,false,5],\\\"en-US\\\",\\\"US\\\",true,[3,5,9,17],1,true,\\\"1033341922\\\",null,null,null,false]\",\"GASP4\":1333,\"Guyvcf\":\"/home\",\"HiPsbb\":1,\"Im6cmf\":\"/_/DotsSplashUi\",\"JgLEj\":0,\"LVIXXb\":1,\"LoQv7e\":false,\"MT7f9b\":[],\"MUE6Ne\":\"dots-splash\",\"MZbqOb\":\"//www.google.com/setprefs?cs\\u003d2\\u0026sig\\u003d0_O8KjlUJsKmC12pRcar0bBvUwWTU%3D\\"
-    },
-    {
-      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNZE9MeGVFbVdLS0R4NDItaVdnNEdnSVlRcUVCMmlrbVFfdmpfMHhGWmFvUzBXMmRyQnpRQXN0VWNtOUlXZ2ZEV3hBRUUwVkZIRVVYMWpnQmZBbENPTk53aUtCZi1MSWFFRl9ENVh5WGpoTmhodVlDMVpZbzB0eXVvUl85VThaVUF6TjlsQkxSOWtRWGNvOWdSZm5WZFM3OTNZMldpQVVRVGdIZFZmcW9wWHdTZ2pqWWJzalgyVGx0cWs?oc=5",
-      "error": "",
-      "step": "resolve_browser",
-      "http_status": 200,
-      "final_url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNZE9MeGVFbVdLS0R4NDItaVdnNEdnSVlRcUVCMmlrbVFfdmpfMHhGWmFvUzBXMmRyQnpRQXN0VWNtOUlXZ2ZEV3hBRUUwVkZIRVVYMWpnQmZBbENPTk53aUtCZi1MSWFFRl9ENVh5WGpoTmhodVlDMVpZbzB0eXVvUl85VThaVUF6TjlsQkxSOWtRWGNvOWdSZm5WZFM3OTNZMldpQVVRVGdIZFZmcW9wWHdTZ2pqWWJzalgyVGx0cWs?oc=5&hl=en-US&gl=US&ceid=US:en",
-      "response_snippet": "window.WIZ_global_data = {\"AfY8Hf\":false,\"Dftppe\":\"%.@.]\",\"DpimGf\":false,\"EP1ykd\":[\"/_/*\",\"/_/SubscribewithgoogleClientUi\",\"/_/SubscribewithgoogleClientUi/*\",\"/_nm\",\"/_nm/\",\"/_nm/*\",\"/accounts/*\",\"/debug\",\"/debug/\",\"/debug/*\",\"/eval\",\"/eval/*\",\"/swg\",\"/swg/\",\"/swg/*\"],\"FL1an\":false,\"FdrFJe\":\"-3914976341256719977\",\"Fwhl2e\":\"%.@.[\\\"en-US\\\",\\\"US\\\",[\\\"FINANCE_TOP_INDICES\\\",\\\"GENESIS_PUBLISHER_SECTION\\\",\\\"WEB_TEST_1_0_0\\\"],null,null,1,1,\\\"US:en\\\",null,null,null,null,null,null,null,false,5],\\\"en-US\\\",\\\"US\\\",true,[3,5,9,17],1,true,\\\"1033341922\\\",null,null,null,false]\",\"GASP4\":1333,\"Guyvcf\":\"/home\",\"HiPsbb\":1,\"Im6cmf\":\"/_/DotsSplashUi\",\"JgLEj\":0,\"LVIXXb\":1,\"LoQv7e\":false,\"MT7f9b\":[],\"MUE6Ne\":\"dots-splash\",\"MZbqOb\":\"//www.google.com/setprefs?cs\\u003d2\\u0026sig\\u003d0_XlJK2VNBJyBxsrVUIugjlc1QiaA%3D\\"
-    },
-    {
-      "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPbU01SFlVeFprdmh5NFg1UV94Yl9qREtOajdGM0pxMUR1SkZqNXAxMWFkd2Z2YzhZNGFtck1ocF9TbnhKTHBIMnhVVG91VkpFSW1Tdy1nNnJVRncxdkExNkpZMFhCVjczZUptRTlmeUFXdzA0TGx1Ymc5dk5QVEFzMUFDMmUwVmE0R2pRTnAyWDhPMGNKU283aXEtNk5IS0ltQTRrd2UtNy1tZjZYS1gwS3pVUzlnRWtkN1NOdERZZUF1MjZWQ1lGMHo0YnFjM3RoYXgzWC1Hdw?oc=5",
-      "error": "redirect chưa ổn định sau 30 giây; URL cuối quan sát được: https://news.google.com/rss/articles/CBMi1wFBVV95cUxPbU01SFlVeFprdmh5NFg1UV94Yl9qREtOajdGM0pxMUR1SkZqNXAxMWFkd2Z2YzhZNGFtck1ocF9TbnhKTHBIMnhVVG91VkpFSW1Tdy1nNnJVRncxdkExNkpZMFhCVjczZUptRTlmeUFXdzA0TGx1Ymc5dk5QVEFzMUFDMmUwVmE0R2pRTnAyWDhPMGNKU283aXEtNk5IS0ltQTRrd2UtNy1tZjZYS1gwS3pVUzlnRWtkN1NOdERZZUF1MjZWQ1lGMHo0YnFjM3RoYXgzWC1Hdw?oc=5",
-      "step": "resolve_browser",
-      "http_status": 200,
-      "final_url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPbU01SFlVeFprdmh5NFg1UV94Yl9qREtOajdGM0pxMUR1SkZqNXAxMWFkd2Z2YzhZNGFtck1ocF9TbnhKTHBIMnhVVG91VkpFSW1Tdy1nNnJVRncxdkExNkpZMFhCVjczZUptRTlmeUFXdzA0TGx1Ymc5dk5QVEFzMUFDMmUwVmE0R2pRTnAyWDhPMGNKU283aXEtNk5IS0ltQTRrd2UtNy1tZjZYS1gwS3pVUzlnRWtkN1NOdERZZUF1MjZWQ1lGMHo0YnFjM3RoYXgzWC1Hdw?oc=5&hl=en-US&gl=US&ceid=US:en",
-      "response_snippet": "window.WIZ_global_data = {\"AfY8Hf\":false,\"Dftppe\":\"%.@.]\",\"DpimGf\":false,\"EP1ykd\":[\"/_/*\",\"/_/SubscribewithgoogleClientUi\",\"/_/SubscribewithgoogleClientUi/*\",\"/_nm\",\"/_nm/\",\"/_nm/*\",\"/accounts/*\",\"/debug\",\"/debug/\",\"/debug/*\",\"/eval\",\"/eval/*\",\"/swg\",\"/swg/\",\"/swg/*\"],\"FL1an\":false,\"FdrFJe\":\"-3770233427515537283\",\"Fwhl2e\":\"%.@.[\\\"en-US\\\",\\\"US\\\",[\\\"FINANCE_TOP_INDICES\\\",\\\"GENESIS_PUBLISHER_SECTION\\\",\\\"WEB_TEST_1_0_0\\\"],null,null,1,1,\\\"US:en\\\",null,null,null,null,null,null,null,false,5],\\\"en-US\\\",\\\"US\\\",true,[3,5,9,17],1,true,\\\"1033341922\\\",null,null,null,false]\",\"GASP4\":1333,\"Guyvcf\":\"/home\",\"HiPsbb\":1,\"Im6cmf\":\"/_/DotsSplashUi\",\"JgLEj\":0,\"LVIXXb\":1,\"LoQv7e\":false,\"MT7f9b\":[],\"MUE6Ne\":\"dots-splash\",\"MZbqOb\":\"//www.google.com/setprefs?cs\\u003d2\\u0026sig\\u003d0_WJ6w1DXKkyXC1irGv4a-BZqmM38%3D\\"
-    },
-    {
-      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFB1QkJGWllVakNlOUlCekh5TVBhaWRwSkJKNVNwOVVhUHdqNWJ2RzN3TnVWN0JCQllOTU4ybk9paHdsZEJBaUhkZ2JDRWFNS2FfYXpOZjNGcnp2SE9DWnhJaTM3dkRVRmkxN052NVpCelF6T0JzSnc?oc=5",
-      "error": "redirect chưa ổn định sau 30 giây; URL cuối quan sát được: https://news.google.com/rss/articles/CBMidkFVX3lxTFB1QkJGWllVakNlOUlCekh5TVBhaWRwSkJKNVNwOVVhUHdqNWJ2RzN3TnVWN0JCQllOTU4ybk9paHdsZEJBaUhkZ2JDRWFNS2FfYXpOZjNGcnp2SE9DWnhJaTM3dkRVRmkxN052NVpCelF6T0JzSnc?oc=5",
-      "step": "resolve_browser",
-      "http_status": 200,
-      "final_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFB1QkJGWllVakNlOUlCekh5TVBhaWRwSkJKNVNwOVVhUHdqNWJ2RzN3TnVWN0JCQllOTU4ybk9paHdsZEJBaUhkZ2JDRWFNS2FfYXpOZjNGcnp2SE9DWnhJaTM3dkRVRmkxN052NVpCelF6T0JzSnc?oc=5&hl=en-US&gl=US&ceid=US:en",
-      "response_snippet": "window.WIZ_global_data = {\"AfY8Hf\":false,\"Dftppe\":\"%.@.]\",\"DpimGf\":false,\"EP1ykd\":[\"/_/*\",\"/_/SubscribewithgoogleClientUi\",\"/_/SubscribewithgoogleClientUi/*\",\"/_nm\",\"/_nm/\",\"/_nm/*\",\"/accounts/*\",\"/debug\",\"/debug/\",\"/debug/*\",\"/eval\",\"/eval/*\",\"/swg\",\"/swg/\",\"/swg/*\"],\"FL1an\":false,\"FdrFJe\":\"1681157759888709095\",\"Fwhl2e\":\"%.@.[\\\"en-US\\\",\\\"US\\\",[\\\"FINANCE_TOP_INDICES\\\",\\\"GENESIS_PUBLISHER_SECTION\\\",\\\"WEB_TEST_1_0_0\\\"],null,null,1,1,\\\"US:en\\\",null,null,null,null,null,null,null,false,5],\\\"en-US\\\",\\\"US\\\",true,[3,5,9,17],1,true,\\\"1033341922\\\",null,null,null,false]\",\"GASP4\":1333,\"Guyvcf\":\"/home\",\"HiPsbb\":1,\"Im6cmf\":\"/_/DotsSplashUi\",\"JgLEj\":0,\"LVIXXb\":1,\"LoQv7e\":false,\"MT7f9b\":[],\"MUE6Ne\":\"dots-splash\",\"MZbqOb\":\"//www.google.com/setprefs?cs\\u003d2\\u0026sig\\u003d0_0EjbKfi9Rh8hjRY8SrNkstYhIn8%3D\\u"
-    },
-    {
-      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNajAyTVFxMEo2WG9BLW9TdTEtZkJGMExvYllzb28tdUtVaVNGUEpXa21KUVZhNG1qNXpuSDgyMkhLNjBDc2JXXzI1bXk3RG9aanJGdHEtUEc1Wk5hT09iaFo3alhHX1VKdk9VVENhalFDbTNHZzVKOXhxcXIwMDNhM0dWcUh4WkllcGEwNVU0dXFkanVReTZRc2lzd3A1dTlkMFE?oc=5",
-      "error": "",
-      "step": "resolve_browser",
-      "http_status": 200,
-      "final_url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNajAyTVFxMEo2WG9BLW9TdTEtZkJGMExvYllzb28tdUtVaVNGUEpXa21KUVZhNG1qNXpuSDgyMkhLNjBDc2JXXzI1bXk3RG9aanJGdHEtUEc1Wk5hT09iaFo3alhHX1VKdk9VVENhalFDbTNHZzVKOXhxcXIwMDNhM0dWcUh4WkllcGEwNVU0dXFkanVReTZRc2lzd3A1dTlkMFE?oc=5&hl=en-US&gl=US&ceid=US:en",
-      "response_snippet": "window.WIZ_global_data = {\"AfY8Hf\":false,\"Dftppe\":\"%.@.]\",\"DpimGf\":false,\"EP1ykd\":[\"/_/*\",\"/_/SubscribewithgoogleClientUi\",\"/_/SubscribewithgoogleClientUi/*\",\"/_nm\",\"/_nm/\",\"/_nm/*\",\"/accounts/*\",\"/debug\",\"/debug/\",\"/debug/*\",\"/eval\",\"/eval/*\",\"/swg\",\"/swg/\",\"/swg/*\"],\"FL1an\":false,\"FdrFJe\":\"-9081873393353869609\",\"Fwhl2e\":\"%.@.[\\\"en-US\\\",\\\"US\\\",[\\\"FINANCE_TOP_INDICES\\\",\\\"GENESIS_PUBLISHER_SECTION\\\",\\\"WEB_TEST_1_0_0\\\"],null,null,1,1,\\\"US:en\\\",null,null,null,null,null,null,null,false,5],\\\"en-US\\\",\\\"US\\\",true,[3,5,9,17],1,true,\\\"1033341922\\\",null,null,null,false]\",\"GASP4\":1333,\"Guyvcf\":\"/home\",\"HiPsbb\":1,\"Im6cmf\":\"/_/DotsSplashUi\",\"JgLEj\":0,\"LVIXXb\":1,\"LoQv7e\":false,\"MT7f9b\":[],\"MUE6Ne\":\"dots-splash\",\"MZbqOb\":\"//www.google.com/setprefs?cs\\u003d2\\u0026sig\\u003d0_0QSf-fNZf9g6esy9YSWesos5FSc%3D\\"
-    },
-    {
-      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPby1FNkFEVFcxbmtHc0NNdVhLQzBCdENqb09PODE2SGw2UzlvQU5sOGRCWXNRSkJrYllERC1VOWdzMGtxWWRYUlVUNGRxajg4YW10TXRCdnJaVjVZY1RLYVdIalNYaHFSVWg2SnZYOTZaOVNrOC1KeXVsTjlkQmlzbVQ0Ty1JV3dGcGg0bFJXbFlqTmRGdldJMw?oc=5",
-      "error": "redirect chưa ổn định sau 30 giây; URL cuối quan sát được: https://news.google.com/rss/articles/CBMimAFBVV95cUxPby1FNkFEVFcxbmtHc0NNdVhLQzBCdENqb09PODE2SGw2UzlvQU5sOGRCWXNRSkJrYllERC1VOWdzMGtxWWRYUlVUNGRxajg4YW10TXRCdnJaVjVZY1RLYVdIalNYaHFSVWg2SnZYOTZaOVNrOC1KeXVsTjlkQmlzbVQ0Ty1JV3dGcGg0bFJXbFlqTmRGdldJMw?oc=5&hl=en-US&gl=US&ceid=US:en",
-      "step": "resolve_browser",
-      "http_status": null,
-      "final_url": "",
-      "response_snippet": ""
-    },
-    {
-      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQbVhYYUhoelE2MHlaRGZwMk40enMyMVNiZmdMd2dyZHJ5S0VWckxJUkQ3d0NadFVlc3Jmb3Z3MllFTkM0UGVfaUNISHRNZndkN0FETTlISVppNDFRcDQxTXZvMzh1bGswNFVtejJ5VjNmVXN4am9GMkFJQWpfZEowMFRSa2UzWmJ0aFE3eHZQNEdTdXRlYUJrdGZGWkR1dw?oc=5",
-      "error": "",
-      "step": "resolve_browser",
-      "http_status": 200,
-      "final_url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQbVhYYUhoelE2MHlaRGZwMk40enMyMVNiZmdMd2dyZHJ5S0VWckxJUkQ3d0NadFVlc3Jmb3Z3MllFTkM0UGVfaUNISHRNZndkN0FETTlISVppNDFRcDQxTXZvMzh1bGswNFVtejJ5VjNmVXN4am9GMkFJQWpfZEowMFRSa2UzWmJ0aFE3eHZQNEdTdXRlYUJrdGZGWkR1dw?oc=5&hl=en-US&gl=US&ceid=US:en",
-      "response_snippet": "window.WIZ_global_data = {\"AfY8Hf\":false,\"Dftppe\":\"%.@.]\",\"DpimGf\":false,\"EP1ykd\":[\"/_/*\",\"/_/SubscribewithgoogleClientUi\",\"/_/SubscribewithgoogleClientUi/*\",\"/_nm\",\"/_nm/\",\"/_nm/*\",\"/accounts/*\",\"/debug\",\"/debug/\",\"/debug/*\",\"/eval\",\"/eval/*\",\"/swg\",\"/swg/\",\"/swg/*\"],\"FL1an\":false,\"FdrFJe\":\"2862831566436863545\",\"Fwhl2e\":\"%.@.[\\\"en-US\\\",\\\"US\\\",[\\\"FINANCE_TOP_INDICES\\\",\\\"GENESIS_PUBLISHER_SECTION\\\",\\\"WEB_TEST_1_0_0\\\"],null,null,1,1,\\\"US:en\\\",null,null,null,null,null,null,null,false,5],\\\"en-US\\\",\\\"US\\\",true,[3,5,9,17],1,true,\\\"1033341922\\\",null,null,null,false]\",\"GASP4\":1333,\"Guyvcf\":\"/home\",\"HiPsbb\":1,\"Im6cmf\":\"/_/DotsSplashUi\",\"JgLEj\":0,\"LVIXXb\":1,\"LoQv7e\":false,\"MT7f9b\":[],\"MUE6Ne\":\"dots-splash\",\"MZbqOb\":\"//www.google.com/setprefs?cs\\u003d2\\u0026sig\\u003d0_b9FmoZgAMLhsG8PlceO6Obcnx3A%3D\\u"
+      "final_url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOY1M0UzBiZ2JjYVIyemRESkU1cGpvaGMzSVdwMm5hYTdFamJKYnhaZi1lc0ZRSWNiR0w5OFRuMXF1NWZtdjRSRzl3V3dpcnRVMmFUOW5lZGZBVldXWVUtYTV3UFliUzktY1hzOHc3SFYtMlV2SkxtN1FsdHVtZ0RXVFIwMTBJaDlLYkZ4endxZmoxZGpISW1FVHBIQkZzRjdYT28yMTZ2NA?oc=5&hl=en-US&gl=US&ceid=US:en",
+      "response_snippet": "window.WIZ_global_data = {\"AfY8Hf\":true,\"Dftppe\":\"%.@.]\",\"DpimGf\":false,\"EP1ykd\":[\"/_/*\",\"/_/SubscribewithgoogleClientUi\",\"/_/SubscribewithgoogleClientUi/*\",\"/_nm\",\"/_nm/\",\"/_nm/*\",\"/accounts/*\",\"/debug\",\"/debug/\",\"/debug/*\",\"/eval\",\"/eval/*\",\"/swg\",\"/swg/\",\"/swg/*\"],\"FL1an\":false,\"FdrFJe\":\"852544783040477922\",\"Fwhl2e\":\"%.@.[\\\"en-US\\\",\\\"US\\\",[\\\"FINANCE_TOP_INDICES\\\",\\\"GENESIS_PUBLISHER_SECTION\\\",\\\"WEB_TEST_1_0_0\\\"],null,null,1,1,\\\"US:en\\\",null,null,null,null,null,null,null,false,5],\\\"en-US\\\",\\\"US\\\",true,[3,5,9,17],1,true,\\\"1038678624\\\",null,null,null,false]\",\"GASP4\":1333,\"Guyvcf\":\"/home\",\"HiPsbb\":1,\"Im6cmf\":\"/_/DotsSplashUi\",\"JgLEj\":0,\"LVIXXb\":1,\"LoQv7e\":false,\"MT7f9b\":[],\"MUE6Ne\":\"dots-splash\",\"MZbqOb\":\"//www.google.com/setprefs?cs\\u003d2\\u0026sig\\u003d0_zbD02Gsssw4K2p4NgyieKHQ0Mqw%3D\\u00"
     }
   ],
-  "workers": 6,
+  "workers": 2,
   "browser_fallback": true
 }

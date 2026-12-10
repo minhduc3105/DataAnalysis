@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, ExternalLink, RotateCcw } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, ExternalLink, RotateCcw } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { api, type MagazineArticle, type MagazineBundle, type MagazineShow } from '../api'
@@ -93,10 +93,35 @@ export function MagazineHome() {
   </div>
 }
 
+const FEED_PAGE_SIZE = 20
+
+function FeedPagination({ page, total, onPage }: { page: number; total: number; onPage: (page: number) => void }) {
+  if (total < 2) return null
+
+  let slots: (number | string)[]
+  if (total <= 7) slots = Array.from({ length: total }, (_, index) => index + 1)
+  else if (page <= 4) slots = [1, 2, 3, 4, 5, 'end-gap', total]
+  else if (page >= total - 3) slots = [1, 'start-gap', total - 4, total - 3, total - 2, total - 1, total]
+  else slots = [1, 'start-gap', page - 1, page, page + 1, 'end-gap', total]
+
+  return <nav className="mag-pagination" aria-label="Phân trang tin">
+    <button type="button" className="mag-pagination-step" aria-label="Trang trước" disabled={page === 1} onClick={() => onPage(page - 1)}>
+      <ChevronLeft size={16} aria-hidden="true" /><span>Trước</span>
+    </button>
+    {slots.map((slot) => typeof slot === 'number' ? (
+      <button key={slot} type="button" aria-label={`Trang ${slot}`} aria-current={slot === page ? 'page' : undefined} onClick={() => onPage(slot)}>{number(slot)}</button>
+    ) : <span key={slot} className="mag-pagination-gap" aria-hidden="true">…</span>)}
+    <button type="button" className="mag-pagination-step" aria-label="Trang sau" disabled={page === total} onClick={() => onPage(page + 1)}>
+      <span>Sau</span><ChevronRight size={16} aria-hidden="true" />
+    </button>
+  </nav>
+}
+
 export function MagazineFeed() {
   const [params, setParams] = useSearchParams()
   const [sourceInput, setSourceInput] = useState(params.get('source') || '')
   const debouncedSource = useDebounced(sourceInput)
+  const sourceFilter = sourceInput ? debouncedSource : ''
   const [reload, setReload] = useState(0)
   const days = [7, 30, 90].includes(Number(params.get('days'))) ? Number(params.get('days')) : 30
   const showId = params.get('show_id') || ''
@@ -105,14 +130,24 @@ export function MagazineFeed() {
   const platform = params.get('platform') || ''
   const dateFrom = params.get('date_from') || ''
   const dateTo = params.get('date_to') || ''
-  const offset = Number(params.get('offset') || 0)
-  const state = useAsync(() => api.magazineArticles({ days, show_id: showId || undefined, artist_id: artistId || undefined, activity: activity || undefined, platform: platform || undefined, source: debouncedSource || undefined, date_from: dateFrom || undefined, date_to: dateTo || undefined, offset, limit: 20 }), [days, showId, artistId, activity, platform, debouncedSource, dateFrom, dateTo, offset, reload])
+  const rawOffset = Number(params.get('offset'))
+  const offset = Number.isSafeInteger(rawOffset) && rawOffset > 0 ? Math.floor(rawOffset / FEED_PAGE_SIZE) * FEED_PAGE_SIZE : 0
+  const state = useAsync(() => api.magazineArticles({ days, show_id: showId || undefined, artist_id: artistId || undefined, activity: activity || undefined, platform: platform || undefined, source: sourceFilter || undefined, date_from: dateFrom || undefined, date_to: dateTo || undefined, offset, limit: FEED_PAGE_SIZE }), [days, showId, artistId, activity, platform, sourceFilter, dateFrom, dateTo, offset, reload])
   const people = useAsync(() => api.magazineArtists(showId || undefined), [showId])
   const update = (key: string, value: string) => { const next = new URLSearchParams(params); if (value) next.set(key, value); else next.delete(key); if (key !== 'offset') next.delete('offset'); setParams(next) }
   const bundle = state.data
   return <div className="mag-page mag-feed"><div className="mag-page-heading"><h1>Tin & hoạt động</h1><p>Chọn show, nghệ sĩ và nguồn để theo dõi những tài liệu có bằng chứng.</p></div>
-    <div className="mag-filter-grid"><label>Show<select value={showId} onChange={(e) => update('show_id', e.target.value)}><option value="">Tất cả 9 show</option>{bundle?.shows.map((show) => <option value={show.id} key={show.id}>{show.name}</option>)}</select></label><label>Nghệ sĩ<select value={artistId} onChange={(e) => update('artist_id', e.target.value)}><option value="">Tất cả nghệ sĩ</option>{people.data?.map((artist) => <option value={artist.id} key={artist.id}>{artist.name}</option>)}</select></label><label>Loại nguồn<select value={platform} onChange={(e) => update('platform', e.target.value)}><option value="">Mọi loại nguồn</option><option value="web">Báo chí & trang tin</option><option value="youtube">YouTube</option><option value="spotify">Spotify</option></select></label><label>Khoảng xem<select value={days} onChange={(e) => update('days', e.target.value)}><option value={7}>7 ngày</option><option value={30}>30 ngày</option><option value={90}>90 ngày</option></select></label><label>Nguồn chứa tên<input value={sourceInput} onChange={(e) => setSourceInput(e.target.value)} placeholder="Báo hoặc kênh" /></label><label>Loại hoạt động<select value={activity} onChange={(e) => update('activity', e.target.value)}><option value="">Mọi hoạt động</option>{['Tác phẩm','Hợp tác','Biểu diễn','Chương trình','Tranh chấp','Thương hiệu','Hoạt động khác'].map((name) => <option key={name}>{name}</option>)}</select></label><label>Từ ngày<input type="date" value={dateFrom} onChange={(e) => update('date_from', e.target.value)} /></label><label>Đến ngày<input type="date" value={dateTo} onChange={(e) => update('date_to', e.target.value)} /></label></div>
-    {state.loading && !bundle ? <Loading label="Đang lấy tin…" /> : state.error ? <ErrorBox error={state.error} onRetry={() => setReload((n) => n + 1)} /> : bundle && <><div className="mag-results-line"><strong>{number(bundle.total)} tài liệu</strong><span>{bundle.period.from} — {bundle.period.to}</span></div>{bundle.items.length ? <div className="mag-feed-list">{bundle.items.map((item) => <ArticleCard key={item.document_id} item={item} />)}</div> : <div className="mag-empty"><h2>Chưa có tin phù hợp</h2><p>Thử mở rộng ngày hoặc bỏ bớt bộ lọc.</p></div>}{bundle.total > 20 && <nav className="mag-pagination" aria-label="Phân trang"><button disabled={offset === 0} onClick={() => update('offset', String(Math.max(0, offset - 20)))}>Trang trước</button><span>Trang {Math.floor(offset / 20) + 1}</span><button disabled={offset + 20 >= bundle.total} onClick={() => { const next = new URLSearchParams(params); next.set('offset', String(offset + 20)); setParams(next) }}>Trang sau</button></nav>}<ScopeNote bundle={bundle} /></>}
+    <div className="mag-filter-grid"><label>Show<select value={showId} onChange={(e) => update('show_id', e.target.value)}><option value="">Tất cả 9 show</option>{bundle?.shows.map((show) => <option value={show.id} key={show.id}>{show.name}</option>)}</select></label><label>Nghệ sĩ<select value={artistId} onChange={(e) => update('artist_id', e.target.value)}><option value="">Tất cả nghệ sĩ</option>{people.data?.map((artist) => <option value={artist.id} key={artist.id}>{artist.name}</option>)}</select></label><label>Loại nguồn<select value={platform} onChange={(e) => update('platform', e.target.value)}><option value="">Mọi loại nguồn</option><option value="web">Báo chí & trang tin</option><option value="youtube">YouTube</option><option value="spotify">Spotify</option></select></label><label>Khoảng xem<select value={days} onChange={(e) => update('days', e.target.value)}><option value={7}>7 ngày</option><option value={30}>30 ngày</option><option value={90}>90 ngày</option></select></label><label>Nguồn chứa tên<input value={sourceInput} onChange={(e) => setSourceInput(e.target.value)} placeholder="Báo hoặc kênh" /></label><label>Loại hoạt động<select value={activity} onChange={(e) => update('activity', e.target.value)}><option value="">Mọi hoạt động</option>{['Tác phẩm','Hợp tác','Biểu diễn','Chương trình','Tranh chấp','Thương hiệu','Hoạt động khác'].map((name) => <option key={name}>{name}</option>)}</select></label><label>Từ ngày<input type="date" value={dateFrom} onChange={(e) => update('date_from', e.target.value)} /></label><label>Đến ngày<input type="date" value={dateTo} onChange={(e) => update('date_to', e.target.value)} /></label>
+      <button type="button" className="mag-filter-reset" disabled={!params.size && !sourceInput} onClick={() => {
+        setSourceInput('')
+        setParams({})
+      }}><RotateCcw size={15} aria-hidden="true" />Đặt lại bộ lọc</button>
+    </div>
+    {state.loading && !bundle ? <Loading label="Đang lấy tin…" /> : state.error ? <ErrorBox error={state.error} onRetry={() => setReload((n) => n + 1)} /> : bundle && <><div className="mag-results-line"><strong>{number(bundle.total)} tài liệu</strong><span>{bundle.period.from} — {bundle.period.to}</span></div>{bundle.items.length ? <div className="mag-feed-list">{bundle.items.map((item) => <ArticleCard key={item.document_id} item={item} />)}</div> : <div className="mag-empty"><h2>Chưa có tin phù hợp</h2><p>Thử mở rộng ngày hoặc bỏ bớt bộ lọc.</p></div>}<FeedPagination
+      page={Math.min(Math.floor(offset / FEED_PAGE_SIZE) + 1, Math.ceil(bundle.total / FEED_PAGE_SIZE))}
+      total={Math.ceil(bundle.total / FEED_PAGE_SIZE)}
+      onPage={(page) => update('offset', page === 1 ? '' : String((page - 1) * FEED_PAGE_SIZE))}
+    /><ScopeNote bundle={bundle} /></>}
   </div>
 }
 

@@ -22,8 +22,8 @@ from pathlib import Path
 import requests
 import trafilatura
 
-from .common import now_iso, normalize_name
-from .config import INTERIM_DIR, PERIOD_END, PERIOD_START, RAW_DIR, ROOT, VN_TZ
+from .common import now_iso, normalize_name, read_seeds
+from .config import INTERIM_DIR, PERIOD_END, PERIOD_START, RAW_DIR, ROOT, ROSTER_ENTITIES_PATH, VN_TZ
 
 WEB_DIR = RAW_DIR / "web"
 DB_PATH = WEB_DIR / "crawl.sqlite3"
@@ -128,12 +128,14 @@ def _sources():
 
 def _entities():
     path = INTERIM_DIR / "graph" / "entities.csv"
+    roster = read_seeds(ROSTER_ENTITIES_PATH) if ROSTER_ENTITIES_PATH.exists() else []
     if path.exists():
         with path.open(encoding="utf-8-sig", newline="") as f:
             rows = list(csv.DictReader(f))
+        seen = {row["entity_id"] for row in rows}
+        rows.extend(row for row in roster if row["entity_id"] not in seen)
         return [dict(entity_id=r.get("entity_id", ""), entity_type=r.get("entity_type", ""), canonical_name=r.get("canonical_name", ""), aliases=r.get("aliases", ""), verification_status=r.get("verification_status", ""), n_documents=r.get("n_documents", "0"), n_relations=r.get("n_relations", "0"), seed_id=r.get("seed_id", "")) for r in rows]
-    from .common import read_seeds
-    return [dict(entity_id=r["seed_id"], entity_type=r["entity_type"], canonical_name=r["name"], aliases=r.get("aliases", ""), verification_status=r.get("verification_status", ""), n_documents="0", n_relations="0", seed_id=r["seed_id"]) for r in read_seeds()]
+    return roster + [dict(entity_id=r["seed_id"], entity_type=r["entity_type"], canonical_name=r["name"], aliases=r.get("aliases", ""), verification_status=r.get("verification_status", ""), n_documents="0", n_relations="0", seed_id=r["seed_id"]) for r in read_seeds()]
 
 
 def _terms(entities):
@@ -804,22 +806,67 @@ def discover(entity_ids=None, limit_per_source=1000, search_limit=50, dry_run=Fa
         db.close()
 
 
+def _publisher_article_url(url):
+    if not _is_article_url(url):
+        return False
+    host = urllib.parse.urlparse(url).hostname or ""
+    return host != "google.com" and not host.endswith(".google.com")
+
+
+def set_publisher_url(original, target):
+    """Attach a manually verified publisher link to an unresolved wrapper."""
+    parsed = urllib.parse.urlparse(original)
+    if parsed.scheme not in {"http", "https"} or parsed.hostname != "news.google.com" or not _publisher_article_url(target):
+        raise ValueError("Cần một URL Google News và một URL bài báo gốc hợp lệ")
+    db = _db()
+    try:
+        with db:
+            updated = db.execute("""
+                UPDATE urls
+                SET resolved_url=?, final_url='', state='discovered', resolution_state='resolved',
+                    error='', exclusion_reason='', attempts=0, updated_at=?
+                WHERE url=? AND state IN ('discovered','error') AND resolved_url IN ('',?)
+            """, (target, now_iso(), original, target)).rowcount
+            if not updated:
+                raise ValueError("Link Google News chưa có trong hàng đợi hoặc đã được xử lý với URL đích khác")
+    finally:
+        db.close()
+    print("Đã lưu URL bài báo gốc vào resolved_url. Chưa tải nội dung bài.")
+
+
+def _google_news_destination(page_url, page_html):
+    """Read an explicit publisher destination from a redirect or wrapper."""
+    class RedirectParser(HTMLParser):
+        def __init__(self):
+            super().__init__(convert_charrefs=True)
+            self.targets = []
+
+        def handle_starttag(self, tag, attrs):
+            attrs = {key.lower(): value or "" for key, value in attrs}
+            if tag == "meta" and attrs.get("http-equiv", "").casefold() == "refresh":
+                match = re.search(r";\s*url\s*=\s*(.+)", attrs.get("content", ""), re.I)
+                if match:
+                    self.targets.append(match.group(1).strip().strip("\"'"))
+            if tag == "link" and "canonical" in attrs.get("rel", "").casefold().split():
+                self.targets.append(attrs.get("href", ""))
+
+    if _publisher_article_url(page_url):
+        return page_url
+    if urllib.parse.urlparse(page_url).hostname != "news.google.com":
+        return ""
+    params = urllib.parse.parse_qs(urllib.parse.urlparse(page_url).query)
+    parser = RedirectParser()
+    parser.feed((page_html or "")[:200_000])
+    candidates = [*params.get("article_url", []), *params.get("url", []), *parser.targets]
+    targets = {candidate for candidate in candidates if _publisher_article_url(candidate)}
+    return next(iter(targets)) if len(targets) == 1 else ""
+
+
 def _google_news_response(url):
     """Return (publisher URL, response) from a Google News wrapper request."""
     response = _polite_get(url, headers=HEADERS, timeout=TIMEOUT, allow_redirects=True)
-    try:
-        response.raise_for_status()
-    except requests.RequestException as exc:
-        raise ValueError(f"Google News HTTP {response.status_code}; content-type={response.headers.get('Content-Type', '')}; final={response.url}; {exc}") from exc
-    match = re.search(r'(?:url|article_url)=([^&" ]+)', response.url + " " + response.text[:20000], re.I)
-    if match:
-        candidate = urllib.parse.unquote(match.group(1)).replace("&amp;", "&")
-        candidate_host = (urllib.parse.urlparse(candidate).hostname or "").lower()
-        if urllib.parse.urlparse(candidate).scheme in {"http", "https"} and candidate_host and candidate_host != "news.google.com":
-            return candidate, response
-    if (urllib.parse.urlparse(response.url).hostname or "").lower() != "news.google.com":
-        return response.url, response
-    return "", response
+    response.raise_for_status()
+    return _google_news_destination(response.url, response.text), response
 
 
 def _response_snippet(response, limit=300):
@@ -1051,13 +1098,16 @@ class _BrowserBroker:
             try:
                 deadline = time.monotonic() + 30
                 await page.goto(url, wait_until="domcontentloaded", timeout=30_000)
+                if urllib.parse.urlparse(page.url).hostname == "news.google.com":
+                    target = _google_news_destination(page.url, await page.content())
+                    if target:
+                        remaining_ms = max(1, int((deadline - time.monotonic()) * 1000))
+                        await page.goto(target, wait_until="domcontentloaded", timeout=remaining_ms)
                 stable_url = ""
                 stable_since = 0.0
                 while time.monotonic() < deadline:
                     current_url = page.url
-                    host = (urllib.parse.urlparse(current_url).hostname or "").lower()
-                    is_publisher = host and host != "news.google.com" and not host.endswith(".google.com")
-                    if is_publisher:
+                    if _publisher_article_url(current_url):
                         if current_url != stable_url:
                             stable_url, stable_since = current_url, time.monotonic()
                         elif time.monotonic() - stable_since >= 1.0:
@@ -1087,7 +1137,7 @@ class _BrowserBroker:
                 challenge_title = any(x in title for x in ("captcha", "sign in", "log in", "consent", "access denied"))
                 challenge_body = any(x in body for x in ("unusual traffic", "verify you are human", "checking your browser", "before you continue"))
                 challenge = challenge_title or challenge_body
-                if challenge or not _is_article_url(final):
+                if challenge or not _publisher_article_url(final):
                     raise ValueError("trang trung gian/consent/đăng nhập/CAPTCHA; chưa tới trang bài báo")
                 return final, html
             finally:
@@ -1128,7 +1178,12 @@ def _fetch_crawl_item(original, previously_resolved, subjects, source_name, sour
                 url, intermediate = _google_news_response(original)
                 status_code, response_url = getattr(intermediate, "status_code", None), getattr(intermediate, "url", "")
                 snippet = _response_snippet(intermediate, 800)
-            except Exception as exc:
+            except requests.HTTPError as exc:
+                if exc.response is not None and exc.response.status_code == 429:
+                    raise
+                url = ""
+                http_resolve_error = str(exc)
+            except requests.RequestException as exc:
                 url = ""
                 http_resolve_error = str(exc)
             if not url and browser:
@@ -1178,10 +1233,11 @@ def _fetch_crawl_item(original, previously_resolved, subjects, source_name, sour
             status_code = exc.response.status_code
             response_url = exc.response.url
             snippet = _response_snippet(exc.response, 800)
+        publisher_url = url if url != original and _publisher_article_url(url) else ""
         return {"kind": "error", "original": original, "error": str(exc), "step": step,
                 "http_status": status_code, "final_url": response_url, "response_snippet": snippet,
-                "resolved_url": url if url and url != original and _is_article_url(url) else "",
-                "resolved_new": resolved_new, "resolution_state": "error" if host == "news.google.com" else "pending"}
+                "resolved_url": publisher_url,
+                "resolved_new": resolved_new, "resolution_state": "resolved" if publisher_url else "error" if host == "news.google.com" else "pending"}
 
 
 def _filter_queue_rows(rows, entity_ids=None, limit=None):
@@ -1215,14 +1271,12 @@ def crawl(limit=None, entity_ids=None, resolve_limit=50, workers=8, browser_fall
         selected_entities = set(entity_ids or [])
         rows, eligible_count, deferred_limit = _filter_queue_rows(rows, entity_ids, limit)
         tasks, deferred = [], 0
-        resolve_budget = max(0, resolve_limit)
         for original, previously_resolved, subjects, source_name, source_kind, attempts, rss_abstract, _research_lane in rows:
             tasks.append((original, previously_resolved, subjects, source_name, source_kind, rss_abstract))
-        selected = tasks
         # Apply resolve budget after limit so a small crawl does not reserve resolution slots for deferred URLs.
-        resolve_budget = max(0, resolve_limit)
+        resolve_budget = len(tasks) if resolve_limit is None else max(0, resolve_limit)
         selected_tasks = []
-        for task in selected:
+        for task in tasks:
             try: is_google = (urllib.parse.urlparse(task[0]).hostname or "").lower() == "news.google.com" and not task[1]
             except ValueError: is_google = False
             allow = not is_google or resolve_budget > 0

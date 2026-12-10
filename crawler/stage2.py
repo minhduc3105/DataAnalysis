@@ -17,7 +17,7 @@ from urllib.parse import urlsplit, urlunsplit
 import pandas as pd
 
 from .common import normalize_name, now_iso
-from .config import INTERIM_DIR, ROOT
+from .config import INTERIM_DIR, ROOT, ROSTER_ENTITIES_PATH
 from .graphdb import connect
 from .model_contract import ModelClient, RELATION_SIGNATURES, SCHEMA_VERSION, UNDIRECTED, validate_extraction
 
@@ -278,7 +278,10 @@ def validate_file(path: Path = EXTRACTIONS) -> int:
 def _type_inventory() -> tuple[dict[str, dict], dict[tuple[str, str], list[dict]]]:
     by_id = {}
     by_name: dict[tuple[str, str], list[dict]] = defaultdict(list)
-    for row in _read_csv(ENTITIES) + _read_csv(APPROVED_ENTITIES):
+    existing = _read_csv(ENTITIES) + _read_csv(APPROVED_ENTITIES)
+    ids = {row["entity_id"] for row in existing}
+    roster = [row for row in _read_csv(ROSTER_ENTITIES_PATH) if row["entity_id"] not in ids]
+    for row in existing + roster:
         by_id[row["entity_id"]] = row
         for name in [row.get("canonical_name", ""), *re.split(r"[|;,]", row.get("aliases", ""))]:
             key = normalize_name(name)

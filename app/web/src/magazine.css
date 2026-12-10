@@ -22,6 +22,8 @@
 .mag-explore > div a:hover { background: var(--surface-soft); }
 .mag-header-tools { display: flex; align-items: center; gap: 9px; }
 .mag-search { width: clamp(160px, 15vw, 225px); }
+.mag-search .entity-search-results { right: 0; width: min(440px, calc(100vw - 80px)); }
+.mag-search .entity-search-name { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
 .mag-search input { width: 100%; height: 36px; border: 1px solid var(--line); border-radius: 0; background: var(--surface); color: var(--ink); font-size: 11px; }
 .mag-header .theme-control { flex: none; border-radius: 0; }
 .mag-header .theme-control button[aria-pressed="true"] { background: var(--ink); color: var(--ground); }
@@ -132,6 +134,10 @@
 .mag-page-heading h1 { margin: 0; font-size: clamp(36px, 5vw, 65px); font-weight: 900; letter-spacing: -.06em; line-height: 1.1; }
 .mag-page-heading p { margin: 13px 0 0; color: var(--muted); font-size: 14px; }
 .mag-filter-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; padding: 20px 0; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--line); }
+.mag-filter-reset { grid-column: 1 / -1; justify-self: end; display: inline-flex; min-height: 40px; align-items: center; gap: 7px; padding: 0 12px; border: 1px solid var(--control); background: transparent; color: var(--ink); font-size: 12px; font-weight: 600; cursor: pointer; }
+.mag-filter-reset:hover:not(:disabled) { background: var(--surface-soft); }
+.mag-filter-reset:disabled { opacity: .45; cursor: default; }
+.mag-filter-reset:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 2px; }
 .mag-filter-grid label { display: grid; gap: 5px; color: var(--muted); font-size: 11px; font-weight: 700; }
 .mag-filter-grid select, .mag-filter-grid input { width: 100%; min-width: 0; height: 40px; padding: 0 10px; border: 1px solid var(--control); border-radius: 0; background: var(--surface); color: var(--ink); font-size: 12px; }
 .mag-results-line { display: flex; justify-content: space-between; gap: 10px; margin: 25px 0 17px; font-size: 12px; }
@@ -140,9 +146,21 @@
 .mag-feed-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 20px; }
 .mag-feed-list .mag-story { padding-bottom: 20px; border-bottom: 1px solid var(--line); }
 .mag-feed-list .mag-media-word { font-size: 90px; }
-.mag-pagination { display: flex; align-items: center; justify-content: center; gap: 20px; margin: 35px 0; }
-.mag-pagination button { padding: 9px 13px; border: 1px solid var(--ink); background: transparent; cursor: pointer; }
-.mag-pagination button:disabled { opacity: .4; cursor: default; }
+.mag-pagination { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 32px 0; padding-top: 20px; border-top: 1px solid var(--line); }
+.mag-pagination button { display: inline-flex; align-items: center; justify-content: center; min-width: 40px; min-height: 44px; padding: 0 7px; border: 1px solid transparent; border-radius: 4px; background: transparent; color: var(--ink); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; cursor: pointer; }
+.mag-pagination button:hover:not(:disabled):not([aria-current]) { background: var(--surface-soft); }
+.mag-pagination button:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 2px; }
+.mag-pagination button[aria-current="page"] { background: var(--ink); color: var(--ground); cursor: default; }
+.mag-pagination button.mag-pagination-step { gap: 4px; padding-inline: 9px; border-color: var(--line); }
+.mag-pagination button:disabled { opacity: .45; cursor: default; }
+.mag-pagination-gap { min-width: 22px; color: var(--faint); text-align: center; }
+@media (max-width: 480px) {
+  .mag-pagination { gap: 2px; }
+  .mag-pagination button { min-width: 32px; padding-inline: 3px; }
+  .mag-pagination button.mag-pagination-step { padding-inline: 5px; }
+  .mag-pagination-step span { display: none; }
+  .mag-pagination-gap { min-width: 14px; }
+}
 .mag-trends .mag-period { justify-self: start; margin: 18px 0 30px; }
 .mag-trends .mag-data { margin-top: 0; }
 .mag-empty { padding: 45px; border: 1px solid var(--line); background: var(--surface); }

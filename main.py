@@ -80,10 +80,15 @@ def cmd_web(args) -> None:
         web.sources_check()
     elif args.action == "add-urls":
         web.add_urls(args.url, args.entity)
+    elif args.action == "resolve-url":
+        if not args.url or len(args.url) != 2:
+            raise SystemExit("Dùng --url <URL Google News> <URL bài báo gốc>")
+        web.set_publisher_url(*args.url)
     elif args.action == "discover":
         web.discover(args.entity, args.limit_per_source, args.search_limit, args.dry_run, args.date_from, args.date_to, args.force, args.stream, args.focus_web)
     elif args.action == "crawl":
-        web.crawl(args.limit, args.entity, args.resolve_limit, args.workers, args.browser_fallback, args.stream, args.focus_web)
+        resolve_limit = None if args.resolve_all else args.resolve_limit
+        web.crawl(args.limit, args.entity, resolve_limit, args.workers, args.browser_fallback, args.stream, args.focus_web)
     elif args.action == "clean":
         web.clean()
     elif args.action == "signals":
@@ -354,7 +359,7 @@ def main() -> None:
 
     sub.add_parser("documents", help="Xuất bảng Document").set_defaults(func=cmd_documents)
     web_parser = sub.add_parser("web", help="Thu thập báo chí và website chính thức")
-    web_parser.add_argument("action", choices=["sources-check", "add-urls", "discover", "crawl", "clean", "signals", "review-export", "review-import", "recover-urls", "recover-data", "merge-data", "normalize", "relations", "decide-relation", "apply-decisions", "graph-build", "semantic-review", "apply-semantic-review", "pipeline", "stats"])
+    web_parser.add_argument("action", choices=["sources-check", "add-urls", "resolve-url", "discover", "crawl", "clean", "signals", "review-export", "review-import", "recover-urls", "recover-data", "merge-data", "normalize", "relations", "decide-relation", "apply-decisions", "graph-build", "semantic-review", "apply-semantic-review", "pipeline", "stats"])
     web_parser.add_argument("--entity", nargs="*", help="Chỉ xử lý entity_id được chọn trong discover/crawl")
     web_parser.add_argument("--limit-per-source", type=int, default=1000, help="Số URL sitemap tối đa đọc mỗi nguồn")
     web_parser.add_argument("--search-limit", type=int, default=50, help="Tổng số query Google News tối đa trong lượt")
@@ -363,12 +368,14 @@ def main() -> None:
     web_parser.add_argument("--from", dest="date_from", help="Ngày đăng bắt đầu, YYYY-MM-DD")
     web_parser.add_argument("--to", dest="date_to", help="Ngày đăng kết thúc, YYYY-MM-DD")
     web_parser.add_argument("--limit", type=int, help="Số URL tối đa crawl trong lượt")
-    web_parser.add_argument("--resolve-limit", type=int, default=50, help="Số link Google News tối đa tự giải ra URL bài gốc mỗi lượt crawl")
+    resolve_budget = web_parser.add_mutually_exclusive_group()
+    resolve_budget.add_argument("--resolve-limit", type=int, default=50, help="Số link Google News tối đa tự giải ra URL bài gốc mỗi lượt crawl")
+    resolve_budget.add_argument("--resolve-all", action="store_true", help="Crawl: thử giải mọi link Google News được chọn")
     web_parser.add_argument("--workers", type=int, default=8, help="Số URL tải song song tối đa; request cùng host vẫn được giãn nhịp")
     web_parser.add_argument("--browser-fallback", action="store_true", help="Dùng Chromium khi HTTP chưa giải được Google News hoặc thiếu dữ liệu trong HTML ban đầu")
     web_parser.add_argument("--stream", action="store_true", help="Khám phá/crawl lane tin mới; discover yêu cầu --from sau 21/10/2026")
     web_parser.add_argument("--focus-web", action="store_true", help="Chỉ ưu tiên/lọc thực thể trọng tâm đang theo dõi trên web (226 nghệ sĩ + 9 show + Watchlist)")
-    web_parser.add_argument("--url", nargs="+", help="URL bài gốc cho action add-urls")
+    web_parser.add_argument("--url", nargs="+", help="URL bài gốc cho add-urls; URL Google News và URL bài gốc cho resolve-url")
     web_parser.add_argument("--signal-id", help="ID tín hiệu cho action decide-relation")
     web_parser.add_argument("--decision", choices=["accepted", "rejected", "unverified"], help="Quyết định duyệt bằng chứng quan hệ")
     web_parser.add_argument("--reason", help="Lý do quyết định duyệt quan hệ")

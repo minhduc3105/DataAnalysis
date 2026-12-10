@@ -23,8 +23,9 @@ export function WatchPage() {
   const [eventTypes, setEventTypes] = useState<string[]>([])
   const watched = useAsync(() => api.watchlists(), [refreshKey])
   const alerts = useAsync(() => api.alerts(scopeSteps, eventTypes.length ? eventTypes : undefined), [refreshKey, scopeSteps, eventTypes.join('|')])
+  const alreadyWatched = watched.data?.some((row) => row.entity_id === selected?.id) ?? false
   const add = async () => {
-    if (!selected) return
+    if (!selected || alreadyWatched) return
     setError(undefined)
     try { await api.addWatch(selected.id); setSelected(null); setRefreshKey((v) => v + 1) } catch (e) { setError(e) }
   }
@@ -37,7 +38,7 @@ export function WatchPage() {
   return <div className="watch-page">
     <PageHeader title="Theo dõi và cảnh báo" subtitle="Theo dõi thực thể và lần theo bằng chứng trong mạng lân cận. Đột biến chỉ được đánh dấu khi nhật ký xác nhận đủ 28 ngày thu thập." />
     <Card title="Thêm vào danh sách theo dõi" subtitle="Danh sách được lưu cục bộ trong Neo4j của máy này.">
-      <div className="flex flex-wrap items-end gap-3"><div className="w-full max-w-lg"><EntitySearch onSelect={setSelected} placeholder="Tìm nghệ sĩ, công ty, chương trình…" /></div><div className="pb-2 text-sm text-slate-600">{selected?.name ?? 'Chưa chọn thực thể'}</div><button type="button" disabled={!selected} onClick={add} className="h-10 rounded-lg bg-slate-900 px-4 text-sm font-medium text-white disabled:opacity-40">Theo dõi</button></div>
+      <div className="flex flex-wrap items-end gap-3"><div className="w-full max-w-lg"><EntitySearch onSelect={setSelected} placeholder="Tìm nghệ sĩ, công ty, chương trình…" /></div><div className="pb-2 text-sm text-slate-600">{selected?.name ?? 'Chưa chọn thực thể'}</div><button type="button" disabled={!selected || alreadyWatched} onClick={add} className="h-10 rounded-lg bg-slate-900 px-4 text-sm font-medium text-white disabled:opacity-40">{alreadyWatched ? 'Đang theo dõi' : 'Theo dõi'}</button></div>
     </Card>
     {error ? <ErrorBox error={error} /> : null}
     <section className="watch-filters" aria-label="Phạm vi cảnh báo">

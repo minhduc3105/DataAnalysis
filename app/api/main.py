@@ -701,7 +701,7 @@ def alerts(scope_steps: int = Query(1, ge=1, le=2), event_types: list[str] | Non
         rows = run("""
             MATCH p=(n:Entity {entity_id:$id})-[*1..""" + str(scope_steps) + """]-(m:Entity)
             UNWIND range(0,size(relationships(p))-1) AS edge_index
-            WITH n, nodes(p)[edge_index+1] AS m, relationships(p)[edge_index] AS r, edge_index+1 AS distance
+            WITH nodes(p) AS path_nodes, nodes(p)[edge_index+1] AS m, relationships(p)[edge_index] AS r, edge_index+1 AS distance
             MATCH (e:Evidence {relation_id:r.relation_id})-[:FROM_DOCUMENT]->(d:Document)
             WHERE d.published_at >= $since AND d.published_at < $until
               AND ($event_types IS NULL OR any(kind IN $event_types WHERE
@@ -709,8 +709,8 @@ def alerts(scope_steps: int = Query(1, ge=1, le=2), event_types: list[str] | Non
                 (kind='release' AND type(r) IN ['PERFORMED','COMPOSED','PRODUCED','TRACK_OF','RELEASED_BY']) OR
                 (kind='dispute' AND type(r)='DISPUTED_WITH') OR
                 (kind='show' AND type(r) IN ['PERFORMED_AT','CONTESTANT_ON','JUDGE_ON']) OR
-                (kind='new_mentions' AND type(r) NOT IN ['COLLABORATED_WITH','FEATURED_ON','PERFORMED','COMPOSED','PRODUCED','TRACK_OF','RELEASED_BY','DISPUTED_WITH','PERFORMED_AT','CONTESTANT_ON','JUDGE_ON'])))
-            WITH d,collect(DISTINCT {evidence_id:e.evidence_id,title:d.title,url:d.url,source:d.source_name,published_at:d.published_at,relation:type(r),related_name:m.name,distance:distance,path:[node IN nodes(p) | node.name],quote:e.quote}) AS items
+                (kind='new_mentions' AND NOT (type(r) IN ['COLLABORATED_WITH','FEATURED_ON','PERFORMED','COMPOSED','PRODUCED','TRACK_OF','RELEASED_BY','DISPUTED_WITH','PERFORMED_AT','CONTESTANT_ON','JUDGE_ON']))))
+            WITH d,collect(DISTINCT {evidence_id:e.evidence_id,title:d.title,url:d.url,source:d.source_name,published_at:d.published_at,relation:type(r),related_name:m.name,distance:distance,path:[node IN path_nodes | node.name],quote:e.quote}) AS items
             RETURN d.published_at AS day,d.document_id AS document_id,items
         """, id=entity_row["entity_id"], since=baseline_start.isoformat(), until=end_exclusive.isoformat(), event_types=event_types)
         daily = { (baseline_start + timedelta(days=i)).isoformat(): 0 for i in range(28) }

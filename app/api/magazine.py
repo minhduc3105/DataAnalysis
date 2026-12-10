@@ -7,6 +7,7 @@ import csv
 
 from fastapi import APIRouter, HTTPException, Query
 
+from crawler.common import normalize_name
 from crawler.config import VN_TZ
 
 
@@ -43,9 +44,16 @@ def create_router(run):
             ORDER BY artist.name
         """, names=[show["name"] for show in shows])
         by_name = {show["name"]: show for show in shows}
+        with SEED_PATH.with_name("magazine_contestants.csv").open(encoding="utf-8-sig", newline="") as handle:
+            contestants = {
+                row["show_id"]: {normalize_name(name) for name in row["names"].split("|")}
+                for row in csv.DictReader(handle)
+            }
         artists: dict[str, dict] = {}
         for row in rows:
             show = by_name[row["show_name"]]
+            if normalize_name(row["name"]) not in contestants[show["id"]]:
+                continue
             item = artists.setdefault(row["id"], {"id": row["id"], "name": row["name"], "shows": [], "verified_shows": []})
             if show["id"] not in item["shows"]:
                 item["shows"].append(show["id"])

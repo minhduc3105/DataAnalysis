@@ -5,6 +5,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 import pandas as pd
+import requests
 
 from crawler import web, web_signals
 
@@ -197,6 +198,72 @@ class WebTests(unittest.TestCase):
         self.assertEqual(result['kind'], 'error')
         self.assertEqual(result['step'], 'resolve_http')
         self.assertIn('Chromium', result['error'])
+
+    def test_google_news_resolves_only_explicit_article_destinations(self):
+        wrapper = 'https://news.google.com/rss/articles/test'
+        publisher = 'https://example.com/news/the-story'
+        self.assertEqual(web._google_news_destination(
+            publisher, '<meta http-equiv="refresh" content="0;url=https://another.example/other">'
+        ), publisher)
+        self.assertEqual(web._google_news_destination(
+            wrapper, f'<meta http-equiv="refresh" content="0; URL={publisher}">'
+        ), publisher)
+        self.assertEqual(web._google_news_destination(
+            wrapper, f'<link rel="canonical" href="{publisher}">'
+        ), publisher)
+        self.assertEqual(web._google_news_destination(
+            wrapper, '<link rel="canonical" href="https://example.com/">'
+        ), '')
+        self.assertEqual(web._google_news_destination(
+            wrapper, f'<script>const unrelated = "url={publisher}";</script>'
+        ), '')
+
+    def test_throttled_google_news_does_not_retry_immediately_in_browser(self):
+        response = requests.Response()
+        response.status_code = 429
+        response.url = 'https://news.google.com/rss/articles/test'
+        response._content = b'Rate limited'
+        with patch.object(web, '_polite_get', return_value=response), patch.object(web, '_BrowserBroker') as browser:
+            result = web._fetch_crawl_item(
+                response.url, '', 'PER_0001', 'Google News', 'Google News RSS', True, '', [], {}, [], browser,
+            )
+        self.assertEqual(result['step'], 'resolve_http')
+        self.assertEqual(result['http_status'], 429)
+        self.assertEqual(result['resolved_url'], '')
+        browser.resolve.assert_not_called()
+
+    def test_publisher_destination_is_kept_when_article_fetch_fails(self):
+        wrapper = 'https://news.google.com/rss/articles/test'
+        publisher = 'https://example.com/news/the-story'
+        with patch.object(web, '_google_news_response', return_value=(publisher, None)), patch.object(
+            web, '_extract_page', side_effect=requests.ConnectionError('publisher offline')
+        ) as fetch:
+            result = web._fetch_crawl_item(
+                wrapper, '', 'PER_0001', 'Google News', 'Google News RSS', True, '', [], {}, [],
+            )
+        self.assertEqual(fetch.call_args.args[0], publisher)
+        self.assertEqual(result['step'], 'fetch_article')
+        self.assertEqual(result['resolved_url'], publisher)
+        self.assertEqual(result['resolution_state'], 'resolved')
+
+    def test_manually_verified_publisher_url_preserves_live_queue_and_subject(self):
+        original = 'https://news.google.com/rss/articles/test'
+        target = 'https://example.com/news/the-story'
+        with tempfile.TemporaryDirectory() as tmp, patch.object(web, 'WEB_DIR', Path(tmp)), patch.object(
+            web, 'DB_PATH', Path(tmp) / 'crawl.sqlite3'
+        ):
+            db = web._db()
+            try:
+                web._add_url(db, original, 'Google News RSS', 'PER_1', research_lane='live')
+                db.execute("UPDATE urls SET state='error', attempts=3 WHERE url=?", (original,))
+                db.commit()
+                web.set_publisher_url(original, target)
+                row = db.execute(
+                    "SELECT resolved_url, research_lane, subject_ids, state, attempts FROM urls WHERE url=?", (original,)
+                ).fetchone()
+                self.assertEqual(row, (target, 'live', 'PER_1', 'discovered', 0))
+            finally:
+                db.close()
 
     def test_article_extraction_uses_publisher_fields_and_separates_rss(self):
         html = '''<html><head><meta property="og:title" content="Tên báo - bài viết">
