@@ -40,6 +40,8 @@ TITLE_SHOW_SKIP = re.compile(
     r"reaction|vlog|behind|hậu trường|focus ?cam|rehearsal|phỏng vấn|interview|teaser|trailer|recap|podcast|\bbts\b|\bseries\b|\bep\.\s?\d", re.IGNORECASE
 )
 CONCERT = re.compile(r"concert|đêm nhạc|fan ?meeting|\bday \d|\btour\b", re.IGNORECASE)
+# Playlist tổng hợp ("Vpop Chill 2025 | Rap Việt, R&B Việt", "King Of Rap Top 40") nhắc tên show như thể loại, không phải tiết mục trong show.
+COMPILATION = re.compile(r"chill|playlist|tuyển tập|\btop \d+|nhạc hot|nhạc trẻ|\bvpop\b|lofi|tổng hợp|liên khúc|\bremix\b|\bmix\b|gương mặt|sự nghiệp", re.IGNORECASE)
 RELEASE_ROLES = {"label", "audio_distributor", "rights_owner"}
 ORGANIZER_ROLES = {"format_owner", "rights_owner", "broadcaster", "format_distributor"}
 CREW_PREFIX = {"hustlang", "rpt"}
@@ -517,7 +519,7 @@ def build() -> None:
             for p in artists:
                 g.relate(p, "AMBASSADOR_OF", bid, doc, m, "hợp tác MV/quảng cáo (brand đứng tên trong tiêu đề)")
 
-        show_eid = None if doc_shows or TITLE_SHOW_SKIP.search(doc["title"]) else show_in_title(doc["title"], year)
+        show_eid = None if doc_shows or TITLE_SHOW_SKIP.search(doc["title"]) or COMPILATION.search(doc["title"]) else show_in_title(doc["title"], year)
         if show_eid:
             show_name = g.names[show_eid].most_common(1)[0][0]
             contest = g.entities[show_eid]["entity_type"] == "Show" and COMPETITION.search(show_name) and not CONCERT.search(doc["title"])

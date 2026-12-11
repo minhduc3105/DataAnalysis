@@ -9,6 +9,7 @@ import numpy as np
 import pandas as pd
 
 from .config import INTERIM_DIR, VN_TZ
+from .edge_rules import trusted_edge
 from .graphdb import connect
 
 OUT = INTERIM_DIR / "analysis"
@@ -35,7 +36,7 @@ FULL_EDGES = "MATCH (a:Entity)-[r]->(b:Entity) RETURN a.entity_id AS a, b.entity
 # Mạng hợp tác (Bước 12.2): nút nghệ sĩ/nhóm, cạnh COLLABORATED_WITH vô hướng, trọng số = số bài chung.
 PROJECT_COLLAB = """
 MATCH (a:Entity)-[r:COLLABORATED_WITH]-(b:Entity)
-WHERE (a:Person OR a:Group) AND (b:Person OR b:Group) AND a.entity_id < b.entity_id
+WHERE (a:Person OR a:Group) AND (b:Person OR b:Group) AND a.entity_id < b.entity_id AND """ + trusted_edge() + """
   AND ($include_show OR NOT coalesce(r.show_only, false))
   AND r.first_year >= $y0 AND r.first_year <= $y1
 // Cạnh stage2 (báo chí) không có weight = số bài chung: tính 1; cặp có cả cạnh YouTube lẫn báo chí gộp lấy max để không đếm hai lần.
@@ -46,7 +47,7 @@ RETURN g.nodeCount AS nodes, g.relationshipCount / 2 AS edges
 
 PROJECT_PERIOD_COLLAB = """
 MATCH (a:Entity)-[r:COLLABORATED_WITH]-(b:Entity)
-WHERE (a:Person OR a:Group) AND (b:Person OR b:Group) AND a.entity_id < b.entity_id
+WHERE (a:Person OR a:Group) AND (b:Person OR b:Group) AND a.entity_id < b.entity_id AND """ + trusted_edge() + """
   AND ($include_show OR NOT coalesce(r.show_only, false))
 MATCH (e:Evidence {relation_id:r.relation_id})-[:FROM_DOCUMENT]->(d:Document)
 WHERE toInteger(substring(d.published_at, 0, 4)) >= $y0 AND toInteger(substring(d.published_at, 0, 4)) <= $y1

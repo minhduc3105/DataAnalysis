@@ -183,6 +183,59 @@ def load(reset: bool = False) -> None:
     driver.close()
 
 
+def prune(dry_run: bool = False) -> dict:
+    """Xóa cạnh/bằng chứng/nút không còn trong graph GĐ1 hiện hành hoặc trong quan hệ stage2 đang được duyệt; giữ embedding phần còn lại."""
+    from . import stage2
+
+    approved = stage2.apply_approved(dry_run=True)
+    valid_rel = set(_csv(GRAPH_DIR / "relations.csv").relation_id) | {e["relation_id"] for e in approved["review_events"]}
+    valid_ev = set(_csv(GRAPH_DIR / "evidence.csv").evidence_id) | {e["evidence_id"] for e in approved["review_events"]}
+    valid_ent = set(_csv(GRAPH_DIR / "entities.csv").entity_id) | set(approved["new_entity_ids"])
+    params = {"rel": sorted(valid_rel), "ev": sorted(valid_ev), "ent": sorted(valid_ent)}
+    driver = connect()
+    try:
+        with driver.session() as session:
+            stale_rel = session.run("""
+                MATCH (:Entity)-[r]->(:Entity) WHERE NOT r.relation_id IN $rel
+                RETURN type(r) AS relation, coalesce(r.stage2, false) AS stage2, count(*) AS n ORDER BY n DESC
+            """, **params).data()
+            stale_ev = session.run("MATCH (e:Evidence) WHERE NOT e.evidence_id IN $ev RETURN coalesce(e.stage2, false) AS stage2, count(*) AS n", **params).data()
+            # Nút bị bỏ chỉ khi không còn cạnh hợp lệ nào: nút GĐ1 cũ vẫn còn cạnh mới thì để `graph`/`sync` quyết.
+            stale_ent = session.run("""
+                MATCH (n:Entity) WHERE NOT n.entity_id IN $ent
+                  AND NOT EXISTS { MATCH (n)-[r]-(:Entity) WHERE r.relation_id IN $rel }
+                RETURN [l IN labels(n) WHERE l <> 'Entity'][0] AS type, count(*) AS n ORDER BY n DESC
+            """, **params).data()
+            result = {
+                "stale_relations": stale_rel, "stale_relations_total": sum(r["n"] for r in stale_rel),
+                "stale_evidence": stale_ev, "stale_entities": stale_ent, "stale_entities_total": sum(r["n"] for r in stale_ent),
+                "valid_relations": len(valid_rel), "valid_evidence": len(valid_ev), "dry_run": dry_run,
+            }
+            if dry_run:
+                return result
+            session.run("MATCH (:Entity)-[r]->(:Entity) WHERE NOT r.relation_id IN $rel CALL (r) { DELETE r } IN TRANSACTIONS OF 5000 ROWS", **params).consume()
+            session.run("MATCH (e:Evidence) WHERE NOT e.evidence_id IN $ev CALL (e) { DETACH DELETE e } IN TRANSACTIONS OF 5000 ROWS", **params).consume()
+            session.run("MATCH (v:ReviewEvent) WHERE NOT (v)-[:REVIEWS]->(:Evidence) CALL (v) { DETACH DELETE v } IN TRANSACTIONS OF 5000 ROWS").consume()
+            session.run("""
+                MATCH (n:Entity) WHERE NOT n.entity_id IN $ent AND NOT (n)--(:Entity)
+                CALL (n) { DETACH DELETE n } IN TRANSACTIONS OF 5000 ROWS
+            """, **params).consume()
+            session.run("""
+                MATCH (:Entity)-[r]->(:Entity) WHERE r.relation_id IS NOT NULL
+                CALL (r) {
+                    OPTIONAL MATCH (:Evidence {relation_id: r.relation_id})-[:FROM_DOCUMENT]->(d:Document)
+                    WITH r, count(DISTINCT d) AS n SET r.n_documents = n
+                } IN TRANSACTIONS OF 5000 ROWS
+            """).consume()
+            result["relations_after"] = session.run("MATCH (:Entity)-[r]->(:Entity) RETURN count(r) AS n").single()["n"]
+            result["entities_after"] = session.run("MATCH (n:Entity) RETURN count(n) AS n").single()["n"]
+    finally:
+        driver.close()
+    keep = set(approved["new_entity_ids"])
+    stage2._write_csv(stage2.APPROVED_ENTITIES, [r for r in stage2._read_csv(stage2.APPROVED_ENTITIES) if r.get("entity_id") in keep])
+    return result
+
+
 def _validate(entities: pd.DataFrame, relations: pd.DataFrame) -> None:
     bad_types = set(entities.entity_type) - ENTITY_TYPES
     if bad_types:

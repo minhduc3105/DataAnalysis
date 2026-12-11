@@ -19,7 +19,7 @@ ENTITIES = [
 ]
 
 
-def inventory():
+def inventory(include_approved=True):
     by_id, by_name = {}, defaultdict(list)
     for entity_id, etype, name, notes in ENTITIES:
         row = {"entity_id": entity_id, "entity_type": etype, "canonical_name": name, "notes": notes}
@@ -98,6 +98,64 @@ class ResolveTest(unittest.TestCase):
     def test_sports_team_not_group(self):
         self.r.doc_freq[("Group", "u23 viet nam")] = 5
         self.assertEqual(self.check("U23 Việt Nam", "Group"), ("", ""))
+
+    def test_role_noun_rejected(self):
+        for text in ("nữ ca sĩ", "Nam rapper", "netizen", "Em Xinh"):
+            self.assertEqual(self.check(text, "Person"), ("", "rejected"), text)
+
+    def test_non_music_prefix_rejected(self):
+        self.assertEqual(self.check("Á hậu Anh Tú", "Person"), ("", "rejected"))
+
+    def test_name_note_stripped_for_lookup(self):
+        self.assertEqual(self.check("Anh Tú (Tú Voi)", "Person"), ("PER_1", "accepted"))
+        self.assertEqual(self.check("Anh Tú “Voi Bản Đôn”", "Person"), ("PER_1", "accepted"))
+        self.r.doc_freq[("Person", normalize_name("Ai Đó (Nhóm X)"))] = 5
+        self.assertEqual(self.check("Ai Đó (Nhóm X)", "Person"), ("", ""))
+
+    def test_show_never_created(self):
+        self.r.doc_freq[("Show", "sing my song")] = 9
+        self.assertEqual(self.check("Sing My Song", "Show"), ("", ""))
+
+    def test_show_out_of_scope_or_generic_rejected(self):
+        for text in ("Hoa hậu Hoàn vũ Việt Nam 2022", "Running Man Vietnam", "Siêu lừa gặp siêu lầy", "chương trình này", "Mùa một"):
+            self.assertEqual(self.check(text, "Show"), ("", "rejected"), text)
+        self.assertEqual(self.check("concert cá nhân", "Event"), ("", "rejected"))
+
+    def test_show_season_with_year_word(self):
+        self.assertEqual(self.check("Rap Việt mùa 3 năm 2023", "Show", "D25"), ("SHO_1", "accepted"))
+
+
+class CueTest(unittest.TestCase):
+    def test_dispute_needs_conflict_word(self):
+        from crawler.edge_rules import cue_check
+        self.assertEqual(cue_check("DISPUTED_WITH", "16 Typh rap 'diss' Binz"), "")
+        self.assertNotEqual(cue_check("DISPUTED_WITH", "nghệ sĩ có mối quan hệ thân thiết đặc biệt với Trung Quân là Thùy Chi, Khởi My"), "")
+        self.assertNotEqual(cue_check("DISPUTED_WITH", "Quang Hùng và Hương Ly cũng từng bị đặt nghi vấn hẹn hò, gây tranh cãi"), "")
+        self.assertNotEqual(cue_check("DISPUTED_WITH", "Hoàng Thùy Linh có mặt tại sự kiện cùng Hồ Quang Hiếu"), "")
+
+    def test_produced_not_director(self):
+        from crawler.edge_rules import cue_check
+        self.assertNotEqual(cue_check("PRODUCED", "nhờ Đinh Hà Uyên Thư đạo diễn"), "")
+        self.assertEqual(cue_check("PRODUCED", "bản phối mới do Khắc Hưng thực hiện"), "")
+
+    def test_contestant_and_judge(self):
+        from crawler.edge_rules import cue_check
+        self.assertEqual(cue_check("CONTESTANT_ON", "MCK là thí sinh Rap Việt mùa 1"), "")
+        self.assertNotEqual(cue_check("CONTESTANT_ON", "4 xế hộp cổ phía sau Binz, Karik, Suboi, Wowy của Rap Việt"), "")
+        self.assertNotEqual(cue_check("CONTESTANT_ON", "Thùy Chi tham gia Ca sĩ mặt nạ với vai trò khách mời"), "")
+        self.assertNotEqual(cue_check("JUDGE_ON", "Tham gia Ca Sĩ Mặt Nạ mùa 2 với vai trò khách mời hỗ trợ mascot chính"), "")
+        self.assertEqual(cue_check("JUDGE_ON", "Karik ngồi ghế nóng HLV Rap Việt"), "")
+
+    def test_collab_not_respect(self):
+        from crawler.edge_rules import cue_check
+        self.assertNotEqual(cue_check("COLLABORATED_WITH", "tôn trọng Blacka - một rapper có bộ kỹ năng khủng khiếp"), "")
+        self.assertNotEqual(cue_check("COLLABORATED_WITH", "DANMY và V# được xếp cặp cùng nhau"), "")
+        self.assertEqual(cue_check("COLLABORATED_WITH", "Hòa Minzy kết hợp cùng Văn Mai Hương"), "")
+
+    def test_trusted_edge_cypher(self):
+        from crawler.edge_rules import trusted_edge
+        self.assertIn("r.n_documents", trusted_edge())
+        self.assertIn("x.stage2", trusted_edge("x"))
 
 
 if __name__ == "__main__":

@@ -16,6 +16,7 @@ from pydantic import BaseModel, Field
 
 from crawler.analysis import OUT as ANALYSIS_DIR
 from crawler.graphdb import connect
+from crawler.edge_rules import trusted_edge
 from crawler.model_contract import RELATION_SIGNATURES
 from crawler import retrieval
 from crawler.config import VN_TZ, RAW_DIR, INTERIM_DIR
@@ -539,7 +540,7 @@ def path(source: str, target: str, max_hops: int = Query(3, ge=1, le=3)) -> dict
         f"""
         MATCH (a:Entity {{entity_id: $s}}), (b:Entity {{entity_id: $t}})
         MATCH p = (a)-[:{'|'.join(sorted(RELATION_SIGNATURES))}*1..{max_hops}]-(b)
-        WHERE all(r IN relationships(p) WHERE type(r) IN $types AND EXISTS {{
+        WHERE all(r IN relationships(p) WHERE type(r) IN $types AND {trusted_edge()} AND EXISTS {{
             MATCH (ev:Evidence {{relation_id:r.relation_id}})-[:FROM_DOCUMENT]->(:Document)
         }})
         WITH p ORDER BY length(p), reduce(score=0.0,n IN nodes(p) | score + coalesce(n.pagerank,0.0)) DESC LIMIT 1
@@ -863,7 +864,7 @@ def explain(body: ExplainRequest) -> dict:
     rows = run(f"""
         MATCH (a:Entity {{entity_id:$source}}),(b:Entity {{entity_id:$target}})
         MATCH p=(a)-[:{'|'.join(sorted(allowed))}*1..{max_hops}]-(b)
-        WHERE all(r IN relationships(p) WHERE type(r) IN $types AND EXISTS {{
+        WHERE all(r IN relationships(p) WHERE type(r) IN $types AND {trusted_edge()} AND EXISTS {{
             MATCH (ev:Evidence {{relation_id:r.relation_id}})-[:FROM_DOCUMENT]->(d:Document)
             WHERE ($date_from IS NULL OR d.published_at >= $date_from) AND ($date_to IS NULL OR d.published_at <= $date_to)
         }})

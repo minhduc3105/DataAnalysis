@@ -275,10 +275,10 @@ def validate_file(path: Path = EXTRACTIONS) -> int:
     return len(errors)
 
 
-def _type_inventory() -> tuple[dict[str, dict], dict[tuple[str, str], list[dict]]]:
+def _type_inventory(include_approved: bool = True) -> tuple[dict[str, dict], dict[tuple[str, str], list[dict]]]:
     by_id = {}
     by_name: dict[tuple[str, str], list[dict]] = defaultdict(list)
-    for row in _read_csv(ENTITIES) + _read_csv(APPROVED_ENTITIES):
+    for row in _read_csv(ENTITIES) + (_read_csv(APPROVED_ENTITIES) if include_approved else []):
         by_id[row["entity_id"]] = row
         for name in [row.get("canonical_name", ""), *re.split(r"[|;,]", row.get("aliases", ""))]:
             key = normalize_name(name)
@@ -476,17 +476,19 @@ def apply_approved(dry_run: bool = False) -> dict[str, int]:
         if not doc:
             raise ValueError(f"Không tìm thấy văn bản {row['document_id']}")
         text = doc.get("body_text") or doc.get("content") or ""
-        if normalize_name(row.get("evidence", "")) not in normalize_name(text):
+        quote = row.get("evidence_sentence") or row.get("evidence", "")
+        if normalize_name(quote) not in normalize_name(text):
             raise ValueError(f"Bằng chứng không khớp văn bản gốc: {row['document_id']}")
         if row["relation_type"] in UNDIRECTED and source > target:
             source, target = target, source
         relation_key = (source, row["relation_type"], target)
-        relation_id = baseline_relation_ids.get(relation_key) or "R2_" + hashlib.sha256("|".join(relation_key).encode()).hexdigest()[:20]
-        evidence_key = (relation_id, row["document_id"], normalize_name(row["evidence"]))
+        # Cạnh vô hướng GĐ1 có thể lưu chiều ngược lại; không tra cả hai chiều sẽ sinh cạnh R2_ trùng.
+        relation_id = baseline_relation_ids.get(relation_key) or (row["relation_type"] in UNDIRECTED and baseline_relation_ids.get((target, row["relation_type"], source)))             or "R2_" + hashlib.sha256("|".join(relation_key).encode()).hexdigest()[:20]
+        evidence_key = (relation_id, row["document_id"], normalize_name(quote))
         evidence_id = existing_evidence_ids.get(evidence_key) or "E2_" + hashlib.sha256("|".join(evidence_key).encode()).hexdigest()[:20]
         model_version = model_by_doc.get(row["document_id"], "unknown")
         review_event_id = "REV_" + hashlib.sha256("|".join((relation_id, evidence_id, reviewer, timestamp.isoformat(), row.get("decision_note", ""))).encode("utf-8")).hexdigest()[:20]
-        approved.append({**row, "source_entity_id": source, "target_entity_id": target, "relation_id": relation_id, "evidence_id": evidence_id, "model_version": model_version, "reviewer": reviewer, "reviewed_at": timestamp.isoformat(), "decision_note": row.get("decision_note", ""), "review_event_id": review_event_id, "source_name": head.get("mention", ""), "target_name": tail.get("mention", ""), "document": doc})
+        approved.append({**row, "source_entity_id": source, "target_entity_id": target, "relation_id": relation_id, "evidence_id": evidence_id, "model_version": model_version, "reviewer": reviewer, "reviewed_at": timestamp.isoformat(), "decision_note": row.get("decision_note", ""), "review_event_id": review_event_id, "source_name": head.get("mention", ""), "target_name": tail.get("mention", ""), "document": doc, "quote": quote})
 
     real_extraction_lines = []
     if EXTRACTIONS.exists():
@@ -494,9 +496,10 @@ def apply_approved(dry_run: bool = False) -> dict[str, int]:
             if line.strip() and not json.loads(line).get("is_fixture"):
                 real_extraction_lines.append(line.strip())
     extraction_digest = hashlib.sha256("\n".join(real_extraction_lines).encode("utf-8")).hexdigest() if real_extraction_lines else ""
-    report = {"approved_relations": len(approved), "new_entities": len(new_entities), "not_approved": rejected, "model_versions": sorted({r["model_version"] for r in approved}), "schema_version": SCHEMA_VERSION, "extraction_batch_version": extraction_digest[:16], "extraction_sha256": extraction_digest, "review_events": [{"event_id": r["review_event_id"], "document_id": r["document_id"], "relation_id": r["relation_id"], "evidence_id": r["evidence_id"], "reviewer": r["reviewer"], "reviewed_at": r["reviewed_at"], "decision_note": r["decision_note"], "model_version": r["model_version"]} for r in approved], "dry_run": dry_run}
+    report = {"approved_relations": len(approved), "new_entities": len(new_entities), "new_entity_ids": sorted(new_entities), "not_approved": rejected, "model_versions": sorted({r["model_version"] for r in approved}), "schema_version": SCHEMA_VERSION, "extraction_batch_version": extraction_digest[:16], "extraction_sha256": extraction_digest, "review_events": [{"event_id": r["review_event_id"], "document_id": r["document_id"], "relation_id": r["relation_id"], "evidence_id": r["evidence_id"], "reviewer": r["reviewer"], "reviewed_at": r["reviewed_at"], "decision_note": r["decision_note"], "model_version": r["model_version"]} for r in approved], "dry_run": dry_run}
     if dry_run:
-        print(f"Dry-run nhập tăng dần: {report}; chưa kết nối hoặc ghi Neo4j")
+        brief = {k: v for k, v in report.items() if k not in {"review_events", "new_entity_ids"}}
+        print(f"Dry-run nhập tăng dần: {brief}; chưa kết nối hoặc ghi Neo4j")
         return report
     if not approved:
         print("Không có quan hệ được duyệt; không ghi Neo4j.")
@@ -563,7 +566,7 @@ def apply_approved(dry_run: bool = False) -> dict[str, int]:
                     MATCH (x:Evidence {{relation_id:$rid}})-[:FROM_DOCUMENT]->(source:Document)
                     WITH r,count(DISTINCT source) AS document_count
                     SET r.n_documents=document_count
-                """, source=row["source_entity_id"], target=row["target_entity_id"], rid=row["relation_id"], published=doc.get("published_at", ""), confidence=float(row["confidence"]), model=row["model_version"], docid=doc["document_id"], eid=row["evidence_id"], quote=row["evidence"], event={"id": row["review_event_id"], "document_id": doc["document_id"], "relation_id": row["relation_id"], "evidence_id": row["evidence_id"], "reviewer": row["reviewer"], "reviewed_at": row["reviewed_at"], "decision_note": row["decision_note"], "model_version": row["model_version"], "schema_version": SCHEMA_VERSION, "extraction_batch_version": report["extraction_batch_version"], "source_url": doc.get("final_url") or doc.get("url", ""), "source_name": doc.get("source_name", "")}).consume()
+                """, source=row["source_entity_id"], target=row["target_entity_id"], rid=row["relation_id"], published=doc.get("published_at", ""), confidence=float(row["confidence"]), model=row["model_version"], docid=doc["document_id"], eid=row["evidence_id"], quote=row["quote"], event={"id": row["review_event_id"], "document_id": doc["document_id"], "relation_id": row["relation_id"], "evidence_id": row["evidence_id"], "reviewer": row["reviewer"], "reviewed_at": row["reviewed_at"], "decision_note": row["decision_note"], "model_version": row["model_version"], "schema_version": SCHEMA_VERSION, "extraction_batch_version": report["extraction_batch_version"], "source_url": doc.get("final_url") or doc.get("url", ""), "source_name": doc.get("source_name", "")}).consume()
             counts = session.run("MATCH (n:Entity) RETURN count(n) AS entities").single().data()
             report["graph_entities_after"] = counts["entities"]
             report["quality_after"] = _graph_quality(session)
