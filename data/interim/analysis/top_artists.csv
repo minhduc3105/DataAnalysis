@@ -1,121 +1,121 @@
 ﻿metric,rank,name,entity_type,genre_group,community,value,neighbor_communities,analysis_run_id,graph_version
-Nhiều cộng sự (Degree),1,Bùi Công Nam,Person,,387,137.0,13,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Nhiều cộng sự (Degree),2,Orange,Person,V-pop/Nhạc trẻ,331,129.0,15,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Nhiều cộng sự (Degree),3,Trung Quân Idol,Person,V-pop/Nhạc trẻ,34,122.0,16,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Nhiều cộng sự (Degree),4,Karik,Person,Rap/Hip-hop,158,121.0,14,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Nhiều cộng sự (Degree),5,Anh Tú,Person,,34,95.0,14,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Nhiều cộng sự (Degree),6,HOÀNG DŨNG,Person,V-pop/Nhạc trẻ,15,92.0,14,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Nhiều cộng sự (Degree),7,Erik,Person,V-pop/Nhạc trẻ,34,90.0,11,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Nhiều cộng sự (Degree),8,NGUYỄN VĂN CHUNG,Person,V-pop/Nhạc trẻ,1966,84.0,10,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Nhiều cộng sự (Degree),9,Hồ Ngọc Hà,Person,V-pop/Nhạc trẻ,34,82.0,11,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Nhiều cộng sự (Degree),10,MASEW,Person,EDM/Electronic,342,79.0,12,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Nhiều cộng sự (Degree),11,B Ray,Person,Rap/Hip-hop,158,77.0,12,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Nhiều cộng sự (Degree),12,Văn Mai Hương,Person,V-pop/Nhạc trẻ,34,75.0,12,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Nhiều cộng sự (Degree),13,HIEUTHUHAI,Person,Rap/Hip-hop,475,72.0,13,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Nhiều cộng sự (Degree),14,Wren Evans,Person,Indie/Alternative,198,70.0,11,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Nhiều cộng sự (Degree),15,Hứa Kim Tuyền,Person,V-pop/Nhạc trẻ,34,69.0,10,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Nhiều cộng sự (Degree),16,BẢO ANH,Person,V-pop/Nhạc trẻ,331,69.0,11,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Nhiều cộng sự (Degree),17,Wxrdie,Person,Rap/Hip-hop,15,66.0,10,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Nhiều cộng sự (Degree),18,RHYMASTIC,Person,Rap/Hip-hop,387,64.0,11,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Nhiều cộng sự (Degree),19,TLINH,Person,Rap/Hip-hop,15,61.0,10,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Nhiều cộng sự (Degree),20,Đức Phúc,Person,V-pop/Nhạc trẻ,34,59.0,13,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Nhiều cộng sự (Degree),21,Negav,Person,Rap/Hip-hop,158,58.0,10,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Nhiều cộng sự (Degree),22,BINZ,Person,Rap/Hip-hop,387,58.0,11,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Nhiều cộng sự (Degree),23,HOÀNG TÔN,Person,V-pop/Nhạc trẻ,512,58.0,10,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Nhiều cộng sự (Degree),24,Hương Ly,Person,,1627,58.0,7,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Nhiều cộng sự (Degree),25,Quang Hùng MasterD,Person,,475,57.0,10,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Nhiều cộng sự (Degree),26,CM1X,Person,,201,56.0,10,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Nhiều cộng sự (Degree),27,Khắc Việt,Person,V-pop/Nhạc trẻ,642,56.0,10,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Nhiều cộng sự (Degree),28,DTAP,Group,V-pop/Nhạc trẻ,331,55.0,10,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Nhiều cộng sự (Degree),29,RHYDER,Person,V-pop/Nhạc trẻ,475,55.0,7,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Nhiều cộng sự (Degree),30,JUN PHẠM,Person,,387,55.0,8,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Nhiều lượt hợp tác (tổng trọng số),1,Bùi Công Nam,Person,,387,408.0,13,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Nhiều lượt hợp tác (tổng trọng số),2,Orange,Person,V-pop/Nhạc trẻ,331,274.0,15,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Nhiều lượt hợp tác (tổng trọng số),3,Anh Tú,Person,,34,260.0,14,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Nhiều lượt hợp tác (tổng trọng số),4,Karik,Person,Rap/Hip-hop,158,225.0,14,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Nhiều lượt hợp tác (tổng trọng số),5,B Ray,Person,Rap/Hip-hop,158,200.0,12,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Nhiều lượt hợp tác (tổng trọng số),6,RHYMASTIC,Person,Rap/Hip-hop,387,196.0,11,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Nhiều lượt hợp tác (tổng trọng số),7,Erik,Person,V-pop/Nhạc trẻ,34,186.0,11,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Nhiều lượt hợp tác (tổng trọng số),8,NGUYỄN VĂN CHUNG,Person,V-pop/Nhạc trẻ,1966,172.0,10,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Nhiều lượt hợp tác (tổng trọng số),9,JUN PHẠM,Person,,387,171.0,8,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Nhiều lượt hợp tác (tổng trọng số),10,Negav,Person,Rap/Hip-hop,158,164.0,10,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Nhiều lượt hợp tác (tổng trọng số),11,BINZ,Person,Rap/Hip-hop,387,162.0,11,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Nhiều lượt hợp tác (tổng trọng số),12,THANH DUY,Person,,387,161.0,8,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Nhiều lượt hợp tác (tổng trọng số),13,Quang Hùng MasterD,Person,,475,154.0,10,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Nhiều lượt hợp tác (tổng trọng số),14,SOOBIN,Person,V-pop/Nhạc trẻ,387,152.0,9,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Nhiều lượt hợp tác (tổng trọng số),15,Trung Quân Idol,Person,V-pop/Nhạc trẻ,34,152.0,16,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Nhiều lượt hợp tác (tổng trọng số),16,BB TRẦN,Person,,387,151.0,9,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Nhiều lượt hợp tác (tổng trọng số),17,Lâm Bảo Ngọc,Person,V-pop/Nhạc trẻ,34,150.0,10,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Nhiều lượt hợp tác (tổng trọng số),18,Tăng Phúc,Person,V-pop/Nhạc trẻ,387,150.0,13,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Nhiều lượt hợp tác (tổng trọng số),19,HOÀNG DŨNG,Person,V-pop/Nhạc trẻ,15,147.0,14,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Nhiều lượt hợp tác (tổng trọng số),20,QUỐC THIÊN,Person,,387,142.0,6,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Nhiều lượt hợp tác (tổng trọng số),21,Jaysonlei,Person,,158,140.0,7,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Nhiều lượt hợp tác (tổng trọng số),22,OgeNus,Person,,158,139.0,8,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Nhiều lượt hợp tác (tổng trọng số),23,HIEUTHUHAI,Person,Rap/Hip-hop,475,137.0,13,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Nhiều lượt hợp tác (tổng trọng số),24,HURRYKNG,Person,,475,137.0,8,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Nhiều lượt hợp tác (tổng trọng số),25,MASEW,Person,EDM/Electronic,342,136.0,12,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Nhiều lượt hợp tác (tổng trọng số),26,Hứa Kim Tuyền,Person,V-pop/Nhạc trẻ,34,135.0,10,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Nhiều lượt hợp tác (tổng trọng số),27,Vương Bình,Person,,158,135.0,8,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Nhiều lượt hợp tác (tổng trọng số),28,CONGB,Person,,158,135.0,8,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Nhiều lượt hợp tác (tổng trọng số),29,KAY TRẦN,Person,,387,132.0,6,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Nhiều lượt hợp tác (tổng trọng số),30,Đức Phúc,Person,V-pop/Nhạc trẻ,34,131.0,13,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-PageRank,1,Bùi Công Nam,Person,,387,22.653367030828345,13,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-PageRank,2,NGUYỄN VĂN CHUNG,Person,V-pop/Nhạc trẻ,1966,17.563075851250986,10,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-PageRank,3,Orange,Person,V-pop/Nhạc trẻ,331,16.321597861902195,15,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-PageRank,4,Anh Tú,Person,,34,15.700492246421728,14,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-PageRank,5,Karik,Person,Rap/Hip-hop,158,14.95133103666984,14,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-PageRank,6,Trung Quân Idol,Person,V-pop/Nhạc trẻ,34,14.202312958845038,16,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-PageRank,7,Erik,Person,V-pop/Nhạc trẻ,34,13.019500579437398,11,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-PageRank,8,CM1X,Person,,201,12.558877919486715,10,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-PageRank,9,B Ray,Person,Rap/Hip-hop,158,11.795762290260209,12,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-PageRank,10,Hương Ly,Person,,1627,11.362010831880928,7,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-PageRank,11,HOÀNG DŨNG,Person,V-pop/Nhạc trẻ,15,10.690452691992267,14,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-PageRank,12,MASEW,Person,EDM/Electronic,342,10.522508949922539,12,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-PageRank,13,RHYMASTIC,Person,Rap/Hip-hop,387,10.331985665024703,11,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-PageRank,14,Hồ Ngọc Hà,Person,V-pop/Nhạc trẻ,34,9.3291396197707,11,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-PageRank,15,Quang Hùng MasterD,Person,,475,9.252031868991992,10,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-PageRank,16,Wxrdie,Person,Rap/Hip-hop,15,8.963244984750704,10,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-PageRank,17,Wren Evans,Person,Indie/Alternative,198,8.825067448458533,11,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-PageRank,18,Hứa Kim Tuyền,Person,V-pop/Nhạc trẻ,34,8.798410008418337,10,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-PageRank,19,Lâm Bảo Ngọc,Person,V-pop/Nhạc trẻ,34,8.722274375388443,10,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-PageRank,20,Khắc Việt,Person,V-pop/Nhạc trẻ,642,8.722019898887439,10,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-PageRank,21,Hồ Quang Hiếu,Person,V-pop/Nhạc trẻ,1143,8.692005658813391,10,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-PageRank,22,BINZ,Person,Rap/Hip-hop,387,8.648984725899005,11,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-PageRank,23,Văn Mai Hương,Person,V-pop/Nhạc trẻ,34,8.623268224916496,12,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-PageRank,24,Negav,Person,Rap/Hip-hop,158,8.492112722505443,10,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-PageRank,25,JUN PHẠM,Person,,387,8.315928604513738,8,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-PageRank,26,Tăng Phúc,Person,V-pop/Nhạc trẻ,387,8.279937746415397,13,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-PageRank,27,HIEUTHUHAI,Person,Rap/Hip-hop,475,8.223254679056954,13,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-PageRank,28,Đức Phúc,Person,V-pop/Nhạc trẻ,34,8.147444507269373,13,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-PageRank,29,Wowy,Person,Rap/Hip-hop,342,7.761295155640646,10,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-PageRank,30,THANH DUY,Person,,387,7.6539342503979615,8,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Cầu nối (Betweenness),1,Bùi Công Nam,Person,,387,146196.9750452459,13,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Cầu nối (Betweenness),2,Trung Quân Idol,Person,V-pop/Nhạc trẻ,34,142777.2301885289,16,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Cầu nối (Betweenness),3,Karik,Person,Rap/Hip-hop,158,131713.26518480066,14,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Cầu nối (Betweenness),4,NGUYỄN VĂN CHUNG,Person,V-pop/Nhạc trẻ,1966,108839.95768930472,10,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Cầu nối (Betweenness),5,Orange,Person,V-pop/Nhạc trẻ,331,105978.53066125914,15,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Cầu nối (Betweenness),6,Erik,Person,V-pop/Nhạc trẻ,34,94690.84935577321,11,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Cầu nối (Betweenness),7,MASEW,Person,EDM/Electronic,342,90923.58635083269,12,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Cầu nối (Betweenness),8,HOÀNG DŨNG,Person,V-pop/Nhạc trẻ,15,85099.39088662615,14,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Cầu nối (Betweenness),9,Anh Tú,Person,,34,82728.755015744,14,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Cầu nối (Betweenness),10,CM1X,Person,,201,80694.56153307305,10,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Cầu nối (Betweenness),11,Hồ Ngọc Hà,Person,V-pop/Nhạc trẻ,34,77500.34798937112,11,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Cầu nối (Betweenness),12,HIEUTHUHAI,Person,Rap/Hip-hop,475,75433.39236392734,13,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Cầu nối (Betweenness),13,Hương Ly,Person,,1627,69862.30563701534,7,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Cầu nối (Betweenness),14,BẢO ANH,Person,V-pop/Nhạc trẻ,331,63989.1459940337,11,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Cầu nối (Betweenness),15,Wxrdie,Person,Rap/Hip-hop,15,62488.027031841535,10,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Cầu nối (Betweenness),16,Wren Evans,Person,Indie/Alternative,198,60943.10536460238,11,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Cầu nối (Betweenness),17,Hồ Quang Hiếu,Person,V-pop/Nhạc trẻ,1143,59666.647244047046,10,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Cầu nối (Betweenness),18,Văn Mai Hương,Person,V-pop/Nhạc trẻ,34,58744.56379445032,12,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Cầu nối (Betweenness),19,B Ray,Person,Rap/Hip-hop,158,57700.726531732485,12,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Cầu nối (Betweenness),20,Khắc Việt,Person,V-pop/Nhạc trẻ,642,54868.66461041539,10,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Cầu nối (Betweenness),21,Wowy,Person,Rap/Hip-hop,342,45716.73122800729,10,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Cầu nối (Betweenness),22,Thuỳ Chi,Person,V-pop/Nhạc trẻ,34,45545.27521433421,11,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Cầu nối (Betweenness),23,CoolKid,Person,,475,44941.287942138995,8,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Cầu nối (Betweenness),24,Lâm Bảo Ngọc,Person,V-pop/Nhạc trẻ,34,43914.04304442624,10,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Cầu nối (Betweenness),25,RHYMASTIC,Person,Rap/Hip-hop,387,42328.108342610176,11,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Cầu nối (Betweenness),26,Hứa Kim Tuyền,Person,V-pop/Nhạc trẻ,34,41170.29871243922,10,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Cầu nối (Betweenness),27,RichChoi,Person,,507,40642.57900810966,9,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Cầu nối (Betweenness),28,Mỹ Linh,Person,Dân gian đương đại/Bolero/Trữ tình,34,40373.72524212847,11,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Cầu nối (Betweenness),29,LYNK LEE,Person,V-pop/Nhạc trẻ,1627,40350.00598668811,6,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Cầu nối (Betweenness),30,Đức Phúc,Person,V-pop/Nhạc trẻ,34,38530.42859268733,13,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
+Nhiều cộng sự (Degree),1,Bùi Công Nam,Person,,55,120.0,14,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Nhiều cộng sự (Degree),2,Orange,Person,V-pop/Nhạc trẻ,420,93.0,11,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Nhiều cộng sự (Degree),3,Karik,Person,Rap/Hip-hop,298,80.0,13,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Nhiều cộng sự (Degree),4,Trung Quân Idol,Person,V-pop/Nhạc trẻ,420,80.0,15,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Nhiều cộng sự (Degree),5,Erik,Person,V-pop/Nhạc trẻ,420,79.0,12,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Nhiều cộng sự (Degree),6,Anh Tú,Person,,420,70.0,13,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Nhiều cộng sự (Degree),7,NGUYỄN VĂN CHUNG,Person,V-pop/Nhạc trẻ,335,70.0,12,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Nhiều cộng sự (Degree),8,HOÀNG DŨNG,Person,V-pop/Nhạc trẻ,420,65.0,13,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Nhiều cộng sự (Degree),9,MASEW,Person,EDM/Electronic,137,65.0,10,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Nhiều cộng sự (Degree),10,B Ray,Person,Rap/Hip-hop,298,64.0,11,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Nhiều cộng sự (Degree),11,HIEUTHUHAI,Person,Rap/Hip-hop,1413,62.0,11,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Nhiều cộng sự (Degree),12,Văn Mai Hương,Person,V-pop/Nhạc trẻ,420,57.0,13,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Nhiều cộng sự (Degree),13,Hứa Kim Tuyền,Person,V-pop/Nhạc trẻ,420,54.0,9,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Nhiều cộng sự (Degree),14,DTAP,Group,V-pop/Nhạc trẻ,420,53.0,10,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Nhiều cộng sự (Degree),15,Negav,Person,Rap/Hip-hop,298,53.0,8,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Nhiều cộng sự (Degree),16,RHYMASTIC,Person,Rap/Hip-hop,55,52.0,9,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Nhiều cộng sự (Degree),17,Quang Hùng MasterD,Person,,1413,52.0,8,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Nhiều cộng sự (Degree),18,Wxrdie,Person,Rap/Hip-hop,193,52.0,9,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Nhiều cộng sự (Degree),19,Hồ Ngọc Hà,Person,V-pop/Nhạc trẻ,420,52.0,11,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Nhiều cộng sự (Degree),20,Lâm Bảo Ngọc,Person,V-pop/Nhạc trẻ,420,51.0,10,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Nhiều cộng sự (Degree),21,CM1X,Person,,1099,51.0,8,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Nhiều cộng sự (Degree),22,BINZ,Person,Rap/Hip-hop,55,50.0,10,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Nhiều cộng sự (Degree),23,HOÀNG TÔN,Person,V-pop/Nhạc trẻ,102,50.0,9,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Nhiều cộng sự (Degree),24,BẢO ANH,Person,V-pop/Nhạc trẻ,420,50.0,10,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Nhiều cộng sự (Degree),25,Captain,Person,,1413,49.0,7,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Nhiều cộng sự (Degree),26,JUN PHẠM,Person,,55,49.0,8,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Nhiều cộng sự (Degree),27,Đức Phúc,Person,V-pop/Nhạc trẻ,420,46.0,12,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Nhiều cộng sự (Degree),28,Vũ Thảo My,Person,,420,46.0,8,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Nhiều cộng sự (Degree),29,RHYDER,Person,V-pop/Nhạc trẻ,1413,45.0,8,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Nhiều cộng sự (Degree),30,Ali Hoàng Dương,Person,,1413,45.0,9,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Nhiều lượt hợp tác (tổng trọng số),1,Bùi Công Nam,Person,,55,393.0,14,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Nhiều lượt hợp tác (tổng trọng số),2,Orange,Person,V-pop/Nhạc trẻ,420,241.0,11,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Nhiều lượt hợp tác (tổng trọng số),3,Anh Tú,Person,,420,235.0,13,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Nhiều lượt hợp tác (tổng trọng số),4,B Ray,Person,Rap/Hip-hop,298,187.0,11,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Nhiều lượt hợp tác (tổng trọng số),5,RHYMASTIC,Person,Rap/Hip-hop,55,186.0,9,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Nhiều lượt hợp tác (tổng trọng số),6,Karik,Person,Rap/Hip-hop,298,184.0,13,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Nhiều lượt hợp tác (tổng trọng số),7,Erik,Person,V-pop/Nhạc trẻ,420,176.0,12,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Nhiều lượt hợp tác (tổng trọng số),8,JUN PHẠM,Person,,55,166.0,8,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Nhiều lượt hợp tác (tổng trọng số),9,NGUYỄN VĂN CHUNG,Person,V-pop/Nhạc trẻ,335,162.0,12,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Nhiều lượt hợp tác (tổng trọng số),10,Negav,Person,Rap/Hip-hop,298,159.0,8,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Nhiều lượt hợp tác (tổng trọng số),11,BINZ,Person,Rap/Hip-hop,55,154.0,10,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Nhiều lượt hợp tác (tổng trọng số),12,THANH DUY,Person,,55,152.0,7,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Nhiều lượt hợp tác (tổng trọng số),13,Tăng Phúc,Person,V-pop/Nhạc trẻ,55,150.0,11,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Nhiều lượt hợp tác (tổng trọng số),14,Quang Hùng MasterD,Person,,1413,148.0,8,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Nhiều lượt hợp tác (tổng trọng số),15,Lâm Bảo Ngọc,Person,V-pop/Nhạc trẻ,420,148.0,10,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Nhiều lượt hợp tác (tổng trọng số),16,SOOBIN,Person,V-pop/Nhạc trẻ,55,148.0,8,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Nhiều lượt hợp tác (tổng trọng số),17,BB TRẦN,Person,,55,138.0,9,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Nhiều lượt hợp tác (tổng trọng số),18,OgeNus,Person,,298,137.0,8,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Nhiều lượt hợp tác (tổng trọng số),19,Jaysonlei,Person,,298,136.0,8,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Nhiều lượt hợp tác (tổng trọng số),20,QUỐC THIÊN,Person,,55,133.0,6,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Nhiều lượt hợp tác (tổng trọng số),21,HURRYKNG,Person,,1413,132.0,6,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Nhiều lượt hợp tác (tổng trọng số),22,Vương Bình,Person,,298,132.0,9,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Nhiều lượt hợp tác (tổng trọng số),23,CONGB,Person,,298,130.0,5,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Nhiều lượt hợp tác (tổng trọng số),24,KAY TRẦN,Person,,55,129.0,5,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Nhiều lượt hợp tác (tổng trọng số),25,HIEUTHUHAI,Person,Rap/Hip-hop,1413,127.0,11,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Nhiều lượt hợp tác (tổng trọng số),26,GILL,Person,Rap/Hip-hop,298,126.0,6,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Nhiều lượt hợp tác (tổng trọng số),27,DTAP,Group,V-pop/Nhạc trẻ,420,125.0,10,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Nhiều lượt hợp tác (tổng trọng số),28,Sơn.K,Person,,298,125.0,3,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Nhiều lượt hợp tác (tổng trọng số),29,Mason Nguyễn,Person,Rap/Hip-hop,298,124.0,5,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Nhiều lượt hợp tác (tổng trọng số),30,BigDaddy,Person,,298,122.0,10,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+PageRank,1,Bùi Công Nam,Person,,55,20.053152680903825,14,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+PageRank,2,NGUYỄN VĂN CHUNG,Person,V-pop/Nhạc trẻ,335,15.967986417278922,12,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+PageRank,3,Anh Tú,Person,,420,13.11647402886308,13,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+PageRank,4,Orange,Person,V-pop/Nhạc trẻ,420,12.965332870892174,11,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+PageRank,5,CM1X,Person,,1099,11.73898807334341,8,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+PageRank,6,Erik,Person,V-pop/Nhạc trẻ,420,11.695257010107357,12,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+PageRank,7,Karik,Person,Rap/Hip-hop,298,10.617808020257737,13,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+PageRank,8,B Ray,Person,Rap/Hip-hop,298,10.432717118397335,11,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+PageRank,9,Trung Quân Idol,Person,V-pop/Nhạc trẻ,420,10.017087177622447,15,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+PageRank,10,MASEW,Person,EDM/Electronic,137,9.126601333442485,10,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+PageRank,11,RHYMASTIC,Person,Rap/Hip-hop,55,8.686981037510648,9,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+PageRank,12,Quang Hùng MasterD,Person,,1413,8.552669414513563,8,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+PageRank,13,Lâm Bảo Ngọc,Person,V-pop/Nhạc trẻ,420,8.252699955236018,10,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+PageRank,14,HOÀNG DŨNG,Person,V-pop/Nhạc trẻ,420,8.018461482848506,13,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+PageRank,15,Tăng Phúc,Person,V-pop/Nhạc trẻ,55,7.888675146267643,11,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+PageRank,16,Hương Ly,Person,,38,7.850353016729033,7,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+PageRank,17,BINZ,Person,Rap/Hip-hop,55,7.696599162513452,10,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+PageRank,18,Negav,Person,Rap/Hip-hop,298,7.627683713554317,8,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+PageRank,19,JUN PHẠM,Person,,55,7.452930150975739,8,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+PageRank,20,Wxrdie,Person,Rap/Hip-hop,193,7.451117351361609,9,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+PageRank,21,HIEUTHUHAI,Person,Rap/Hip-hop,1413,7.262880370375953,11,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+PageRank,22,Hứa Kim Tuyền,Person,V-pop/Nhạc trẻ,420,7.1658306628531685,9,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+PageRank,23,DTAP,Group,V-pop/Nhạc trẻ,420,7.10807153912503,10,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+PageRank,24,Khắc Việt,Person,V-pop/Nhạc trẻ,561,7.07528544473639,10,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+PageRank,25,Văn Mai Hương,Person,V-pop/Nhạc trẻ,420,7.0668888570560915,13,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+PageRank,26,Wowy,Person,Rap/Hip-hop,137,7.041782571598871,8,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+PageRank,27,Đức Phúc,Person,V-pop/Nhạc trẻ,420,6.7934832535359195,12,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+PageRank,28,SOOBIN,Person,V-pop/Nhạc trẻ,55,6.750642469731945,8,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+PageRank,29,HURRYKNG,Person,,1413,6.689632536130324,6,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+PageRank,30,THANH DUY,Person,,55,6.633880347805864,7,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Cầu nối (Betweenness),1,Bùi Công Nam,Person,,55,126430.06549883634,14,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Cầu nối (Betweenness),2,NGUYỄN VĂN CHUNG,Person,V-pop/Nhạc trẻ,335,92216.37378806094,12,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Cầu nối (Betweenness),3,Trung Quân Idol,Person,V-pop/Nhạc trẻ,420,85835.0100750569,15,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Cầu nối (Betweenness),4,Karik,Person,Rap/Hip-hop,298,78368.05405529404,13,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Cầu nối (Betweenness),5,Erik,Person,V-pop/Nhạc trẻ,420,74246.48534404302,12,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Cầu nối (Betweenness),6,CM1X,Person,,1099,70387.28734887867,8,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Cầu nối (Betweenness),7,HIEUTHUHAI,Person,Rap/Hip-hop,1413,64742.45395139745,11,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Cầu nối (Betweenness),8,Orange,Person,V-pop/Nhạc trẻ,420,60544.29256684156,11,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Cầu nối (Betweenness),9,MASEW,Person,EDM/Electronic,137,57775.96811789915,10,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Cầu nối (Betweenness),10,Anh Tú,Person,,420,54944.204835411256,13,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Cầu nối (Betweenness),11,Lâm Bảo Ngọc,Person,V-pop/Nhạc trẻ,420,50164.19780464498,10,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Cầu nối (Betweenness),12,HOÀNG DŨNG,Person,V-pop/Nhạc trẻ,420,48693.54487609198,13,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Cầu nối (Betweenness),13,Wxrdie,Person,Rap/Hip-hop,193,46609.38914311793,9,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Cầu nối (Betweenness),14,B Ray,Person,Rap/Hip-hop,298,43663.23269763529,11,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Cầu nối (Betweenness),15,LYNK LEE,Person,V-pop/Nhạc trẻ,38,41048.966836499916,3,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Cầu nối (Betweenness),16,Hồ Ngọc Hà,Person,V-pop/Nhạc trẻ,420,40974.41559313666,11,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Cầu nối (Betweenness),17,CoolKid,Person,,1413,40318.42962200178,8,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Cầu nối (Betweenness),18,RichChoi,Person,,1152,40029.312818341634,6,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Cầu nối (Betweenness),19,Wowy,Person,Rap/Hip-hop,137,39441.38562002263,8,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Cầu nối (Betweenness),20,Văn Mai Hương,Person,V-pop/Nhạc trẻ,420,39244.689532304816,13,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Cầu nối (Betweenness),21,BẢO ANH,Person,V-pop/Nhạc trẻ,420,39086.74616562212,10,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Cầu nối (Betweenness),22,Hương Ly,Person,,38,38054.43223143299,7,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Cầu nối (Betweenness),23,Phạm Đình Thái Ngân,Person,,298,37228.67017016927,10,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Cầu nối (Betweenness),24,Thái VG,Person,Rap/Hip-hop,137,36210.63878692851,8,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Cầu nối (Betweenness),25,Khắc Việt,Person,V-pop/Nhạc trẻ,561,35775.6445060553,10,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Cầu nối (Betweenness),26,Hồ Quang Hiếu,Person,V-pop/Nhạc trẻ,139,35535.43153657789,10,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Cầu nối (Betweenness),27,Pháo,Person,,420,34790.17712337818,11,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Cầu nối (Betweenness),28,Tăng Phúc,Person,V-pop/Nhạc trẻ,55,33792.96450819241,11,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Cầu nối (Betweenness),29,Quang Hùng MasterD,Person,,1413,33325.54979898188,8,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Cầu nối (Betweenness),30,DTAP,Group,V-pop/Nhạc trẻ,420,31628.223195486793,10,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c

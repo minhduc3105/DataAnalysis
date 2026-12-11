@@ -1,18 +1,18 @@
 ﻿metric,value,note,analysis_run_id,graph_version
-Số nút (thành phần lớn nhất),2014.0,,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Số cạnh,6879.0,,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Bậc trung bình k,6.831,,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Khoảng cách ngắn nhất trung bình L,3.738,tính trên mọi cặp nút,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Đường kính,7.0,,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Hệ số gom cụm trung bình C,0.3675,,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Transitivity,0.1332,,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-L ngẫu nhiên Erdős–Rényi,4.182,"trung bình 20 đồ thị cùng n, m",analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-C ngẫu nhiên Erdős–Rényi,0.0032,,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-L lý thuyết ln n / ln k,3.959,,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-L ngẫu nhiên giữ phân phối bậc,3.599,20 đồ thị hoán đổi cạnh,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-C ngẫu nhiên giữ phân phối bậc,0.0426,,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-σ so với Erdős–Rényi,127.08,> 1 là thế giới nhỏ,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-σ so với đồ thị giữ bậc,8.31,> 1 là thế giới nhỏ,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-Hệ số gom cụm lưới tham chiếu,0.6,"Watts–Strogatz vòng; n=2014, degree=6, m=6042",analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-ω,0.506,Telesford 2011; dùng L trung bình Erdős–Rényi lấy mẫu và C của lưới Watts–Strogatz hữu hạn,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
-L đồ thị tri thức đầy đủ,4.213,"12856 nút, ước lượng từ 500 nút nguồn",analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
+Số nút (thành phần lớn nhất),1936.0,,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Số cạnh,6502.0,,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Bậc trung bình k,6.717,,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Khoảng cách ngắn nhất trung bình L,3.811,tính trên mọi cặp nút,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Đường kính,8.0,,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Hệ số gom cụm trung bình C,0.3737,,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Transitivity,0.1397,,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+L ngẫu nhiên Erdős–Rényi,4.19,"trung bình 20 đồ thị cùng n, m",analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+C ngẫu nhiên Erdős–Rényi,0.0035,,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+L lý thuyết ln n / ln k,3.974,,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+L ngẫu nhiên giữ phân phối bậc,3.625,20 đồ thị hoán đổi cạnh,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+C ngẫu nhiên giữ phân phối bậc,0.0403,,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+σ so với Erdős–Rényi,118.2,> 1 là thế giới nhỏ,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+σ so với đồ thị giữ bậc,8.83,> 1 là thế giới nhỏ,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Hệ số gom cụm lưới tham chiếu,0.6,"Watts–Strogatz vòng; n=1936, degree=6, m=5808",analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+ω,0.477,Telesford 2011; dùng L trung bình Erdős–Rényi lấy mẫu và C của lưới Watts–Strogatz hữu hạn,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+L đồ thị tri thức đầy đủ,4.236,"12640 nút, ước lượng từ 500 nút nguồn",analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
