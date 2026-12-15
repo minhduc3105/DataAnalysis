@@ -1,0 +1,3 @@
+﻿variant,nodes,edges,avg_degree,density,components,largest_component,largest_component_share,louvain_communities,modularity,analysis_run_id,graph_version
+có tiết mục chương trình,2086,6932,6.646,0.003188,30,2014,0.965,51,0.5804,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2
+chỉ sản phẩm chính thức,2075,6587,6.349,0.003061,32,1988,0.958,54,0.5854,analysis-012fa5deb5372bb2-20261207150556,012fa5deb5372bb2

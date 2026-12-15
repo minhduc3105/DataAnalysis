@@ -17,6 +17,7 @@ export function EntityPage() {
   if (ent.loading || !ent.data) return <Loading />
   const e = ent.data
   const p = e.props
+  const latest = [...e.neighbors].filter((n) => n.last_seen).sort((a, b) => (b.last_seen ?? '').localeCompare(a.last_seen ?? '')).slice(0, 10)
 
   return (
     <div className="space-y-6">
@@ -62,6 +63,27 @@ export function EntityPage() {
           )}
         </Card>
       </div>
+
+      <Card title="Mới nhất" subtitle="Theo ngày đăng của bằng chứng gần nhất">
+        <table className="w-full text-sm">
+          <tbody>
+            {latest.map((n, i) => (
+              <tr key={i} className="cursor-pointer border-t border-slate-100 hover:bg-slate-50" onClick={() => setPicked(n)}>
+                <td className="py-2 text-xs tabular-nums text-slate-400">{n.last_seen?.slice(0, 10)}</td>
+                <td className="py-2 text-slate-500">{RELATION_LABEL[n.relation] ?? n.relation}</td>
+                <td className="py-2">
+                  <Link to={`/entity/${n.id}`} onClick={(ev) => ev.stopPropagation()} className="font-medium text-slate-800 hover:text-brand-600">
+                    {n.name}
+                  </Link>
+                </td>
+                <td className="py-2">
+                  <TypeBadge type={n.type} />
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </Card>
 
       <Card title="Liên kết nổi bật">
         <table className="w-full text-sm">

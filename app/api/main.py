@@ -16,6 +16,7 @@ from pydantic import BaseModel, Field
 
 from crawler.analysis import OUT as ANALYSIS_DIR
 from crawler.graphdb import connect
+from crawler.edge_rules import trusted_edge
 from crawler.model_contract import RELATION_SIGNATURES
 from crawler import guardrails, retrieval
 from crawler.config import VN_TZ, RAW_DIR, INTERIM_DIR
@@ -494,23 +495,34 @@ def search(q: str = Query(..., min_length=1), limit: int = Query(15, le=50)) -> 
 ENTITY_FIELDS = "n.entity_id AS id, n.name AS name, [l IN labels(n) WHERE l <> 'Entity'][0] AS type"
 
 
+RECENT_NEIGHBORS = 12
+
+
 @app.get("/api/entity/{entity_id}")
 def entity(entity_id: str, limit: int = Query(60, le=300)) -> dict:
     found = run(f"MATCH (n:Entity) WHERE n.entity_id=$id OR $id IN coalesce(n.retired_ids,[]) RETURN {ENTITY_FIELDS}, properties(n) AS props", id=entity_id)
     if not found:
         raise HTTPException(404, "Không có thực thể này")
+<<<<<<< HEAD
     entity_id = found[0]["id"]
     neighbors = run(
+=======
+    rows = run(
+>>>>>>> 1059308ac449889ba65a0ca5a6ce9b5e6b12480e
         """
         MATCH (n:Entity {entity_id: $id})-[r]-(m:Entity)
+        CALL (r) { MATCH (:Evidence {relation_id: r.relation_id})-[:FROM_DOCUMENT]->(d:Document) RETURN max(d.published_at) AS last_seen }
         RETURN m.entity_id AS id, m.name AS name, [l IN labels(m) WHERE l <> 'Entity'][0] AS type, type(r) AS relation,
                startNode(r) = n AS outgoing, r.relation_id AS relation_id, r.n_documents AS n_documents, r.first_year AS first_year,
-               r.weight AS weight, m.pagerank AS pagerank, m.community AS community
+               r.weight AS weight, m.pagerank AS pagerank, m.community AS community, last_seen
         ORDER BY coalesce(m.pagerank, 0) DESC, coalesce(r.n_documents, 0) DESC
-        LIMIT $limit
         """,
-        id=entity_id, limit=limit,
+        id=entity_id,
     )
+    top = rows[:limit]
+    # Bài mới chưa có PageRank và mới 1 tài liệu nên luôn rơi khỏi top; giữ thêm các quan hệ mới nhất.
+    newest = sorted(rows[limit:], key=lambda row: row["last_seen"] or "", reverse=True)[:RECENT_NEIGHBORS]
+    neighbors = top + newest
     counts = run("MATCH (n:Entity {entity_id: $id})-[r]-(:Entity) RETURN type(r) AS relation, count(*) AS n ORDER BY n DESC", id=entity_id)
     return {**found[0], "neighbors": neighbors, "relation_counts": counts}
 
@@ -537,7 +549,7 @@ def path(source: str, target: str, max_hops: int = Query(3, ge=1, le=3)) -> dict
         WHERE (a.entity_id=$s OR $s IN coalesce(a.retired_ids,[]))
           AND (b.entity_id=$t OR $t IN coalesce(b.retired_ids,[]))
         MATCH p = (a)-[:{'|'.join(sorted(RELATION_SIGNATURES))}*1..{max_hops}]-(b)
-        WHERE all(r IN relationships(p) WHERE type(r) IN $types AND EXISTS {{
+        WHERE all(r IN relationships(p) WHERE type(r) IN $types AND {trusted_edge()} AND EXISTS {{
             MATCH (ev:Evidence {{relation_id:r.relation_id}})-[:FROM_DOCUMENT]->(:Document)
         }})
         WITH p ORDER BY length(p), reduce(score=0.0,n IN nodes(p) | score + coalesce(n.pagerank,0.0)) DESC LIMIT 1
@@ -863,7 +875,7 @@ def explain(body: ExplainRequest) -> dict:
         WHERE (a.entity_id=$source OR $source IN coalesce(a.retired_ids,[]))
           AND (b.entity_id=$target OR $target IN coalesce(b.retired_ids,[]))
         MATCH p=(a)-[:{'|'.join(sorted(allowed))}*1..{max_hops}]-(b)
-        WHERE all(r IN relationships(p) WHERE type(r) IN $types AND EXISTS {{
+        WHERE all(r IN relationships(p) WHERE type(r) IN $types AND {trusted_edge()} AND EXISTS {{
             MATCH (ev:Evidence {{relation_id:r.relation_id}})-[:FROM_DOCUMENT]->(d:Document)
             WHERE ($date_from IS NULL OR d.published_at >= $date_from) AND ($date_to IS NULL OR d.published_at <= $date_to)
         }})

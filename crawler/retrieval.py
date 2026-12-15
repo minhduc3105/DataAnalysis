@@ -325,7 +325,7 @@ def retrieve_graph(session, question: str, max_hops: int = 3, relation_types: li
             return {"method": "graph", "status": "no_supported_path", "seeds": seeds, "items": []}
     params = {"ids": [r["id"] for r in seeds], "types": relation_types, "date_from": date_from, "date_to": date_to, "limit": max(100, min(limit * 8, 240))}
     path_types = "|".join(sorted(relation_types))
-    supported = """all(r IN relationships(p) WHERE type(r) IN $types AND EXISTS {
+    supported = """all(r IN relationships(p) WHERE type(r) IN $types AND """ + trusted_edge() + """ AND EXISTS {
             MATCH (ev:Evidence {relation_id:r.relation_id})-[:FROM_DOCUMENT]->(d:Document)
             WHERE ($date_from IS NULL OR d.published_at >= $date_from) AND ($date_to IS NULL OR d.published_at <= $date_to)
         })"""

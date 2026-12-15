@@ -23,6 +23,10 @@ TAIL_NOISE = re.compile(
     r"\s*\b(?:official\s+)?(?:music video|m/?v|lyrics? video|lyrics?|visualizer|audio|special clip|teaser|performance video|dance practice)\b\.?\s*$",
     re.IGNORECASE,
 )
+# "(Music Video)" trong ngoặc phải gỡ trước SEG_NOISE, nếu không cả vế "NGHỆ SĨ - BÀI (Music Video)" bị coi là nhiễu.
+# "Bài / Track 05 from <album>", "Bài (Visualizer) taken from '<album>' the Album": đuôi album làm hỏng tách vế.
+TAKEN_FROM = re.compile(r"\s+(?:/\s*track\s*\d+\s+from|taken from)\b.*$", re.IGNORECASE)
+PAREN_TAG = re.compile(r"\s*[(\[]\s*(?:official\s+)?(?:music video|m/?v|lyrics? video|lyrics?|visualizer|audio|video)\s*[)\]]", re.IGNORECASE)
 SEG_NOISE = re.compile(
     r"^(?:official|offical|ost\b.*|prod\b.*|live\b.*|acoustic\b.*|remix|cover|\d{4}|#.*|(?:official |new )?(?:video|4k|hd|version)|"
     r".*\b(?:music video|m/?v|lyrics?|visualizer|audio)\b.*)$",
@@ -94,6 +98,18 @@ SOCIAL_URL = {
 }
 
 
+PLAIN_NOISE = re.compile(r"\b(?:daily|travel|viral|vlog|recap|rehearsal|reaction|chết cười|youtube|giới thiệu|bài \d+)\b|[!#|]", re.IGNORECASE)
+
+
+def _plain_release(title: str, artist_keys: set[str]) -> bool:
+    # "Giấc Mơ Trưa - Thanh Duy": đúng hai vế, một vế trùng hẳn tên chủ kênh, vế kia ngắn như tên bài; vlog/hài kênh nghệ sĩ cũng có dạng này nên phải siết.
+    if NOT_SONG.search(title) or PLAIN_NOISE.search(title):
+        return False
+    parts = [p.strip() for p in DASH.split(_clean(title)) if p.strip()]
+    song = [p for p in parts if normalize_name(p) not in artist_keys]
+    return len(parts) == 2 and len(song) == 1 and len(song[0].split()) <= 7
+
+
 def _has_name(text: str, keys: set[str]) -> bool:
     padded = f" {normalize_name(text)} "
     return any(f" {k} " in padded for k in keys)
@@ -158,7 +174,7 @@ NOT_SONG_TITLE = re.compile(
     re.IGNORECASE,
 )
 MUSIC_TITLE = re.compile(
-    r"\b(?:m/?v|music video|official|offical|lyrics?|audio|visualizer|ost|acoustic|cover|remix|live|ft\.?|feat\.?|prod\.?|album|ep|single|mashup|performance)\b",
+    r"\b(?:m/?v|music video|official|offical|lyrics?|audio|visualizer|ost|acoustic|cover|remix|live|ft\.?|feat\.?|prod\.?|album|ep|single|mashup|performance|soundtrack)\b",
     re.IGNORECASE,
 )
 MUSIC_DESC = re.compile(r"lnk\.to|open\.spotify|spotify\.com|music\.apple|apple music|zingmp3|zing mp3|nhaccuatui|soundcloud|℗", re.IGNORECASE)
@@ -275,7 +291,7 @@ def parse_artist_title(title: str, artist_keys: set[str], known_people: frozense
     out: dict[str, list[str]] = {"performer": [], "featured": [], "producer": [], "song": [], "album": []}
     if MULTI_SONG_VIDEO.search(title) or NON_MUSIC_TITLE.search(title):
         return out
-    segments = [TAIL_NOISE.sub("", s).strip(" -–") for s in _clean(title).split("|")]
+    segments = [TAIL_NOISE.sub("", s).strip(" -–") for s in PAREN_TAG.sub(" ", TAKEN_FROM.sub("", _clean(title))).split("|")]
     album_segs = [_album_name(m.group(1)) for s in segments if (m := ALBUM.match(s.strip()))]
     segments = [s for s in segments if s and not SEG_NOISE.match(s) and not ALBUM.match(s.strip())]
     segments = [" - ".join(p.strip() for p in DASH.split(s) if p.strip() and not SEG_NOISE.match(TAIL_NOISE.sub("", p).strip())) for s in segments]
@@ -669,9 +685,14 @@ def extract() -> None:
             for name, role in people:
                 for song in songs or [""]:
                     add(name, "Person", role, song)
-        elif tag == "mv_audio" and artist_keys and (MUSIC_TITLE.search(title) or MUSIC_DESC.search(desc) or credit_lines(desc)):
+        elif tag == "mv_audio" and artist_keys and (MUSIC_TITLE.search(title) or MUSIC_DESC.search(desc) or credit_lines(desc) or _plain_release(title, artist_keys)):
             # Chỉ đọc tên bài khi video có dấu hiệu âm nhạc; vlog "Du Lịch Hàn Quốc - X" trên kênh nghệ sĩ thì bỏ.
             parsed = parse_artist_title(title, artist_keys, frozen_people)
+            if not parsed["song"] and not parsed["album"]:
+                # Ca sĩ khách trên kênh người khác (EMILY trên kênh BigDaddy): nhận vế nghệ sĩ theo người hát ghi trong credit.
+                credited = {normalize_name(clean_person(raw)) for raw, role, _, _ in credit_lines(desc) if role == "performer"} - {""}
+                if credited:
+                    parsed = parse_artist_title(title, artist_keys | credited, frozen_people | credited)
             # Remix/cover nhạc ngoại trên kênh DJ Việt: không có ca sĩ đã biết và không có tiếng Việt thì ngoài phạm vi.
             if not VI_CHARS.search(title) and not any(normalize_name(n) in known_people for n in parsed["performer"] + parsed["featured"]):
                 parsed = {k: [] for k in parsed}

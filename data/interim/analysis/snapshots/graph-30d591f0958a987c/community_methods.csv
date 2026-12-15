@@ -1,0 +1,4 @@
+﻿method,communities,modularity,modularity_std,nmi,analysis_run_id,graph_version
+Louvain,43,0.6006,,,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+Leiden,46,0.5943,0.0004,0.971,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c
+NMI Louvain–Leiden,,,,0.744,analysis-30d591f0958a987c-20261210141540,30d591f0958a987c

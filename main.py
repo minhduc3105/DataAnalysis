@@ -145,6 +145,14 @@ def cmd_neo4j(args) -> None:
         graphdb.load(reset=args.reset)
     elif args.action == "sync":
         print(json.dumps(graphdb.sync(dry_run=args.dry_run), ensure_ascii=False, indent=2))
+    elif args.action == "prune":
+        print(json.dumps(graphdb.prune(dry_run=args.dry_run), ensure_ascii=False, indent=2))
+    elif args.action == "audit":
+        from crawler import graph_audit
+        graph_audit.run(sample=args.sample, force=args.force, scope=args.scope)
+    elif args.action == "precision":
+        from crawler import graph_audit
+        graph_audit.precision(label_column=args.label_column)
     elif args.action == "indexes":
         from crawler import retrieval
         retrieval.ensure_indexes(args.dimensions)
@@ -284,8 +292,6 @@ def cmd_daily(args) -> None:
     from crawler import daily
     if args.action == "schedule":
         daily.schedule(args.at)
-    elif args.action == "suggest":
-        print(json.dumps(daily.suggest_seeds(), ensure_ascii=False, indent=2))
     else:
         daily.run_once(skip_crawl=args.skip_crawl, dry_run=args.dry_run)
 
@@ -389,8 +395,12 @@ def main() -> None:
     sub.add_parser("graph", help="Dựng bảng Entity/Relation/Evidence từ mentions.csv").set_defaults(func=cmd_graph)
     sub.add_parser("view", help="Tạo trang HTML xem graph (data/interim/graph/viewer.html)").set_defaults(func=cmd_view)
     nj = sub.add_parser("neo4j", help="Nạp/kiểm tra graph hoặc tạo chỉ mục Neo4j")
-    nj.add_argument("action", choices=["load", "sync", "check", "indexes", "embed"])
-    nj.add_argument("--dry-run", action="store_true", help="sync: chỉ đếm phần sẽ thêm, không ghi database")
+    nj.add_argument("action", choices=["load", "sync", "prune", "audit", "precision", "check", "indexes", "embed"])
+    nj.add_argument("--dry-run", action="store_true", help="sync/prune: chỉ đếm phần sẽ thêm/xóa, không ghi database")
+    nj.add_argument("--sample", type=int, default=100, help="audit: số cạnh lấy mẫu để gán nhãn đúng/sai")
+    nj.add_argument("--force", action="store_true", help="audit: ghi đè file mẫu gán nhãn đã có")
+    nj.add_argument("--scope", choices=["all", "stage2"], default="all", help="audit: lấy mẫu toàn đồ thị hay chỉ cạnh stage2 (file riêng)")
+    nj.add_argument("--label-column", default="label_huy", help="precision: cột nhãn dung/sai")
     nj.add_argument("--reset", action="store_true", help="Xóa toàn bộ database trước khi nạp baseline; chỉ dùng khi chủ động dựng lại")
     nj.add_argument("--dimensions", type=int, help="Số chiều embedding đã chốt; cần cho vector index")
     nj.set_defaults(func=cmd_neo4j)
@@ -451,8 +461,8 @@ def main() -> None:
     nw.add_argument("--search-limit", type=int, default=260)
     nw.set_defaults(func=cmd_news)
 
-    dy = sub.add_parser("daily", help="Cập nhật YouTube hằng ngày: crawl video mới → graph → nạp thêm Neo4j → đề xuất seed")
-    dy.add_argument("action", choices=["once", "schedule", "suggest"])
+    dy = sub.add_parser("daily", help="Cập nhật YouTube hằng ngày cho seed sẵn có: crawl video mới → graph → nạp thêm Neo4j")
+    dy.add_argument("action", choices=["once", "schedule"])
     dy.add_argument("--dry-run", action="store_true", help="once: crawl và dựng lại CSV nhưng chưa ghi Neo4j")
     dy.add_argument("--skip-crawl", action="store_true", help="once: bỏ bước gọi YouTube API, chỉ dựng lại từ dữ liệu thô")
     dy.add_argument("--at", default="07:00", help="schedule: giờ chạy hằng ngày HH:MM (giờ VN)")

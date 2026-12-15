@@ -17,6 +17,7 @@ export interface Neighbor {
   relation_id: string
   n_documents: number | null
   first_year: number | null
+  last_seen: string | null
   weight: number | null
   pagerank: number | null
   community: number | null
