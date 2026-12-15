@@ -223,7 +223,7 @@ export const api = {
       if (!res.ok) throw new Error((await res.json().catch(() => null))?.detail ?? res.statusText)
       return readSourceJson<PathResult>(res)
     }),
-  ask: (body: { question: string; method: 'graph' | 'vector'; max_hops: number; relation_types?: string[]; date_from?: string; date_to?: string }) =>
+  ask: (body: { question: string; method: 'graph' | 'vector'; max_hops?: number; relation_types?: string[]; date_from?: string; date_to?: string }) =>
     fetch('/api/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout(50_000) }).then(async (res) => {
       if (!res.ok) {
         const detail: unknown = (await res.json().catch(() => null))?.detail
