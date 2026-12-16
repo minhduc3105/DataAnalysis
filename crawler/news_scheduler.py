@@ -242,10 +242,16 @@ def run_once(date_from: str | None = None, date_to: str | None = None, limit: in
             _write_status(state)
             yt = _youtube_batch()
             state["steps"]["youtube"] = yt
+            count = documents.build_live(read_seeds())
+            state["steps"]["live_documents"] = {"status": "ok", "documents": count}
+            try:
+                yt_publication = live_sources.publish_youtube()
+            except Exception as exc:
+                yt_publication = {"status": "failed", "error": f"{type(exc).__name__}: {str(exc)[:300]}"}
+            state["steps"]["youtube_publication"] = yt_publication
+            _write_status(state)
             spotify_result = _spotify_batch()
             state["steps"]["spotify"] = spotify_result
-            documents.build_live(read_seeds())
-            state["steps"]["live_documents"] = {"status": "ok"}
             state["steps"]["content_classification"] = {"status": "running"}
             _write_status(state)
             try:
@@ -267,6 +273,12 @@ def run_once(date_from: str | None = None, date_to: str | None = None, limit: in
                 state["steps"]["relation_extraction"] = {"status": "failed"}
                 state["steps"]["relation_review"] = {"status": "pending_manual_review", "pending": quality.get("review", 0)}
                 state["steps"]["import_approved"] = {"status": "manual_step_required"}
+            try:
+                from .thumbnail_backfill import backfill
+
+                state["steps"]["thumbnails"] = backfill()
+            except (Exception, SystemExit) as exc:
+                state["steps"]["thumbnails"] = {"status": "failed", "error": type(exc).__name__}
             state["steps"]["research_snapshot"] = {"status": "preserved", "note": "Lịch luồng mới không ghi đè snapshot nghiên cứu."}
             web_success = (
                 not search.get("errors", 0)
@@ -276,14 +288,15 @@ def run_once(date_from: str | None = None, date_to: str | None = None, limit: in
                 and not crawl.get("deferred_by_resolve_limit", 0)
                 and not deferred_retries
             )
-            daily_sources_complete = web_success and yt.get("checkpoint_advanced", False) and spotify_result.get("checkpoint_advanced", False)
-            _record_coverage(start, end, daily_sources_complete, {"web_discovery": state["steps"]["web_discovery"], "web_crawl": state["steps"]["web_crawl"], "youtube": yt, "spotify": spotify_result})
+            youtube_complete = yt.get("checkpoint_advanced", False) and yt_publication["status"] == "ok"
+            daily_sources_complete = web_success and youtube_complete and spotify_result.get("checkpoint_advanced", False)
+            _record_coverage(start, end, daily_sources_complete, {"web_discovery": state["steps"]["web_discovery"], "web_crawl": state["steps"]["web_crawl"], "youtube": yt, "youtube_publication": yt_publication, "spotify": spotify_result})
             graph_status = state.get("steps", {}).get("live_graph", {}).get("status", "ok")
             if not web_success:
                 state["status"] = "partial_failure"
             elif not yt.get("checkpoint_advanced", False) or not spotify_result.get("checkpoint_advanced", False):
                 state["status"] = "awaiting_review_with_source_gaps"
-            elif graph_status in {"partial", "failed"} or state["steps"]["source_publication"]["status"] == "failed":
+            elif graph_status in {"partial", "failed"} or state["steps"]["source_publication"]["status"] == "failed" or yt_publication["status"] != "ok":
                 state["status"] = "awaiting_review_with_processing_errors"
             else:
                 state["status"] = "awaiting_review"

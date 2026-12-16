@@ -7,15 +7,16 @@ import logging
 import os
 import re
 import unicodedata
-from collections import defaultdict
+from collections import Counter, defaultdict
 from typing import Any
 
 import pandas as pd
 import requests
 from fastapi import HTTPException
-from . import guardrails
+from .show_roles import seasons, visible_contestant
+from . import guardrails, query_understanding
 
-from .common import now_iso
+from .common import normalize_name, now_iso
 from .config import INTERIM_DIR, ROOT
 from .edge_rules import trusted_edge
 from .graphdb import connect
@@ -176,22 +177,89 @@ def _name_index(session) -> list[tuple[str, dict[str, Any]]]:
     return _NAME_INDEX["entries"]
 
 
-def _mention_groups(entries, question):
+ENTITY_QUALIFIERS = {
+    "nhom nhac": "Group", "ban nhac": "Group", "ca si": "Person",
+    "nhac si": "Person", "rapper": "Person", "ca nhan": "Person",
+    "bai hat": "Song", "ca khuc": "Song", "album": "Album", "cong ty": "Company",
+    "chuong trinh": "Show", "su kien": "Event",
+}
+ENTITY_TYPE_LABELS = {
+    "Group": "nhóm nhạc", "Person": "cá nhân", "Song": "bài hát", "Album": "album",
+    "Company": "công ty", "Show": "chương trình", "Event": "sự kiện",
+}
+ENTITY_QUALIFIER = re.compile(r"\b(" + "|".join(ENTITY_QUALIFIERS) + r") $")
+ENTITY_CODE = re.compile(r"\[(?:[A-Z]{3}_[A-Z0-9]+)\]")
+ENTITY_CODE_KEY = re.compile(r"(?:^| )([a-z]{3}_[a-z0-9]+)(?: |$)")
+
+
+def _disambiguate(candidates, before="", after=""):
+    code = ENTITY_CODE_KEY.match(after)
+    if code:
+        chosen = {key: row for key, row in candidates.items() if key.casefold() == code[1]}
+        if chosen:
+            return chosen
+    qualifier = ENTITY_QUALIFIER.search(guardrails.folded(before) + " ")
+    if qualifier:
+        expected = ENTITY_QUALIFIERS[qualifier[1]]
+        typed = {key: row for key, row in candidates.items() if row["type"] == expected}
+        if typed:
+            return typed
+    return candidates
+
+
+def _clarification(question, conflicts):
+    mention, candidates = conflicts[0]
+    labels = []
+    suggestions = []
+    type_counts = Counter(row["type"] for row in candidates.values())
+    for row in sorted(candidates.values(), key=lambda row: (row["type"], row["name"], row["id"]))[:4]:
+        label = ENTITY_TYPE_LABELS.get(row["type"], "hồ sơ")
+        labels.append(f"{row['name']} ({label}, {row['id']})")
+        pattern = re.compile(r"(?<!\w)" + r"\W+".join(map(re.escape, mention.split())) + r"(?!\w)", re.I)
+        replacement = (f"{label} {row['name']}" if type_counts[row["type"]] == 1 and row["type"] in ENTITY_TYPE_LABELS
+                       else f"{row['name']} [{row['id']}]")
+        suggestion = pattern.sub(lambda _: replacement, question, count=1)
+        if suggestion != question and len(suggestion) <= 1200:
+            suggestions.append(suggestion.rstrip(" ?") + "?")
+    summary = ", ".join(labels)
+    return {
+        "status": "ambiguous_entity",
+        "answer": f"Tên “{mention}” trong câu hỏi khớp với {len(candidates)} hồ sơ. Chọn hồ sơ bạn muốn hỏi: {summary}.",
+        "source_ids": [], "clarification_questions": suggestions,
+    }
+
+
+def _mention_groups(entries, question, *, with_names=False):
     padded = f" {_name_key(question)} "
     found = []
+    folded_padded = f" {guardrails.folded(padded)} "
     for key, row in entries:
-        start = padded.find(f" {key} ")
-        while start >= 0:
-            if row["type"] not in ARTISTS or not PREFIX.search(padded[:start + 1]):
-                found.append((start, start + len(key) + 1, row))
-            start = padded.find(f" {key} ", start + 1)
+        exact = f" {key} "
+        folded_key = f" {guardrails.folded(key)} "
+        variants = [(padded, exact, True)]
+        if folded_key != exact and len(folded_padded) == len(padded):
+            variants.append((folded_padded, folded_key, False))
+        for haystack, needle, is_exact in variants:
+            start = haystack.find(needle)
+            while start >= 0:
+                end = start + len(needle) - 1
+                if (is_exact or padded[start:end + 1] == needle) and (
+                    row["type"] not in ARTISTS or not PREFIX.search(padded[:start + 1])
+                ):
+                    found.append((start, end, is_exact, row))
+                start = haystack.find(needle, start + 1)
     groups = {}
-    for start, end, row in sorted(found, key=lambda hit: (hit[0] - hit[1], hit[0])):
+    exact_spans = {(start, end) for start, end, exact, _ in found if exact}
+    for start, end, exact, row in sorted(found, key=lambda hit: (hit[0] - hit[1], hit[0])):
         span = start, end
+        if not exact and span in exact_spans:
+            continue
         if span not in groups and any(start < right and left < end for left, right in groups):
             continue
         groups.setdefault(span, {})[row["id"]] = row
-    return list(groups.values())
+    resolved = [(padded[start + 1:end], _disambiguate(group, padded[:start], padded[end:]))
+                for (start, end), group in groups.items()]
+    return resolved if with_names else [group for _, group in resolved]
 
 
 def _mentioned_entities(session, question: str, limit: int) -> list[dict[str, Any]]:
@@ -202,7 +270,7 @@ def _mentioned_entities(session, question: str, limit: int) -> list[dict[str, An
 
 ARTISTS = {"Person", "Group"}
 PREFIX = re.compile(r"\b(?:mr|mrs|ms|dj|nsnd|nsut)\s$")
-TITLE = re.compile(r"^(?:nghe si|ca si|nhac si|rapper|producer) ")
+TITLE = re.compile(r"^(?:nghe si|ca si|nhac si|rapper|producer|nhom nhac|ban nhac|ca nhan) ")
 COMPARE = re.compile(
     r"^(?:co phai )?(.+?) (?:va|voi|co phai|la) (.+?) "
     r"(?:co phai )?(?:la )?(?:cung mot nguoi|cung nguoi|mot nguoi|cung mot nghe si)(?: khong)?$"
@@ -239,7 +307,7 @@ def resolve_question(session, question):
         if row["type"] in ARTISTS:
             artists[key][row["id"]] = row
 
-    value = question.strip(" ?!.")
+    value = query_understanding.canonical_question(guardrails.normalize(ENTITY_CODE.sub("", question))).strip(" ?!.")
     folded = guardrails.folded(value)
     comparison = COMPARE.fullmatch(folded) or ALIAS_QUESTION.fullmatch(folded)
     lookup = LOOKUP.fullmatch(folded)
@@ -258,21 +326,35 @@ def resolve_question(session, question):
                 names.append(value[match.start(2):match.start(2) + len(partner)])
 
     matched, missing = [], []
-    ambiguous = False
+    conflicts = []
+    named_groups = _mention_groups(entries, question, with_names=True)
     for name in names:
         key = _name_key(name)
-        candidates = artists.get(key) or artists.get(TITLE.sub("", key), {})
+        prefix = TITLE.match(guardrails.folded(key))
+        bare_key = key[prefix.end():] if prefix else key
+        candidates = artists.get(key) or artists.get(bare_key, {})
+        if not candidates and key == guardrails.folded(key):
+            candidates = {identifier: row for alias, rows in artists.items()
+                          if guardrails.folded(alias) in {key, TITLE.sub("", key)}
+                          for identifier, row in rows.items()}
+        if candidates:
+            bare_name = TITLE.sub("", guardrails.folded(key))
+            for mention, group in named_groups:
+                if guardrails.folded(mention) == bare_name:
+                    narrowed = {identifier: row for identifier, row in candidates.items() if identifier in group}
+                    if narrowed:
+                        candidates = narrowed
+                    break
         if len(candidates) == 1:
             matched.append(next(iter(candidates.values())))
         elif candidates:
-            ambiguous = True
+            conflicts.append((bare_key, candidates))
         else:
             missing.append(name)
-    groups = _mention_groups(entries, question)
+    groups = [group for _, group in named_groups]
     mentions = [next(iter(group.values())) for group in groups if len(group) == 1]
     if not names:
-        ambiguous = any(len(group) > 1 and any(row["type"] in ARTISTS for row in group.values())
-                        for group in groups)
+        conflicts.extend((mention, group) for mention, group in named_groups if len(group) > 1)
     # An explicit artist slot owns its full span. Only add non-artist
     # mentions from the rest of a question with explicit artist subjects.
     seeds = list({row["id"]: row for row in [*matched, *(
@@ -282,8 +364,8 @@ def resolve_question(session, question):
     def response(status, answer):
         return seeds, bool(match), {"status": status, "answer": answer, "source_ids": []}
 
-    if ambiguous:
-        return response("ambiguous_entity", "Có nhiều hồ sơ khớp với tên trong câu hỏi. Bạn có thể ghi rõ nghệ danh đầy đủ.")
+    if conflicts:
+        return seeds, True, _clarification(question, conflicts)
     if missing:
         known = ", ".join(dict.fromkeys(row["name"] for row in matched))
         intro = f"VN Music Radar có hồ sơ {known}. " if known else ""
@@ -309,29 +391,82 @@ def _mentions_artist(text, artist):
     return False
 
 
-def retrieve_graph(session, question: str, max_hops: int = 3, relation_types: list[str] | None = None, date_from: str | None = None, date_to: str | None = None, limit: int = 30, *, seeds=None) -> dict[str, Any]:
+def retrieve_graph(session, question: str, max_hops: int = 3, relation_types: list[str] | None = None, date_from: str | None = None, date_to: str | None = None, limit: int = 30, *, seeds=None, analysis=None) -> dict[str, Any]:
     max_hops = max(1, min(int(max_hops), 3))
-    relation_types = relation_types or RELATION_TYPES
+    analysis = analysis or {}
+    relation_types = relation_types or analysis.get("relation_types") or RELATION_TYPES
     if any(r not in RELATION_SIGNATURES for r in relation_types):
         raise HTTPException(400, "relation_types có giá trị không hợp lệ")
     if seeds is None:
         seeds = _entity_hits(session, question)
     if not seeds:
         return {"method": "graph", "status": "no_entity_match", "seeds": [], "items": []}
-    discography = bool(DISCOGRAPHY.fullmatch(guardrails.folded(question)))
+    intents = analysis.get("intents", [])
+    discography = intents == ["DISCOGRAPHY"] or bool(not intents and DISCOGRAPHY.fullmatch(guardrails.folded(question)))
+    collaboration = "COLLABORATION" in intents
+    temporal = analysis.get("temporal", {})
+    mode, basis = temporal.get("mode"), temporal.get("basis")
     if discography:
         seeds = [row for row in seeds if row.get("type") in ARTISTS]
         relation_types = sorted(SONG_CREDITS.intersection(relation_types))
         if not seeds or not relation_types:
             return {"method": "graph", "status": "no_supported_path", "seeds": seeds, "items": []}
     params = {"ids": [r["id"] for r in seeds], "types": relation_types, "date_from": date_from, "date_to": date_to, "limit": max(100, min(limit * 8, 240))}
+    params.update(time_from=temporal.get("from"), time_to=temporal.get("to"), basis=basis,
+                  protected_seasons=[row["entity_id"] for row in seasons().values()])
+    if "SHOW_PARTICIPATION" in intents and any(row.get("type") == "Show" for row in seeds):
+        max_hops = 1
     path_types = "|".join(sorted(relation_types))
-    supported = """all(r IN relationships(p) WHERE type(r) IN $types AND """ + trusted_edge() + """ AND EXISTS {
+    # Song years describe a release. Document dates describe when a source was published.
+    source_dates = """($date_from IS NULL OR d.published_at >= $date_from)
+        AND ($date_to IS NULL OR d.published_at <= $date_to)
+        AND (coalesce($basis, '') <> 'publication' OR $time_from IS NULL OR
+             (d.published_at >= $time_from AND d.published_at <= $time_to))"""
+    years = {"release": "n.release_year", "event": "toIntegerOrNull(n.season_or_year)"}
+    property_year = years.get(basis)
+    path_year = ("reduce(latest = 0, n IN nodes(p) | CASE WHEN coalesce(" + property_year
+                 + ", 0) > latest THEN " + property_year + " ELSE latest END)") if property_year else "0"
+    if collaboration:
+        work_ids = [row["id"] for row in seeds if row.get("type") == "Song"]
+        params["work_ids"] = work_ids
+        shape = """ AND ((length(p) = 1 AND
+          (type(head(relationships(p))) = 'COLLABORATED_WITH' OR
+           any(n IN nodes(p) WHERE n.entity_id IN $work_ids))) OR (length(p) = 2 AND
+          any(n IN nodes(p)[1..-1] WHERE n:Song)
+          AND all(n IN [head(nodes(p)), last(nodes(p))] WHERE n:Person OR n:Group)))"""
+    elif analysis.get("work_attribution") and any(row.get("type") == "Song" for row in seeds):
+        # Attribution must use credits attached directly to the named work.
+        seeds = [row for row in seeds if row.get("type") == "Song"]
+        params["ids"] = [row["id"] for row in seeds]
+        max_hops = 1
+        shape = ""
+    else:
+        shape = ""
+
+    supported = """all(r IN relationships(p) WHERE type(r) IN $types AND """ + trusted_edge() + " AND " + visible_contestant() + """ AND EXISTS {
             MATCH (ev:Evidence {relation_id:r.relation_id})-[:FROM_DOCUMENT]->(d:Document)
-            WHERE ($date_from IS NULL OR d.published_at >= $date_from) AND ($date_to IS NULL OR d.published_at <= $date_to)
-        })"""
+            WHERE (type(r) <> 'CONTESTANT_ON' OR NOT coalesce(r.roster_verified,false)
+                OR ev.extraction_method='verified_roster')
+              AND """ + source_dates + """
+        })""" + shape
+    if property_year and mode == "range":
+        supported += f" AND {path_year} >= toInteger(left($time_from,4)) AND {path_year} <= toInteger(left($time_to,4))"
+    order = ("CASE WHEN any(r IN relationships(p) WHERE type(r) = 'COMPOSED') THEN 0 ELSE 1 END, "
+             if analysis.get("work_attribution") else "")
+    if property_year and mode == "recent":
+        order += "activity_year DESC, "
+    if mode == "recent":
+        order += "latest_document DESC, "
+    latest_document = """CALL {
+            WITH p
+            UNWIND relationships(p) AS edge
+            MATCH (:Evidence {relation_id:edge.relation_id})-[:FROM_DOCUMENT]->(d:Document)
+            WHERE """ + source_dates + """
+            RETURN max(d.published_at) AS latest_document
+        }""" if mode == "recent" else ""
     returns = """RETURN [n IN nodes(p) | {id:n.entity_id,name:n.name,type:[l IN labels(n) WHERE l<>'Entity'][0],pagerank:n.pagerank}] AS nodes,
-               [r IN relationships(p) | {relation:type(r),relation_id:r.relation_id,source:startNode(r).entity_id,target:endNode(r).entity_id,first_year:r.first_year,weight:r.weight}] AS edges"""
+               [r IN relationships(p) | {relation:type(r),relation_id:r.relation_id,source:startNode(r).entity_id,target:endNode(r).entity_id,first_year:r.first_year,weight:r.weight,
+                   roster_contestant:type(r)='CONTESTANT_ON' AND coalesce(r.roster_verified,false)}] AS edges, """ + path_year + " AS activity_year"
     rows: list[dict] = []
     # Câu hỏi nhiều bước nêu ≥2 thực thể: đường nối giữa chúng quan trọng hơn hàng xóm của nghệ sĩ nhiều cạnh.
     if not discography and len(params["ids"]) >= 2:
@@ -340,39 +475,59 @@ def retrieve_graph(session, question: str, max_hops: int = 3, relation_types: li
                 MATCH (a:Entity) WHERE a.entity_id IN $ids
                 MATCH (b:Entity) WHERE b.entity_id IN $ids AND a.entity_id < b.entity_id
                 MATCH p={pattern} WHERE {supported}
-                {returns} LIMIT $limit
+                {latest_document}
+                {returns} ORDER BY {order or "length(p), "} a.entity_id, b.entity_id LIMIT $limit
             """, **params)]
         middle = sorted({n["id"] for r in rows for n in r["nodes"][1:-1] if n["type"] in WORK_TYPES})
-        if middle and max_hops >= 3:
+        if collaboration and max_hops >= 2:
+            middle = sorted({n["id"] for row in rows for n in row["nodes"] if n["type"] == "Song"})
+        if middle and (collaboration or max_hops >= 3):
             rows += [{**r.data(), "stage": 1} for r in session.run(f"""
                 MATCH (m:Entity) WHERE m.entity_id IN $middle
                 MATCH p=(m)-[:{path_types}]-(:Entity) WHERE {supported}
                 {returns} LIMIT $limit
             """, middle=middle, **params)]
+    if collaboration and mode == "frequency" and max_hops >= 2:
+        # Count distinct songs for each partner before limiting the result.
+        rows = [{**r.data(), "stage": 0} for r in session.run(f"""
+            MATCH (a:Entity) WHERE a.entity_id IN $ids
+            MATCH p=(a)-[:{path_types}]-(:Song)-[:{path_types}]-(b:Entity)
+            WHERE a <> b AND (b:Person OR b:Group)
+              AND (size($ids) = 1 OR b.entity_id IN $ids)
+              AND {supported}
+            WITH a, b, nodes(p)[1] AS song, head(collect(p)) AS path
+            WITH a, b, count(song) AS shared_songs, collect(path)[..3] AS samples
+            ORDER BY shared_songs DESC, b.entity_id LIMIT $limit
+            UNWIND samples AS p
+            {returns}, shared_songs
+            ORDER BY shared_songs DESC, b.entity_id
+        """, **params)]
     if not rows:
-        pattern = f"(a)-[:{path_types}]->(b:Entity:Song)" if discography else f"(a)-[:{path_types}*1..{max_hops}]-(b:Entity)"
+        pattern = f"(a)-[:{path_types}]->(b:Entity:Song)" if discography else f"(a)-[:{path_types}*1..{min(max_hops, 2) if collaboration else max_hops}]-(b:Entity)"
         rows = [{**r.data(), "stage": 2} for r in session.run(f"""
             MATCH (a:Entity) WHERE a.entity_id IN $ids
             MATCH p={pattern}
             WHERE {supported}
-            {returns} ORDER BY length(p) LIMIT $limit
+            {latest_document}
+            {returns} ORDER BY {order} length(p) LIMIT $limit
         """, **params)]
     best: dict[tuple[str, ...], dict] = {}
     for row in rows:
         ids = tuple(n["id"] for n in row["nodes"])
-        canonical = min(ids, tuple(reversed(ids)))
+        canonical = (*min(ids, tuple(reversed(ids))), *sorted(e["relation_id"] for e in row["edges"]))
         if canonical in best:
             continue
         rel_ids = [e["relation_id"] for e in row["edges"] if e.get("relation_id")]
         evidence = []
         if rel_ids:
-            evidence = [r.data() for r in session.run("""
+            evidence = [r.data() for r in session.run(f"""
                 UNWIND $ids AS rid
-                MATCH (e:Evidence {relation_id:rid})-[:FROM_DOCUMENT]->(d:Document)
-                WHERE ($date_from IS NULL OR d.published_at >= $date_from) AND ($date_to IS NULL OR d.published_at <= $date_to)
+                MATCH (e:Evidence {{relation_id:rid}})-[:FROM_DOCUMENT]->(d:Document)
+                WHERE {source_dates}
+                  AND (NOT rid IN $roster_relation_ids OR e.extraction_method='verified_roster')
                 RETURN rid AS relation_id,e.evidence_id AS evidence_id,e.quote AS quote,d.title AS title,d.url AS url,d.source_name AS source,d.published_at AS published_at
                 ORDER BY d.published_at DESC
-            """, ids=rel_ids, date_from=date_from, date_to=date_to)]
+            """, **{**params, "ids": rel_ids, "roster_relation_ids": [edge["relation_id"] for edge in row["edges"] if edge.get("roster_contestant")]})]
         by_rel: dict[str, list[dict]] = defaultdict(list)
         for ev in evidence:
             by_rel[ev["relation_id"]].append(ev)
@@ -395,7 +550,8 @@ def retrieve_graph(session, question: str, max_hops: int = 3, relation_types: li
         # Gắn công ty phát hành/người song ca vào ngay đường đi của bài, để không bị cắt khỏi ngữ cảnh 40 nguồn.
         seen_edges = {e["relation_id"] for e in item["edges"]}
         seen_nodes = {n["id"] for n in item["nodes"]}
-        for node in item["nodes"][1:item["hop_count"]]:
+        expansion_nodes = (node for node in item["nodes"] if node["type"] == "Song") if collaboration else item["nodes"][1:item["hop_count"]]
+        for node in list(expansion_nodes):
             added = 0
             for extra in expansions.get(node["id"], []):
                 edge, far = extra["edges"][0], extra["nodes"][-1]
@@ -411,15 +567,31 @@ def retrieve_graph(session, question: str, max_hops: int = 3, relation_types: li
                     seen_nodes.add(far["id"])
         item["person_middles"] = sum(1 for n in item["nodes"][1:item["hop_count"]] if n["type"] not in WORK_TYPES)
     items.sort(key=lambda r: r["last_evidence_at"], reverse=True)
-    items = sorted(items, key=lambda r: (r["stage"], r["hop_count"] > 1 and r["person_middles"] > 0, r["hop_count"], -r["pagerank_sum"]))[:limit]
-    return {"method": "graph", "status": "ok" if items else "no_supported_path", "seeds": seeds, "items": items}
+    items.sort(key=lambda r: (r["stage"], r["hop_count"] > 1 and r["person_middles"] > 0,
+                              r["hop_count"], -r["pagerank_sum"]))
+    if analysis.get("work_attribution"):
+        items.sort(key=lambda row: not any(edge["relation"] == "COMPOSED" for edge in row["edges"]))
+    if collaboration and mode == "frequency":
+        items.sort(key=lambda row: row.get("shared_songs", 0), reverse=True)
+    if mode == "recent":
+        items.sort(key=lambda r: (r.get("activity_year", 0), r["last_evidence_at"]), reverse=True)
+    return {"method": "graph", "status": "ok" if items else "no_supported_path", "seeds": seeds,
+            "items": items[:limit], "analysis": analysis}
 
 
-def retrieve_vector(session, question: str, limit: int = 40, date_from: str | None = None, date_to: str | None = None, *, seeds=None) -> dict[str, Any]:
+def retrieve_vector(session, question: str, limit: int = 40, date_from: str | None = None, date_to: str | None = None, *, seeds=None, analysis=None, relation_types=None) -> dict[str, Any]:
+    analysis = analysis or {}
     if seeds is None:
         seeds = _entity_hits(session, question)
     subjects = [row for row in seeds if row.get("type") in ARTISTS]
-    credit_ids = [row["id"] for row in subjects] if DISCOGRAPHY.fullmatch(guardrails.folded(question)) else None
+    intents = analysis.get("intents", [])
+    discography = intents == ["DISCOGRAPHY"] or bool(not intents and DISCOGRAPHY.fullmatch(guardrails.folded(question)))
+    credit_ids = [row["id"] for row in subjects] if discography else None
+    types = relation_types or analysis.get("relation_types") or None
+    temporal = analysis.get("temporal", {})
+    if temporal.get("basis") == "publication":
+        date_from = max(filter(None, (date_from, temporal.get("from"))), default=None)
+        date_to = min(filter(None, (date_to, temporal.get("to"))), default=None)
     meta = session.run("MATCH (m:Stage2Metadata {key:'embedding_index'}) RETURN m.model_version AS model,m.dimensions AS dimensions").single()
     if not meta:
         raise HTTPException(503, "Kho bằng chứng chưa có chỉ mục Vector. Bạn có thể tìm bằng GraphRAG.")
@@ -434,21 +606,39 @@ def retrieve_vector(session, question: str, limit: int = 40, date_from: str | No
     if meta["model"] != model or int(meta["dimensions"]) != dimensions:
         raise HTTPException(503, "Embedding model/chiều đã đổi; chạy lại `neo4j indexes` và `retrieval embed`")
     candidate_limit = min(max(limit * 8, 120), 500)
-    rows = [r.data() for r in session.run("""
+    rows = [r.data() for r in session.run(f"""
         CALL db.index.vector.queryNodes('evidence_embedding',$candidate_limit,$embedding) YIELD node,score
         MATCH (node)-[:FROM_DOCUMENT]->(d:Document)
         WHERE ($date_from IS NULL OR d.published_at >= $date_from) AND ($date_to IS NULL OR d.published_at <= $date_to)
-          AND ($credit_ids IS NULL OR EXISTS {
+          AND EXISTS {{
+            MATCH (:Entity)-[r]->(:Entity)
+            WHERE r.relation_id = node.relation_id AND ($types IS NULL OR type(r) IN $types)
+              AND {visible_contestant()}
+              AND (type(r) <> 'CONTESTANT_ON' OR NOT coalesce(r.roster_verified,false)
+                  OR node.extraction_method='verified_roster')
+          }}
+          AND ($credit_ids IS NULL OR EXISTS {{
             MATCH (a:Entity)-[r:PERFORMED|FEATURED_ON]->(:Entity:Song)
             WHERE a.entity_id IN $credit_ids AND r.relation_id = node.relation_id
-          })
-        RETURN node.evidence_id AS evidence_id,node.relation_id AS relation_id,node.quote AS quote,d.title AS title,d.url AS url,d.source_name AS source,d.published_at AS published_at,score
-        ORDER BY score DESC
-    """, candidate_limit=candidate_limit, embedding=vectors[0], date_from=date_from, date_to=date_to, credit_ids=credit_ids)]
+          }})
+        OPTIONAL MATCH (:Entity)-[edge]->(target:Entity)
+        WHERE $basis IN ['release', 'event'] AND ($recent OR $time_from IS NOT NULL)
+          AND edge.relation_id = node.relation_id
+        WITH node, d, score, max(CASE $basis WHEN 'release' THEN target.release_year
+            WHEN 'event' THEN toIntegerOrNull(target.season_or_year) END) AS activity_year
+        WHERE $time_from IS NULL OR coalesce($basis, '') NOT IN ['release', 'event']
+           OR activity_year >= toInteger(left($time_from, 4)) AND activity_year <= toInteger(left($time_to, 4))
+        RETURN activity_year, node.evidence_id AS evidence_id,node.relation_id AS relation_id,node.quote AS quote,d.title AS title,d.url AS url,d.source_name AS source,d.published_at AS published_at,score
+        ORDER BY CASE WHEN $recent THEN coalesce(activity_year, 0) ELSE 0 END DESC,
+                 CASE WHEN $recent THEN d.published_at END DESC, score DESC
+    """, basis=temporal.get("basis"), time_from=temporal.get("from"), time_to=temporal.get("to"),
+         recent=temporal.get("mode") == "recent", candidate_limit=candidate_limit, embedding=vectors[0], date_from=date_from, date_to=date_to, credit_ids=credit_ids, types=types,
+         protected_seasons=[row["entity_id"] for row in seasons().values()])]
     rows = [row for row in rows if not subjects or any(
         _mentions_artist(f"{row.get('quote') or ''} {row.get('title') or ''}", artist) for artist in subjects
     )][:limit]
-    return {"method": "vector", "status": "ok" if rows else "no_evidence", "model_version": model, "items": rows, "seeds": seeds}
+    return {"method": "vector", "status": "ok" if rows else "no_evidence", "model_version": model,
+            "items": rows, "seeds": seeds, "analysis": analysis}
 
 
 def answer(question: str, retrieval: dict[str, Any], method: str) -> dict[str, Any]:
@@ -460,7 +650,10 @@ def answer(question: str, retrieval: dict[str, Any], method: str) -> dict[str, A
             return {"status": "insufficient_evidence", "answer": f"VN Music Radar có hồ sơ {names}. Các nguồn tìm được chưa đủ để trả lời câu hỏi.", "source_ids": [], "retrieval": retrieval}
         return {"status": retrieval.get("status", "no_evidence"), "answer": "Chưa tìm thấy đủ bằng chứng để trả lời câu hỏi.", "source_ids": [], "retrieval": retrieval}
     subjects = [row for row in retrieval.get("seeds", []) if row.get("type") in ARTISTS]
-    discography = bool(subjects and DISCOGRAPHY.fullmatch(guardrails.folded(question)))
+    analysis = retrieval.get("analysis", {})
+    intents = analysis.get("intents", [])
+    discography = bool(subjects and (intents == ["DISCOGRAPHY"] or
+                        (not intents and DISCOGRAPHY.fullmatch(guardrails.folded(question)))))
     context = []
     for i, item in enumerate(items):
         if method == "graph":
@@ -476,9 +669,9 @@ def answer(question: str, retrieval: dict[str, Any], method: str) -> dict[str, A
                         ) for row in subjects
                     )]
                 for ev in evidence[:1]:
-                    context.append({"source_id": ev.get("evidence_id") or ev.get("relation_id"), "text": ev.get("quote", ""), "url": ev.get("url", ""), "title": ev.get("title", ""), "published_at": ev.get("published_at"), "graph_path": graph_path, "path_rank": {"hops": item.get("hop_count"), "pagerank_sum": item.get("pagerank_sum"), "last_evidence_at": item.get("last_evidence_at")}})
+                    context.append({"source_id": ev.get("evidence_id") or ev.get("relation_id"), "text": ev.get("quote", ""), "url": ev.get("url", ""), "title": ev.get("title", ""), "published_at": ev.get("published_at"), "activity_year": item.get("activity_year"), "shared_songs": item.get("shared_songs"), "graph_path": graph_path, "path_rank": {"hops": item.get("hop_count"), "pagerank_sum": item.get("pagerank_sum"), "last_evidence_at": item.get("last_evidence_at")}})
         else:
-            context.append({"source_id": item.get("evidence_id", f"vector-{i}"), "text": item.get("quote", ""), "url": item.get("url", ""), "title": item.get("title", ""), "published_at": item.get("published_at")})
+            context.append({"source_id": item.get("evidence_id", f"vector-{i}"), "text": item.get("quote", ""), "url": item.get("url", ""), "title": item.get("title", ""), "published_at": item.get("published_at"), "activity_year": item.get("activity_year")})
     deduped = {}
     for citation in context:
         if citation["source_id"] and citation["text"] and not any(
@@ -497,6 +690,12 @@ def answer(question: str, retrieval: dict[str, Any], method: str) -> dict[str, A
             _mentions_artist(f"{c['text']} {c.get('title') or ''}", row) for row in subjects
         )][:6], "retrieval": retrieval}
 
+    attribution_message = ""
+    if analysis.get("work_attribution") and method == "graph":
+        credit_types = {edge["relation"] for source in context for edge in source.get("graph_path", [])}
+        if "COMPOSED" not in credit_types and credit_types & SONG_CREDITS:
+            attribution_message = "Các nguồn tìm được xác nhận người trình bày, nhưng chưa đủ để xác nhận ai sáng tác bài hát."
+
     backend = os.getenv("ASK_ANSWER_BACKEND", "model-api")
     if backend == "evidence" or (backend == "openrouter" and method != "graph"):
         return evidence_only("evidence_only", "Đây là các đoạn trích liên quan tìm được trong kho dữ liệu.")
@@ -504,9 +703,9 @@ def answer(question: str, retrieval: dict[str, Any], method: str) -> dict[str, A
         if backend == "openrouter":
             from .slm_answer import answer_openrouter
 
-            result = answer_openrouter(question, payload["context"], timeout=25)
+            result = answer_openrouter(question, payload["context"], timeout=20)
         else:
-            result = ModelClient(timeout=(3, 25), retries=0).post("answer", payload)
+            result = ModelClient(timeout=(3, 20), retries=0).post("answer", payload)
     except (ModelServiceError, requests.RequestException, ValueError) as exc:
         code = exc.response.status_code if isinstance(exc, requests.HTTPError) and exc.response is not None else None
         logger.warning("Ask answer unavailable (%s, HTTP %s)", type(exc).__name__, code)
@@ -516,7 +715,7 @@ def answer(question: str, retrieval: dict[str, Any], method: str) -> dict[str, A
     if result.get("status") == "model_contract_error":
         return evidence_only("model_contract_error", "Đã tìm được bằng chứng. Dịch vụ chưa trả câu trả lời đúng định dạng.")
     if result.get("status") == "insufficient_evidence":
-        return evidence_only("insufficient_evidence", "Các bằng chứng được tìm thấy chưa đủ để kết luận câu hỏi này.")
+        return evidence_only("insufficient_evidence", attribution_message or "Các bằng chứng được tìm thấy chưa đủ để kết luận câu hỏi này.")
     allowed = {c["source_id"] for c in payload["context"]}
     returned_ids = result.get("source_ids", [])
     if not isinstance(returned_ids, list):
@@ -537,6 +736,22 @@ def answer(question: str, retrieval: dict[str, Any], method: str) -> dict[str, A
             or any(not _mentions_artist(cited_text, artist) for artist in subjects)
             or (subjects and unsupported_names(answer_text, "", cited_text))):
         return evidence_only("insufficient_evidence", "Các nguồn được trích chưa đủ để xác nhận câu trả lời về nghệ sĩ.")
+    try:
+        if backend == "openrouter":
+            from .slm_answer import review_answer
+
+            approved = review_answer(question, answer_text, cited, openrouter=True)
+        else:
+            review = ModelClient(timeout=(2, 10), retries=0).post("answer/review", {
+                "schema_version": SCHEMA_VERSION, "question": question, "answer": answer_text,
+                "context": cited,
+            })
+            approved = review.get("schema_version") == SCHEMA_VERSION and review.get("approved") is True
+    except (ModelServiceError, requests.RequestException, ValueError, KeyError, TypeError) as exc:
+        logger.warning("Ask answer review unavailable (%s)", type(exc).__name__)
+        return evidence_only("answer_review_unavailable", "Chưa kiểm tra được câu trả lời. Bạn có thể xem các nguồn bên dưới.")
+    if not approved:
+        return evidence_only("answer_rejected", attribution_message or "Chưa có câu trả lời phù hợp từ các nguồn tìm được.")
     return {"status": "ok", "answer": answer_text, "source_ids": source_ids, "sources": cited, "retrieval": retrieval, "model_version": result.get("model_version", "")}
 
 
@@ -625,3 +840,54 @@ def import_community_summaries(path: Path | None = None) -> dict[str, int]:
     result = {"imported": len(rows), "graph_version": source_package.get("graph_version", "unknown")}
     print(f"Đã nhập {len(rows)} tóm tắt cộng đồng có kiểm tra nguồn vào Neo4j.")
     return result
+
+
+def season_role_list(session, question, date_from=None, date_to=None, relation_types=None):
+    """Return complete lists from direct role edges, without a model or path cap."""
+    from .show_roles import ROLE_LABELS, named_seasons, requested_roles
+
+    folded = normalize_name(question)
+    if not re.search(r"^(?:ai|nhung ai|nhung nghe si nao)\b|\b(?:gom nhung ai|gom ai|bao nhieu|danh sach|doi hinh|la nhung ai|la ai|nhung ai)\b", folded):
+        return None
+    if re.search(r"\b(?:bai hat|ca khuc|tiet muc)\b", folded):
+        return None
+    show_ids = named_seasons(question)
+    if len(show_ids) != 1:
+        return None
+    roles = requested_roles(question)
+    if relation_types:
+        roles &= set(relation_types)
+    if not roles:
+        return None
+    rows = session.run(f"""
+        MATCH (p:Entity)-[r]->(s:Entity:Show {{entity_id:$show}})
+        WHERE type(r) IN $roles AND {visible_contestant()}
+        MATCH (e:Evidence {{relation_id:r.relation_id}})-[:FROM_DOCUMENT]->(d:Document)
+        WHERE (type(r) <> 'CONTESTANT_ON' OR e.extraction_method='verified_roster')
+          AND ($date_from IS NULL OR d.published_at >= $date_from)
+          AND ($date_to IS NULL OR d.published_at <= $date_to)
+        RETURN p.entity_id AS artist_id,p.name AS name,s.name AS show,type(r) AS role,
+               e.evidence_id AS source_id,e.quote AS text,d.title AS title,d.url AS url,
+               d.published_at AS published_at
+        ORDER BY p.name,p.entity_id,d.published_at DESC
+    """, show=show_ids[0], roles=sorted(roles), protected_seasons=show_ids,
+        date_from=date_from, date_to=date_to).data()
+    names = defaultdict(dict)
+    sources = {}
+    for row in rows:
+        names[row["role"]][row["artist_id"]] = row["name"]
+        sources.setdefault(row["url"] or row["source_id"], {
+            key: row[key] for key in ("source_id", "text", "title", "url", "published_at")
+        })
+    cards = list(sources.values())
+    if not names:
+        return {"status": "insufficient_evidence", "answer": "Chưa có bằng chứng xác nhận vai trò này trong mùa đã chọn.",
+                "source_ids": [], "sources": []}
+    lines = [
+        f"{ROLE_LABELS[role].capitalize()} · {len(names[role])} nghệ sĩ có hồ sơ\n"
+        + ", ".join(names[role].values())
+        for role in ROLE_LABELS if role in roles and names.get(role)
+    ]
+    return {"status": "ok", "answer": f"{rows[0]['show']}\n\n" + "\n\n".join(lines),
+            "source_ids": [row["source_id"] for row in cards], "sources": cards,
+            "retrieval": {"method": "season_roles", "seeds": [{"id": show_ids[0], "name": rows[0]["show"], "type": "Show"}]}}

@@ -23,6 +23,8 @@ RELATION_SIGNATURES = {
     "TRACK_OF": ({"Song"}, {"Album"}),
     "MEMBER_OF": ({"Person"}, {"Group"}),
     "CONTESTANT_ON": ({"Person"}, {"Show"}),
+    "GUEST_ON": ({"Person", "Group"}, {"Show"}),
+    "COACH_ON": ({"Person"}, {"Show"}),
     "JUDGE_ON": ({"Person"}, {"Show"}),
     "PERFORMED_AT": ({"Person", "Group"}, {"Show", "Event"}),
     "ORGANIZED_BY": ({"Show", "Event"}, {"Company"}),

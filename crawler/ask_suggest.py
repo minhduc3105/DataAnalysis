@@ -33,7 +33,7 @@ ENTITY_ID = re.compile(r"[\w:.-]{1,120}")
 RELATION_TEXT = {
     "PERFORMED": "trình bày", "FEATURED_ON": "góp giọng trong", "COMPOSED": "sáng tác", "PRODUCED": "sản xuất",
     "RELEASED_BY": "được phát hành bởi", "TRACK_OF": "nằm trong album", "MEMBER_OF": "là thành viên của",
-    "CONTESTANT_ON": "là thí sinh của", "JUDGE_ON": "là giám khảo của", "PERFORMED_AT": "biểu diễn tại",
+    "CONTESTANT_ON": "là thí sinh của", "JUDGE_ON": "là giám khảo của", "COACH_ON": "huấn luyện tại", "GUEST_ON": "là khách mời của", "PERFORMED_AT": "biểu diễn tại",
     "ORGANIZED_BY": "được tổ chức bởi", "AMBASSADOR_OF": "là đại sứ của", "COLLABORATED_WITH": "hợp tác với",
     "DISPUTED_WITH": "có tranh chấp với",
 }
@@ -178,7 +178,8 @@ def validate(raw: object, facts: list[dict], previous: str = "") -> list[str]:
         key = folded.rstrip(" ?")
         if (not 12 <= len(question) <= 180 or key in seen or guardrails.unsafe(question)
                 or not guardrails.safe_output(question) or guardrails.OFF_TOPIC.search(folded)
-                or not any(name in folded for name in names)):
+                or not any(re.search(rf"\b{re.escape(name)}\b", folded) for name in names)
+                or not guardrails.question_allowed(question, has_entity=True)):
             continue
         seen.add(key)
         out.append(question)

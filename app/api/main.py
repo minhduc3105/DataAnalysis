@@ -7,6 +7,7 @@ import json
 import re
 from pathlib import Path
 from statistics import mean, pstdev
+from time import monotonic
 
 import pandas as pd
 from dotenv import load_dotenv
@@ -18,7 +19,7 @@ from crawler.analysis import OUT as ANALYSIS_DIR
 from crawler.graphdb import connect
 from crawler.edge_rules import trusted_edge
 from crawler.model_contract import RELATION_SIGNATURES
-from crawler import ask_suggest, guardrails, retrieval
+from crawler import ask_suggest, guardrails, query_understanding, retrieval
 from crawler.config import VN_TZ, RAW_DIR, INTERIM_DIR
 from app.api.magazine import create_router as create_magazine_router
 
@@ -307,7 +308,7 @@ TOPIC_BY_RELATION = {
     "PERFORMED": "phát hành và tác phẩm", "FEATURED_ON": "hợp tác", "COMPOSED": "phát hành và tác phẩm",
     "PRODUCED": "phát hành và tác phẩm", "RELEASED_BY": "doanh nghiệp và thương hiệu", "TRACK_OF": "phát hành và tác phẩm",
     "COLLABORATED_WITH": "hợp tác", "DISPUTED_WITH": "tranh chấp", "PERFORMED_AT": "biểu diễn",
-    "CONTESTANT_ON": "chương trình", "JUDGE_ON": "chương trình", "ORGANIZED_BY": "doanh nghiệp và thương hiệu",
+    "CONTESTANT_ON": "thí sinh", "JUDGE_ON": "giám khảo", "COACH_ON": "huấn luyện viên", "GUEST_ON": "khách mời", "ORGANIZED_BY": "doanh nghiệp và thương hiệu",
     "AMBASSADOR_OF": "thương hiệu",
 }
 
@@ -727,8 +728,8 @@ def alerts(scope_steps: int = Query(1, ge=1, le=2), event_types: list[str] | Non
                 (kind='collaboration' AND type(r) IN ['COLLABORATED_WITH','FEATURED_ON']) OR
                 (kind='release' AND type(r) IN ['PERFORMED','COMPOSED','PRODUCED','TRACK_OF','RELEASED_BY']) OR
                 (kind='dispute' AND type(r)='DISPUTED_WITH') OR
-                (kind='show' AND type(r) IN ['PERFORMED_AT','CONTESTANT_ON','JUDGE_ON']) OR
-                (kind='new_mentions' AND NOT (type(r) IN ['COLLABORATED_WITH','FEATURED_ON','PERFORMED','COMPOSED','PRODUCED','TRACK_OF','RELEASED_BY','DISPUTED_WITH','PERFORMED_AT','CONTESTANT_ON','JUDGE_ON']))))
+                (kind='show' AND type(r) IN ['PERFORMED_AT','CONTESTANT_ON','JUDGE_ON','COACH_ON','GUEST_ON']) OR
+                (kind='new_mentions' AND NOT (type(r) IN ['COLLABORATED_WITH','FEATURED_ON','PERFORMED','COMPOSED','PRODUCED','TRACK_OF','RELEASED_BY','DISPUTED_WITH','PERFORMED_AT','CONTESTANT_ON','JUDGE_ON','COACH_ON','GUEST_ON']))))
             WITH d,collect(DISTINCT {evidence_id:e.evidence_id,title:d.title,url:d.url,source:d.source_name,published_at:d.published_at,relation:type(r),related_name:m.name,distance:distance,path:[node IN path_nodes | node.name],quote:e.quote}) AS items
             RETURN d.published_at AS day,d.document_id AS document_id,items
         """, id=entity_row["entity_id"], since=baseline_start.isoformat(), until=end_exclusive.isoformat(), event_types=event_types)
@@ -759,7 +760,7 @@ def alerts(scope_steps: int = Query(1, ge=1, le=2), event_types: list[str] | Non
                 kind = "collaboration"
             elif relation_types & {"PERFORMED", "COMPOSED", "PRODUCED", "TRACK_OF", "RELEASED_BY"}:
                 kind = "release"
-            elif relation_types & {"PERFORMED_AT", "CONTESTANT_ON", "JUDGE_ON"}:
+            elif relation_types & {"PERFORMED_AT", "CONTESTANT_ON", "JUDGE_ON", "COACH_ON", "GUEST_ON"}:
                 kind = "show"
             else:
                 kind = "new_mentions"
@@ -914,17 +915,64 @@ def ask(body: AskRequest) -> dict:
         retrieval.logger.info("Ask blocked: invalid_or_unsafe_input")
         raise HTTPException(400, guardrails.REFUSAL)
     with DRIVER["neo4j"].session() as session:
+        role_list = retrieval.season_role_list(
+            session, question, body.date_from, body.date_to, body.relation_types,
+        )
+        if role_list is not None:
+            return role_list
         seeds, artist_intent, direct = retrieval.resolve_question(session, question)
-        if not guardrails.question_allowed(question, has_entity=bool(seeds) or artist_intent):
-            retrieval.logger.info("Ask blocked: topic")
+        parts = query_understanding.clauses(question)
+        interpretations = []
+        mentioned = {}
+        clarifications = []
+        for part in parts:
+            part_seeds, part_artist_intent, part_direct = (
+                (seeds, artist_intent, direct) if len(parts) == 1
+                else retrieval.resolve_question(session, part)
+            )
+            if part_direct and part_direct["status"] == "ambiguous_entity":
+                clarifications.append(part_direct)
+            mentioned.update({row["id"]: row for row in part_seeds})
+            interpretations.append(query_understanding.local_clause(
+                part, named=bool(part_seeds) or part_artist_intent,
+            ))
+        seeds = list(mentioned.values())[:8]
+        started = monotonic()
+        status, analysis = query_understanding.classify(interpretations)
+        retrieval.logger.info("Ask intent status=%s method=%s intents=%s duration_ms=%.0f",
+                              status, analysis["method"], analysis["intents"], (monotonic() - started) * 1000)
+        if status == "out_of_scope":
             raise HTTPException(400, guardrails.REFUSAL)
-        if direct:
-            return direct
+        if clarifications:
+            return {**clarifications[0], "query_analysis": analysis}
+        if direct and len(parts) == 1:
+            return {**direct, "query_analysis": analysis}
+        if status == "ambiguous":
+            subject = seeds[0] if seeds else None
+            name = subject["name"] if subject else ""
+            if subject and subject["type"] in retrieval.ARTISTS:
+                suggestions = [f"{name} trình bày những bài hát nào?", f"{name} từng hợp tác với ai?"]
+            elif subject and subject["type"] == "Song":
+                suggestions = [f"Ai trình bày bài hát {name}?", f"Ai sáng tác bài hát {name}?"]
+            else:
+                suggestions = []
+            unclear = next((part.text for part in interpretations if not query_understanding.allowed(part)), question)
+            return {"status": "ambiguous_intent",
+                    "answer": f"Phần “{unclear}” chưa cho biết bạn muốn tìm thông tin gì.",
+                    "clarification_questions": suggestions, "source_ids": [], "query_analysis": analysis}
+        analysis["entities"] = [{key: row[key] for key in ("id", "name", "type")} for row in seeds]
         if body.method == "graph":
-            evidence_bundle = retrieval.retrieve_graph(session, question, body.max_hops, body.relation_types, body.date_from, body.date_to, seeds=seeds)
+            evidence_bundle = retrieval.retrieve_graph(
+                session, question, body.max_hops, body.relation_types, body.date_from, body.date_to,
+                seeds=seeds, analysis=analysis,
+            )
         else:
-            evidence_bundle = retrieval.retrieve_vector(session, question, date_from=body.date_from, date_to=body.date_to, seeds=seeds)
-    return retrieval.answer(question, evidence_bundle, body.method)
+            evidence_bundle = retrieval.retrieve_vector(
+                session, question, date_from=body.date_from, date_to=body.date_to, seeds=seeds,
+                analysis=analysis, relation_types=body.relation_types,
+            )
+    return {**retrieval.answer(question, evidence_bundle, body.method), "query_analysis": analysis}
+
 
 
 @app.post("/api/ask/suggestions")

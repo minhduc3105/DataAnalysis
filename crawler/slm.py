@@ -14,14 +14,14 @@ SENTENCES = GOLD_DIR / "gold_sentences.csv"
 ENTITY_TYPES = ["Person", "Group", "Song", "Album", "Company", "Show", "Event", "Brand"]
 RELATION_TYPES = [
     "PERFORMED", "FEATURED_ON", "COMPOSED", "PRODUCED", "RELEASED_BY", "TRACK_OF", "MEMBER_OF",
-    "CONTESTANT_ON", "JUDGE_ON", "PERFORMED_AT", "ORGANIZED_BY", "AMBASSADOR_OF", "COLLABORATED_WITH", "DISPUTED_WITH",
+    "CONTESTANT_ON", "GUEST_ON", "COACH_ON", "JUDGE_ON", "PERFORMED_AT", "ORGANIZED_BY", "AMBASSADOR_OF", "COLLABORATED_WITH", "DISPUTED_WITH",
 ]
 UNDIRECTED = {"COLLABORATED_WITH", "DISPUTED_WITH"}
 ARTIST = {"Person", "Group"}
 SIGNATURE = {
     "PERFORMED": (ARTIST, {"Song"}), "FEATURED_ON": (ARTIST, {"Song"}), "COMPOSED": ({"Person"}, {"Song"}),
     "PRODUCED": ({"Person"}, {"Song"}), "RELEASED_BY": ({"Song", "Album"}, {"Company"}), "TRACK_OF": ({"Song"}, {"Album"}),
-    "MEMBER_OF": ({"Person"}, {"Group"}), "CONTESTANT_ON": ({"Person"}, {"Show"}), "JUDGE_ON": ({"Person"}, {"Show"}),
+    "MEMBER_OF": ({"Person"}, {"Group"}), "CONTESTANT_ON": ({"Person"}, {"Show"}), "JUDGE_ON": ({"Person"}, {"Show"}), "COACH_ON": ({"Person"}, {"Show"}), "GUEST_ON": (ARTIST, {"Show"}),
     "PERFORMED_AT": (ARTIST, {"Show", "Event"}), "ORGANIZED_BY": ({"Show", "Event"}, {"Company"}), "AMBASSADOR_OF": (ARTIST, {"Brand"}),
     "COLLABORATED_WITH": (ARTIST, ARTIST), "DISPUTED_WITH": (ARTIST | {"Company"}, ARTIST | {"Company"}),
 }
@@ -52,8 +52,8 @@ Quan hệ (chỉ khi CHÍNH CÂU NÓI RA; cùng xuất hiện không đủ). hea
 PERFORMED Person/Group→Song: trình bày | FEATURED_ON Person/Group→Song: khách mời feat.
 COMPOSED Person→Song: câu nói rõ người đó sáng tác/viết đúng bài đó | PRODUCED Person→Song: sản xuất, hòa âm, phối khí
 RELEASED_BY Song/Album→Company | TRACK_OF Song→Album | MEMBER_OF Person→Group: thành viên nhóm nhạc chính thức
-CONTESTANT_ON Person→Show: thí sinh, quán quân, top, "anh tài", "chị đẹp" của chương trình | JUDGE_ON Person→Show: giám khảo, huấn luyện viên
-PERFORMED_AT Person/Group→Show/Event: biểu diễn, khách mời | ORGANIZED_BY Show/Event→Company
+CONTESTANT_ON Person→Show: thí sinh có xác nhận thi chính thức | JUDGE_ON Person→Show: giám khảo | COACH_ON Person→Show: huấn luyện viên
+PERFORMED_AT Person/Group→Show/Event: biểu diễn | GUEST_ON Person/Group→Show: có bằng chứng được mời | ORGANIZED_BY Show/Event→Company
 AMBASSADOR_OF Person/Group→Brand | COLLABORATED_WITH Person/Group↔Person/Group: cùng hát, song ca, cùng đứng tên một sản phẩm cụ thể
 DISPUTED_WITH Person/Group/Company↔Person/Group/Company: tranh chấp, kiện tụng, scandal, mâu thuẫn, cáo buộc công khai (tin đồn không tính)
 Lưu ý:

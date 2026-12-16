@@ -10,7 +10,7 @@ Light: paper `#f8f6f0`, near-black ink `#10131a`, coral `#e94234`, quiet rules. 
 
 ## Composition
 
-A compact utility bar and wordmark sit above horizontal navigation. The home route opens with a strong typographic headline, show filter, and the latest story. The main article receives the largest frame; secondary stories form a compact editorial rail. Artist activity follows, then a data-derived digest, then charts and tables. On narrow screens, the story and its title arrive before the deeper sections; navigation folds into a menu. The page uses typography, solid fields, rules, and a designed typographic media treatment when licensed imagery is unavailable.
+A compact header carries the wordmark and primary navigation. The home route opens with a strong typographic headline, show filter, and the latest story. The main article receives the largest frame; secondary stories form a compact editorial rail. Artist activity follows, then a data-derived digest, then charts and tables. On narrow screens, the story and its title arrive before the deeper sections; navigation folds into a menu. The page uses typography, solid fields, rules, and a designed typographic media treatment when licensed imagery is unavailable.
 
 ## Data and media
 

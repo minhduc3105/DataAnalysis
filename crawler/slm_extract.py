@@ -285,7 +285,10 @@ def run_live(
 
     _LIVE_AUTH_BLOCKED = False
     selected_backend, selected_model = _resolve_live_backend(backend, model)
-    focus_ids = web.focus_entity_ids(include_watchlist=True) if focus_only else None
+    # Live extraction is always scoped to the same roster that powers /artists.
+    # The argument remains for CLI compatibility; turning it off must not widen
+    # the production news pipeline to unrelated graph artists.
+    focus_ids = web.tracked_artist_ids()
     articles, everything = load_live_articles(docs=None, focus_ids=focus_ids)
 
     existing: dict[str, dict] = {}

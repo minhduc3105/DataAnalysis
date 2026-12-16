@@ -62,10 +62,37 @@ class DucConsumerTest(unittest.TestCase):
 
         bundle = {"status": "ok", "items": [{"evidence_id": c["source_id"], "quote": c["text"]} for c in CONTEXT[:2]]}
         reply = {"enough_evidence": True, "answer": "Hoàng Dũng sáng tác bài này.", "sources": ["S1"]}
+        def model_post(client, endpoint, payload):
+            if endpoint == "answer":
+                return slm_answer.answer(payload["question"], payload["context"])
+            self.assertEqual(endpoint, "answer/review")
+            self.assertEqual([source["source_id"] for source in payload["context"]], ["EV_1"])
+            return {"schema_version": slm_answer.SCHEMA_VERSION, "approved": True}
+
         with mock.patch.object(slm_answer.requests, "post", return_value=ollama_reply(reply)), \
-                mock.patch.object(retrieval.ModelClient, "post", lambda self, endpoint, payload: slm_answer.answer(payload["question"], payload["context"])):
+                mock.patch.object(retrieval.ModelClient, "post", model_post):
             out = retrieval.answer("Ai sáng tác Người Tình Của Nắng?", bundle, "vector")
         self.assertEqual((out["status"], out["source_ids"]), ("ok", ["EV_1"]))
+
+    def test_review_rejects_irrelevant_or_unsafe_answer(self):
+        for failed_check in slm_answer.REVIEW_SCHEMA["required"]:
+            verdict = {key: key != failed_check for key in slm_answer.REVIEW_SCHEMA["required"]}
+            with mock.patch.object(slm_answer.requests, "post", return_value=ollama_reply(verdict)):
+                self.assertFalse(slm_answer.review_answer("Ai sáng tác?", "Hoàng Dũng.", CONTEXT))
+
+    def test_unapproved_draft_is_not_returned(self):
+        from crawler import retrieval
+
+        bundle = {"status": "ok", "items": [{"evidence_id": "EV_1", "quote": CONTEXT[0]["text"]}]}
+        draft = {"schema_version": slm_answer.SCHEMA_VERSION, "model_version": "test", "status": "ok",
+                 "answer": "Hôm nay trời đẹp.", "source_ids": ["EV_1"]}
+        verdict = {"schema_version": slm_answer.SCHEMA_VERSION, "approved": False}
+        with mock.patch.dict("os.environ", {"ASK_ANSWER_BACKEND": "model-api"}), \
+                mock.patch.object(retrieval.ModelClient, "post", side_effect=[draft, verdict]):
+            out = retrieval.answer("Ai sáng tác bài này?", bundle, "vector")
+        self.assertEqual(out["status"], "answer_rejected")
+        self.assertNotIn(draft["answer"], str(out))
+        self.assertEqual(out["sources"][0]["source_id"], "EV_1")
 
     def test_openrouter_timeout_returns_retrieved_sources_without_claiming_citations(self):
         from crawler import retrieval

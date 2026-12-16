@@ -5,7 +5,7 @@
   "$comment": "Each endpoint request/response is a JSON Schema under $defs and referenced from endpoints. Embedding dimensions and citation membership also have runtime cross-field validation.",
   "$defs": {
     "entityType": { "type": "string", "enum": ["Person", "Group", "Song", "Album", "Company", "Show", "Event", "Brand"] },
-    "relationType": { "type": "string", "enum": ["PERFORMED", "FEATURED_ON", "COMPOSED", "PRODUCED", "RELEASED_BY", "TRACK_OF", "MEMBER_OF", "CONTESTANT_ON", "JUDGE_ON", "PERFORMED_AT", "ORGANIZED_BY", "AMBASSADOR_OF", "COLLABORATED_WITH", "DISPUTED_WITH"] },
+    "relationType": { "type": "string", "enum": ["PERFORMED", "FEATURED_ON", "COMPOSED", "PRODUCED", "RELEASED_BY", "TRACK_OF", "MEMBER_OF", "CONTESTANT_ON", "GUEST_ON", "COACH_ON", "JUDGE_ON", "PERFORMED_AT", "ORGANIZED_BY", "AMBASSADOR_OF", "COLLABORATED_WITH", "DISPUTED_WITH"] },
     "source": {
       "type": "object",
       "required": ["source_id", "text"],
@@ -143,6 +143,8 @@
     "TRACK_OF": [["Song"], ["Album"]],
     "MEMBER_OF": [["Person"], ["Group"]],
     "CONTESTANT_ON": [["Person"], ["Show"]],
+    "GUEST_ON": [["Person", "Group"], ["Show"]],
+    "COACH_ON": [["Person"], ["Show"]],
     "JUDGE_ON": [["Person"], ["Show"]],
     "PERFORMED_AT": [["Person", "Group"], ["Show", "Event"]],
     "ORGANIZED_BY": [["Show", "Event"], ["Company"]],

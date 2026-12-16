@@ -5,7 +5,7 @@ import requests
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, ConfigDict, Field
 
-from . import embedding, slm_answer, slm_extract
+from . import embedding, guardrails, query_understanding, slm_answer, slm_extract
 from .model_contract import SCHEMA_VERSION
 from .slm import OLLAMA
 
@@ -121,3 +121,35 @@ def answer(req: AnswerRequest) -> dict:
         return slm_answer.answer(req.question, [c.model_dump() for c in req.context])
     except requests.RequestException as exc:
         raise HTTPException(503, f"Ollama lỗi khi trả lời: {type(exc).__name__}; gọi lại sau") from exc
+
+
+class IntentRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    schema_version: Literal["vn-music-radar.v1"]
+    clauses: list[str] = Field(min_length=1, max_length=600)
+
+
+@app.post("/intent")
+def intent(req: IntentRequest) -> dict:
+    if sum(map(len, req.clauses)) > 1200 or any(
+        guardrails.unsafe(text) or guardrails.OFF_TOPIC.search(guardrails.folded(text))
+        for text in req.clauses
+    ):
+        raise HTTPException(400, guardrails.REFUSAL)
+    try:
+        return query_understanding.infer_remote(req.clauses)
+    except (requests.RequestException, ValueError, KeyError, TypeError) as exc:
+        raise HTTPException(503, "Dịch vụ phân tích câu hỏi chưa phản hồi.") from exc
+
+
+class AnswerReviewRequest(AnswerRequest):
+    answer: str = Field(min_length=1, max_length=4000)
+
+
+@app.post("/answer/review")
+def answer_review(req: AnswerReviewRequest) -> dict:
+    try:
+        approved = slm_answer.review_answer(req.question, req.answer, [c.model_dump() for c in req.context])
+    except (requests.RequestException, ValueError, KeyError, TypeError) as exc:
+        raise HTTPException(503, "Dịch vụ duyệt câu trả lời chưa phản hồi.") from exc
+    return {"schema_version": SCHEMA_VERSION, "approved": approved}

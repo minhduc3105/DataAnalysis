@@ -11,6 +11,7 @@ from .extract import DOCUMENTS_PATH, MENTIONS_PATH
 from .layer1_extract import _org_key
 from .layer2 import ALIASES_PATH, _canonical, load_aliases
 from .scope import VI_CHARS
+from .show_roles import allow_extracted
 from .shows import read_shows
 
 GRAPH_DIR = INTERIM_DIR / "graph"
@@ -39,7 +40,6 @@ COMPETITION = re.compile(r"say hi|vượt ngàn chông gai|tân binh|rap việt|
 TITLE_SHOW_SKIP = re.compile(
     r"reaction|vlog|behind|hậu trường|focus ?cam|rehearsal|phỏng vấn|interview|teaser|trailer|recap|podcast|\bbts\b|\bseries\b|\bep\.\s?\d", re.IGNORECASE
 )
-CONCERT = re.compile(r"concert|đêm nhạc|fan ?meeting|\bday \d|\btour\b", re.IGNORECASE)
 # Playlist tổng hợp ("Vpop Chill 2025 | Rap Việt, R&B Việt", "King Of Rap Top 40") nhắc tên show như thể loại, không phải tiết mục trong show.
 COMPILATION = re.compile(r"chill|playlist|tuyển tập|\btop \d+|nhạc hot|nhạc trẻ|\bvpop\b|lofi|tổng hợp|liên khúc|\bremix\b|\bmix\b|gương mặt|sự nghiệp", re.IGNORECASE)
 RELEASE_ROLES = {"label", "audio_distributor", "rights_owner"}
@@ -129,21 +129,6 @@ VI_SURNAMES_ACCENTED = set(
     "tăng tô từ hứa ninh liêu nông đào hồng cù giáp ông phương tất tiết thiều lăng trang hầu bảo quyền uông lò lục lã doãn khương phó viên đồng "
     "đậu mã thân quang trình lạc ôn nhan vi liên phí trác thủy khúc hàng".split()
 )
-SHOW_ROLES_PATH = SEEDS_PATH.with_name("show_roles.csv")
-
-
-GUEST_ROLE = "khách mời"
-
-
-def load_show_roles() -> dict[tuple[str, str], str]:
-    """{(khóa người, khóa tên show): vai trò}; HLV/giám khảo không là thí sinh, khách mời thì đổi thành biểu diễn tại chương trình."""
-    aliases = load_aliases()
-    return {
-        (_canonical(r["person"], aliases), normalize_name(r["show_name"])): (r.get("role") or "").strip()
-        for r in read_reviewed_csv(SHOW_ROLES_PATH) if r.get("person")
-    }
-
-
 def _one_typo(a: str, b: str) -> bool:
     """Đúng 1 lần thêm/bớt 1 ký tự hoặc đảo 2 ký tự liền nhau; thay 1 chữ thì không (Tùng ≠ Hùng là hai người)."""
     if a == b or abs(len(a) - len(b)) > 1:
@@ -256,6 +241,8 @@ class Graph:
 
     def relate(self, src, rtype, tgt, doc, mention, role_detail="", derived=False):
         if not src or not tgt or src == tgt:
+            return
+        if rtype == "CONTESTANT_ON" and not allow_extracted(rtype, tgt, _display(self.names[tgt]), mention["quote"]):
             return
         if rtype == "COLLABORATED_WITH":
             src, tgt = sorted((src, tgt))
@@ -472,14 +459,10 @@ def build() -> None:
                 elif role == "producer" and sid:
                     g.relate(pid, "PRODUCED", sid, doc, m, "sản xuất/hòa âm")
                 for show_eid in doc_shows:
-                    show_type = g.entities[show_eid]["entity_type"]
                     if role == "coach":
-                        g.relate(pid, "JUDGE_ON", show_eid, doc, m, "huấn luyện viên")
-                    elif role == "performer" and show_type == "Show" and COMPETITION.search(g.names[show_eid].most_common(1)[0][0]):
-                        # Tiết mục trong playlist show thi đấu đa số là của thí sinh; khách mời cần loại khi duyệt.
-                        g.relate(pid, "CONTESTANT_ON", show_eid, doc, m, "nghệ sĩ có tiết mục trong chương trình")
+                        g.relate(pid, "COACH_ON", show_eid, doc, m, "huấn luyện viên")
                     elif role == "performer":
-                        g.relate(pid, "PERFORMED_AT", show_eid, doc, m, "biểu diễn tại sự kiện" if show_type == "Event" else "khách mời/nghệ sĩ biểu diễn trong chương trình")
+                        g.relate(pid, "PERFORMED_AT", show_eid, doc, m, "biểu diễn tại chương trình hoặc sự kiện")
             elif mtype == "Company":
                 sid = song_of(m)
                 releases = from_artist_channel and sid and role in RELEASE_ROLES and not NOT_LABEL.search(m["mention"])
@@ -521,17 +504,12 @@ def build() -> None:
 
         show_eid = None if doc_shows or TITLE_SHOW_SKIP.search(doc["title"]) or COMPILATION.search(doc["title"]) else show_in_title(doc["title"], year)
         if show_eid:
-            show_name = g.names[show_eid].most_common(1)[0][0]
-            contest = g.entities[show_eid]["entity_type"] == "Show" and COMPETITION.search(show_name) and not CONCERT.search(doc["title"])
             seen = set()
             for singers in singers_by_song.values():
-                for p, m in singers:
-                    if p not in seen:
-                        seen.add(p)
-                        if contest:
-                            g.relate(p, "CONTESTANT_ON", show_eid, doc, m, "tiết mục trong chương trình (tiêu đề video/album ghi tên chương trình)")
-                        else:
-                            g.relate(p, "PERFORMED_AT", show_eid, doc, m, "biểu diễn trong chương trình/concert (tiêu đề video/album ghi tên chương trình)")
+                for person, mention in singers:
+                    if person not in seen:
+                        seen.add(person)
+                        g.relate(person, "PERFORMED_AT", show_eid, doc, mention, "biểu diễn trong chương trình/concert")
 
     vn_docs = {i for i, d in docs.items() if VI_CHARS.search(d.get("title", "")) or VI_CHARS.search(d.get("content", ""))}
     web_rel = WEB_GRAPH_DIR / "relations.csv"
@@ -581,6 +559,9 @@ def _merge_web(g: Graph) -> None:
         if rtype in UNDIRECTED:
             src, tgt = sorted((src, tgt))
         key = (src, rtype, tgt)
+        evs = [ev for ev in evs if allow_extracted(rtype, tgt, _display(g.names[tgt]), ev["quote"])]
+        if not evs:
+            continue
         existed = key in g.relations
         for ev in evs:
             doc = docs[ev["document_id"]]
@@ -658,32 +639,7 @@ def _prune(g: Graph, mentions: list[dict], vn_docs: set[str], in_press: set[str]
         if len(tokens) == 1 and _has_accent(name) and not name.isupper() and eid not in in_press and (len(g.docs_of[eid]) <= 1 or common_word):
             drop.add(eid)
 
-    # HLV/giám khảo của một show ("Team Rhymastic") không đồng thời là thí sinh của show đó.
-    # HLV/giám khảo ở bất kỳ mùa nào của cùng chương trình (theo "Team X" hoặc seeds/show_roles.csv) không phải thí sinh.
-    show_names = {eid: g.names[eid].most_common(1)[0][0] for eid, e in g.entities.items() if e["entity_type"] in {"Show", "Event"}}
-    show_family = {eid: normalize_name(re.sub(r"\s+(?:mùa \d+|\d{4})$", "", name)) for eid, name in show_names.items()}
-    show_keys = {eid: normalize_name(name) for eid, name in show_names.items()}
-    roles = load_show_roles()
-    judge_keys = {(g.keys.get(src), show_family.get(tgt)) for (src, rtype, tgt) in g.relations if rtype == "JUDGE_ON"}
-    judge_keys |= {k for k, role in roles.items() if role != GUEST_ROLE}
-    guest_keys = {k for k, role in roles.items() if role == GUEST_ROLE}
-    renamed: dict[str, str] = {}
-    for k in [k for k in g.relations if k[1] == "CONTESTANT_ON" and (
-        (g.keys.get(k[0]), show_keys.get(k[2])) in guest_keys or (g.keys.get(k[0]), show_family.get(k[2])) in guest_keys
-    )]:
-        rel = g.relations.pop(k)
-        new_key = (k[0], "PERFORMED_AT", k[2])
-        if new_key in g.relations:
-            g.relations[new_key]["docs"] |= rel["docs"]
-        else:
-            g.relations[new_key] = {**rel, "relation_id": g.reg.get("Relation", "|".join(new_key)), "relation_type": "PERFORMED_AT", "role_detail": {"khách mời biểu diễn (seeds/show_roles.csv)"}}
-        renamed[rel["relation_id"]] = g.relations[new_key]["relation_id"]
-    for ev in g.evidence.values():
-        ev["relation_id"] = renamed.get(ev["relation_id"], ev["relation_id"])
-    stale = [
-        k for k in g.relations
-        if k[0] in drop or k[2] in drop or (k[1] == "CONTESTANT_ON" and (g.keys.get(k[0]), show_family.get(k[2])) in judge_keys)
-    ]
+    stale = [key for key in g.relations if key[0] in drop or key[2] in drop]
     dropped_rels = {g.relations.pop(k)["relation_id"] for k in stale}
     g.evidence = {k: ev for k, ev in g.evidence.items() if ev["relation_id"] not in dropped_rels}
     for eid in drop:

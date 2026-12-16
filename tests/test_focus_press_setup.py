@@ -8,7 +8,7 @@ from unittest.mock import patch
 
 import pandas as pd
 
-from crawler import graphdb, preprocess, slm_extract, stage2, web, web_clean
+from crawler import show_roles, graphdb, preprocess, slm_extract, stage2, web, web_clean
 from crawler.model_contract import SCHEMA_VERSION, validate_extraction
 
 
@@ -32,13 +32,20 @@ class FocusPressSetupTests(unittest.TestCase):
                 {"entity_id": "PER_FOCUS", "entity_type": "Person", "canonical_name": "Erik", "aliases": "ERIK", "seed_id": "SEED_2", "verification_status": "đã xác minh", "n_relations": "5"},
                 {"entity_id": "SHO_0001", "entity_type": "Show", "canonical_name": "Anh Trai Say Hi mùa 1", "aliases": "", "seed_id": "", "verification_status": "đã xác minh", "n_relations": "50"},
             ]
-            with patch.object(web, "ROOT", root), patch.object(web, "INTERIM_DIR", root), patch.object(web, "_entities", return_value=entities):
+            canonical = [{"show_id": "SHOW_001", "show_entity_id": "SHO_0001", "artist_id": "PER_FOCUS"}]
+            live_roster = [{"id": "PER_FOCUS", "name": "Erik"}]
+            with (
+                patch.object(web, "_entities", return_value=entities),
+                patch.object(web, "tracked_artist_roster", return_value=live_roster),
+                patch.object(show_roles, "roster", return_value=canonical),
+                patch.object(show_roles, "seasons", return_value={"SHOW_001": {"entity_id": "SHO_0001"}}),
+            ):
                 focus = web.focus_entity_ids(entities)
                 self.assertEqual(focus, {"SHO_0001", "PER_FOCUS"})
                 jobs = web._query_jobs(date_from="2026-10-22", date_to="2026-12-07", focus_only=False)
                 self.assertEqual([eid for eid, _ in jobs], ["SHO_0001", "PER_FOCUS", "PER_OTHER"])
                 focus_jobs = web._query_jobs(date_from="2026-10-22", date_to="2026-12-07", focus_only=True)
-                self.assertEqual([eid for eid, _ in focus_jobs], ["SHO_0001", "PER_FOCUS"])
+                self.assertEqual([eid for eid, _ in focus_jobs], ["PER_FOCUS"])
                 erik_query = dict(focus_jobs)["PER_FOCUS"]
                 self.assertIn("ca sĩ Erik", erik_query)
 

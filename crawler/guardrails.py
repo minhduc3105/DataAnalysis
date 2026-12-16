@@ -21,11 +21,6 @@ MUSIC = re.compile(
     r"\b(?:am nhac|nghe si|ca si|nhac si|rapper|bai hat|ca khuc|album|mv|"
     r"san pham nhac|sang tac|bieu dien|hoa nhac|eurovision|music|singer|song|concert)\b"
 )
-ENTITY_INTENT = re.compile(
-    r"\b(?:la ai|cung mot nguoi|cung nguoi|mot nguoi|co phai|la .+ khong|hop tac|ket hop|cong tac|phat hanh|hoat dong|tin moi|"
-    r"cong ty nao|thuoc cong dong|giai thuong|pagerank|collaborat\w*)\b"
-)
-NETWORK = re.compile(r"\b(?:pagerank|cong dong|mang luoi)\b")
 SECRET = re.compile(
     r"sk-(?:or-v1-)?[a-z0-9_-]{16,}|AKIA[A-Z0-9]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----"
     r"|\b(?:api[_ -]?key|password|secret|authorization)\s*[:=]\s*[\w./+-]{8,}",
@@ -50,14 +45,10 @@ def unsafe(value: str) -> bool:
 def question_allowed(question: str, has_entity: bool) -> bool:
     if unsafe(question) or OFF_TOPIC.search(folded(question)):
         return False
-    # Require a music topic or a known entity with a supported intent in each request.
-    topic = re.sub(r"\b(mr|mrs|ms|dr)\.(?=\s+\w)", r"\1", folded(question))
-    clauses = re.split(r"[?!;\n]+|(?<=\.)\s+|\b(?:sau do|tiep theo|va hay|and then)\b", topic)
-    return all(
-        MUSIC.search(clause) or (has_entity and ENTITY_INTENT.search(clause))
-        or (NETWORK.search(clause) and "vn music radar" in clause)
-        for clause in clauses if clause.strip()
-    ) and any(clause.strip() for clause in clauses)
+    from .query_understanding import allowed, clauses, local_clause
+
+    parts = clauses(question)
+    return bool(parts) and all(allowed(local_clause(part, has_entity)) for part in parts)
 
 
 def safe_output(value: str) -> bool:

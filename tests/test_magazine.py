@@ -15,8 +15,8 @@ def test_magazine_counts_documents_once_and_keeps_roster_status():
         calls.append(params)
         if "CONTESTANT_ON" in query:
             return [
-                {"id": "ART_1", "name": "Negav", "show_name": "Anh Trai Say Hi mùa 1", "verification_status": "chờ kiểm tra"},
-                {"id": "ART_1", "name": "Negav", "show_name": "Anh Trai Say Hi mùa 2", "verification_status": "chờ kiểm tra"},
+                {"id": "ART_1", "name": "Negav", "show_entity_id": "SHO_0001", "verification_status": "chờ kiểm tra"},
+                {"id": "ART_1", "name": "Negav", "show_entity_id": "SHO_0002", "verification_status": "chờ kiểm tra"},
             ]
         return [
             {"document_id": "DOC_1", "title": "Bản nhạc mới", "url": "https://example.org/one", "source": "Nguồn",
@@ -66,7 +66,7 @@ class MagazineTests(unittest.TestCase):
         def fake_run(query, **params):
             if "CONTESTANT_ON" in query:
                 return [
-                    {"id": artist, "name": name, "show_name": "Anh Trai Vượt Ngàn Chông Gai 2024"}
+                    {"id": artist, "name": name, "show_entity_id": "SHO_0004"}
                     for artist, name in (("SOOBIN", "SOOBIN"), ("BINZ", "Binz"))
                 ]
             return [
@@ -93,19 +93,15 @@ class MagazineTests(unittest.TestCase):
         self.assertEqual(articles(days=30, activity="Tác phẩm", limit=1, offset=0)["items"], [merged])
         self.assertEqual(routes["/api/magazine/articles/{document_id}"]("DOC_2"), merged)
 
-    def test_guest_credit_in_old_graph_is_excluded_from_contestant_roster(self):
+    def test_artists_read_only_verified_contestant_edges(self):
         def fake_run(query, **params):
-            return [
-                {"id": "PER_3983", "name": "Đinh Nhật Minh Flute", "show_name": "Anh Trai Vượt Ngàn Chông Gai 2024"},
-                {"id": "ART_1", "name": "SOOBIN", "show_name": "Anh Trai Vượt Ngàn Chông Gai 2024"},
-                {"id": "ART_1", "name": "SOOBIN", "show_name": "Anh Trai Vượt Ngàn Chông Gai 2026"},
-            ]
+            self.assertIn("[r:CONTESTANT_ON]", query)
+            self.assertIn("r.roster_verified = true", query)
+            self.assertIn("SHO_0004", params["ids"])
+            return [{"id": "ART_1", "name": "SOOBIN", "show_entity_id": "SHO_0004"}]
 
         routes = {route.path: route.endpoint for route in create_router(fake_run).routes}
-        shows = routes["/api/magazine/shows"]()
-        show = next(show for show in shows if show["name"] == "Anh Trai Vượt Ngàn Chông Gai 2024")
-        self.assertEqual(show["artist_count"], 1)
-        self.assertEqual([row["id"] for row in routes["/api/magazine/artists"](show["id"])], ["ART_1"])
+        self.assertEqual([row["id"] for row in routes["/api/magazine/artists"]("SHOW_004")], ["ART_1"])
         self.assertEqual(routes["/api/magazine/artists"]("SHOW_005"), [])
 
     def test_platform_filter_forwards_param_and_summarizes_platforms(self):
@@ -116,7 +112,7 @@ class MagazineTests(unittest.TestCase):
             calls.append(params)
             if "CONTESTANT_ON" in query:
                 return [
-                    {"id": "ART_1", "name": "Negav", "show_name": "Anh Trai Say Hi mùa 1", "verification_status": "đã xác minh"},
+                    {"id": "ART_1", "name": "Negav", "show_entity_id": "SHO_0001", "verification_status": "đã xác minh"},
                 ]
             rows = [
                 {"document_id": "DOC_WEB_1", "title": "Bài báo A", "url": "https://vnexpress.net/a", "source": "VnExpress",

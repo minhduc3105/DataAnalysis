@@ -65,6 +65,8 @@ export interface FeedItem {
 export interface MagazineShow { id: string; name: string; year: string; source_status: string; artist_count: number; verified_artist_count: number }
 export interface MagazineArtist { id: string; name: string; shows: string[]; verified_shows: string[] }
 export interface MagazineArticle {
+  thumbnail_url?: string | null
+  content_tag?: string | null
   document_id: string; title: string | null; url: string | null; source: string | null; platform: string | null
   published_at: string | null; collected_at: string | null; summary: string | null; excerpt: string | null
   image_url: string | null; image_credit: string | null; image_source_url: string | null; image_license: string | null
@@ -157,6 +159,7 @@ export interface AnalysisSnapshot {
 }
 
 export interface AnswerResult {
+  clarification_questions?: string[]
   status: string
   answer: string
   source_ids: string[]

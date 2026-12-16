@@ -87,11 +87,9 @@ CUES: dict[str, tuple[re.Pattern | None, re.Pattern | None, re.Pattern | None]] 
         _rx(r"tham gia|góp mặt|xuất hiện|chiến thắng|giành|đoạt|\bthi\b|cuộc thi|trình diễn|sân khấu|mascot"),
         _rx(r"\bhlv\b|huấn luyện viên|giám khảo|cố vấn|dẫn dắt|người dẫn|\bhost\b|khách mời|hỗ trợ|\bphim\b|\bđóng\b|vai diễn|\bvai\b|khán giả|nhận xét"),
     ),
-    "JUDGE_ON": (
-        _rx(r"\bhlv\b|huấn luyện viên|giám khảo|ghế nóng|\bmentor\b|ngồi ghế|chấm điểm|đội của|\bteam\b|học trò"),
-        _rx(r"cố vấn|dẫn dắt|nhận xét|\bthầy\b"),
-        _rx(r"khách mời|hỗ trợ|mascot|thí sinh|dự thi|quán quân|á quân"),
-    ),
+    "JUDGE_ON": (_rx(r"giám khảo"), _rx(r"chấm điểm"), _rx(r"$^")),
+    "COACH_ON": (_rx(r"huấn luyện viên|\bhlv\b|\bcoach\b"), _rx(r"dẫn dắt"), _rx(r"$^")),
+    "GUEST_ON": (_rx(r"khách mời"), _rx(r"được mời"), _rx(r"$^")),
     "COMPOSED": (
         _rx(r"sáng tác|tác giả|nhạc (?:và|&) lời|chấp bút|songwriter|composer|soạn nhạc|viết nhạc|viết lời|viết ca khúc|viết bài|viết riêng|"
             r"đồng sáng tác|phổ nhạc|phổ thơ"),
@@ -175,4 +173,4 @@ MIN_SOFT_DOCUMENTS = 2
 def trusted_edge(var: str = "r") -> str:
     """Điều kiện Cypher cho cạnh mức A/B."""
     soft = ", ".join(f"'{t}'" for t in SOFT_TYPES)
-    return f"(NOT coalesce({var}.stage2, false) OR NOT type({var}) IN [{soft}] OR coalesce({var}.n_documents, 0) >= {MIN_SOFT_DOCUMENTS})"
+    return f"(NOT coalesce({var}.stage2, false) OR coalesce({var}.roster_verified,false) OR NOT type({var}) IN [{soft}] OR coalesce({var}.n_documents, 0) >= {MIN_SOFT_DOCUMENTS})"

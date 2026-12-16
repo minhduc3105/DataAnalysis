@@ -24,6 +24,7 @@ import trafilatura
 
 from .common import now_iso, normalize_name, read_seeds
 from .config import INTERIM_DIR, PERIOD_END, PERIOD_START, RAW_DIR, ROOT, ROSTER_ENTITIES_PATH, VN_TZ
+from .magazine_roster import tracked_artist_ids, tracked_artist_roster
 
 WEB_DIR = RAW_DIR / "web"
 DB_PATH = WEB_DIR / "crawl.sqlite3"
@@ -164,34 +165,12 @@ def _matches(text, matcher, allow_single_word=False):
 
 def focus_entity_ids(entities: list[dict] | None = None, include_watchlist: bool = False) -> set[str]:
     """Return entity IDs for the 9 magazine shows, their CONTESTANT_ON artists, and optional Watchlist."""
-    shows_path = ROOT / "seeds" / "shows.csv"
-    show_titles: set[str] = set()
-    if shows_path.exists():
-        with shows_path.open(encoding="utf-8-sig", newline="") as f:
-            for row in csv.DictReader(f):
-                if row.get("show_id") in FOCUS_SHOW_SEED_IDS:
-                    title = f"{row['show_name']} mùa {row['season']}" if row.get("season") else f"{row['show_name']} {row.get('year', '')}".strip()
-                    if title:
-                        show_titles.add(title)
+    from .show_roles import roster, seasons
+
     catalog = _entities() if entities is None else entities
-    show_eids = {
-        e["entity_id"]
-        for e in catalog
-        if e.get("entity_id") and e.get("entity_type") == "Show" and e.get("canonical_name") in show_titles
-    }
-    focus: set[str] = set(show_eids)
-    relations_path = INTERIM_DIR / "graph" / "relations.csv"
-    if relations_path.exists() and show_eids:
-        with relations_path.open(encoding="utf-8-sig", newline="") as f:
-            for row in csv.DictReader(f):
-                if row.get("relation_type") == "CONTESTANT_ON" and row.get("target_entity_id") in show_eids and row.get("source_entity_id"):
-                    focus.add(row["source_entity_id"])
-    review_path = INTERIM_DIR / "model_handoff" / "relation_review.csv"
-    if review_path.exists() and show_eids:
-        with review_path.open(encoding="utf-8-sig", newline="") as f:
-            for row in csv.DictReader(f):
-                if (row.get("decision") or "").strip().lower() == "accepted" and row.get("relation_type") == "CONTESTANT_ON" and row.get("tail_entity_id") in show_eids and row.get("head_entity_id"):
-                    focus.add(row["head_entity_id"])
+    available = {row["entity_id"] for row in catalog}
+    focus = {row["entity_id"] for row in seasons().values()} & available
+    focus.update(row["artist_id"] for row in roster() if row["artist_id"] in available)
     if include_watchlist:
         import os
         password = os.getenv("NEO4J_PASSWORD", "").strip()
@@ -216,16 +195,35 @@ def focus_entity_ids(entities: list[dict] | None = None, include_watchlist: bool
     return focus
 
 
-def _relevance_terms(entities):
+def _tracked_artist_entities(catalog: list[dict] | None = None) -> list[dict]:
+    """Merge the live /artists IDs/names with locally indexed aliases."""
+    all_entities = _entities() if catalog is None else catalog
+    local = {row.get("entity_id"): row for row in all_entities if row.get("entity_id")}
+    tracked = []
+    for artist in tracked_artist_roster():
+        prior = local.get(artist["id"], {})
+        tracked.append({
+            **prior,
+            "entity_id": artist["id"],
+            "entity_type": "Person",
+            "canonical_name": artist["name"],
+            "aliases": prior.get("aliases", ""),
+        })
+    return tracked
+
+
+def _relevance_terms(entities, ambiguity_entities=None, trusted_ids_extra=None):
     """Use multiword aliases plus distinctive single-word names unique in graph."""
     terms = _terms(entities)
+    ambiguity_terms = _terms(ambiguity_entities if ambiguity_entities is not None else entities)
     trusted_ids = {
         e.get("entity_id", "")
         for e in entities
         if e.get("seed_id") or e.get("verification_status") == "đã xác minh"
     } | focus_entity_ids(entities, include_watchlist=False)
+    trusted_ids.update(trusted_ids_extra or ())
     owners = {}
-    for eid, _name, key in terms:
+    for eid, _name, key in ambiguity_terms:
         if len(key.split()) == 1 and (len(key) >= 3 or any(ch.isdigit() for ch in key)):
             owners.setdefault(key, set()).add(eid)
     kept = []
@@ -599,13 +597,17 @@ def _sitemap_urls(source, limit, error_log=None):
 
 
 def _query_jobs(entity_ids=None, date_from=None, date_to=None, focus_only=False, include_watchlist=False):
-    # Chỉ dùng các loại thực thể cần tìm bài báo: nghệ sĩ, nhóm nhạc và chương trình.
+    # Research can search the wider graph; live jobs use only /artists.
     all_entities = _entities()
-    focus_ids = focus_entity_ids(all_entities, include_watchlist=include_watchlist)
-    entities = [e for e in all_entities if e.get("entity_type") in {"Person", "Group", "Show"}]
+    if focus_only:
+        entities = _tracked_artist_entities(all_entities)
+        focus_ids = {entity["entity_id"] for entity in entities}
+    else:
+        focus_ids = focus_entity_ids(all_entities, include_watchlist=include_watchlist)
+        entities = [e for e in all_entities if e.get("entity_type") in {"Person", "Group", "Show"}]
 
-    # Xếp đối tượng trọng tâm trên web (9 show + thí sinh + Watchlist) lên đầu,
-    # sau đó tới nghệ sĩ/show đã có trong seeds, đã xác minh và có nhiều quan hệ.
+    # Focused jobs contain only tracked roster artists; other research jobs
+    # retain their previous graph-wide ranking.
     type_order = {"Show": 0, "Person": 1, "Group": 2}
 
     def priority(entity):
@@ -623,11 +625,12 @@ def _query_jobs(entity_ids=None, date_from=None, date_to=None, focus_only=False,
     entities.sort(key=priority)
 
     # Nếu người dùng chỉ định ID, giữ lại đúng những thực thể được yêu cầu.
-    if entity_ids:
+    if focus_only:
+        wanted = set(entity_ids) if entity_ids else focus_ids
+        entities = [e for e in entities if e.get("entity_type") == "Person" and e["entity_id"] in focus_ids and e["entity_id"] in wanted]
+    elif entity_ids:
         wanted = set(entity_ids)
         entities = [e for e in entities if e["entity_id"] in wanted]
-    elif focus_only:
-        entities = [e for e in entities if e["entity_id"] in focus_ids]
 
     # Gom tên chuẩn và alias theo entity_id để có thể tìm bằng nhiều cách viết.
     terms = _terms(entities)
@@ -674,7 +677,9 @@ def discover(entity_ids=None, limit_per_source=1000, search_limit=50, dry_run=Fa
     rss_end = rss_date_to or end
     if (stream and start <= PERIOD_END) or (not stream and (start < PERIOD_START or end > PERIOD_END)) or start > end:
         raise ValueError(f"Khoảng ngày phải nằm trong {PERIOD_START}–{PERIOD_END}")
-    jobs = _query_jobs(entity_ids, start.isoformat(), end.isoformat(), focus_only=focus_only, include_watchlist=True)
+    # Live news always uses the exact same roster as /artists; it never expands
+    # to all graph artists, shows, groups, or the separate Watchlist.
+    jobs = _query_jobs(entity_ids, start.isoformat(), end.isoformat(), focus_only=(focus_only or stream), include_watchlist=False)
     all_jobs = jobs
     if dry_run:
         jobs = jobs[:max(0, search_limit)]
@@ -1066,7 +1071,7 @@ def _truncate_word_boundary(text, limit=2000):
     return cut.rsplit(" ", 1)[0].rstrip(" ,;:-")
 
 
-def _extract_article_html(url, html, entity_ids, matcher=None, matcher_by_id=None):
+def _extract_article_html(url, html, entity_ids, matcher=None, matcher_by_id=None, strict_live_focus=False, rss_abstract=""):
     if not _is_article_url(url):
         raise ValueError("URL cuối không thuộc dạng trang bài báo")
     title, title_source, abstract, abstract_source, article_lead, lead_source, author = _extract_article_fields(html)
@@ -1088,7 +1093,13 @@ def _extract_article_html(url, html, entity_ids, matcher=None, matcher_by_id=Non
         entities = _entities()
         candidate_terms = _relevance_terms([e for e in entities if not entity_ids or e["entity_id"] in entity_ids])
     full_body = re.sub(r"[ \t]+", " ", (trafilatura.extract(html, include_comments=False, include_tables=False, output_format="txt") or "").replace("\r", "\n")).strip()
-    match_text = "\n".join(filter(None, (title, abstract, article_lead, full_body[:4000])))
+    if strict_live_focus:
+        # Live press inclusion must be anchored to the headline, publisher
+        # summary, or article lead. A tracked artist appearing deep in a story
+        # about somebody else is not enough to attach that story to the graph.
+        match_text = "\n".join(filter(None, (title, abstract, article_lead, rss_abstract)))
+    else:
+        match_text = "\n".join(filter(None, (title, abstract, article_lead, full_body[:4000])))
     matches = _relevance_matches(title, match_text, candidate_terms)
     relevance = "liên quan" if matches else "cần duyệt liên quan"
     return {"url": url, "html": html, "title": title, "title_source": title_source,
@@ -1098,10 +1109,10 @@ def _extract_article_html(url, html, entity_ids, matcher=None, matcher_by_id=Non
             "content": full_body or article_lead or abstract, "relevance": relevance, "matched": matches}
 
 
-def _extract_page(url, entity_ids, matcher=None, matcher_by_id=None):
+def _extract_page(url, entity_ids, matcher=None, matcher_by_id=None, strict_live_focus=False, rss_abstract=""):
     response = _polite_get(url, headers=HEADERS, timeout=TIMEOUT, allow_redirects=True)
     response.raise_for_status()
-    result = _extract_article_html(response.url, response.text, entity_ids, matcher, matcher_by_id)
+    result = _extract_article_html(response.url, response.text, entity_ids, matcher, matcher_by_id, strict_live_focus, rss_abstract)
     result.update(http_status=response.status_code, response=response)
     return result
 
@@ -1186,7 +1197,7 @@ class _BrowserBroker:
             self.thread.join(timeout=5)
 
 
-def _fetch_crawl_item(original, previously_resolved, subjects, source_name, source_kind, allow_resolve, rss_abstract, matcher, matcher_by_id, sources, browser=None):
+def _fetch_crawl_item(original, previously_resolved, subjects, source_name, source_kind, allow_resolve, rss_abstract, matcher, matcher_by_id, sources, browser=None, strict_live_focus=False):
     ids = [x for x in re.split(r"[,|]", subjects) if x]
     host = ""
     url = previously_resolved or original
@@ -1224,13 +1235,13 @@ def _fetch_crawl_item(original, previously_resolved, subjects, source_name, sour
             raise ValueError("URL đích chưa được xác minh là trang bài báo")
         step = "fetch_article"
         try:
-            extracted = _extract_page(url, ids, matcher, matcher_by_id)
+            extracted = _extract_page(url, ids, matcher, matcher_by_id, strict_live_focus, rss_abstract)
             status_code = extracted["http_status"]
             response_url = extracted["response"].url
         except Exception as exc:
             if not browser_html:
                 raise
-            extracted = _extract_article_html(url, browser_html, ids, matcher, matcher_by_id)
+            extracted = _extract_article_html(url, browser_html, ids, matcher, matcher_by_id, strict_live_focus, rss_abstract)
             status_code = status_code or 200
             response_url = url
             extracted["http_status"] = status_code
@@ -1239,7 +1250,7 @@ def _fetch_crawl_item(original, previously_resolved, subjects, source_name, sour
             step = "extract_metadata" if not extracted["title"] or not extracted["published"] else "extract_lead"
             try:
                 rendered_url, rendered_html = browser.resolve(url)
-                rendered = _extract_article_html(rendered_url, rendered_html, ids, matcher, matcher_by_id)
+                rendered = _extract_article_html(rendered_url, rendered_html, ids, matcher, matcher_by_id, strict_live_focus, rss_abstract)
                 if not extracted["title"]: extracted["title"], extracted["title_source"] = rendered["title"], rendered["title_source"]
                 if not extracted["abstract"]: extracted["abstract"], extracted["abstract_source"] = rendered["abstract"], rendered["abstract_source"]
                 if not extracted["published"]: extracted["raw"], extracted["date_source"], extracted["published"], extracted["published_iso"] = rendered["raw"], rendered["date_source"], rendered["published"], rendered["published_iso"]
@@ -1297,13 +1308,28 @@ def crawl(limit=None, entity_ids=None, resolve_limit=50, workers=8, browser_fall
                      CASE WHEN ? AND state='error' THEN updated_at ELSE discovered_at END
         """, (today, lane, retry_limit is not None)).fetchall()
         live_urls = {row[0] for row in rows if row[7] == "live"}
-        if focus_only and not entity_ids:
-            focus_ids = focus_entity_ids(include_watchlist=True)
-            rows = [
-                row for row in rows
-                if not (row[2] or "").strip() or focus_ids.intersection(x for x in re.split(r"[,|]", row[2] or "") if x)
-            ]
+        all_entities = _entities()
+        strict_live_focus = bool(stream)
+        live_tracked_entities = _tracked_artist_entities(all_entities) if strict_live_focus else []
+        live_focus_ids = {entity["entity_id"] for entity in live_tracked_entities}
+        if strict_live_focus:
+            if entity_ids:
+                live_focus_ids.intersection_update(entity_ids)
+            kept_rows = []
+            for row in rows:
+                subjects = {x for x in re.split(r"[,|]", row[2] or "") if x}
+                if subjects and not subjects.intersection(live_focus_ids):
+                    continue
+                if subjects:
+                    row = (*row[:2], ",".join(sorted(subjects.intersection(live_focus_ids))), *row[3:])
+                kept_rows.append(row)
+            rows = kept_rows
+        elif focus_only and not entity_ids:
+            focus_ids = focus_entity_ids(include_watchlist=False)
+            rows = [row for row in rows if not (row[2] or "").strip() or focus_ids.intersection(x for x in re.split(r"[,|]", row[2] or "") if x)]
         selected_entities = set(entity_ids or [])
+        if strict_live_focus:
+            selected_entities = live_focus_ids
         rows, _, _ = _filter_queue_rows(rows, entity_ids)
         deferred_retries = 0
         if retry_limit is not None:
@@ -1330,10 +1356,12 @@ def crawl(limit=None, entity_ids=None, resolve_limit=50, workers=8, browser_fall
             try: browser = _BrowserBroker()
             except Exception as exc:
                 raise RuntimeError(f"Không khởi tạo được Chromium; cài bằng `uv run playwright install chromium`: {exc}") from exc
-        all_entities = _entities()
         entities = [e for e in all_entities if not selected_entities or e["entity_id"] in selected_entities]
-        all_match_terms = _relevance_terms(all_entities)
-        matcher = [term for term in all_match_terms if not selected_entities or term[0] in selected_entities]
+        if strict_live_focus:
+            matcher = _relevance_terms(live_tracked_entities, ambiguity_entities=all_entities, trusted_ids_extra=live_focus_ids)
+        else:
+            all_match_terms = _relevance_terms(all_entities)
+            matcher = [term for term in all_match_terms if not selected_entities or term[0] in selected_entities]
         matcher_by_id = {}
         for term in matcher: matcher_by_id.setdefault(term[0], []).append(term)
         sources = _sources()
@@ -1341,7 +1369,7 @@ def crawl(limit=None, entity_ids=None, resolve_limit=50, workers=8, browser_fall
         processed = 0
         print(f"Bắt đầu crawl {len(selected_tasks)} URL trong {eligible_count} phù hợp; hoãn do --limit={deferred_limit}, hoãn do --resolve-limit={max(0, deferred)}; workers={max(1, workers)}; browser fallback={'bật' if browser_fallback else 'tắt'}.", flush=True)
         with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
-            futures = [pool.submit(_fetch_crawl_item, *task[:5], task[5], task[6], matcher, matcher_by_id, sources, browser) for task in selected_tasks]
+            futures = [pool.submit(_fetch_crawl_item, *task[:5], task[5], task[6], matcher, matcher_by_id, sources, browser, strict_live_focus) for task in selected_tasks]
             records = []
             for future in as_completed(futures):
                 result = future.result(); processed += 1; original = result["original"]

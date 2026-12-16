@@ -50,6 +50,9 @@ export function AskPage() {
     const asked = question.trim()
     setLoading(true)
     setResult(null)
+    ++suggestRequest.current
+    setSuggestions(null)
+    setSuggesting(false)
     setError(undefined)
     try {
       const answer = await api.ask({
@@ -60,7 +63,9 @@ export function AskPage() {
         date_to: dateTo || undefined,
       })
       setResult(answer)
-      void loadSuggestions({ question: asked, answer: answer.answer, entity_ids: entityIds(answer) })
+      if (!answer.status.startsWith('ambiguous_')) {
+        void loadSuggestions({ question: asked, answer: answer.answer, entity_ids: entityIds(answer) })
+      }
     } catch (err) {
       setError(err instanceof DOMException && err.name === 'TimeoutError'
         ? new Error('Câu hỏi mất quá nhiều thời gian. Bạn có thể bấm tìm lại.')
@@ -102,13 +107,23 @@ export function AskPage() {
           return next.length === Object.keys(RELATION_LABEL).length ? [] : next
         })} />{label}</label>)}</div>
       </details>
-      {result && <Card title="Bằng chứng" subtitle="Truy xuất bằng GraphRAG">
-        {result.sources?.length ? <ul className="space-y-3">{result.sources.map((source) => <li key={source.source_id} className="text-sm">
+      {result?.answer && <div role="status">
+        <Card title={result.status.startsWith('ambiguous_') ? 'Cần làm rõ câu hỏi' : 'Câu trả lời'}>
+          <p className="whitespace-pre-wrap break-words text-sm text-slate-700">{result.answer}</p>
+          {!!result.clarification_questions?.length && <ul className="mt-3 space-y-1">
+            {result.clarification_questions.map((item) => <li key={item}>
+              <button type="button" onClick={() => setQuestion(item)} className="ask-example min-h-8 text-left underline underline-offset-2">{item}</button>
+            </li>)}
+          </ul>}
+        </Card>
+      </div>}
+      {!!result?.sources?.length && <Card title="Bằng chứng" subtitle="Truy xuất bằng GraphRAG">
+        <ul className="space-y-3">{result.sources?.map((source) => <li key={source.source_id} className="text-sm">
             <p className="text-slate-700">“{source.text}”</p>
             {source.url ? <a href={source.url} target="_blank" rel="noreferrer" className="mt-1 inline-flex items-center gap-1 text-xs text-blue-800 hover:underline">{source.title || source.source_id}<ExternalLink aria-hidden="true" className="h-3 w-3 shrink-0" /></a>
               : <span className="mt-1 text-xs text-slate-600">{source.title || source.source_id}</span>}
             {source.published_at && <time className="ml-2 text-xs text-slate-600" dateTime={source.published_at.slice(0, 10)}>{source.published_at.slice(0, 10).split('-').reverse().join('/')}</time>}
-          </li>)}</ul> : <p className="text-sm text-slate-700">Không tìm thấy bằng chứng cho câu hỏi này.</p>}
+          </li>)}</ul>
       </Card>}
     </div>
   )

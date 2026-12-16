@@ -67,7 +67,9 @@ def _local_relation_verdict(row: dict, head: dict, tail: dict, text: str) -> tup
         "TRACK_OF": ("thuoc album", "nam trong album", "ca khuc chu de thuoc album", "album gom", "album bao gom"),
         "MEMBER_OF": ("thanh vien", "cuu thanh vien", "gom cac thanh vien", "quy tu", "gia nhap nhom", "gia nhap"),
         "CONTESTANT_ON": ("thi sinh", "quan quan", "a quan", "vao vong chung ket", "tranh tai", "du thi", "dai dien viet nam tai"),
-        "JUDGE_ON": ("giam khao", "huan luyen vien", "mentor", "coach"),
+        "JUDGE_ON": ("giam khao",),
+        "COACH_ON": ("huan luyen vien", "hlv", "coach"),
+        "GUEST_ON": ("khach moi",),
         "PERFORMED_AT": ("bieu dien", "trinh dien", "man trinh dien", "lich trinh bieu dien", "trinh bay tai", "choi nhac", "concert"),
         "ORGANIZED_BY": ("dong to chuc", "don vi to chuc", "to chuc boi", "dung ra to chuc", "don vi dung ra to chuc"),
         "AMBASSADOR_OF": ("dai su thuong hieu", "guong mat dai dien", "dai dien thuong hieu"),
@@ -342,7 +344,9 @@ def import_manual_decisions() -> dict:
     _write_csv(REVIEW_FILE, rows, list(dict.fromkeys(field for row in rows for field in row)))
     from . import entity_resolution
 
-    published = stage2.apply_approved(artist_catalog=entity_resolution.live_catalog()) if accepted else {"approved_relations": 0}
+    from .web import tracked_artist_ids
+    published = stage2.apply_approved(artist_catalog=entity_resolution.live_catalog(),
+                                      tracked_person_ids=tracked_artist_ids()) if accepted else {"approved_relations": 0}
     return {"manual_accepted": len(accepted), "manual_rejected": len(rejected), "publication": published}
 
 
@@ -364,13 +368,17 @@ def run(limit: int | None = None, review_limit: int | None = None) -> dict:
     from . import entity_resolution
 
     artist_catalog = entity_resolution.live_catalog()
-    stage2.link(use_embeddings=False, suggest_fuzzy=False, artist_catalog=artist_catalog)
+    from .web import tracked_artist_ids
+    tracked_person_ids = tracked_artist_ids()
+    stage2.link(use_embeddings=False, suggest_fuzzy=False, artist_catalog=artist_catalog,
+                tracked_person_ids=tracked_person_ids)
     review_budget = review_limit if review_limit is not None else int(os.getenv("LIVE_RELATION_REVIEW_LIMIT", "25"))
     local_review = os.getenv("LIVE_RELATION_REVIEW_BACKEND", "local").strip().lower() == "local"
     verification = _verify_relations(review_budget if local_review else 0 if extraction.get("auth_error") else review_budget)
     if extraction.get("auth_error"):
         verification["status"] = "skipped_auth_blocked"
-    publication = stage2.apply_approved(artist_catalog=artist_catalog)
+    publication = stage2.apply_approved(artist_catalog=artist_catalog,
+                                        tracked_person_ids=tracked_person_ids)
     try:
         resolution = entity_resolution.run()
         pairs = resolution.pop("pairs")

@@ -208,19 +208,6 @@ class Sentences:
         return text[hit[0][0]:hit[-1][1]].strip()
 
 
-def _baseline_roles() -> tuple[set[tuple[str, str]], set[tuple[str, str]], set[frozenset]]:
-    judges, contestants, collabs = set(), set(), set()
-    for r in stage2._read_csv(stage2.RELATIONS):
-        s, t = r["source_entity_id"], r["target_entity_id"]
-        if r["relation_type"] == "JUDGE_ON":
-            judges.add((s, t))
-        elif r["relation_type"] == "CONTESTANT_ON":
-            contestants.add((s, t))
-        elif r["relation_type"] == "COLLABORATED_WITH":
-            collabs.add(frozenset((s, t)))
-    return judges, contestants, collabs
-
-
 def _machine(row: dict) -> bool:
     reviewer = row.get("reviewed_by", "").strip()
     return not reviewer or reviewer.startswith(AUTO_PREFIX)
@@ -228,11 +215,11 @@ def _machine(row: dict) -> bool:
 
 def _resolve_conflicts(candidates: list[tuple[dict, str, str]], show_names: dict[str, str]) -> Counter:
     """Cổng C3: luật giữa các cạnh. candidates là (row, head_id, tail_id) đã qua cổng từ khóa."""
-    judges, contestants, collabs = _baseline_roles()
-    docs = defaultdict(set)
-    for row, h, t in candidates:
-        docs[(row["relation_type"], h, t)].add(row["document_id"])
-    collabs |= {frozenset((h, t)) for (rt, h, t) in docs if rt == "COLLABORATED_WITH"}
+    from .show_roles import allow_extracted
+
+    collabs = {frozenset((row["source_entity_id"], row["target_entity_id"]))
+               for row in stage2._read_csv(stage2.RELATIONS) if row["relation_type"] == "COLLABORATED_WITH"}
+    collabs.update(frozenset((h, t)) for row, h, t in candidates if row["relation_type"] == "COLLABORATED_WITH")
     reasons = Counter()
 
     def drop(row, reason):
@@ -241,18 +228,10 @@ def _resolve_conflicts(candidates: list[tuple[dict, str, str]], show_names: dict
 
     for row, h, t in candidates:
         rt = row["relation_type"]
-        if rt == "CONTESTANT_ON":
-            if not COMPETITION.search(show_names.get(t, "")):
-                drop(row, "show không phải cuộc thi")
-            elif (h, t) in judges:
-                drop(row, "đã là HLV/giám khảo của show này (GĐ1)")
-            elif ("JUDGE_ON", h, t) in docs and len(docs[("JUDGE_ON", h, t)]) >= len(docs[(rt, h, t)]):
-                drop(row, "vừa thí sinh vừa giám khảo, bên giám khảo không ít bài hơn")
-        elif rt == "JUDGE_ON":
-            if (h, t) in contestants:
-                drop(row, "đã là thí sinh của show này (GĐ1)")
-            elif ("CONTESTANT_ON", h, t) in docs and len(docs[("CONTESTANT_ON", h, t)]) >= len(docs[(rt, h, t)]):
-                drop(row, "vừa giám khảo vừa thí sinh, bên thí sinh không ít bài hơn")
+        if not allow_extracted(rt, t, show_names.get(t, ""), row.get("evidence_sentence") or row.get("evidence", "")):
+            drop(row, "vai trò chưa được xác nhận theo nguồn và mùa")
+        elif rt == "CONTESTANT_ON" and not COMPETITION.search(show_names.get(t, "")):
+            drop(row, "show không phải cuộc thi")
         elif rt == "DISPUTED_WITH" and frozenset((h, t)) in collabs and not strong_dispute(row.get("evidence_sentence", "")):
             drop(row, "cặp đã hợp tác, câu không có từ mâu thuẫn mạnh")
     return reasons

@@ -205,6 +205,7 @@ def _fetch_album(client: SpotifyClient, seed: dict, aid: str, album_id: str, gro
         tracks = [t for t in tracks if any(x.get("id") == aid for x in t.get("artists", []))]
     return {
         "album_id": full["id"],
+        "images": full.get("images") or [],
         "platform": "spotify",
         "seed_id": seed["seed_id"],
         "seed_artist_id": aid,

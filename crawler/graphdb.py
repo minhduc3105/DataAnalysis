@@ -6,6 +6,8 @@ from neo4j import GraphDatabase
 from .common import read_seeds
 from .config import INTERIM_DIR
 from .graph import GRAPH_DIR, web_documents
+from .role_reconcile import reconcile
+from .show_roles import allow_extracted, canonical_roles, role_id
 
 BATCH = 2000
 ENTITY_TYPES = {"Person", "Group", "Song", "Album", "Company", "Brand", "Show", "Event"}
@@ -53,6 +55,19 @@ def prepare() -> dict[str, pd.DataFrame]:
     entities = _csv(GRAPH_DIR / "entities.csv")
     relations = _csv(GRAPH_DIR / "relations.csv")
     evidence = _csv(GRAPH_DIR / "evidence.csv")
+    role_rows = relations[relations.relation_type.isin(("CONTESTANT_ON", "GUEST_ON", "JUDGE_ON", "COACH_ON"))]
+    quotes = evidence.groupby("relation_id").quote.agg(list).to_dict()
+    blocked = {
+        row.relation_id for row in role_rows.itertuples()
+        if not any(allow_extracted(row.relation_type, row.target_entity_id, row.target_name, quote)
+                   for quote in quotes.get(row.relation_id, []))
+    }
+    # Coach edges from the parser have structured credits rather than prose.
+    blocked -= set(role_rows.loc[
+        (role_rows.relation_type == "COACH_ON") & (role_rows.role_detail == "huấn luyện viên"), "relation_id"
+    ])
+    relations = relations[~relations.relation_id.isin(blocked)]
+    evidence = evidence[~evidence.relation_id.isin(blocked)]
     documents = _csv(INTERIM_DIR / "documents.csv").drop(columns=["content"])
     documents = pd.concat([documents, pd.DataFrame(web_documents(), dtype=str)], ignore_index=True).fillna("")
     documents = documents[documents.document_id.isin(set(evidence.document_id))]
@@ -179,6 +194,7 @@ def load(reset: bool = False) -> None:
         q = "UNWIND $rows AS row MATCH (d:Document {document_id: row.doc}) CREATE (e:Evidence)-[:FROM_DOCUMENT]->(d) SET e = row.props"
         print(f"  Nút Evidence + cạnh FROM_DOCUMENT: {_run_batches(session, q, rows)} (cần {2 * len(evidence)})")
 
+        session.execute_write(reconcile)
         check(session)
     driver.close()
 
@@ -191,19 +207,23 @@ def prune(dry_run: bool = False) -> dict:
     valid_rel = set(_csv(GRAPH_DIR / "relations.csv").relation_id) | {e["relation_id"] for e in approved["review_events"]}
     valid_ev = set(_csv(GRAPH_DIR / "evidence.csv").evidence_id) | {e["evidence_id"] for e in approved["review_events"]}
     valid_ent = set(_csv(GRAPH_DIR / "entities.csv").entity_id) | set(approved["new_entity_ids"])
+    for row in canonical_roles():
+        if row["artist_id"]:
+            rid = role_id("ROLE_", row["artist_id"], row["role"], row["show_entity_id"])
+            valid_rel.add(rid)
     params = {"rel": sorted(valid_rel), "ev": sorted(valid_ev), "ent": sorted(valid_ent)}
     driver = connect()
     try:
         with driver.session() as session:
             stale_rel = session.run("""
-                MATCH (:Entity)-[r]->(:Entity) WHERE NOT r.relation_id IN $rel
+                MATCH (:Entity)-[r]->(:Entity) WHERE NOT coalesce(r.roster_verified,false) AND NOT r.relation_id IN $rel
                 RETURN type(r) AS relation, coalesce(r.stage2, false) AS stage2, count(*) AS n ORDER BY n DESC
             """, **params).data()
-            stale_ev = session.run("MATCH (e:Evidence) WHERE NOT e.evidence_id IN $ev RETURN coalesce(e.stage2, false) AS stage2, count(*) AS n", **params).data()
+            stale_ev = session.run("MATCH (e:Evidence) WHERE coalesce(e.extraction_method,'') <> 'verified_roster' AND NOT coalesce(e.role_archived,false) AND NOT e.evidence_id IN $ev RETURN coalesce(e.stage2, false) AS stage2, count(*) AS n", **params).data()
             # Nút bị bỏ chỉ khi không còn cạnh hợp lệ nào: nút GĐ1 cũ vẫn còn cạnh mới thì để `graph`/`sync` quyết.
             stale_ent = session.run("""
                 MATCH (n:Entity) WHERE NOT n.entity_id IN $ent
-                  AND NOT EXISTS { MATCH (n)-[r]-(:Entity) WHERE r.relation_id IN $rel }
+                  AND NOT EXISTS { MATCH (n)-[r]-(:Entity) WHERE coalesce(r.roster_verified,false) OR r.relation_id IN $rel }
                 RETURN [l IN labels(n) WHERE l <> 'Entity'][0] AS type, count(*) AS n ORDER BY n DESC
             """, **params).data()
             result = {
@@ -213,8 +233,8 @@ def prune(dry_run: bool = False) -> dict:
             }
             if dry_run:
                 return result
-            session.run("MATCH (:Entity)-[r]->(:Entity) WHERE NOT r.relation_id IN $rel CALL (r) { DELETE r } IN TRANSACTIONS OF 5000 ROWS", **params).consume()
-            session.run("MATCH (e:Evidence) WHERE NOT e.evidence_id IN $ev CALL (e) { DETACH DELETE e } IN TRANSACTIONS OF 5000 ROWS", **params).consume()
+            session.run("MATCH (:Entity)-[r]->(:Entity) WHERE NOT coalesce(r.roster_verified,false) AND NOT r.relation_id IN $rel CALL (r) { DELETE r } IN TRANSACTIONS OF 5000 ROWS", **params).consume()
+            session.run("MATCH (e:Evidence) WHERE coalesce(e.extraction_method,'') <> 'verified_roster' AND NOT coalesce(e.role_archived,false) AND NOT e.evidence_id IN $ev CALL (e) { DETACH DELETE e } IN TRANSACTIONS OF 5000 ROWS", **params).consume()
             session.run("MATCH (v:ReviewEvent) WHERE NOT (v)-[:REVIEWS]->(:Evidence) CALL (v) { DETACH DELETE v } IN TRANSACTIONS OF 5000 ROWS").consume()
             session.run("""
                 MATCH (n:Entity) WHERE NOT n.entity_id IN $ent AND NOT (n)--(:Entity)
@@ -257,6 +277,24 @@ def sync(dry_run: bool = False) -> dict:
             have_rel = {r["id"] for r in session.run("MATCH (:Entity)-[r]->(:Entity) WHERE r.relation_id IS NOT NULL RETURN r.relation_id AS id")}
             have_doc = {r["id"] for r in session.run("MATCH (d:Document) RETURN d.document_id AS id")}
             have_ev = {r["id"] for r in session.run("MATCH (e:Evidence) RETURN e.evidence_id AS id")}
+            existing_roles = {
+                (row["source"], row["role"], row["target"]): row["id"]
+                for row in session.run("""
+                    MATCH (p:Entity)-[r:CONTESTANT_ON|GUEST_ON|JUDGE_ON|COACH_ON|PERFORMED_AT]->(s:Entity)
+                    WHERE r.relation_id IS NOT NULL
+                    RETURN p.entity_id AS source,type(r) AS role,s.entity_id AS target,r.relation_id AS id
+                    ORDER BY coalesce(r.roster_verified,false),r.relation_id
+                """)
+            }
+            remap = {
+                row.relation_id: existing_roles[key]
+                for row in relations.itertuples()
+                if (key := (row.source_entity_id, row.relation_type, row.target_entity_id)) in existing_roles
+                and row.relation_id != existing_roles[key]
+            }
+            if remap:
+                relations = relations.assign(relation_id=relations.relation_id.replace(remap))
+                evidence = evidence.assign(relation_id=evidence.relation_id.replace(remap))
             new_ent = entities[~entities.entity_id.isin(have_ent)]
             new_rel = relations[~relations.relation_id.isin(have_rel)]
             old_rel = relations[relations.relation_id.isin(have_rel)]
@@ -302,6 +340,7 @@ def sync(dry_run: bool = False) -> dict:
             rows = [{"s": r["source_entity_id"], "id": r["relation_id"]} for r in touched.to_dict("records")]
             q = "UNWIND $rows AS row MATCH (:Entity {entity_id: row.s})-[r {relation_id: row.id}]->() MATCH (x:Evidence {relation_id: row.id})-[:FROM_DOCUMENT]->(d:Document) WITH r, count(DISTINCT d) AS n SET r.n_documents = n"
             _run_batches(session, q, rows)
+            result["show_roles"] = session.execute_write(reconcile)
             stage2_ids = {r["id"] for r in session.run("MATCH (n:Entity) WHERE n.stage2_created RETURN n.entity_id AS id")}
             result["stale_entities"] = len(have_ent - set(entities.entity_id) - stage2_ids)
     finally:

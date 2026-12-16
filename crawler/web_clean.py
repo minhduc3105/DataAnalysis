@@ -50,11 +50,19 @@ def clean(lane: str = "research"):
         return
 
     entities = web._entities()
-    matcher = web._relevance_terms(entities)
+    tracked_ids = set()
+    if lane == "live":
+        tracked_entities = web._tracked_artist_entities(entities)
+        tracked_ids = {entity["entity_id"] for entity in tracked_entities}
+        matcher = web._relevance_terms(tracked_entities, ambiguity_entities=entities, trusted_ids_extra=tracked_ids)
+    else:
+        matcher = web._relevance_terms(entities)
     matcher_by_id = {}
     for term in matcher:
         matcher_by_id.setdefault(term[0], []).append(term)
     entity_by_id = {e["entity_id"]: e for e in entities}
+    if lane == "live":
+        entity_by_id.update({entity["entity_id"]: entity for entity in tracked_entities})
     for col in web.DOC_COLUMNS:
         if col not in docs:
             docs[col] = ""
@@ -106,8 +114,17 @@ def clean(lane: str = "research"):
         known = set(x for x in re.split(r"[,|]", raw_ids) if x)
         # Prior extraction already recorded candidate IDs; restrict matching to them.
         # New RSS documents without attached IDs still search the full graph.
-        candidate_matcher = [term for eid in known for term in matcher_by_id.get(eid, ())] if known else matcher
-        matches = web._relevance_matches(title, title + "\n" + row.get("abstract", "") + "\n" + content, candidate_matcher)
+        if lane == "live":
+            # Re-evaluate against the exact tracked roster, regardless of which
+            # artist led to discovery. Never attach an outsider found only in
+            # the body of a story.
+            anchor_text = "\n".join(filter(None, (
+                title, row.get("abstract", ""), row.get("rss_abstract", ""), row.get("article_lead", "")
+            )))
+            matches = web._relevance_matches(title, anchor_text, matcher)
+        else:
+            candidate_matcher = [term for eid in known for term in matcher_by_id.get(eid, ())] if known else matcher
+            matches = web._relevance_matches(title, title + "\n" + row.get("abstract", "") + "\n" + content, candidate_matcher)
         for eid in matches:
             entity = entity_by_id.get(eid, {})
             links.append({"document_id": row.get("document_id", ""), "entity_id": eid, "entity_name": entity.get("canonical_name", ""), "match_method": "tiêu đề/nội dung"})
@@ -137,7 +154,7 @@ def clean(lane: str = "research"):
         elif not in_period:
             why.append("ngoài luồng tin mới" if lane == "live" else "ngoài phạm vi thời gian")
         if not matches:
-            why.append("không tìm thấy tên thực thể trong tiêu đề/nội dung; kiểm tra kết quả truy vấn")
+            why.append("không tìm thấy nghệ sĩ trong danh sách theo dõi ở tiêu đề/đoạn mở đầu" if lane == "live" else "không tìm thấy tên thực thể trong tiêu đề/nội dung; kiểm tra kết quả truy vấn")
         row["published_at"] = published
         row["review_reason"] = "|".join(why)
         for reason in why:

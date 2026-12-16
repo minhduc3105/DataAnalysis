@@ -2,22 +2,19 @@
 
 from collections import Counter
 from datetime import datetime, timedelta
-from pathlib import Path
-import csv
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 from fastapi import APIRouter, HTTPException, Query
 
-from crawler.common import normalize_name
 from crawler.config import VN_TZ
+from crawler.thumbnails import document_platform, source_item_id, thumbnail_url
+from crawler.magazine_roster import ROSTER_QUERY, roster_from_rows, show_catalog
 
 
-SHOW_IDS = ("SHOW_001", "SHOW_002", "SHOW_003", "SHOW_004", "SHOW_005", "SHOW_006", "SHOW_015", "SHOW_016", "SHOW_029")
-SEED_PATH = Path(__file__).resolve().parents[2] / "seeds" / "shows.csv"
 ACTIVITY = {
     "PERFORMED": "Tác phẩm", "COMPOSED": "Tác phẩm", "PRODUCED": "Tác phẩm", "TRACK_OF": "Tác phẩm",
     "FEATURED_ON": "Hợp tác", "COLLABORATED_WITH": "Hợp tác", "PERFORMED_AT": "Biểu diễn",
-    "CONTESTANT_ON": "Chương trình", "DISPUTED_WITH": "Tranh chấp", "AMBASSADOR_OF": "Thương hiệu",
+    "CONTESTANT_ON": "Thí sinh", "GUEST_ON": "Khách mời", "COACH_ON": "Huấn luyện viên", "JUDGE_ON": "Giám khảo", "DISPUTED_WITH": "Tranh chấp", "AMBASSADOR_OF": "Thương hiệu",
 }
 IMAGE_FIELDS = ("image_url", "image_credit", "image_source_url", "image_license")
 
@@ -38,49 +35,13 @@ def _article_url_key(item: dict) -> str | None:
     return urlunsplit((url.scheme, url.netloc.lower(), url.path or "/", urlencode(query), ""))
 
 
-def _show_catalog() -> list[dict]:
-    with SEED_PATH.open(encoding="utf-8-sig", newline="") as handle:
-        rows = {row["show_id"]: row for row in csv.DictReader(handle)}
-    shows = []
-    for show_id in SHOW_IDS:
-        row = rows[show_id]
-        title = f"{row['show_name']} mùa {row['season']}" if row["season"] else f"{row['show_name']} {row['year']}"
-        shows.append({"id": show_id, "name": title, "year": row["year"], "source_status": row["verification_status"]})
-    return shows
-
-
 def create_router(run):
     router = APIRouter(prefix="/api/magazine", tags=["magazine"])
 
     def roster() -> tuple[list[dict], list[dict]]:
-        shows = _show_catalog()
-        rows = run("""
-            MATCH (artist:Entity:Person)-[r:CONTESTANT_ON]->(show:Entity:Show)
-            WHERE show.name IN $names
-            RETURN artist.entity_id AS id, artist.name AS name, show.name AS show_name,
-                   r.verification_status AS verification_status
-            ORDER BY artist.name
-        """, names=[show["name"] for show in shows])
-        by_name = {show["name"]: show for show in shows}
-        with SEED_PATH.with_name("magazine_contestants.csv").open(encoding="utf-8-sig", newline="") as handle:
-            contestants = {
-                row["show_id"]: {normalize_name(name) for name in row["names"].split("|")}
-                for row in csv.DictReader(handle)
-            }
-        artists: dict[str, dict] = {}
-        for row in rows:
-            show = by_name[row["show_name"]]
-            if normalize_name(row["name"]) not in contestants[show["id"]]:
-                continue
-            item = artists.setdefault(row["id"], {"id": row["id"], "name": row["name"], "shows": [], "verified_shows": []})
-            if show["id"] not in item["shows"]:
-                item["shows"].append(show["id"])
-            if row.get("verification_status") in ("đã xác minh", "đã duyệt", "verified", "approved"):
-                item["verified_shows"].append(show["id"])
-        for show in shows:
-            show["artist_count"] = sum(show["id"] in item["shows"] for item in artists.values())
-            show["verified_artist_count"] = sum(show["id"] in item["verified_shows"] for item in artists.values())
-        return shows, list(artists.values())
+        shows = show_catalog()
+        rows = run(ROSTER_QUERY, ids=[show["entity_id"] for show in shows])
+        return roster_from_rows(rows)
 
     @router.get("/shows")
     def shows():
@@ -113,35 +74,41 @@ def create_router(run):
                 MATCH (e:Evidence {relation_id:r.relation_id})-[:FROM_DOCUMENT]->(d:Document)
                 WHERE d.published_at >= $since AND d.published_at < $until
                   AND ($source IS NULL OR toLower(coalesce(d.source_name,'')) CONTAINS toLower($source))
-                  AND ($platform IS NULL OR toLower(coalesce(d.platform,'')) = toLower($platform))
                 RETURN d.document_id AS document_id, d.title AS title, d.url AS url,
-                       d.source_name AS source, d.platform AS platform, d.published_at AS published_at,
+                       d.source_name AS source, d.platform AS platform, d.content_tag AS content_tag, d.published_at AS published_at,
                        d.collected_at AS collected_at, d.summary AS summary, d.image_url AS image_url,
                        d.image_credit AS image_credit, d.image_source_url AS image_source_url,
-                       d.image_license AS image_license,
+                       d.image_license AS image_license, d.thumbnail_url AS thumbnail_url,
                        artist.entity_id AS artist_id, artist.name AS artist_name,
                        type(r) AS relation, other.name AS related_name, e.quote AS quote,
                        e.relation_id AS relation_id
                 UNION ALL
-                MATCH (d:Document {live_source_article:true})
-                WHERE d.published_at >= $since AND d.published_at < $until
+                MATCH (d:Document)
+                WHERE (d.live_source_article = true OR d.live_youtube_source = true)
+                  AND d.published_at >= $since AND d.published_at < $until
                   AND ($source IS NULL OR toLower(coalesce(d.source_name,'')) CONTAINS toLower($source))
-                  AND ($platform IS NULL OR toLower(coalesce(d.platform,'')) = toLower($platform))
                 UNWIND [id IN d.source_mention_ids WHERE id IN $artist_ids] AS artist_id
                 RETURN d.document_id AS document_id, d.title AS title, d.url AS url,
-                       d.source_name AS source, d.platform AS platform, d.published_at AS published_at,
+                       d.source_name AS source, d.platform AS platform, d.content_tag AS content_tag, d.published_at AS published_at,
                        d.collected_at AS collected_at, d.summary AS summary, d.image_url AS image_url,
                        d.image_credit AS image_credit, d.image_source_url AS image_source_url,
-                       d.image_license AS image_license, artist_id, null AS artist_name,
+                       d.image_license AS image_license, d.thumbnail_url AS thumbnail_url, artist_id, null AS artist_name,
                        null AS relation, null AS related_name, null AS quote, null AS relation_id
             """, artist_ids=list(selected), since=since.isoformat(), until=until.isoformat(), source=source, platform=platform)
             for row in rows:
                 doc_id = row["document_id"]
-                if not doc_id:
+                normalized_platform = document_platform(row)
+                if not doc_id or (platform and normalized_platform != platform.lower()):
                     continue
                 item = documents.setdefault(doc_id, {key: row.get(key) for key in (
-                    "document_id", "title", "url", "source", "platform", "published_at", "collected_at",
+                    "document_id", "title", "url", "source", "platform", "content_tag", "published_at", "collected_at",
                     "summary", "image_url", "image_credit", "image_source_url", "image_license")})
+                item["platform"] = normalized_platform
+                thumb = thumbnail_url(row.get("thumbnail_url"), normalized_platform)
+                if not thumb and normalized_platform == "youtube":
+                    if video_id := source_item_id(row, normalized_platform):
+                        thumb = f"https://i.ytimg.com/vi/{video_id}/hqdefault.jpg"
+                item["thumbnail_url"] = thumb
                 if not (str(item.get("image_url") or "").startswith(("https://", "http://")) and item.get("image_credit") and
                         str(item.get("image_source_url") or "").startswith(("https://", "http://")) and
                         str(item.get("image_license") or "").lower() in {"cc0", "cc by", "cc by-sa", "public domain", "permission"}):

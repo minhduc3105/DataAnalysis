@@ -16,6 +16,7 @@ from urllib.parse import urlsplit, urlunsplit
 
 import pandas as pd
 
+from .show_roles import allow_extracted
 from .common import normalize_name, now_iso
 from .config import INTERIM_DIR, ROOT, ROSTER_ENTITIES_PATH
 from .graphdb import connect
@@ -305,7 +306,8 @@ def _cosine(left: list[float], right: list[float]) -> float:
     return sum(a * b for a, b in zip(left, right)) / denominator if denominator else 0.0
 
 
-def link(use_embeddings: bool = False, suggest_fuzzy: bool = True, artist_catalog=None) -> tuple[Path, Path]:
+def link(use_embeddings: bool = False, suggest_fuzzy: bool = True, artist_catalog=None,
+         tracked_person_ids: set[str] | None = None) -> tuple[Path, Path]:
     errors = validate_file()
     if errors:
         raise RuntimeError(f"{errors} lỗi hợp đồng; xem {MODEL_DIR / 'validation_errors.json'}")
@@ -368,7 +370,8 @@ def link(use_embeddings: bool = False, suggest_fuzzy: bool = True, artist_catalo
             text, etype = mention["text"], mention["type"]
             data = mention_data[(etype, normalize_name(text))]
             exact = data["exact"]
-            candidates = data["candidates"][:3]
+            candidates = data["candidates"]
+            candidates = candidates[:3]
             status = "linked_exact" if len(exact) == 1 else "ambiguous" if exact else "pending"
             linked = exact[0]["entity_id"] if len(exact) == 1 else ""
             entity_map[mention["mention_id"]] = {"linked": linked, "type": etype, "text": text}
@@ -394,9 +397,41 @@ def link(use_embeddings: bool = False, suggest_fuzzy: bool = True, artist_catalo
                     and row["auto_reason"] in {"Thực thể có nhiều ứng viên liên kết; không tự chọn nút.",
                                                "Thực thể chưa được liên kết duy nhất"}):
                 row.update(auto_verdict="", auto_reason="", auto_model="")
+    if tracked_person_ids is not None:
+        scope_rejected = 0
+        link_by_key = {(row["document_id"], row["mention_id"]): row for row in link_rows}
+        for row in link_rows:
+            # Remove only our previous automatic block. A non-roster person may
+            # be a real collaborator of a tracked artist and can be retained if
+            # an evidence-backed relation confirms that activity.
+            if row.get("reviewed_by") == "auto:tracked-roster-guard":
+                row.update(decision="", reviewed_by="", reviewed_at="", decision_note="")
+        for row in relation_rows:
+            head = link_by_key.get((row["document_id"], row["head_mention_id"]), {})
+            tail = link_by_key.get((row["document_id"], row["tail_mention_id"]), {})
+            row["head_entity_id"] = head.get("linked_entity_id", row.get("head_entity_id", ""))
+            row["tail_entity_id"] = tail.get("linked_entity_id", row.get("tail_entity_id", ""))
+            tracked_anchor = any(
+                mention.get("entity_type") == "Person" and mention.get("linked_entity_id") in tracked_person_ids
+                for mention in (head, tail)
+            )
+            if not tracked_anchor:
+                scope_rejected += 1
+                row.update(decision="rejected", reviewed_by="auto:tracked-roster-guard",
+                           reviewed_at=now_iso(),
+                           decision_note="Quan hệ không nối trực tiếp với nghệ sĩ trong danh sách /artists.",
+                           auto_verdict="invalid",
+                           auto_reason="Quan hệ không nối trực tiếp với nghệ sĩ trong danh sách /artists.",
+                           auto_model="tracked-roster-guard-v1")
+            elif (row.get("auto_verdict") == "invalid"
+                  and row.get("auto_reason") == "Một trong hai thực thể đã bị loại khỏi đồ thị."
+                  and row.get("auto_model") == "assistant-local-rules-v1"):
+                row.update(decision="", reviewed_by="", reviewed_at="", decision_note="",
+                           auto_verdict="", auto_reason="", auto_model="")
     _write_csv(LINK_REVIEW, link_rows)
     _write_csv(RELATION_REVIEW, relation_rows)
-    print(f"Liên kết: {len(link_rows)} mention ({sum(r['match_status']=='linked_exact' for r in link_rows)} khớp duy nhất); {len(relation_rows)} quan hệ cần kiểm tra/duyệt.")
+    scope_note = f"; loại {scope_rejected} quan hệ không nối trực tiếp với nghệ sĩ /artists" if tracked_person_ids is not None else ""
+    print(f"Liên kết: {len(link_rows)} mention ({sum(r['match_status']=='linked_exact' for r in link_rows)} khớp duy nhất); {len(relation_rows)} quan hệ cần kiểm tra/duyệt{scope_note}.")
     print(f"Duyệt: {LINK_REVIEW} và {RELATION_REVIEW}; điền decision=accepted/rejected, và linked_entity_id nếu cần.")
     return LINK_REVIEW, RELATION_REVIEW
 
@@ -455,7 +490,8 @@ def _graph_quality(session) -> dict[str, Any]:
     }
 
 
-def apply_approved(dry_run: bool = False, artist_catalog=None) -> dict[str, int]:
+def apply_approved(dry_run: bool = False, artist_catalog=None,
+                   tracked_person_ids: set[str] | None = None) -> dict[str, int]:
     if not LINK_REVIEW.exists() or not RELATION_REVIEW.exists():
         raise FileNotFoundError("Chạy `stage2 link` và điền bảng duyệt trước")
     entities, _ = _type_inventory(artist_catalog) if artist_catalog is not None else _type_inventory()
@@ -492,6 +528,20 @@ def apply_approved(dry_run: bool = False, artist_catalog=None) -> dict[str, int]
             raise ValueError(f"reviewed_at phải kèm múi giờ, ví dụ +07:00: {row['document_id']}")
         head = mentions.get((row["document_id"], row["head_mention_id"]), {})
         tail = mentions.get((row["document_id"], row["tail_mention_id"]), {})
+        if tracked_person_ids is not None and not any(
+            mention.get("entity_type") == "Person"
+            and mention.get("linked_entity_id", "") in tracked_person_ids
+            for mention in (head, tail)
+        ):
+            rejected += 1
+            continue
+        quote = row.get("evidence_sentence") or row.get("evidence", "")
+        target_id = tail.get("linked_entity_id", "")
+        target_id = retired.get(target_id, target_id)
+        target_name = entities.get(target_id, {}).get("canonical_name") or tail.get("mention", "")
+        if not allow_extracted(row["relation_type"], target_id, target_name, quote):
+            rejected += 1
+            continue
         for mention in (head, tail):
             if not mention or mention.get("decision", "").lower() == "rejected":
                 raise ValueError(f"Quan hệ được duyệt có mention bị từ chối/thiếu: {row['document_id']}")

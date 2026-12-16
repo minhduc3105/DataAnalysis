@@ -287,6 +287,7 @@ def crawl_api(seed: dict, api_key: str, max_videos: int, session: requests.Sessi
                     "url": f"https://www.youtube.com/watch?v={v['id']}",
                     "title": sn.get("title"),
                     "description": sn.get("description") or "",
+                    "thumbnails": sn.get("thumbnails") or {},
                     "published_at": d.isoformat() if d else None,
                     "period_status": _period_status(d),
                     "channel": sn.get("channelTitle"),

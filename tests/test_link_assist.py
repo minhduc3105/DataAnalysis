@@ -144,7 +144,8 @@ class CueTest(unittest.TestCase):
         self.assertNotEqual(cue_check("CONTESTANT_ON", "4 xế hộp cổ phía sau Binz, Karik, Suboi, Wowy của Rap Việt"), "")
         self.assertNotEqual(cue_check("CONTESTANT_ON", "Thùy Chi tham gia Ca sĩ mặt nạ với vai trò khách mời"), "")
         self.assertNotEqual(cue_check("JUDGE_ON", "Tham gia Ca Sĩ Mặt Nạ mùa 2 với vai trò khách mời hỗ trợ mascot chính"), "")
-        self.assertEqual(cue_check("JUDGE_ON", "Karik ngồi ghế nóng HLV Rap Việt"), "")
+        self.assertNotEqual(cue_check("JUDGE_ON", "Karik ngồi ghế nóng HLV Rap Việt"), "")
+        self.assertEqual(cue_check("COACH_ON", "Karik ngồi ghế nóng HLV Rap Việt"), "")
 
     def test_collab_not_respect(self):
         from crawler.edge_rules import cue_check

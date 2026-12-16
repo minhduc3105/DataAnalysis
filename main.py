@@ -147,6 +147,9 @@ def cmd_neo4j(args) -> None:
         print(json.dumps(graphdb.sync(dry_run=args.dry_run), ensure_ascii=False, indent=2))
     elif args.action == "prune":
         print(json.dumps(graphdb.prune(dry_run=args.dry_run), ensure_ascii=False, indent=2))
+    elif args.action == "reconcile-roles":
+        from crawler import role_reconcile
+        print(json.dumps(role_reconcile.run(dry_run=args.dry_run), ensure_ascii=False, indent=2, default=str))
     elif args.action == "audit":
         from crawler import graph_audit
         graph_audit.run(sample=args.sample, force=args.force, scope=args.scope)
@@ -395,7 +398,7 @@ def main() -> None:
     sub.add_parser("graph", help="Dựng bảng Entity/Relation/Evidence từ mentions.csv").set_defaults(func=cmd_graph)
     sub.add_parser("view", help="Tạo trang HTML xem graph (data/interim/graph/viewer.html)").set_defaults(func=cmd_view)
     nj = sub.add_parser("neo4j", help="Nạp/kiểm tra graph hoặc tạo chỉ mục Neo4j")
-    nj.add_argument("action", choices=["load", "sync", "prune", "audit", "precision", "check", "indexes", "embed"])
+    nj.add_argument("action", choices=["load", "sync", "prune", "reconcile-roles", "audit", "precision", "check", "indexes", "embed"])
     nj.add_argument("--dry-run", action="store_true", help="sync/prune: chỉ đếm phần sẽ thêm/xóa, không ghi database")
     nj.add_argument("--sample", type=int, default=100, help="audit: số cạnh lấy mẫu để gán nhãn đúng/sai")
     nj.add_argument("--force", action="store_true", help="audit: ghi đè file mẫu gán nhãn đã có")

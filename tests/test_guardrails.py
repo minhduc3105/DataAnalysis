@@ -40,6 +40,10 @@ class AskIdentityTest(unittest.TestCase):
 
         self.session = MagicMock()
         rows = [
+            {"id": "PER_3701", "name": "The Flob", "aliases": [], "type": "Person", "pagerank": 5},
+            {"id": "GRO_TEST", "name": "THE FLOB", "aliases": [], "type": "Group", "pagerank": 1},
+            {"id": "SON_6589", "name": "Ngáo Ngơ", "aliases": [], "type": "Song", "pagerank": 2},
+            {"id": "PER_0011", "name": "Erik", "aliases": [], "type": "Person", "pagerank": 5},
             {"id": "PER_2141", "name": "Snoop Dogg", "aliases": [], "type": "Person", "pagerank": 1},
             {"id": "dee", "name": "SnoopDee", "aliases": ["Snoop Dee"], "type": "Person", "pagerank": 99},
             {"id": "bieber", "name": "Justin Bieber", "aliases": [], "type": "Person", "pagerank": 1},
@@ -47,7 +51,7 @@ class AskIdentityTest(unittest.TestCase):
             {"id": "other", "name": "Another Artist", "aliases": ["Justin"], "type": "Person", "pagerank": 100},
         ]
         self.session.run.side_effect = lambda query: (
-            MagicMock(single=lambda: {"n": 5, "aliases_at": None}) if "count(n)" in query else rows
+            MagicMock(single=lambda: {"n": len(rows), "aliases_at": None}) if "count(n)" in query else rows
         )
         driver = MagicMock()
         driver.session.return_value.__enter__.return_value = self.session
@@ -144,3 +148,64 @@ class AskIdentityTest(unittest.TestCase):
         }, "graph")
         self.assertEqual(result["status"], "no_evidence")
         self.assertFalse(result.get("sources"))
+
+
+    def test_erik_collaboration_reaches_both_retrievers(self):
+        questions = ("erik mới feat với ai", "Erik ft. ai vậy?", "Erik hát chung với ai?",
+                     "Ai từng chung mic với Erik?")
+        for method in ("graph", "vector"):
+            for question in questions:
+                with self.subTest(question=question, method=method), patch(
+                    f"crawler.retrieval.retrieve_{method}", return_value={},
+                ) as retrieve, patch("crawler.query_understanding.ModelClient.post") as infer:
+                    result = ask(AskRequest(question=question, method=method))
+                    self.assertEqual(result["query_analysis"]["intents"], ["COLLABORATION"])
+                    self.assertEqual([row["id"] for row in retrieve.call_args.kwargs["seeds"]], ["PER_0011"])
+                    infer.assert_not_called()
+
+    def test_mixed_out_of_scope_clause_stops_before_retrieval(self):
+        from crawler.model_contract import ModelServiceError
+
+        with patch("crawler.query_understanding.ModelClient.post", side_effect=ModelServiceError("offline")), patch(
+            "crawler.retrieval.retrieve_graph",
+        ) as retrieve:
+            with self.assertRaises(HTTPException) as error:
+                ask(AskRequest(question="Erik mới feat với ai? Thủ đô Pháp là gì?"))
+            self.assertEqual(error.exception.status_code, 400)
+            retrieve.assert_not_called()
+
+
+    def test_work_attribution_resolves_song_and_reaches_retrieval(self):
+        for question in ("ngáo ngơ là tác phẩm của ai?", "ngao ngo la tac pham cua ai?",
+                         "Ai là tác giả bài Ngáo Ngơ?"):
+            with self.subTest(question=question), patch(
+                "crawler.retrieval.retrieve_graph", return_value={},
+            ) as retrieve, patch("crawler.query_understanding.ModelClient.post") as infer:
+                result = ask(AskRequest(question=question))
+                self.assertEqual(result["query_analysis"]["intents"], ["SONG_CREDITS"])
+                self.assertTrue(result["query_analysis"]["work_attribution"])
+                self.assertEqual(retrieve.call_args.kwargs["seeds"][0]["id"], "SON_6589")
+                infer.assert_not_called()
+
+
+    def test_ambiguous_band_supplies_questions_that_select_the_right_profile(self):
+        question = "The Flob có liên quan nhiều đến nghệ sĩ nào?"
+        with patch("crawler.retrieval.retrieve_graph", return_value={}) as retrieve:
+            result = ask(AskRequest(question=question))
+            self.assertEqual(result["status"], "ambiguous_entity")
+            self.assertIn("the flob", result["answer"].lower())
+            self.assertIn("nhóm nhạc", result["answer"])
+            retrieve.assert_not_called()
+            options = result["clarification_questions"]
+            self.assertEqual(len(options), 2)
+            for option, expected in zip(options, ("GRO_TEST", "PER_3701")):
+                self.assertIn("có liên quan nhiều đến nghệ sĩ nào?", option)
+                ask(AskRequest(question=option))
+                self.assertEqual([row["id"] for row in retrieve.call_args.kwargs["seeds"]], [expected])
+            ask(AskRequest(question="Nhóm nhạc The FLOB có liên quan nhiều đến nghệ sĩ nào"))
+            self.assertEqual([row["id"] for row in retrieve.call_args.kwargs["seeds"]], ["GRO_TEST"])
+
+    def test_band_qualifier_also_handles_explicit_discography_subject(self):
+        with patch("crawler.retrieval.retrieve_graph", return_value={}) as retrieve:
+            ask(AskRequest(question="Nhóm nhạc THE FLOB trình bày những bài hát nào?"))
+            self.assertEqual([row["id"] for row in retrieve.call_args.kwargs["seeds"]], ["GRO_TEST"])

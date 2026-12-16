@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, ExternalLink, RotateCcw } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, ExternalLink, FileText, Newspaper, RotateCcw } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { api, type MagazineArticle, type MagazineBundle, type MagazineShow } from '../api'
@@ -9,8 +9,6 @@ import { RELATION_LABEL } from '../labels'
 
 const number = (value: number) => new Intl.NumberFormat('vi-VN').format(value)
 const date = (value: string | null) => value && /^\d{4}-\d{2}-\d{2}/.test(value) ? value.slice(0, 10).split('-').reverse().join('/') : 'Chưa rõ ngày xuất bản'
-const source = (item: MagazineArticle) => item.source || item.platform || 'Chưa rõ nguồn'
-const sourceMeta = (item: MagazineArticle) => item.platform === 'web' && item.source ? `Báo chí · ${item.source}` : source(item)
 const title = (item: MagazineArticle) => item.title || `Tài liệu ${item.document_id}`
 const showQuery = (showId: string, days = 30) => showId ? `?show_id=${encodeURIComponent(showId)}&days=${days}` : `?days=${days}`
 
@@ -25,17 +23,70 @@ function ShowFilter({ shows, value, onChange }: { shows: MagazineShow[]; value: 
   </div>
 }
 
-function ArticleMedia({ item, className = '' }: { item: MagazineArticle; className?: string }) {
-  return <Link to={`/article/${encodeURIComponent(item.document_id)}`} className={`mag-media ${item.image_url ? 'has-image' : 'is-typographic'} ${className}`} aria-label={`Đọc ${title(item)}`}>
-    {item.image_url ? <img src={item.image_url} alt="" loading="lazy" /> : <><span className="mag-media-word">RADAR</span><span className="mag-media-activity">{item.activity[0] || 'Âm nhạc Việt'}</span><span className="mag-media-slash" aria-hidden="true" /></>}
+function YouTubeIcon({ size = 24 }: { size?: number }) {
+  return <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true">
+    <rect x="1" y="4" width="22" height="16" rx="4" fill="currentColor" />
+    <path d="m10 8 6 4-6 4z" fill="#762b32" />
+  </svg>
+}
+
+function SpotifyIcon({ size = 24 }: { size?: number }) {
+  return <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true">
+    <circle cx="12" cy="12" r="12" fill="currentColor" />
+    <path d="M5.5 9c4.5-1.3 9.2-.7 13 1.5M6.5 12.4c3.8-1 7.6-.5 10.8 1.3M7.5 15.6c3-.7 6-.3 8.6 1.1" fill="none" stroke="#093322" strokeWidth="1.65" strokeLinecap="round" />
+  </svg>
+}
+
+function articleKind(item: MagazineArticle) {
+  const platform = item.platform?.toLowerCase()
+  if (platform === 'web' || item.content_tag === 'press') return { kind: 'press', label: 'Tin tức', Icon: Newspaper }
+  if (platform === 'spotify') return { kind: 'spotify', label: 'Tác phẩm · Spotify', Icon: SpotifyIcon }
+  if (platform === 'youtube') {
+    const music = item.content_tag === 'mv_audio' || item.content_tag === 'release'
+    return { kind: 'youtube', label: music ? 'Tác phẩm · YouTube' : 'Video · YouTube', Icon: YouTubeIcon }
+  }
+  return { kind: 'document', label: 'Tài liệu', Icon: FileText }
+}
+
+function ArticleMeta({ item }: { item: MagazineArticle }) {
+  const { kind, label, Icon } = articleKind(item)
+  return <p className="mag-story-meta">
+    <span className={`mag-kind mag-kind--${kind}`}><Icon size={14} />{label}</span>
+    {item.platform === 'spotify' && item.url
+      ? <a href={item.url} target="_blank" rel="noreferrer">{item.source || 'Spotify'}</a>
+      : item.source && <span>{item.source}</span>}
+    <time>{date(item.published_at)}</time>
+  </p>
+}
+
+const articleImage = (item: MagazineArticle) => item.thumbnail_url || item.image_url
+
+function ArticleMedia({ item }: { item: MagazineArticle }) {
+  const { kind, Icon } = articleKind(item)
+  const image = articleImage(item)
+  const [failedUrl, setFailedUrl] = useState<string | null>(null)
+  const showImage = image && image !== failedUrl
+  return <Link to={`/article/${encodeURIComponent(item.document_id)}`} className={`mag-media mag-media--${kind} ${showImage ? 'has-image' : 'is-typographic'}`} aria-label={title(item)}>
+    {showImage ? <img src={image} alt="" loading="lazy" onError={() => setFailedUrl(image)} /> : <span className="mag-media-icon" aria-hidden="true"><Icon /></span>}
   </Link>
 }
 
+function ArticleImage({ item }: { item: MagazineArticle }) {
+  const image = articleImage(item)
+  const [failedUrl, setFailedUrl] = useState<string | null>(null)
+  if (!image || image === failedUrl) return null
+  return <figure>
+    <img className={item.platform === 'spotify' ? 'mag-spotify-cover' : undefined} src={image} alt="" onError={() => setFailedUrl(image)} />
+    {item.thumbnail_url ? item.url && <figcaption><a href={item.url} target="_blank" rel="noreferrer">{item.platform === 'spotify' ? 'Mở trên Spotify' : 'Xem trên YouTube'}</a></figcaption>
+      : <figcaption>Ảnh <a href={item.image_source_url || undefined} target="_blank" rel="noreferrer">{item.image_credit}</a> · {item.image_license}</figcaption>}
+  </figure>
+}
+
 function ArticleCard({ item, lead = false }: { item: MagazineArticle; lead?: boolean }) {
-  return <article className={`mag-story ${lead ? 'is-lead' : ''} ${!item.image_url ? 'is-text-led' : ''}`}>
+  return <article className={`mag-story ${lead ? 'is-lead' : ''} ${!articleImage(item) ? 'is-text-led' : ''}`}>
     <ArticleMedia item={item} />
     <div className="mag-story-body">
-      <p className="mag-story-meta"><span>{item.activity[0] || 'Bài nguồn'}</span><span>{sourceMeta(item)}</span><time>{date(item.published_at)}</time></p>
+      <ArticleMeta item={item} />
       <h3><Link to={`/article/${encodeURIComponent(item.document_id)}`}>{title(item)}</Link></h3>
       {(item.summary || item.excerpt) && <p className="mag-story-excerpt">{item.summary || `“${item.excerpt}”`}</p>}
       <div className="mag-story-artists">{item.artists.slice(0, lead ? 5 : 3).map((artist) => <Link key={artist.id} to={`/artists/${encodeURIComponent(artist.id)}`}>{artist.name}</Link>)}</div>
@@ -164,7 +215,7 @@ export function MagazineArticlePage() {
   const { id = '' } = useParams()
   const state = useAsync(() => api.magazineArticle(id), [id])
   const item = state.data
-  return <div className="mag-page mag-article-page"><Link to="/feed" className="mag-back">← Tất cả tin</Link>{state.loading ? <Loading /> : state.error ? <ErrorBox error={state.error} /> : item && <article><p className="mag-story-meta"><span>{item.activity.join(' · ') || 'Tin nghệ sĩ'}</span><span>{source(item)}</span><time>{date(item.published_at)}</time></p><h1>{title(item)}</h1>{item.summary && <p className="mag-article-summary">{item.summary}</p>}{item.image_url && <figure><img src={item.image_url} alt="" /><figcaption>Ảnh: <a href={item.image_source_url || '#'} target="_blank" rel="noreferrer">{item.image_credit}</a> · {item.image_license}</figcaption></figure>}<section><h2>Nghệ sĩ liên quan</h2><div className="mag-story-artists">{item.artists.map((artist) => <Link key={artist.id} to={`/artists/${encodeURIComponent(artist.id)}`}>{artist.name}</Link>)}</div></section><section><h2>Bằng chứng trong tài liệu</h2>{!item.relations.length && <p>Chưa có quan hệ được duyệt từ bài này.</p>}<ul className="mag-article-evidence">{item.relations.map((rel) => <li key={JSON.stringify([rel.relation_id, rel.artist_id, rel.quote])}><p><Link to={`/artists/${encodeURIComponent(rel.artist_id)}`}>{rel.artist_name}</Link> · {RELATION_LABEL[rel.relation] || rel.relation} · {rel.related_name}</p>{rel.quote && <blockquote>“{rel.quote}”</blockquote>}</li>)}</ul></section>{item.url && <a className="mag-source-link" href={item.url} target="_blank" rel="noreferrer">Đọc tài liệu gốc <ExternalLink size={17} /></a>}<p className="mag-scope-note">Ngày trên trang là ngày xuất bản; ngày thu thập: {date(item.collected_at)}. Quan hệ tham gia show có thể đang chờ kiểm tra.</p></article>}</div>
+  return <div className="mag-page mag-article-page"><Link to="/feed" className="mag-back">← Tất cả tin</Link>{state.loading ? <Loading /> : state.error ? <ErrorBox error={state.error} /> : item && <article><ArticleMeta item={item} /><h1>{title(item)}</h1>{item.summary && <p className="mag-article-summary">{item.summary}</p>}<ArticleImage item={item} /><section><h2>Nghệ sĩ liên quan</h2><div className="mag-story-artists">{item.artists.map((artist) => <Link key={artist.id} to={`/artists/${encodeURIComponent(artist.id)}`}>{artist.name}</Link>)}</div></section><section><h2>Bằng chứng trong tài liệu</h2>{!item.relations.length && <p>Chưa có quan hệ được duyệt từ bài này.</p>}<ul className="mag-article-evidence">{item.relations.map((rel) => <li key={JSON.stringify([rel.relation_id, rel.artist_id, rel.quote])}><p><Link to={`/artists/${encodeURIComponent(rel.artist_id)}`}>{rel.artist_name}</Link> · {RELATION_LABEL[rel.relation] || rel.relation} · {rel.related_name}</p>{rel.quote && <blockquote>“{rel.quote}”</blockquote>}</li>)}</ul></section>{item.url && <a className="mag-source-link" href={item.url} target="_blank" rel="noreferrer">Đọc tài liệu gốc <ExternalLink size={17} /></a>}<p className="mag-scope-note">Ngày trên trang là ngày xuất bản; ngày thu thập: {date(item.collected_at)}. Quan hệ tham gia show có thể đang chờ kiểm tra.</p></article>}</div>
 }
 
 export function MagazineArtists() {
