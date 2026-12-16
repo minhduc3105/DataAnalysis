@@ -1,0 +1,6 @@
+﻿measure,degree,strength,pagerank,betweenness,eigenvector,analysis_run_id,graph_version
+degree,1.0,0.951,0.851,0.83,0.884,analysis-ac1a411fdb09dfb8-20261216102752,ac1a411fdb09dfb8
+strength,0.951,1.0,0.891,0.805,0.931,analysis-ac1a411fdb09dfb8-20261216102752,ac1a411fdb09dfb8
+pagerank,0.851,0.891,1.0,0.754,0.972,analysis-ac1a411fdb09dfb8-20261216102752,ac1a411fdb09dfb8
+betweenness,0.83,0.805,0.754,1.0,0.76,analysis-ac1a411fdb09dfb8-20261216102752,ac1a411fdb09dfb8
+eigenvector,0.884,0.931,0.972,0.76,1.0,analysis-ac1a411fdb09dfb8-20261216102752,ac1a411fdb09dfb8

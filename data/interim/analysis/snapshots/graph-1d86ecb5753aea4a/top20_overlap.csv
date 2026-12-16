@@ -1,0 +1,6 @@
+﻿measure,top20_overlap_with_pagerank,analysis_run_id,graph_version
+degree,15,analysis-1d86ecb5753aea4a-20261216111505,1d86ecb5753aea4a
+strength,14,analysis-1d86ecb5753aea4a-20261216111505,1d86ecb5753aea4a
+pagerank,20,analysis-1d86ecb5753aea4a-20261216111505,1d86ecb5753aea4a
+betweenness,13,analysis-1d86ecb5753aea4a-20261216111505,1d86ecb5753aea4a
+eigenvector,14,analysis-1d86ecb5753aea4a-20261216111505,1d86ecb5753aea4a
