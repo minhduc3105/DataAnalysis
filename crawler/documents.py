@@ -2,7 +2,7 @@ import csv
 from collections import Counter
 
 from .common import iter_jsonl, now_iso
-from .config import INTERIM_DIR, PERIOD_END, RAW_DIR
+from .config import INTERIM_DIR, PERIOD_END, RAW_DIR, social_period_end
 from .scope import Scope
 from .shows import read_shows
 

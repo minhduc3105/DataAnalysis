@@ -164,6 +164,12 @@ export interface AnswerResult {
   retrieval?: Record<string, unknown>
 }
 
+export interface AskSuggestions {
+  mode: 'latest' | 'follow_up'
+  status: string
+  questions: string[]
+}
+
 export type NetworkBundle = Record<string, Row[]>
 
 const sourceTextFields = new Set(['title', 'summary', 'quote', 'text'])
@@ -230,5 +236,10 @@ export const api = {
         throw new Error(typeof detail === 'string' && detail ? detail : 'Máy chủ chưa xử lý được câu hỏi. Bạn có thể thử lại.')
       }
       return readSourceJson<AnswerResult>(res)
+    }),
+  askSuggestions: (body: { question?: string; answer?: string; entity_ids?: string[] } = {}) =>
+    fetch('/api/ask/suggestions', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout(45_000) }).then(async (res) => {
+      if (!res.ok) throw new Error((await res.json().catch(() => null))?.detail ?? res.statusText)
+      return (await res.json()) as AskSuggestions
     }),
 }

@@ -17,6 +17,7 @@ from . import guardrails
 
 from .common import now_iso
 from .config import INTERIM_DIR, ROOT
+from .edge_rules import trusted_edge
 from .graphdb import connect
 from .model_contract import ModelClient, ModelServiceError, RELATION_SIGNATURES, SCHEMA_VERSION
 

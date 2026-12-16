@@ -18,7 +18,7 @@ from crawler.analysis import OUT as ANALYSIS_DIR
 from crawler.graphdb import connect
 from crawler.edge_rules import trusted_edge
 from crawler.model_contract import RELATION_SIGNATURES
-from crawler import guardrails, retrieval
+from crawler import ask_suggest, guardrails, retrieval
 from crawler.config import VN_TZ, RAW_DIR, INTERIM_DIR
 from app.api.magazine import create_router as create_magazine_router
 
@@ -503,12 +503,8 @@ def entity(entity_id: str, limit: int = Query(60, le=300)) -> dict:
     found = run(f"MATCH (n:Entity) WHERE n.entity_id=$id OR $id IN coalesce(n.retired_ids,[]) RETURN {ENTITY_FIELDS}, properties(n) AS props", id=entity_id)
     if not found:
         raise HTTPException(404, "Không có thực thể này")
-<<<<<<< HEAD
     entity_id = found[0]["id"]
-    neighbors = run(
-=======
     rows = run(
->>>>>>> 1059308ac449889ba65a0ca5a6ce9b5e6b12480e
         """
         MATCH (n:Entity {entity_id: $id})-[r]-(m:Entity)
         CALL (r) { MATCH (:Evidence {relation_id: r.relation_id})-[:FROM_DOCUMENT]->(d:Document) RETURN max(d.published_at) AS last_seen }
@@ -587,6 +583,12 @@ class AskRequest(BaseModel):
     relation_types: list[str] | None = None
     date_from: str | None = None
     date_to: str | None = None
+
+
+class SuggestRequest(BaseModel):
+    question: str | None = Field(default=None, max_length=1200)
+    answer: str | None = Field(default=None, max_length=4000)
+    entity_ids: list[str] = Field(default_factory=list, max_length=20)
 
 
 class ExplainRequest(BaseModel):
@@ -923,3 +925,25 @@ def ask(body: AskRequest) -> dict:
         else:
             evidence_bundle = retrieval.retrieve_vector(session, question, date_from=body.date_from, date_to=body.date_to, seeds=seeds)
     return retrieval.answer(question, evidence_bundle, body.method)
+
+
+@app.post("/api/ask/suggestions")
+def ask_suggestions(body: SuggestRequest) -> dict:
+    """Không có câu hỏi trước: gợi ý theo tin mới nhất. Có câu hỏi trước: gợi ý hỏi tiếp quanh thực thể của câu đó."""
+    question = guardrails.normalize(body.question or "")
+    if question and (guardrails.unsafe(question) or guardrails.OFF_TOPIC.search(guardrails.folded(question))):
+        question = ""
+    answer = guardrails.normalize(body.answer or "")
+    if not guardrails.safe_output(answer):
+        answer = ""
+    with DRIVER["neo4j"].session() as session:
+        if not question:
+            key, facts = ask_suggest.latest_facts_cached(session)
+            return ask_suggest.suggest(facts, cache_key=key)
+        ids = list(body.entity_ids)
+        if not ids:
+            seeds, _, _ = retrieval.resolve_question(session, question)
+            ids = [row["id"] for row in seeds if row.get("id")]
+        facts = ask_suggest.entity_facts(session, ids)
+    cache_key = "follow:" + guardrails.folded(question) + "|" + ",".join(sorted(ids)[:ask_suggest.MAX_ENTITIES])
+    return ask_suggest.suggest(facts, cache_key=cache_key, previous=question, answer=answer)
