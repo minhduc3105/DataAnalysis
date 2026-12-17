@@ -993,5 +993,9 @@ def ask_suggestions(body: SuggestRequest) -> dict:
             seeds, _, _ = retrieval.resolve_question(session, question)
             ids = [row["id"] for row in seeds if row.get("id")]
         facts = ask_suggest.entity_facts(session, ids)
+        if not facts:
+            # Câu vừa hỏi không chạm nghệ sĩ nào trong danh sách theo dõi: gợi ý theo tin mới của danh sách.
+            key, facts = ask_suggest.latest_facts_cached(session)
+            return ask_suggest.suggest(facts, cache_key=key)
     cache_key = "follow:" + guardrails.folded(question) + "|" + ",".join(sorted(ids)[:ask_suggest.MAX_ENTITIES])
     return ask_suggest.suggest(facts, cache_key=cache_key, previous=question, answer=answer)
