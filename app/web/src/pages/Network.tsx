@@ -10,7 +10,6 @@ const MEASURES = [
   { key: 'pagerank', label: 'PageRank' },
   { key: 'degree', label: 'Số cộng sự' },
   { key: 'betweenness', label: 'Cầu nối' },
-  { key: 'eigenvector', label: 'Eigenvector' },
 ]
 const ROLES = ['', 'Ca sĩ/rapper', 'Nhạc sĩ', 'Producer']
 
@@ -151,16 +150,14 @@ export function NetworkPage() {
           className="xl:col-span-3"
           title="Xếp hạng nút"
           subtitle={measure === 'pagerank' ? 'PageRank chia cho tổng điểm của tất cả nghệ sĩ và nhóm nhạc trong mạng hợp tác, trước khi lọc vai trò.' : 'Mỗi thước đo trả lời một câu hỏi khác: ảnh hưởng, độ rộng quan hệ hay vai trò cầu nối'}
-          action={
-            <div className="flex flex-wrap justify-end gap-1.5">
-              {MEASURES.map((m) => (
-                <Chip key={m.key} active={measure === m.key} onClick={() => setMeasure(m.key)}>
-                  {m.label}
-                </Chip>
-              ))}
-            </div>
-          }
         >
+          <div className="mb-3 flex gap-1.5 overflow-x-auto whitespace-nowrap">
+            {MEASURES.map((m) => (
+              <Chip key={m.key} active={measure === m.key} onClick={() => setMeasure(m.key)}>
+                {m.label}
+              </Chip>
+            ))}
+          </div>
           <div className="mb-3 flex flex-wrap gap-1.5">
             {ROLES.map((r) => (
               <Chip key={r || 'all'} active={role === r} onClick={() => setRole(r)}>
