@@ -216,14 +216,24 @@ def prune(dry_run: bool = False) -> dict:
     try:
         with driver.session() as session:
             stale_rel = session.run("""
-                MATCH (:Entity)-[r]->(:Entity) WHERE NOT coalesce(r.roster_verified,false) AND NOT r.relation_id IN $rel
+                MATCH (:Entity)-[r]->(:Entity)
+                WHERE NOT coalesce(r.roster_verified,false) AND NOT coalesce(r.youtube_release_verified,false)
+                  AND NOT r.relation_id IN $rel
                 RETURN type(r) AS relation, coalesce(r.stage2, false) AS stage2, count(*) AS n ORDER BY n DESC
             """, **params).data()
-            stale_ev = session.run("MATCH (e:Evidence) WHERE coalesce(e.extraction_method,'') <> 'verified_roster' AND NOT coalesce(e.role_archived,false) AND NOT e.evidence_id IN $ev RETURN coalesce(e.stage2, false) AS stage2, count(*) AS n", **params).data()
+            stale_ev = session.run("""
+                MATCH (e:Evidence)
+                WHERE coalesce(e.extraction_method,'') <> 'verified_roster' AND NOT coalesce(e.role_archived,false)
+                  AND NOT coalesce(e.youtube_release_verified,false) AND NOT e.evidence_id IN $ev
+                RETURN coalesce(e.stage2, false) AS stage2, count(*) AS n
+            """, **params).data()
             # Nút bị bỏ chỉ khi không còn cạnh hợp lệ nào: nút GĐ1 cũ vẫn còn cạnh mới thì để `graph`/`sync` quyết.
             stale_ent = session.run("""
                 MATCH (n:Entity) WHERE NOT n.entity_id IN $ent
-                  AND NOT EXISTS { MATCH (n)-[r]-(:Entity) WHERE coalesce(r.roster_verified,false) OR r.relation_id IN $rel }
+                  AND NOT EXISTS {
+                      MATCH (n)-[r]-(:Entity)
+                      WHERE coalesce(r.roster_verified,false) OR coalesce(r.youtube_release_verified,false) OR r.relation_id IN $rel
+                  }
                 RETURN [l IN labels(n) WHERE l <> 'Entity'][0] AS type, count(*) AS n ORDER BY n DESC
             """, **params).data()
             result = {
@@ -233,8 +243,18 @@ def prune(dry_run: bool = False) -> dict:
             }
             if dry_run:
                 return result
-            session.run("MATCH (:Entity)-[r]->(:Entity) WHERE NOT coalesce(r.roster_verified,false) AND NOT r.relation_id IN $rel CALL (r) { DELETE r } IN TRANSACTIONS OF 5000 ROWS", **params).consume()
-            session.run("MATCH (e:Evidence) WHERE coalesce(e.extraction_method,'') <> 'verified_roster' AND NOT coalesce(e.role_archived,false) AND NOT e.evidence_id IN $ev CALL (e) { DETACH DELETE e } IN TRANSACTIONS OF 5000 ROWS", **params).consume()
+            session.run("""
+                MATCH (:Entity)-[r]->(:Entity)
+                WHERE NOT coalesce(r.roster_verified,false) AND NOT coalesce(r.youtube_release_verified,false)
+                  AND NOT r.relation_id IN $rel
+                CALL (r) { DELETE r } IN TRANSACTIONS OF 5000 ROWS
+            """, **params).consume()
+            session.run("""
+                MATCH (e:Evidence)
+                WHERE coalesce(e.extraction_method,'') <> 'verified_roster' AND NOT coalesce(e.role_archived,false)
+                  AND NOT coalesce(e.youtube_release_verified,false) AND NOT e.evidence_id IN $ev
+                CALL (e) { DETACH DELETE e } IN TRANSACTIONS OF 5000 ROWS
+            """, **params).consume()
             session.run("MATCH (v:ReviewEvent) WHERE NOT (v)-[:REVIEWS]->(:Evidence) CALL (v) { DETACH DELETE v } IN TRANSACTIONS OF 5000 ROWS").consume()
             session.run("""
                 MATCH (n:Entity) WHERE NOT n.entity_id IN $ent AND NOT (n)--(:Entity)

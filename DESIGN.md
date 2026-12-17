@@ -16,7 +16,7 @@ A compact header carries the wordmark and primary navigation. The home route ope
 
 Show membership comes from `CONTESTANT_ON` and is not silently upgraded from pending to verified. Counts refer to distinct document IDs in the selected date window. Daily charts follow publication dates; collection timestamps are labelled separately. The top-artist list counts documents, not popularity. Activity groups derive from relation types and can overlap, so group totals need not sum to the document total. Chart and ranking links open the documents they count.
 
-A photograph is shown only when the document has an image URL, source URL, credit and approved license/permission value. Without those fields the article uses the typographic treatment. An article summary is optional and drawn from the stored document when available; otherwise an actual evidence quotation is displayed as a quote. No synthetic claim, placeholder portrait or fake current event is inserted.
+News thumbnails use the HTTPS preview image collected from the publisher page and link readers to the original article. Credited editorial photographs use the document image URL, source URL, credit and approved license or permission. Articles without an available image use the typographic treatment. An article summary is optional and drawn from the stored document when available; otherwise an actual evidence quotation is displayed as a quote. No synthetic claim, placeholder portrait or fake current event is inserted.
 
 ## Interface behavior
 

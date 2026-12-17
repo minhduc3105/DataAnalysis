@@ -44,6 +44,7 @@ def test_magazine_counts_documents_once_and_keeps_roster_status():
     assert result["top_artists"] == [{"id": "ART_1", "name": "Negav", "documents": 1}]
     assert result["activity"] == [{"name": "Tác phẩm", "documents": 1}]
     assert len(result["items"][0]["relations"]) == 2
+    assert result["items"][0]["thumbnail_url"] == "https://example.org/photo.jpg"
     assert result["items"][0]["image_url"] is None
     assert result["roster_status"] == "needs_review"
     assert calls[-1]["artist_ids"] == ["ART_1"]
@@ -91,7 +92,10 @@ class MagazineTests(unittest.TestCase):
             "Trích dẫn 1", "Trích dẫn 2", "Trích dẫn 3",
         })
         self.assertEqual(articles(days=30, activity="Tác phẩm", limit=1, offset=0)["items"], [merged])
-        self.assertEqual(routes["/api/magazine/articles/{document_id}"]("DOC_2"), merged)
+        detail = routes["/api/magazine/articles/{document_id}"]("DOC_2")
+        self.assertEqual({key: detail[key] for key in merged}, merged)
+        self.assertIn("context", detail)
+        self.assertIn("related_articles", detail)
 
     def test_artists_read_only_verified_contestant_edges(self):
         def fake_run(query, **params):

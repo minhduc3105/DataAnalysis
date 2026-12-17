@@ -12,7 +12,7 @@ from zoneinfo import ZoneInfo
 
 import requests
 
-from . import content_classification, documents, graphdb, live_sources, spotify, web, web_clean, youtube
+from . import content_classification, documents, graphdb, live_sources, live_youtube_songs, spotify, web, web_clean, youtube
 from .common import read_seeds, single_instance
 from .config import RAW_DIR, VN_TZ
 from .scope import Scope
@@ -249,6 +249,10 @@ def run_once(date_from: str | None = None, date_to: str | None = None, limit: in
             except Exception as exc:
                 yt_publication = {"status": "failed", "error": f"{type(exc).__name__}: {str(exc)[:300]}"}
             state["steps"]["youtube_publication"] = yt_publication
+            try:
+                state["steps"]["youtube_songs"] = {"status": "ok", **live_youtube_songs.publish()}
+            except (Exception, SystemExit) as exc:
+                state["steps"]["youtube_songs"] = {"status": "failed", "error": f"{type(exc).__name__}: {str(exc)[:300]}"}
             _write_status(state)
             spotify_result = _spotify_batch()
             state["steps"]["spotify"] = spotify_result
@@ -296,7 +300,8 @@ def run_once(date_from: str | None = None, date_to: str | None = None, limit: in
                 state["status"] = "partial_failure"
             elif not yt.get("checkpoint_advanced", False) or not spotify_result.get("checkpoint_advanced", False):
                 state["status"] = "awaiting_review_with_source_gaps"
-            elif graph_status in {"partial", "failed"} or state["steps"]["source_publication"]["status"] == "failed" or yt_publication["status"] != "ok":
+            elif (graph_status in {"partial", "failed"} or state["steps"]["source_publication"]["status"] == "failed"
+                  or yt_publication["status"] != "ok" or state["steps"]["youtube_songs"]["status"] != "ok"):
                 state["status"] = "awaiting_review_with_processing_errors"
             else:
                 state["status"] = "awaiting_review"

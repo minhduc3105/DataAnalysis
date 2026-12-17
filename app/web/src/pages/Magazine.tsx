@@ -75,9 +75,13 @@ function ArticleImage({ item }: { item: MagazineArticle }) {
   const image = articleImage(item)
   const [failedUrl, setFailedUrl] = useState<string | null>(null)
   if (!image || image === failedUrl) return null
+  const sourceLabel = {
+    spotify: 'Mở trên Spotify',
+    youtube: 'Xem trên YouTube',
+  }[item.platform || ''] || 'Xem bài gốc'
   return <figure>
     <img className={item.platform === 'spotify' ? 'mag-spotify-cover' : undefined} src={image} alt="" onError={() => setFailedUrl(image)} />
-    {item.thumbnail_url ? item.url && <figcaption><a href={item.url} target="_blank" rel="noreferrer">{item.platform === 'spotify' ? 'Mở trên Spotify' : 'Xem trên YouTube'}</a></figcaption>
+    {item.thumbnail_url ? item.url && <figcaption><a href={item.url} target="_blank" rel="noreferrer">{sourceLabel}</a></figcaption>
       : <figcaption>Ảnh <a href={item.image_source_url || undefined} target="_blank" rel="noreferrer">{item.image_credit}</a> · {item.image_license}</figcaption>}
   </figure>
 }
@@ -215,7 +219,21 @@ export function MagazineArticlePage() {
   const { id = '' } = useParams()
   const state = useAsync(() => api.magazineArticle(id), [id])
   const item = state.data
-  return <div className="mag-page mag-article-page"><Link to="/feed" className="mag-back">← Tất cả tin</Link>{state.loading ? <Loading /> : state.error ? <ErrorBox error={state.error} /> : item && <article><ArticleMeta item={item} /><h1>{title(item)}</h1>{item.summary && <p className="mag-article-summary">{item.summary}</p>}<ArticleImage item={item} /><section><h2>Nghệ sĩ liên quan</h2><div className="mag-story-artists">{item.artists.map((artist) => <Link key={artist.id} to={`/artists/${encodeURIComponent(artist.id)}`}>{artist.name}</Link>)}</div></section><section><h2>Bằng chứng trong tài liệu</h2>{!item.relations.length && <p>Chưa có quan hệ được duyệt từ bài này.</p>}<ul className="mag-article-evidence">{item.relations.map((rel) => <li key={JSON.stringify([rel.relation_id, rel.artist_id, rel.quote])}><p><Link to={`/artists/${encodeURIComponent(rel.artist_id)}`}>{rel.artist_name}</Link> · {RELATION_LABEL[rel.relation] || rel.relation} · {rel.related_name}</p>{rel.quote && <blockquote>“{rel.quote}”</blockquote>}</li>)}</ul></section>{item.url && <a className="mag-source-link" href={item.url} target="_blank" rel="noreferrer">Đọc tài liệu gốc <ExternalLink size={17} /></a>}<p className="mag-scope-note">Ngày trên trang là ngày xuất bản; ngày thu thập: {date(item.collected_at)}. Quan hệ tham gia show có thể đang chờ kiểm tra.</p></article>}</div>
+  return <div className="mag-page mag-article-page"><Link to="/feed" className="mag-back">← Tất cả tin</Link>{state.loading ? <Loading /> : state.error ? <ErrorBox error={state.error} /> : item && <article>
+    <ArticleMeta item={item} /><h1>{title(item)}</h1>
+    {item.summary && <p className="mag-article-summary">{item.summary}</p>}
+    <div className="mag-detail-layout"><div><ArticleImage item={item} /></div>
+      {!!item.context?.length && <aside className="mag-detail-context"><h2>{item.platform === 'web' ? 'Trong bài này' : 'Về tác phẩm'}</h2>
+        {item.context.map((entry, index) => <div key={index}><span>{entry.role}</span><Link to={`/artists/${encodeURIComponent(entry.artist_id)}`}>{entry.name}</Link>{entry.related_name && <small>{entry.related_name}</small>}{entry.relation_id && <a href="#evidence">Xem bằng chứng</a>}</div>)}
+      </aside>}
+    </div>
+    <section id="evidence"><h2>Nguồn và bằng chứng</h2>{!item.relations.length && <p>Chưa có quan hệ được duyệt từ bài này.</p>}
+      <ul className="mag-article-evidence">{item.relations.map((rel) => <li key={JSON.stringify([rel.relation_id, rel.artist_id, rel.quote])}><p><Link to={`/artists/${encodeURIComponent(rel.artist_id)}`}>{rel.artist_name}</Link> · {RELATION_LABEL[rel.relation] || rel.relation} · {rel.related_name}</p>{rel.quote && <blockquote>“{rel.quote}”</blockquote>}</li>)}</ul>
+      {item.url && <a className="mag-source-link" href={item.url} target="_blank" rel="noreferrer">Đọc tài liệu gốc <ExternalLink size={17} /></a>}
+    </section>
+    {!!item.related_articles?.length && <section><h2>Đọc tiếp</h2><div className="mag-related-list">{item.related_articles.map((related) => <div key={related.document_id}><p>{related.reason}</p><Link to={`/article/${encodeURIComponent(related.document_id)}`}>{title(related)}</Link><small>{related.source} · {date(related.published_at)}</small></div>)}</div></section>}
+    <p className="mag-scope-note">Ngày trên trang là ngày xuất bản; ngày thu thập: {date(item.collected_at)}. Quan hệ tham gia show có thể đang chờ kiểm tra.</p>
+  </article>}</div>
 }
 
 export function MagazineArtists() {

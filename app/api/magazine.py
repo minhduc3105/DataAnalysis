@@ -7,7 +7,7 @@ from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 from fastapi import APIRouter, HTTPException, Query
 
 from crawler.config import VN_TZ
-from crawler.thumbnails import document_platform, source_item_id, thumbnail_url
+from crawler.thumbnails import document_platform, parsed_url, source_item_id, thumbnail_url
 from crawler.magazine_roster import ROSTER_QUERY, roster_from_rows, show_catalog
 
 
@@ -80,7 +80,8 @@ def create_router(run):
                        d.image_credit AS image_credit, d.image_source_url AS image_source_url,
                        d.image_license AS image_license, d.thumbnail_url AS thumbnail_url,
                        artist.entity_id AS artist_id, artist.name AS artist_name,
-                       type(r) AS relation, other.name AS related_name, e.quote AS quote,
+                       type(r) AS relation, other.name AS related_name, other.entity_id AS related_id,
+                       labels(other) AS related_labels, startNode(r) = artist AS artist_is_source, e.quote AS quote,
                        e.relation_id AS relation_id
                 UNION ALL
                 MATCH (d:Document)
@@ -93,7 +94,8 @@ def create_router(run):
                        d.collected_at AS collected_at, d.summary AS summary, d.image_url AS image_url,
                        d.image_credit AS image_credit, d.image_source_url AS image_source_url,
                        d.image_license AS image_license, d.thumbnail_url AS thumbnail_url, artist_id, null AS artist_name,
-                       null AS relation, null AS related_name, null AS quote, null AS relation_id
+                       null AS relation, null AS related_name, null AS related_id, null AS related_labels,
+                       null AS artist_is_source, null AS quote, null AS relation_id
             """, artist_ids=list(selected), since=since.isoformat(), until=until.isoformat(), source=source, platform=platform)
             for row in rows:
                 doc_id = row["document_id"]
@@ -108,7 +110,11 @@ def create_router(run):
                 if not thumb and normalized_platform == "youtube":
                     if video_id := source_item_id(row, normalized_platform):
                         thumb = f"https://i.ytimg.com/vi/{video_id}/hqdefault.jpg"
-                item["thumbnail_url"] = thumb
+                if normalized_platform == "web":
+                    image = parsed_url(row.get("image_url"))
+                    if image.scheme == "https" and image.hostname and not (image.username or image.password):
+                        thumb = row["image_url"]
+                item["thumbnail_url"] = thumb or item.get("thumbnail_url")
                 if not (str(item.get("image_url") or "").startswith(("https://", "http://")) and item.get("image_credit") and
                         str(item.get("image_source_url") or "").startswith(("https://", "http://")) and
                         str(item.get("image_license") or "").lower() in {"cc0", "cc by", "cc by-sa", "public domain", "permission"}):
@@ -119,7 +125,8 @@ def create_router(run):
                     evidence_key = (row["relation_id"], row["artist_id"], row["quote"])
                     item.setdefault("relations", {})[evidence_key] = {
                         "relation_id": row["relation_id"], "relation": row["relation"], "artist_id": row["artist_id"],
-                        "artist_name": row["artist_name"], "related_name": row["related_name"], "quote": row["quote"]}
+                        "artist_name": row["artist_name"], "related_name": row["related_name"], "related_id": row.get("related_id"),
+                        "related_labels": row.get("related_labels") or [], "artist_is_source": row.get("artist_is_source"), "quote": row["quote"]}
         grouped = {}
         aliases = {}
         # Use the lowest document ID so the representative is independent of query row order.
@@ -136,6 +143,8 @@ def create_router(run):
             for field in ("title", "source", "collected_at", "summary"):
                 if not primary[field]:
                     primary[field] = item[field]
+            if not primary["thumbnail_url"]:
+                primary["thumbnail_url"] = item["thumbnail_url"]
             if not primary["image_url"]:
                 primary.update({field: item[field] for field in IMAGE_FIELDS})
 
@@ -193,6 +202,43 @@ def create_router(run):
         document_id = aliases.get(document_id, document_id)
         for item in data["items"]:
             if item["document_id"] == document_id:
+                roles = {"PERFORMED": "Thể hiện", "COMPOSED": "Sáng tác",
+                         "PRODUCED": "Sản xuất", "FEATURED_ON": "Góp giọng"}
+                context = []
+                for relation in item["relations"]:
+                    role = roles.get(relation["relation"])
+                    if role and relation.get("artist_is_source") and "Song" in relation.get("related_labels", []):
+                        context.append({"name": relation["artist_name"], "role": role,
+                                        "artist_id": relation["artist_id"], "relation_id": relation["relation_id"],
+                                        "related_id": relation.get("related_id"), "related_name": relation["related_name"]})
+                known = {entry["artist_id"] for entry in context}
+                context.extend({"name": artist["name"], "role": "Được nhắc đến", "artist_id": artist["id"],
+                                "relation_id": None, "related_id": None, "related_name": None}
+                               for artist in item["artists"] if artist["id"] not in known)
+                targets = {r["related_id"]: r for r in item["relations"]
+                           if r.get("related_id") and set(r.get("related_labels", [])) & {"Song", "Event", "Show"}}
+                artists = {a["id"]: a["name"] for a in item["artists"]}
+                related = []
+                for candidate in data["items"]:
+                    if candidate["document_id"] == item["document_id"]:
+                        continue
+                    matches = [targets[r["related_id"]] for r in candidate["relations"]
+                               if r.get("related_id") in targets]
+                    matches.sort(key=lambda r: 0 if "Song" in r["related_labels"] else 1)
+                    common = next((artists[a["id"]] for a in candidate["artists"] if a["id"] in artists), None)
+                    if matches:
+                        match = matches[0]
+                        rank = 0 if "Song" in match["related_labels"] else 1
+                        reason = ("Cùng tác phẩm " if rank == 0 else "Cùng nhắc đến ") + match["related_name"]
+                    elif common:
+                        rank, reason = 2, "Cùng nhắc đến " + common
+                    else:
+                        continue
+                    related.append((rank, candidate, reason))
+                related.sort(key=lambda entry: entry[0])
+                item["context"] = context
+                item["related_articles"] = [{**candidate, "reason": reason}
+                                             for _, candidate, reason in related[:3]]
                 return item
         raise HTTPException(404, "Chưa có tài liệu này trong tạp chí 90 ngày")
 

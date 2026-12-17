@@ -7,11 +7,13 @@ from concurrent.futures import ThreadPoolExecutor
 from time import sleep
 
 import requests
+from dotenv import load_dotenv
 
 from . import graphdb, spotify
 from .common import iter_jsonl, now_iso
 from .config import RAW_DIR
 from .net import QuotaExceeded, RateLimited
+from .web_images import backfill_web_images
 from .thumbnails import document_platform, source_item_id, spotify_thumbnail, thumbnail_url, youtube_thumbnail
 
 
@@ -38,7 +40,7 @@ def spotify_oembed(album_id):
     return thumbnail_url(response.json().get("thumbnail_url"), "spotify")
 
 
-def backfill(spotify_calls=0, oembed_calls=0):
+def backfill(spotify_calls=0, oembed_calls=0, web_calls=30):
     images = cached_images()
     driver = graphdb.connect()
     try:
@@ -132,7 +134,8 @@ def backfill(spotify_calls=0, oembed_calls=0):
                         d.thumbnail_source = CASE WHEN row.url IS NULL THEN null ELSE row.platform END,
                         d.thumbnail_status = row.status, d.thumbnail_updated_at = $updated_at
                 """, rows=pending[start:start + 250], updated_at=now_iso()).consume()
-            return {**coverage, "updated": len(pending), "spotify_calls": client.calls if client else 0, "oembed_calls": oembed_attempts, "paused": stop}
+            web_coverage = backfill_web_images(session, web_calls) if web_calls else {}
+            return {**coverage, **web_coverage, "updated": len(pending), "spotify_calls": client.calls if client else 0, "oembed_calls": oembed_attempts, "paused": stop}
     finally:
         driver.close()
 
@@ -141,5 +144,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--spotify-calls", type=int, default=0)
     parser.add_argument("--oembed-calls", type=int, default=0)
+    parser.add_argument("--web-calls", type=int, default=30)
     args = parser.parse_args()
-    print(json.dumps(backfill(max(0, args.spotify_calls), max(0, args.oembed_calls)), ensure_ascii=False))
+    load_dotenv()
+    print(json.dumps(backfill(max(0, args.spotify_calls), max(0, args.oembed_calls), max(0, args.web_calls)), ensure_ascii=False))

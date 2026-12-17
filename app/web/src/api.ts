@@ -73,6 +73,8 @@ export interface MagazineArticle {
   artists: { id: string; name: string; shows: string[] }[]
   relations: { relation_id: string; relation: string; artist_id: string; artist_name: string; related_name: string; quote: string | null }[]
   activity: string[]
+  context?: { name: string; role: string; artist_id: string; relation_id: string | null; related_id: string | null; related_name: string | null }[]
+  related_articles?: (MagazineArticle & { reason: string })[]
 }
 export interface MagazineBundle {
   shows: MagazineShow[]; items: MagazineArticle[]; total: number; period: { from: string; to: string; days: number }

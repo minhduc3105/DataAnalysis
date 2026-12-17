@@ -197,3 +197,18 @@
 
 .mag-media--spotify.has-image, .mag-article-page .mag-spotify-cover { background: #093322; }
 .mag-media--spotify img, .mag-article-page .mag-spotify-cover { object-fit: contain; }
+
+.mag-article-page { max-width: 1100px; }
+.mag-article-page article > h1, .mag-article-summary { max-width: 720px; }
+.mag-detail-layout { display: grid; grid-template-columns: minmax(0, 720px) minmax(220px, 280px); gap: 36px; align-items: start; }
+.mag-detail-context { margin-top: 25px; border-top: 2px solid var(--ink); }
+.mag-detail-context h2 { font-size: 20px; margin: 14px 0; }
+.mag-detail-context > div { padding: 12px 0; border-top: 1px solid var(--line); display: grid; gap: 4px; }
+.mag-detail-context span, .mag-detail-context small, .mag-detail-context div > a:last-child { color: var(--muted); font-size: 12px; }
+.mag-detail-context div > a:nth-child(2) { font-weight: 700; }
+.mag-related-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.mag-related-list > div { border-top: 1px solid var(--line); padding-top: 12px; }
+.mag-related-list p, .mag-related-list small { display: block; color: var(--muted); font-size: 12px; }
+.mag-related-list a { font-weight: 700; }
+@media (max-width: 1023px) { .mag-detail-layout { display: block; } .mag-detail-context { margin: 0 0 24px; } }
+@media (max-width: 600px) { .mag-related-list { grid-template-columns: 1fr; } }
