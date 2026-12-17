@@ -1,3 +1,4 @@
+import { ChevronDown } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { api, type Row } from '../api'
@@ -15,6 +16,89 @@ const MEASURES = [
 const ROLES = ['', 'Ca sĩ/rapper', 'Nhạc sĩ', 'Producer']
 
 const metric = (rows: Row[] | undefined, prefix: string) => rows?.find((r) => String(r.metric).startsWith(prefix))?.value as number | undefined
+
+function members(row: Row) {
+  return String(row.top_members || row.nucleus || row.hub_pagerank || '').split('; ').filter(Boolean)
+}
+
+function frequencies(value: Row[string]) {
+  return String(value || '').split('; ').flatMap(item => {
+    const match = item.match(/^(.+) \((\d+)\)$/)
+    return match ? [{ name: match[1], count: Number(match[2]) }] : []
+  })
+}
+
+function CommunityDetail({ c }: { c: Row }) {
+  const genres = frequencies(c.genres)
+  const labeled = genres.reduce((sum, entry) => sum + entry.count, 0)
+  const companies = frequencies(c.top_companies)
+  const nucleus = String(c.nucleus || '').split('; ').filter(Boolean)
+  const k = Number(c.max_core_in_community)
+  return (
+    <div className="grid gap-5 rounded-lg bg-[var(--surface-soft)] p-4 text-sm leading-relaxed text-[var(--ink)] md:grid-cols-2 md:p-5">
+      <div className="space-y-2">
+        <h4 className="font-bold">Ai trong nhóm này?</h4>
+        <p>{members(c).join(', ')}</p>
+        {c.hub_pagerank && <p><strong>{c.hub_pagerank}</strong> có PageRank cao nhất nhóm.</p>}
+        {c.hub_internal_degree && <p><strong>{c.hub_internal_degree}</strong> có nhiều cộng sự trong nhóm nhất.</p>}
+        {!!labeled && <p>Có {labeled} thành viên được gắn nhãn thể loại, trong đó {genres[0].count} thuộc dòng {genres[0].name}.</p>}
+      </div>
+      <div className="space-y-2">
+        <h4 className="font-bold">Họ hợp tác ra sao?</h4>
+        {c.internal_edges != null && <p>Đồ thị ghi nhận <strong>{fmt(Number(c.internal_edges))} liên kết hợp tác</strong> giữa các thành viên.</p>}
+        {c.songs_performed != null && <p>Có {fmt(Number(c.songs_performed))} bài hát có ít nhất một thành viên trình bày hoặc góp giọng.</p>}
+        {companies.length > 0 && <p>Đơn vị phát hành các bài này gồm {companies.slice(0, 3).map(item => item.name + ' (' + fmt(item.count) + ' bài)').join(', ')}.</p>}
+      </div>
+      <details className="border-t border-[var(--line)] pt-3 md:col-span-2">
+        <summary className="cursor-pointer font-medium">Cách đọc mã nhóm{nucleus.length > 0 && ' và chỉ số k-core'}</summary>
+        <p className="mt-2">Mã {c.community} dùng để tra cứu nhóm trong lần phân tích này. Các nhóm được xếp theo số thành viên.</p>
+        {nucleus.length > 0 && <>
+          <p className="mt-2">Có {c.nucleus_size} thành viên đạt mức lõi cao nhất của nhóm (k = {k}). Ở mức này, mỗi người có ít nhất {k} cộng sự cùng thuộc lõi {k} trên toàn mạng, kể cả cộng sự ở nhóm khác.</p>
+          <p className="mt-2">Thành viên tiêu biểu ở mức lõi này gồm {nucleus.join(', ')}.</p>
+        </>}
+      </details>
+      <div className="empty:hidden md:col-span-2">
+                  {c.summary && <p className="mt-3 border-t border-slate-100 pt-3 text-sm leading-5 text-slate-700">{String(c.summary)}</p>}
+                  {Array.isArray(c.summary_sources) && c.summary_sources.length > 0 && <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1">{(c.summary_sources as { source_id: string; title?: string; url?: string }[]).map((source) => source.url ? <a key={source.source_id} href={source.url} target="_blank" rel="noreferrer" className="max-w-48 truncate text-xs text-blue-700 underline underline-offset-2">{source.title || source.source_id}</a> : null)}</div>}
+      </div>
+    </div>
+  )
+}
+
+function CommunityExplorer({ rows }: { rows: Row[] }) {
+  const [expanded, setExpanded] = useState(false)
+  const groups = [...rows].sort((a, b) => Number(b.size) - Number(a.size))
+  const total = groups.reduce((sum, group) => sum + Number(group.size), 0)
+  if (!total) return <Card title="Các nhóm hợp tác">Chưa có dữ liệu cộng đồng trong bản phân tích này.</Card>
+  const max = Number(groups[0].size)
+  const visible = expanded ? groups : groups.slice(0, 5)
+  return (
+    <Card title={fmt(total) + ' nghệ sĩ và nhóm nhạc thuộc ' + groups.length + ' cộng đồng hợp tác'}
+      subtitle="Louvain nhóm các nghệ sĩ dựa trên mức độ hợp tác. Chọn một nhóm để xem các liên kết và thành viên tiêu biểu.">
+      <div className="mb-3 flex items-end justify-between gap-3 text-xs font-medium text-[var(--muted)]">
+        <span>{expanded ? 'Tất cả các nhóm' : groups.length > 5 ? '5 nhóm lớn nhất' : 'Các nhóm'} · Đại diện theo PageRank</span>
+        <span className="shrink-0 pr-6">Thành viên</span>
+      </div>
+      {visible.map(c => (
+        <details key={String(c.community)} className="group border-t border-[var(--rule)] open:pb-4">
+          <summary className="grid min-h-14 cursor-pointer list-none grid-cols-[1fr_auto_1rem] items-center gap-x-3 gap-y-2 py-3 focus-visible:outline-2 [&::-webkit-details-marker]:hidden">
+            <span className="break-words text-sm font-semibold text-[var(--ink)] sm:text-base">{members(c).slice(0, 3).join(' · ') || 'Nhóm mã ' + c.community}</span>
+            <strong className="text-lg tabular-nums text-[var(--ink)]">{c.size}</strong>
+            <ChevronDown aria-hidden="true" size={16} className="group-open:rotate-180" />
+            <span className="col-span-2 h-2 overflow-hidden rounded-full bg-[var(--surface-raised)]">
+              <span className="block h-full rounded-full bg-[var(--positive)] group-open:bg-[var(--accent)]" style={{ width: (Number(c.size) / max * 100) + '%' }} />
+            </span>
+          </summary>
+          <CommunityDetail c={c} />
+        </details>
+      ))}
+      {groups.length > 5 && <button type="button" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}
+        className="min-h-11 text-sm font-semibold text-[var(--accent-strong)] underline underline-offset-4">
+        {expanded ? 'Thu gọn về 5 nhóm lớn nhất' : 'Xem tất cả ' + groups.length + ' nhóm'}
+      </button>}
+    </Card>
+  )
+}
 
 export function NetworkPage() {
   const snapshots = useAsync(api.snapshots, [])
@@ -226,40 +310,8 @@ export function NetworkPage() {
         </div>
       </div>
 
-      <Card title="Cộng đồng và hạt nhân của từng cộng đồng" subtitle="Louvain trên mạng hợp tác có trọng số; hạt nhân = thành viên thuộc lõi k lớn nhất của cộng đồng">
-        {comms.loading ? (
-          <Loading />
-        ) : (
-          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-            {(comms.data ?? [])
-              .filter((c) => Number(c.size) >= 20)
-              .map((c) => (
-                <div key={String(c.community)} className="rounded-xl border border-slate-200 p-4">
-                  <div className="flex items-center justify-between">
-                    <div className="text-sm font-semibold text-slate-900">Cộng đồng {c.community}</div>
-                    <div className="text-xs text-slate-500">{c.size} nghệ sĩ</div>
-                  </div>
-                  <div className="mt-0.5 text-xs text-slate-500">{c.main_genre || 'chưa rõ dòng nhạc'}</div>
-                  <div className="mt-3 text-xs font-medium text-slate-500">Hạt nhân (k={c.max_core_in_community ?? '–'})</div>
-                  <div className="mt-1 flex flex-wrap gap-1">
-                    {String(c.nucleus ?? c.top_members ?? '')
-                      .split('; ')
-                      .filter(Boolean)
-                      .slice(0, 8)
-                      .map((n) => (
-                        <span key={n} className="rounded-full bg-brand-50 px-2 py-0.5 text-xs text-brand-700">
-                          {n}
-                        </span>
-                      ))}
-                  </div>
-                  {c.top_companies && <div className="mt-3 truncate text-xs text-slate-500">Công ty: {String(c.top_companies).split('; ').slice(0, 3).join(', ')}</div>}
-                  {c.summary && <p className="mt-3 border-t border-slate-100 pt-3 text-sm leading-5 text-slate-700">{String(c.summary)}</p>}
-                  {Array.isArray(c.summary_sources) && c.summary_sources.length > 0 && <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1">{(c.summary_sources as { source_id: string; title?: string; url?: string }[]).map((source) => source.url ? <a key={source.source_id} href={source.url} target="_blank" rel="noreferrer" className="max-w-48 truncate text-xs text-blue-700 underline underline-offset-2">{source.title || source.source_id}</a> : null)}</div>}
-                </div>
-              ))}
-          </div>
-        )}
-      </Card>
+      {comms.error ? <ErrorBox error={comms.error} /> : comms.loading ? <Loading /> :
+        <CommunityExplorer key={graphVersion} rows={comms.data ?? []} />}
 
       <Card title="Cầu nối giữa cộng đồng" subtitle="Cạnh liên cộng đồng xếp theo betweenness có trọng số nghịch đảo của trọng số hợp tác.">
         {!(net.data.community_bridges ?? []).length ? <p className="text-sm text-slate-500">Không có cạnh cầu nối trong snapshot này.</p> : <ol className="grid gap-x-8 md:grid-cols-2">{(net.data.community_bridges ?? []).slice(0, 20).map((row, index) => <li key={String(row.relation_id)} className="flex items-center justify-between gap-3 border-t border-slate-100 py-2 text-sm"><span className="min-w-0 truncate"><span className="mr-2 font-mono text-xs text-slate-400">{index + 1}</span><Link to={`/entity/${row.a}`} className="text-slate-800 hover:text-brand-600">{row.a_name}</Link><span className="px-1 text-slate-400">↔</span><Link to={`/entity/${row.b}`} className="text-slate-800 hover:text-brand-600">{row.b_name}</Link><span className="ml-2 text-xs text-slate-400">{row.community_a}–{row.community_b}</span></span><span className="shrink-0 font-mono text-xs text-slate-500">{fmt(row.edge_betweenness, 4)}</span></li>)}</ol>}
