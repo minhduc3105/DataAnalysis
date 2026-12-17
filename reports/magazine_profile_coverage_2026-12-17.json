@@ -6,7 +6,7 @@
     "role": 224,
     "birth_date": 224,
     "hometown": 117,
-    "aliases": 68,
+    "aliases": 69,
     "legal_name": 162,
     "stage_name": 3
   },
@@ -671,9 +671,7 @@
     },
     "PER_0114": {
       "name": "Mason Nguyễn",
-      "fields": [
-        "aliases"
-      ]
+      "fields": []
     },
     "PER_2253": {
       "name": "Minh Quân",
@@ -1419,6 +1417,6 @@
     "role": 224,
     "legal_name": 162,
     "hometown": 117,
-    "aliases": 68
+    "aliases": 69
   }
 }

@@ -11,7 +11,7 @@ from time import perf_counter
 
 from dotenv import load_dotenv
 
-from app.api.artist_history import PROFILE_FIELDS, VIDEO_TYPES
+from app.api.artist_history import PROFILE_FIELDS, VIDEO_TYPES, is_artist_mv
 from app.api.magazine import _article_url_key, create_router
 from crawler import graphdb, web
 from crawler.config import INTERIM_DIR, ROOT, VN_TZ
@@ -275,7 +275,7 @@ def verify(driver, as_of):
             if first_stats is not None:
                 expected = {
                     "videos": len(items),
-                    "official_mvs": sum(item["video_type"] == "official_mv" for item in items),
+                    "official_mvs": sum(is_artist_mv(item) for item in items),
                     "works": len({work["id"] for item in items for work in item["works"]}),
                 }
                 if first_stats != expected:
@@ -293,7 +293,7 @@ def verify(driver, as_of):
             elapsed = perf_counter() - started
             official = all_pages(videos, artist_id, kind="official_mv")
             if {item["document_id"] for item in official} != {
-                item["document_id"] for item in video_rows if item["video_type"] == "official_mv"
+                item["document_id"] for item in video_rows if is_artist_mv(item)
             }:
                 raise RuntimeError(f"Danh sách MV không khớp cho {artist_id}")
             checked[artist_id] = {"articles": len(web_rows), "videos": len(video_rows),

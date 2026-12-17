@@ -8,7 +8,7 @@ const NAV = [
   { to: '/trends', label: 'Xu hướng' },
 ]
 const EXPLORE = [
-  { to: '/explain', label: 'Vì sao liên quan?' }, { to: '/ask', label: 'Hỏi đáp có nguồn' }, { to: '/network', label: 'Mạng âm nhạc' },
+  { to: '/explain', label: 'Vì sao liên quan?' }, { to: '/ask', label: 'Hỏi đáp' }, { to: '/network', label: 'Mạng âm nhạc' },
 ]
 
 export function Layout() {

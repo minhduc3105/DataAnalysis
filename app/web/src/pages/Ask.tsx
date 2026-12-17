@@ -100,17 +100,7 @@ export function AskPage() {
   const followUp = suggestions?.mode === 'follow_up'
   return (
     <div className="space-y-6">
-      <PageHeader title="Hỏi đáp có nguồn" subtitle="Hỏi về nghệ sĩ, bài hát, công ty; câu trả lời đi theo quan hệ trong đồ thị và kèm bằng chứng." />
-      <button type="button" className="ask-example min-h-9 text-sm underline" disabled={loading} onClick={() => {
-        clearResult()
-        history.current = []
-        requestHistory.current = []
-        setQuestion('')
-        setDateFrom('')
-        setDateTo('')
-        setRelationTypes([])
-        void loadSuggestions()
-      }}>Bắt đầu lượt hỏi mới</button>
+      <PageHeader title="Hỏi đáp" subtitle="Hỏi về nghệ sĩ, bài hát, công ty; câu trả lời đi theo quan hệ trong đồ thị và kèm bằng chứng." />
       <form onSubmit={(event) => { event.preventDefault(); void submit(question) }}>
         <Card>
           <textarea aria-label="Câu hỏi" disabled={loading} value={question} onChange={(e) => { clearResult(); setQuestion(e.target.value) }} rows={3} maxLength={1200} placeholder="Đặt câu hỏi về nghệ sĩ, tác phẩm, công ty hoặc tin mới…" className="w-full resize-y rounded-lg border border-slate-300 p-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-700 focus:outline-none" />
