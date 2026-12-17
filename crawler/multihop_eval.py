@@ -65,6 +65,11 @@ def _covered_hops(q: dict, evidence: list[tuple[str | None, str]]) -> int:
 def score_one(q: dict, method: str, result: dict, seconds: float) -> dict:
     n_hops = len(q["expected_relations"])
     retrieved = _retrieved_evidence(result.get("retrieval", {}), method)
+    if method == "graph":
+        for source in result.get("sources", []):
+            for edge in source.get("graph_path", []):
+                if source.get("source_id") and edge.get("relation_id"):
+                    retrieved.setdefault(source["source_id"], (edge["relation_id"], _norm(source.get("text") or "")))
     cited = [retrieved[sid] for sid in result.get("source_ids", []) if sid in retrieved]
     answer = _norm(result.get("answer", "")) if result.get("status") == "ok" else ""
     hits = [e for e in q["answer_entities"] if re.search(rf"(?<!\w){re.escape(_norm(e))}(?!\w)", answer)]

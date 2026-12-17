@@ -119,15 +119,15 @@ class AskIdentityTest(unittest.TestCase):
         self.assertIn("“Mr. Justin”", result["answer"])
 
     def test_known_collaboration_keeps_date_filters(self):
-        with patch("crawler.retrieval.retrieve_graph", return_value={}) as retrieve:
+        with patch("crawler.ask_operations.credits", return_value=[]) as retrieve:
             ask(AskRequest(question="Snoop Dog từng hợp tác với ai?", date_from="2024-01-01"))
-        self.assertEqual(retrieve.call_args.args[4], "2024-01-01")
-        self.assertEqual([row["id"] for row in retrieve.call_args.kwargs["seeds"]], ["PER_2141"])
+        self.assertEqual(retrieve.call_args.args[3], "2024-01-01")
+        self.assertEqual([retrieve.call_args.args[1]], ["PER_2141"])
 
     def test_discography_resolves_the_complete_name(self):
-        with patch("crawler.retrieval.retrieve_graph", return_value={}) as retrieve:
+        with patch("crawler.ask_operations.credits", return_value=[]) as retrieve:
             ask(AskRequest(question="justin bieber có các bài hát nào"))
-        self.assertEqual([row["id"] for row in retrieve.call_args.kwargs["seeds"]], ["bieber"])
+        self.assertEqual([retrieve.call_args.args[1]], ["bieber"])
 
     def test_discography_without_profile_never_retrieves_prefix(self):
         with patch("crawler.retrieval.retrieve_graph") as retrieve:
@@ -206,6 +206,6 @@ class AskIdentityTest(unittest.TestCase):
             self.assertEqual([row["id"] for row in retrieve.call_args.kwargs["seeds"]], ["GRO_TEST"])
 
     def test_band_qualifier_also_handles_explicit_discography_subject(self):
-        with patch("crawler.retrieval.retrieve_graph", return_value={}) as retrieve:
+        with patch("crawler.ask_operations.credits", return_value=[]) as retrieve:
             ask(AskRequest(question="Nhóm nhạc THE FLOB trình bày những bài hát nào?"))
-            self.assertEqual([row["id"] for row in retrieve.call_args.kwargs["seeds"]], ["GRO_TEST"])
+            self.assertEqual([retrieve.call_args.args[1]], ["GRO_TEST"])

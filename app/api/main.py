@@ -19,7 +19,7 @@ from crawler.analysis import OUT as ANALYSIS_DIR
 from crawler.graphdb import connect
 from crawler.edge_rules import trusted_edge
 from crawler.model_contract import RELATION_SIGNATURES
-from crawler import ask_suggest, guardrails, query_understanding, retrieval
+from crawler import ask_operations, ask_suggest, guardrails, query_understanding, retrieval
 from crawler.config import VN_TZ, RAW_DIR, INTERIM_DIR
 from app.api.magazine import create_router as create_magazine_router
 
@@ -602,7 +602,18 @@ class WatchRequest(BaseModel):
     entity_id: str
 
 
+class AskTurn(BaseModel):
+    artist_ids: list[str] = Field(default_factory=list, max_length=2)
+    work_id: str | None = Field(None, max_length=100)
+    operation: str | None = Field(None, max_length=50)
+    date_from: str | None = None
+    date_to: str | None = None
+
+
 class AskRequest(BaseModel):
+    page: int = Field(1, ge=1, le=10000)
+    conversation_context: list[AskTurn] = Field(default_factory=list, max_length=3)
+    context_artist_ids: list[str] = Field(default_factory=list, max_length=2)
     question: str = Field(min_length=4, max_length=1200)
     method: str = "graph"
     max_hops: int = Field(default=3, ge=1, le=3)
@@ -943,7 +954,33 @@ def explain(body: ExplainRequest) -> dict:
 
 @app.post("/api/ask")
 def ask(body: AskRequest) -> dict:
-    return run_ask(body, DRIVER.get("neo4j"))
+    started = monotonic()
+    result = run_ask(body, DRIVER.get("neo4j"))
+    retrieval.logger.info("Ask result status=%s op=%s sources=%d duration_ms=%.0f",
+                          result.get("status"), result.get("query_analysis", {}).get("operation", "retrieval"),
+                          len(result.get("source_ids", [])), (monotonic()-started)*1000)
+    if result.get("status") not in {"ok", "partial"}:
+        return result
+    analysis = result.get("query_analysis", {})
+    seeds = result.get("retrieval", {}).get("seeds", [])
+    artists = [a["id"] for a in seeds if a["type"] in retrieval.ARTISTS]
+    songs = {a["id"] for a in seeds if a["type"] == "Song"}
+    for source in result.get("sources", []):
+        for edge in source.get("graph_path", []):
+            if edge.get("relation") in ask_operations.ARTIST_ROLES:
+                songs.add(edge["target"])
+    turn = AskTurn(artist_ids=artists if len(artists) <= 2 else [],
+                   work_id=next(iter(songs)) if len(songs) == 1 else None,
+                   operation=analysis.get("operation"), date_from=body.date_from, date_to=body.date_to)
+    result["conversation_context"] = [*body.conversation_context[-2:], turn]
+    result["time_scope"] = {"from": analysis.get("from") or body.date_from,
+                            "to": analysis.get("to") or body.date_to,
+                            "basis": "publication" if analysis.get("operation") else analysis.get("temporal", {}).get("basis")}
+    if analysis.get("operation") == "latest" and not result.get("limitations"):
+        result["time_scope"]["basis"] = "release"
+    if result.get("source_ids") and not result.get("claims"):
+        result["claims"] = [{"text": result["answer"], "source_ids": result["source_ids"]}]
+    return result
 
 
 def run_ask(body: AskRequest, driver, *, proof_only=False) -> dict:
@@ -957,6 +994,35 @@ def run_ask(body: AskRequest, driver, *, proof_only=False) -> dict:
         retrieval.logger.info("Ask blocked: invalid_or_unsafe_input")
         raise HTTPException(400, guardrails.REFUSAL)
     with driver.session() as session:
+        if body.method == "graph":
+            question = re.sub(r"^ai (?:viết|viet)(?: nhạc| nhac)? (?!(?:lời|loi) )", "Ai sáng tác ", question, flags=re.I)
+            v = guardrails.folded(question).strip(" ?!.")
+            if body.conversation_context:
+                last = body.conversation_context[-1]
+                body = body.model_copy(update={"context_artist_ids": last.artist_ids})
+                switch = re.fullmatch(r"(?:the )?con (.+?)(?: thi sao)?", v)
+                if switch and last.operation in {"activity", "latest", "count_works", "list_works", "partners"}:
+                    candidates = retrieval._mentioned_entities(session, question, 8)
+                    matches = [r for r in candidates if r["type"] in retrieval.ARTISTS and
+                               switch[1] in {guardrails.folded(alias) for alias in r["names"]}]
+                    if len(matches)==1:
+                        suffix = {"activity":" có hoạt động gì gần đây?", "latest":" mới ra bài nào?",
+                                  "count_works":" có bao nhiêu bài hát?", "list_works":" có những bài hát nào?",
+                                  "partners":" từng hợp tác với ai?"}[last.operation]
+                        question = matches[0]["name"] + suffix
+                if re.fullmatch(r"(?:ai|nguoi nao) (?:san xuat|hat|trinh bay|sang tac|viet|phat hanh) (?:bai|ca khuc|mv)(?: hat)? (?:do|nay|ay)", v):
+                    song = session.run("MATCH (n:Song {entity_id:$id}) RETURN n.name AS name", id=last.work_id).single()
+                    if not song or not guardrails.safe_output(song["name"]):
+                        return {"status": "ambiguous_intent", "answer": "Bạn muốn hỏi về bài hát nào?", "source_ids": []}
+                    question = re.sub(r"(?:bài|bai|ca khúc|ca khuc|mv)(?: hát| hat)? (?:đó|do|này|nay|ấy|ay)[?!. ]*$",
+                                      lambda _: "bài hát " + song["name"], question, flags=re.I)
+                elif re.fullmatch(r"(?:hai nguoi|ho)(?: nay)? (?:co )?(?:may|bao nhieu) (?:bai|ca khuc) chung", v):
+                    ids = list(dict.fromkeys(i for t in reversed(body.conversation_context) for i in t.artist_ids))
+                    if len(ids) != 2:
+                        return {"status":"ambiguous_intent", "answer":"Bạn muốn hỏi hai nghệ sĩ nào?", "source_ids":[]}
+                    names = [r["name"] for r in session.run("MATCH (n:Entity) WHERE n.entity_id IN $ids AND (n:Person OR n:Group) RETURN n.name AS name", ids=ids)]
+                    if len(names)==2 and all(guardrails.safe_output(n) for n in names):
+                        question = " và ".join(names) + " có mấy bài chung?"
         role_list = retrieval.season_role_list(
             session, question, body.date_from, body.date_to, body.relation_types,
         )
@@ -964,6 +1030,25 @@ def run_ask(body: AskRequest, driver, *, proof_only=False) -> dict:
             return role_list
         seeds, artist_intent, direct = retrieval.resolve_question(session, question)
         parts = query_understanding.clauses(question)
+        if body.method == "graph" and len(parts) == 1:
+            if re.search(r"\bpage ?rank\b", guardrails.folded(question)) and not direct:
+                artists = [s for s in seeds if s["type"] in retrieval.ARTISTS]
+                if len(artists) == 1 and not body.date_from and not body.date_to and not body.relation_types:
+                    scores = _artist_scores()
+                    row = next((r for r in scores if r["entity_id"] == artists[0]["id"]), None)
+                    if row and row["pagerank_normalized"] is not None:
+                        score = f'{row["pagerank_normalized"]:.6f}'.replace(".", ",")
+                        fact = f'{row["name"]} có PageRank {score}, bậc {int(row["degree"])} trong mạng hợp tác nghệ sĩ.'
+                        explanation = (" PageRank được chia cho tổng điểm của toàn mạng nghệ sĩ. Điểm phụ thuộc vào cả "
+                                       "điểm của cộng sự và cách họ phân bổ trọng số liên kết.")
+                        return {"status":"ok", "answer": fact + explanation, "source_ids":["artist_metrics"],
+                                "sources":[{"source_id":"artist_metrics","text":fact,"title":"Bảng chỉ số mạng hợp tác hiện tại",
+                                            "evidence_type":"snapshot","url":"/api/rankings?measure=pagerank&limit=200" if sum(r["pagerank"] > row["pagerank"] for r in scores)<200 else ""}],
+                                "retrieval":{"seeds":artists}, "query_analysis":{"operation":"pagerank"}}
+                return {"status":"ambiguous_intent", "answer":"Hãy chọn một nghệ sĩ và bỏ lọc ngày, quan hệ để tra PageRank của mạng hiện tại.", "source_ids":[]}
+            result = ask_operations.respond(session, body, question, seeds, direct)
+            if result is not None:
+                return result
         interpretations = []
         mentioned = {}
         clarifications = []
@@ -992,6 +1077,10 @@ def run_ask(body: AskRequest, driver, *, proof_only=False) -> dict:
             return {**clarifications[0], "query_analysis": analysis}
         if direct and len(parts) == 1:
             return {**direct, "query_analysis": analysis}
+        if status == "ok" and body.method == "graph" and len(parts) == 1 and analysis["method"] == "semantic":
+            result = ask_operations.respond(session, body, question, seeds, direct, analysis=analysis)
+            if result is not None:
+                return result
         if status == "ambiguous":
             subject = seeds[0] if seeds else None
             name = subject["name"] if subject else ""

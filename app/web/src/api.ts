@@ -181,12 +181,25 @@ export interface AnalysisSnapshot {
   periods?: number[][]
 }
 
+export interface AskTurn {
+  artist_ids: string[]
+  work_id?: string | null
+  operation?: string | null
+  date_from?: string | null
+  date_to?: string | null
+}
+
 export interface AnswerResult {
+  claims?: { text: string; source_ids: string[] }[]
+  conversation_context?: AskTurn[]
+  pagination?: { page: number; total: number; has_more: boolean }
+  calculation?: { unit: string; counts: number[]; roles: string[] }
+  time_scope?: { from?: string | null; to?: string | null; basis?: string | null }
   clarification_questions?: string[]
   status: string
   answer: string
   source_ids: string[]
-  sources?: { source_id: string; graph_path?: { source: string; target: string }[]; text: string; url: string; title: string; published_at?: string | null }[]
+  sources?: { source_id: string; evidence_type?: 'graph' | 'press' | 'mention' | 'snapshot'; graph_path?: { source: string; target: string }[]; text: string; url: string; title: string; published_at?: string | null }[]
   retrieval?: Record<string, unknown>
 }
 
@@ -263,7 +276,7 @@ export const api = {
       if (!res.ok) throw new ApiError((await res.json().catch(() => null))?.detail ?? res.statusText, res.status)
       return readSourceJson<PathResult>(res)
     }),
-  ask: (body: { question: string; method: 'graph' | 'vector'; max_hops?: number; relation_types?: string[]; date_from?: string; date_to?: string }) =>
+  ask: (body: { question: string; page?: number; conversation_context?: AskTurn[]; context_artist_ids?: string[]; method: 'graph' | 'vector'; max_hops?: number; relation_types?: string[]; date_from?: string; date_to?: string }) =>
     fetch('/api/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout(50_000) }).then(async (res) => {
       if (!res.ok) {
         const detail: unknown = (await res.json().catch(() => null))?.detail

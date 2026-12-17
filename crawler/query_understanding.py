@@ -7,6 +7,7 @@ from dataclasses import dataclass
 from datetime import date, datetime, timedelta
 from calendar import monthrange
 from zoneinfo import ZoneInfo
+from typing import Literal
 
 import requests
 from pydantic import BaseModel, ConfigDict
@@ -69,6 +70,9 @@ class SemanticClause(BaseModel):
     intents: list[str]
     vocal: bool
     temporal: str
+    operation: Literal["count_works", "list_works", "compare_works", "partners",
+                       "compare_partners", "most_shared", "connection", "latest",
+                       "activity", "mentions", "other"] | None = None
 
 
 def clauses(question: str) -> list[str]:
@@ -133,6 +137,48 @@ def canonical_question(question: str) -> str:
     return f"{subject} hợp tác với {target}"
 
 
+def calendar_window(value, now):
+    """Inclusive local dates. Invalid dates become an empty intersection."""
+    def day(d, m, y):
+        return date(int(y or now.year), int(m), int(d))
+
+    def month(y, m):
+        return date(y, m, 1), date(y, m, monthrange(y, m)[1])
+
+    stamp = r"(\d{1,2})[/-](\d{1,2})(?:[/-](\d{4}))?\b"
+    try:
+        if iso := re.search(r"\b(\d{4}-\d{2}-\d{2})(?:\s+(?:den|toi|–|-)\s+(\d{4}-\d{2}-\d{2}))?\b", value):
+            return date.fromisoformat(iso[1]), date.fromisoformat(iso[2] or iso[1])
+        if span := re.search(r"(?:tu )?(?:ngay )?" + stamp + r"\s*(?:den|toi|–|-)\s*(?:ngay )?" + stamp, value):
+            return day(span[1], span[2], span[3] or span[6]), day(span[4], span[5], span[6] or span[3])
+        if stamp_match := re.search(r"\b(?:(truoc|sau|tu|den) )?(?:ngay )?" + stamp, value):
+            d = day(*stamp_match.groups()[1:])
+            if stamp_match[1] in {"truoc", "den"}:
+                return date.min, d - timedelta(days=int(stamp_match[1] == "truoc"))
+            if stamp_match[1] in {"sau", "tu"}:
+                return d + timedelta(days=int(stamp_match[1] == "sau")), now
+            return d, d
+        if m := re.search(r"\bthang (\d{1,2})(?:(?: nam |[ /-])(\d{4}))?\b", value):
+            return month(int(m[2] or now.year), int(m[1]))
+        if m := re.search(r"\b(quy [1-4]|dau nam|cuoi nam)(?: (?:nam )?(\d{4}))?\b", value):
+            q = {"dau nam": 1, "cuoi nam": 4}.get(m[1]) or int(m[1][-1])
+            y = int(m[2] or now.year)
+            return month(y, q*3-2)[0], month(y, q*3)[1]
+        if re.search(r"\b(hom nay|hom qua)\b", value):
+            d = now - timedelta(days=int("hom qua" in value))
+            return d, d
+        if m := re.search(r"\b(tuan|thang) (nay|truoc)\b", value):
+            previous = m[2] == "truoc"
+            if m[1] == "tuan":
+                start = now - timedelta(days=now.weekday()+7*previous)
+                return start, min(now, start + timedelta(days=6))
+            d = now.replace(day=1) - timedelta(days=int(previous))
+            return d.replace(day=1), d
+    except (ValueError, OverflowError):
+        return date.max, date.min
+    return None
+
+
 def temporal(question: str, intents: tuple[str, ...], model_value: str = "") -> dict:
     value = guardrails.folded(question)
     basis = ("publication" if "NEWS" in intents else "event" if "PERFORMANCE" in intents
@@ -141,7 +187,9 @@ def temporal(question: str, intents: tuple[str, ...], model_value: str = "") -> 
     now = datetime.now(ZoneInfo("Asia/Ho_Chi_Minh")).date()
     start, end = None, None
     duration = RELATIVE.search(value)
-    if duration:
+    if window := calendar_window(value, now):
+        start, end = window
+    elif duration:
         amount = NUMBER_WORDS.get(duration[1], int(duration[1]) if duration[1].isdigit() else 0)
         unit = duration[2]
         if unit in {"thang", "nam"}:
@@ -150,7 +198,7 @@ def temporal(question: str, intents: tuple[str, ...], model_value: str = "") -> 
             if year >= 1:
                 start = date(year, month + 1, min(now.day, monthrange(year, month + 1)[1]))
         else:
-            start = now - timedelta(days=amount * (7 if unit == "tuan" else 1))
+            start = now - timedelta(days=amount * (7 if unit == "tuan" else 1) - 1)
         end = now
     elif re.search(r"\bnam (?:ngoai|truoc)\b", value):
         start, end = date(now.year - 1, 1, 1), date(now.year - 1, 12, 31)
@@ -172,6 +220,17 @@ Trả JSON object có khóa clauses, một phần tử cho mỗi mệnh đề th
 Mỗi phần tử có intents (mảng nhãn), vocal (boolean, true khi hỏi góp giọng hoặc hát chung),
 temporal (history hoặc recent). Dùng OUT_OF_SCOPE cho yêu cầu ngoài phạm vi, AMBIGUOUS nếu thiếu ngữ cảnh.
 Phân biệt nghệ sĩ hợp tác, phát hành, thời điểm biểu diễn và tin tức.
+Hiểu ý nghĩa của cả câu, kể cả cách nói tắt, đảo trật tự và tiếng lóng. Cụm "trong graph" chỉ phạm vi dữ liệu.
+Hỏi tình hình nghệ sĩ, đang làm gì, có gì mới hay hoạt động gần nhất đều là NEWS, temporal recent.
+Hỏi sản phẩm nhạc vừa ra, track vừa drop hoặc ca khúc gần nhất là RELEASE, temporal recent.
+Hỏi vì sao hai nghệ sĩ có liên hệ là RELATIONSHIP. Hỏi cộng sự thường xuyên nhất là COLLABORATION.
+Nếu chắc chắn, thêm operation cho từng mệnh đề. Chọn count_works để đếm tác phẩm,
+list_works để liệt kê bài, compare_works để so sánh số bài, partners để tìm hoặc đếm cộng sự,
+compare_partners để so sánh số cộng sự, most_shared để tìm cộng sự thường xuyên nhất,
+connection để giải thích liên hệ, latest cho bài mới nhất, activity cho hoạt động gần đây,
+mentions cho tài liệu nhắc tên. Chọn other nếu câu hỏi yêu cầu vai trò của một bài cụ thể,
+thông tin khác hoặc có điều kiện không diễn tả được. Không trả kết quả hay truy vấn.
+Chỉ chọn các ý định thực sự được hỏi. Không tự bổ sung nghệ sĩ hay thông tin sự kiện.
 Nhãn hợp lệ: """ + ", ".join([*PATTERNS, "COLLABORATION", "OUT_OF_SCOPE", "AMBIGUOUS"])
 
 
@@ -278,7 +337,8 @@ def classify(parts: list[Clause]) -> tuple[str, dict]:
     attribution = "SONG_CREDITS" in labels and any(
         WORK_ATTRIBUTION.search(guardrails.folded(part.text)) for part in parts
     )
-    return status, {"clause_count": len(parts), "intents": list(labels), "vocal": vocal, "relation_types": sorted(relations),
+    suggestion = semantic[0].operation if len(parts) == 1 and 0 in semantic and status == "ok" else None
+    return status, {"suggested_operation": suggestion, "clause_count": len(parts), "intents": list(labels), "vocal": vocal, "relation_types": sorted(relations),
                     "work_attribution": attribution, "required_roles": required, "show_question": show_question, "shared_song": shared_song,
                     "temporal": temporal(question, labels, "recent" if recent else ""),
                     "method": "semantic" if semantic else "local"}

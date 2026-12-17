@@ -27,6 +27,8 @@ export function AskPage() {
   const [suggestions, setSuggestions] = useState<AskSuggestions | null>(null)
   const [suggesting, setSuggesting] = useState(true)
   const suggestRequest = useRef(0)
+  const history = useRef<AnswerResult['conversation_context']>([])
+  const requestHistory = useRef<AnswerResult['conversation_context']>([])
 
   // Chỉ lấy kết quả của lần gọi gần nhất; gợi ý lỗi thì ẩn đi, không thay bằng câu viết sẵn.
   const loadSuggestions = async (body: Parameters<typeof api.askSuggestions>[0] = {}) => {
@@ -59,7 +61,7 @@ export function AskPage() {
     setSuggesting(false)
   }
 
-  const submit = async (text: string) => {
+  const submit = async (text: string, page = 1, paging = false) => {
     const asked = text.trim()
     if (loading || asked.length < 4) return
     setQuestion(asked)
@@ -71,7 +73,9 @@ export function AskPage() {
         date_from: dateFrom || undefined,
         date_to: dateTo || undefined,
       }
-      const answer = await api.ask({ question: asked, method: 'graph', ...filters })
+      if (!paging) requestHistory.current = history.current
+      const answer = await api.ask({ question: asked, method: 'graph', page, conversation_context: requestHistory.current, ...filters })
+      if (answer.conversation_context) history.current = answer.conversation_context
       setResult(answer)
       if (answer.status === 'ok' && entityIds(answer).length) {
         void loadSuggestions({ question: asked, entity_ids: entityIds(answer), ...filters })
@@ -84,13 +88,29 @@ export function AskPage() {
       setLoading(false)
     }
   }
-  const sources = [...new Map(result?.sources?.map((source) => [
-    JSON.stringify([source.url, source.text]), source,
-  ])).values()]
+  const cited = (result?.sources ?? []).filter(s => result?.source_ids?.includes(s.source_id))
+  const sourceKey = (s: typeof cited[number]) => JSON.stringify([s.evidence_type, s.url, s.text])
+  const sources = [...new Map(cited.map(s => [sourceKey(s), s])).values()]
+  const references = (ids: string[]) => [...new Set(cited.filter(s => ids.includes(s.source_id))
+    .map(s => sources.findIndex(t => sourceKey(s) === sourceKey(t)) + 1))]
+  const page = result?.pagination
+  const claims = result?.claims ?? []
+  const header = claims.length && result?.answer.endsWith(claims.map(c => c.text).join('\n'))
+    ? result.answer.slice(0, -claims.map(c => c.text).join('\n').length).trim() : result?.answer
   const followUp = suggestions?.mode === 'follow_up'
   return (
     <div className="space-y-6">
       <PageHeader title="Hỏi đáp có nguồn" subtitle="Hỏi về nghệ sĩ, bài hát, công ty; câu trả lời đi theo quan hệ trong đồ thị và kèm bằng chứng." />
+      <button type="button" className="ask-example min-h-9 text-sm underline" disabled={loading} onClick={() => {
+        clearResult()
+        history.current = []
+        requestHistory.current = []
+        setQuestion('')
+        setDateFrom('')
+        setDateTo('')
+        setRelationTypes([])
+        void loadSuggestions()
+      }}>Bắt đầu lượt hỏi mới</button>
       <form onSubmit={(event) => { event.preventDefault(); void submit(question) }}>
         <Card>
           <textarea aria-label="Câu hỏi" disabled={loading} value={question} onChange={(e) => { clearResult(); setQuestion(e.target.value) }} rows={3} maxLength={1200} placeholder="Đặt câu hỏi về nghệ sĩ, tác phẩm, công ty hoặc tin mới…" className="w-full resize-y rounded-lg border border-slate-300 p-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-700 focus:outline-none" />
@@ -123,7 +143,15 @@ export function AskPage() {
       </details>
       {result?.answer && <div role="status">
         <Card title={result.status.startsWith('ambiguous_') ? 'Cần làm rõ câu hỏi' : result.status === 'partial' ? 'Đã xác nhận một phần' : 'Câu trả lời'}>
-          <p className="whitespace-pre-wrap break-words text-sm text-slate-700">{result.answer}</p>
+          {header && <p className="mb-2 whitespace-pre-wrap break-words text-sm text-slate-700">{header}</p>}
+          {claims.map((claim, index) => <p key={index} className="mb-1 whitespace-pre-wrap break-words text-sm text-slate-700">
+            {claim.text} {references(claim.source_ids).map(n => <a className="mr-1 underline" key={n} href={'#proof-' + n} aria-label={'Nguồn ' + n}>[{n}]</a>)}
+          </p>)}
+          {page && (page.has_more || page.page > 1) && <nav aria-label="Trang kết quả" className="mt-3 flex items-center gap-4 text-sm">
+            <button type="button" className="min-h-10 underline disabled:opacity-40" disabled={loading || page.page === 1} onClick={() => void submit(question, page.page - 1, true)}>Trang trước</button>
+            <span>Trang {page.page}/{Math.ceil(page.total / 10)}</span>
+            <button type="button" className="min-h-10 underline disabled:opacity-40" disabled={loading || !page.has_more} onClick={() => void submit(question, page.page + 1, true)}>Trang sau</button>
+          </nav>}
           {!!result.clarification_questions?.length && <ul className="mt-3 space-y-1">
             {result.clarification_questions.map((item) => <li key={item}>
               <button type="button" disabled={loading} onClick={() => void submit(item)} className="ask-example min-h-8 text-left underline underline-offset-2">{item}</button>
@@ -131,8 +159,11 @@ export function AskPage() {
           </ul>}
         </Card>
       </div>}
-      {!!sources.length && <Card title="Bằng chứng" subtitle={result?.status === 'ok' || result?.status === 'partial' ? 'Nguồn được trích trong câu trả lời' : 'Tài liệu liên quan, chưa đủ để kết luận'}>
-        <ul className="space-y-3">{sources.map((source) => <li key={source.source_id} className="text-sm">
+      {!!sources.length && <Card title={sources[0].evidence_type === 'press' ? 'Thông tin từ báo chí'
+        : sources[0].evidence_type === 'mention' ? 'Tài liệu nhắc tên' : sources[0].evidence_type === 'snapshot' ? 'Dữ liệu phân tích' : 'Bằng chứng trực tiếp'}
+        subtitle="Nguồn được trích trong câu trả lời">
+        <ul className="space-y-3">{sources.map((source, index) => <li id={'proof-' + (index+1)} key={source.source_id} className="scroll-mt-24 break-words text-sm">
+            <strong>[{index + 1}]</strong>
             <p className="text-slate-700">“{source.text}”</p>
             {source.url ? <a href={source.url} target="_blank" rel="noreferrer" className="mt-1 inline-flex items-center gap-1 text-xs text-blue-800 hover:underline">{source.title || source.source_id}<ExternalLink aria-hidden="true" className="h-3 w-3 shrink-0" /></a>
               : <span className="mt-1 text-xs text-slate-600">{source.title || source.source_id}</span>}

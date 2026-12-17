@@ -296,7 +296,7 @@ SONG_CREDITS = {"PERFORMED", "FEATURED_ON"}
 
 ACTIVITY = re.compile(
     r"^(.+?) (?:(?:da |tung |gan day )?(?:hop tac|ket hop|song ca|hat cung) (?:voi )?(.+?)"
-    r"|(?:da |tung |gan day )?(?:phat hanh|bieu dien|hoat dong)\b.*)$"
+    r"|(?:da |tung |gan day |co )?(?:phat hanh|bieu dien|hoat dong)\b.*)$"
 )
 PAIR_ACTIVITY = re.compile(
     r"^(.+?) (?:va|voi) (.+?) (?:da |tung |co )?(?:hop tac|ket hop|song ca|hat cung)(?: .*|)$"
@@ -708,7 +708,7 @@ def answer(question: str, retrieval: dict[str, Any], method: str, *, proof_only=
             names = {node.get("id"): node.get("name", node.get("id", "")) for node in item.get("nodes", [])}
             for edge in item.get("edges", []):
                 link = {
-                    "relation": edge.get("relation"),
+                    "relation": edge.get("relation"), "relation_id": edge.get("relation_id"),
                     "source": edge.get("source"), "source_name": names.get(edge.get("source")),
                     "target": edge.get("target"), "target_name": names.get(edge.get("target")),
                 }
@@ -747,9 +747,10 @@ def answer(question: str, retrieval: dict[str, Any], method: str, *, proof_only=
     payload = {"schema_version": SCHEMA_VERSION, "question": question, "context": context[:40]}
 
     def evidence_only(status: str, message: str) -> dict:
-        return {"status": status, "answer": message, "source_ids": [], "sources": [c for c in context if not subjects or any(
-            _mentions_artist(f"{c['text']} {c.get('title') or ''}", row) for row in subjects
-        )][:6], "retrieval": retrieval}
+        # Research clients inspect uncited hits on timeouts and in vector mode. Never present these as proof.
+        related = [dict(c, evidence_type="related") for c in context[:6]] if method == "vector" or status == "answer_unavailable" else []
+        return {"status": status, "answer": message, "source_ids": [], "sources": related,
+                "retrieval": retrieval}
 
     attribution_message = ""
     if analysis.get("work_attribution") and method == "graph":
@@ -759,7 +760,7 @@ def answer(question: str, retrieval: dict[str, Any], method: str, *, proof_only=
 
     backend = os.getenv("ASK_ANSWER_BACKEND", "model-api")
     if backend == "evidence" or (backend == "openrouter" and method != "graph"):
-        return evidence_only("evidence_only", "Đây là các đoạn trích liên quan tìm được trong kho dữ liệu.")
+        return evidence_only("evidence_only", "Chế độ này chỉ truy xuất tài liệu, chưa xác nhận câu trả lời.")
     if method == "graph" and intents and analysis.get("clause_count", 1) == 1:
         from .ask_facts import credit_answer, show_answer, shared_performance
 
@@ -789,11 +790,11 @@ def answer(question: str, retrieval: dict[str, Any], method: str, *, proof_only=
     except (ModelServiceError, requests.RequestException, ValueError) as exc:
         code = exc.response.status_code if isinstance(exc, requests.HTTPError) and exc.response is not None else None
         logger.warning("Ask answer unavailable (%s, HTTP %s)", type(exc).__name__, code)
-        return evidence_only("answer_unavailable", "Đã tìm được bằng chứng. Dịch vụ soạn câu trả lời hiện chưa phản hồi.")
+        return evidence_only("answer_unavailable", "Dịch vụ soạn câu trả lời hiện chưa phản hồi.")
     if result.get("schema_version") != SCHEMA_VERSION or not str(result.get("model_version", "")).strip():
-        return evidence_only("model_contract_error", "Đã tìm được bằng chứng. Dịch vụ chưa trả câu trả lời đúng định dạng.")
+        return evidence_only("model_contract_error", "Dịch vụ chưa trả câu trả lời đúng định dạng.")
     if result.get("status") == "model_contract_error":
-        return evidence_only("model_contract_error", "Đã tìm được bằng chứng. Dịch vụ chưa trả câu trả lời đúng định dạng.")
+        return evidence_only("model_contract_error", "Dịch vụ chưa trả câu trả lời đúng định dạng.")
     if result.get("status") == "insufficient_evidence":
         return evidence_only("insufficient_evidence", attribution_message or "Các bằng chứng được tìm thấy chưa đủ để kết luận câu hỏi này.")
     allowed = {c["source_id"] for c in payload["context"]}
@@ -802,10 +803,10 @@ def answer(question: str, retrieval: dict[str, Any], method: str, *, proof_only=
         returned_ids = []
     source_ids = list(dict.fromkeys(str(s) for s in returned_ids if str(s) in allowed))
     if not source_ids:
-        return evidence_only("invalid_citations", "Đã tìm được bằng chứng. Câu trả lời chưa có trích dẫn hợp lệ.")
+        return evidence_only("invalid_citations", "Câu trả lời chưa có trích dẫn hợp lệ.")
     answer_text = str(result.get("answer", "")).strip()
     if not answer_text or not guardrails.safe_output(answer_text):
-        return evidence_only("empty_answer", "Đã tìm được bằng chứng. Dịch vụ chưa trả nội dung.")
+        return evidence_only("empty_answer", "Dịch vụ chưa trả nội dung.")
     cited = [c for c in payload["context"] if c["source_id"] in source_ids]
     if method == "graph" and len(analysis.get("required_roles", [])) >= 2 and analysis.get("clause_count", 1) == 1:
         from .ask_facts import covers
@@ -818,6 +819,10 @@ def answer(question: str, retrieval: dict[str, Any], method: str, *, proof_only=
     cited_text = " ".join(
         f"{' '.join(c['text'].split())[:SNIPPET_CHARS]} {(c.get('title') or '')[:120]}" for c in cited
     )
+    # The generator cannot invent a number, a date or an aggregate from a top-k excerpt.
+    numbers = set(re.findall(r"\b\d+\b", answer_text))
+    if numbers - set(re.findall(r"\b\d+\b", cited_text)):
+        return evidence_only("insufficient_evidence", "Có số liệu chưa đối chiếu được với nguồn.")
     if (IDENTITY_CLAIM.search(guardrails.folded(answer_text))
             or any(not _mentions_artist(cited_text, artist) for artist in subjects)
             or (subjects and unsupported_names(answer_text, "", cited_text))):
@@ -835,7 +840,7 @@ def answer(question: str, retrieval: dict[str, Any], method: str, *, proof_only=
             approved = review.get("schema_version") == SCHEMA_VERSION and review.get("approved") is True
     except (ModelServiceError, requests.RequestException, ValueError, KeyError, TypeError) as exc:
         logger.warning("Ask answer review unavailable (%s)", type(exc).__name__)
-        return evidence_only("answer_review_unavailable", "Chưa kiểm tra được câu trả lời. Bạn có thể xem các nguồn bên dưới.")
+        return evidence_only("answer_review_unavailable", "Chưa kiểm tra được câu trả lời.")
     if not approved:
         return evidence_only("answer_rejected", attribution_message or "Chưa có câu trả lời phù hợp từ các nguồn tìm được.")
     return {"status": "ok", "answer": answer_text, "source_ids": source_ids, "sources": cited, "retrieval": retrieval, "model_version": result.get("model_version", "")}
