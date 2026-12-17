@@ -163,7 +163,7 @@ export interface AnswerResult {
   status: string
   answer: string
   source_ids: string[]
-  sources?: { source_id: string; text: string; url: string; title: string; published_at?: string | null }[]
+  sources?: { source_id: string; graph_path?: { source: string; target: string }[]; text: string; url: string; title: string; published_at?: string | null }[]
   retrieval?: Record<string, unknown>
 }
 
@@ -240,7 +240,7 @@ export const api = {
       }
       return readSourceJson<AnswerResult>(res)
     }),
-  askSuggestions: (body: { question?: string; answer?: string; entity_ids?: string[] } = {}) =>
+  askSuggestions: (body: { question?: string; answer?: string; entity_ids?: string[]; date_from?: string; date_to?: string; relation_types?: string[] } = {}) =>
     fetch('/api/ask/suggestions', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout(45_000) }).then(async (res) => {
       if (!res.ok) throw new Error((await res.json().catch(() => null))?.detail ?? res.statusText)
       return (await res.json()) as AskSuggestions

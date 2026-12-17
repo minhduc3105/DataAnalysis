@@ -1,14 +1,15 @@
 import { useEffect, useRef, useState } from 'react'
-import type { FormEvent } from 'react'
-import { ExternalLink, LoaderCircle } from 'lucide-react'
+import { ExternalLink, LoaderCircle, Search } from 'lucide-react'
 import { api, type AnswerResult, type AskSuggestions } from '../api'
 import { Card, ErrorBox, PageHeader } from '../components/ui'
 import { RELATION_LABEL } from '../labels'
+import './Ask.css'
 
 // Thực thể của câu vừa hỏi (seed + các nút trên đường đi) để máy chủ lấy quan hệ xung quanh làm ngữ cảnh gợi ý.
 function entityIds(result: AnswerResult): string[] {
   const retrieval = (result.retrieval ?? {}) as { seeds?: { id?: unknown }[]; items?: { nodes?: { id?: unknown }[] }[] }
   const ids = [
+    ...(result.sources ?? []).flatMap((source) => (source.graph_path ?? []).flatMap((edge) => [edge.source, edge.target])),
     ...(retrieval.seeds ?? []).map((seed) => seed.id),
     ...(retrieval.items ?? []).slice(0, 3).flatMap((item) => (item.nodes ?? []).map((node) => node.id)),
   ]
@@ -24,7 +25,7 @@ export function AskPage() {
   const [error, setError] = useState<unknown>()
   const [loading, setLoading] = useState(false)
   const [suggestions, setSuggestions] = useState<AskSuggestions | null>(null)
-  const [suggesting, setSuggesting] = useState(false)
+  const [suggesting, setSuggesting] = useState(true)
   const suggestRequest = useRef(0)
 
   // Chỉ lấy kết quả của lần gọi gần nhất; gợi ý lỗi thì ẩn đi, không thay bằng câu viết sẵn.
@@ -42,29 +43,38 @@ export function AskPage() {
     }
   }
 
-  useEffect(() => { void loadSuggestions() }, [])
+  useEffect(() => {
+    let active = true
+    void Promise.resolve().then(() => {
+      if (active && !suggestRequest.current) void loadSuggestions()
+    })
+    return () => { active = false }
+  }, [])
 
-  const submit = async (event: FormEvent) => {
-    event.preventDefault()
-    if (loading || question.trim().length < 4) return
-    const asked = question.trim()
-    setLoading(true)
+  function clearResult() {
     setResult(null)
+    setError(undefined)
     ++suggestRequest.current
     setSuggestions(null)
     setSuggesting(false)
-    setError(undefined)
+  }
+
+  const submit = async (text: string) => {
+    const asked = text.trim()
+    if (loading || asked.length < 4) return
+    setQuestion(asked)
+    clearResult()
+    setLoading(true)
     try {
-      const answer = await api.ask({
-        question: asked,
-        method: 'graph',
+      const filters = {
         relation_types: relationTypes.length ? relationTypes : undefined,
         date_from: dateFrom || undefined,
         date_to: dateTo || undefined,
-      })
+      }
+      const answer = await api.ask({ question: asked, method: 'graph', ...filters })
       setResult(answer)
-      if (!answer.status.startsWith('ambiguous_')) {
-        void loadSuggestions({ question: asked, answer: answer.answer, entity_ids: entityIds(answer) })
+      if (answer.status === 'ok' && entityIds(answer).length) {
+        void loadSuggestions({ question: asked, entity_ids: entityIds(answer), ...filters })
       }
     } catch (err) {
       setError(err instanceof DOMException && err.name === 'TimeoutError'
@@ -74,18 +84,23 @@ export function AskPage() {
       setLoading(false)
     }
   }
+  const sources = [...new Map(result?.sources?.map((source) => [
+    JSON.stringify([source.url, source.text]), source,
+  ])).values()]
   const followUp = suggestions?.mode === 'follow_up'
   return (
     <div className="space-y-6">
       <PageHeader title="Hỏi đáp có nguồn" subtitle="Hỏi về nghệ sĩ, bài hát, công ty; câu trả lời đi theo quan hệ trong đồ thị và kèm bằng chứng." />
-      <form onSubmit={submit}>
+      <form onSubmit={(event) => { event.preventDefault(); void submit(question) }}>
         <Card>
-          <textarea aria-label="Câu hỏi" value={question} onChange={(e) => setQuestion(e.target.value)} rows={3} maxLength={1200} placeholder="Đặt câu hỏi về nghệ sĩ, tác phẩm, công ty hoặc tin mới…" className="w-full resize-y rounded-lg border border-slate-300 p-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-700 focus:outline-none" />
+          <textarea aria-label="Câu hỏi" disabled={loading} value={question} onChange={(e) => { clearResult(); setQuestion(e.target.value) }} rows={3} maxLength={1200} placeholder="Đặt câu hỏi về nghệ sĩ, tác phẩm, công ty hoặc tin mới…" className="w-full resize-y rounded-lg border border-slate-300 p-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-700 focus:outline-none" />
           <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-wrap items-end gap-2"><label className="text-xs text-slate-500">Từ<input type="date" value={dateFrom} onChange={(e) => setDateFrom(e.target.value)} className="ml-1 h-9 rounded-lg border border-slate-300 px-2 text-sm text-slate-800" /></label><label className="text-xs text-slate-500">Đến<input type="date" value={dateTo} onChange={(e) => setDateTo(e.target.value)} className="ml-1 h-9 rounded-lg border border-slate-300 px-2 text-sm text-slate-800" /></label></div>
-            <button type="submit" disabled={loading || question.trim().length < 4} aria-busy={loading} className="ask-submit inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-lg px-4 py-2 sm:w-auto">
-              {loading && <LoaderCircle aria-hidden="true" className="h-4 w-4 motion-safe:animate-spin" />}
-              {loading ? 'Đang tìm bằng chứng…' : 'Tìm bằng chứng'}
+            <div className="flex flex-wrap items-end gap-2"><label className="text-xs text-slate-500">Ngày đăng từ<input type="date" value={dateFrom} disabled={loading} onChange={(e) => { clearResult(); setDateFrom(e.target.value) }} className="ml-1 h-9 rounded-lg border border-slate-300 px-2 text-sm text-slate-800" /></label><label className="text-xs text-slate-500">Đến<input type="date" value={dateTo} disabled={loading} onChange={(e) => { clearResult(); setDateTo(e.target.value) }} className="ml-1 h-9 rounded-lg border border-slate-300 px-2 text-sm text-slate-800" /></label></div>
+            <button type="submit" disabled={loading || question.trim().length < 4} aria-busy={loading} className="ask-submit inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg px-5 py-2 sm:w-auto">
+              {loading
+                ? <LoaderCircle aria-hidden="true" className="h-4 w-4 motion-safe:animate-spin" />
+                : <Search aria-hidden="true" className="h-4 w-4" />}
+              {loading ? 'Đang tìm kiếm…' : 'Tìm kiếm'}
             </button>
           </div>
           <div role="status" aria-atomic="true">
@@ -95,30 +110,29 @@ export function AskPage() {
           {(suggesting || suggestions?.questions.length) ? <div className="mt-4" aria-live="polite">
             <p className="text-xs font-medium text-slate-500">{followUp ? 'Hỏi tiếp' : 'Gợi ý từ tin mới nhất'}</p>
             {suggesting ? <p className="mt-1 inline-flex items-center gap-1 text-xs text-slate-500"><LoaderCircle aria-hidden="true" className="h-3 w-3 motion-safe:animate-spin" />Đang gợi ý câu hỏi…</p>
-              : <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1">{suggestions?.questions.map((item) => <button key={item} type="button" onClick={() => setQuestion(item)} className="ask-example min-h-8 text-left underline underline-offset-2">{item}</button>)}</div>}
+              : <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1">{suggestions?.questions.map((item) => <button key={item} type="button" disabled={loading} onClick={() => void submit(item)} className="ask-example min-h-8 text-left underline underline-offset-2">{item}</button>)}</div>}
           </div> : null}
         </Card>
       </form>
       <details className="rounded-lg border border-slate-200 bg-white px-4 py-3">
-        <summary className="cursor-pointer text-sm font-medium text-slate-700">Lọc loại quan hệ {relationTypes.length ? `(${relationTypes.length})` : '(tất cả)'}</summary>
-        <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">{Object.entries(RELATION_LABEL).map(([key, label]) => <label key={key} className="flex items-center gap-2 text-xs text-slate-600"><input type="checkbox" checked={!relationTypes.length || relationTypes.includes(key)} onChange={(e) => setRelationTypes((current) => {
-          const selected = current.length ? current : Object.keys(RELATION_LABEL)
-          const next = e.target.checked ? [...selected, key] : selected.filter((type) => type !== key)
-          return next.length === Object.keys(RELATION_LABEL).length ? [] : next
-        })} />{label}</label>)}</div>
+        <summary className="cursor-pointer text-sm font-medium text-slate-700">Lọc loại quan hệ {relationTypes.length ? `(${relationTypes.length})` : '(tự động theo câu hỏi)'}</summary>
+        <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">{Object.entries(RELATION_LABEL).map(([key, label]) => <label key={key} className="flex items-center gap-2 text-xs text-slate-600"><input type="checkbox" disabled={loading} checked={relationTypes.includes(key)} onChange={(e) => {
+          clearResult()
+          setRelationTypes(e.target.checked ? [...relationTypes, key] : relationTypes.filter((type) => type !== key))
+        }} />{label}</label>)}</div>
       </details>
       {result?.answer && <div role="status">
-        <Card title={result.status.startsWith('ambiguous_') ? 'Cần làm rõ câu hỏi' : 'Câu trả lời'}>
+        <Card title={result.status.startsWith('ambiguous_') ? 'Cần làm rõ câu hỏi' : result.status === 'partial' ? 'Đã xác nhận một phần' : 'Câu trả lời'}>
           <p className="whitespace-pre-wrap break-words text-sm text-slate-700">{result.answer}</p>
           {!!result.clarification_questions?.length && <ul className="mt-3 space-y-1">
             {result.clarification_questions.map((item) => <li key={item}>
-              <button type="button" onClick={() => setQuestion(item)} className="ask-example min-h-8 text-left underline underline-offset-2">{item}</button>
+              <button type="button" disabled={loading} onClick={() => void submit(item)} className="ask-example min-h-8 text-left underline underline-offset-2">{item}</button>
             </li>)}
           </ul>}
         </Card>
       </div>}
-      {!!result?.sources?.length && <Card title="Bằng chứng" subtitle="Truy xuất bằng GraphRAG">
-        <ul className="space-y-3">{result.sources?.map((source) => <li key={source.source_id} className="text-sm">
+      {!!sources.length && <Card title="Bằng chứng" subtitle={result?.status === 'ok' || result?.status === 'partial' ? 'Nguồn được trích trong câu trả lời' : 'Tài liệu liên quan, chưa đủ để kết luận'}>
+        <ul className="space-y-3">{sources.map((source) => <li key={source.source_id} className="text-sm">
             <p className="text-slate-700">“{source.text}”</p>
             {source.url ? <a href={source.url} target="_blank" rel="noreferrer" className="mt-1 inline-flex items-center gap-1 text-xs text-blue-800 hover:underline">{source.title || source.source_id}<ExternalLink aria-hidden="true" className="h-3 w-3 shrink-0" /></a>
               : <span className="mt-1 text-xs text-slate-600">{source.title || source.source_id}</span>}

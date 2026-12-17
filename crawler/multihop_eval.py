@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 import time
 import unicodedata
 from pathlib import Path
@@ -57,11 +58,8 @@ def _retrieved_evidence(bundle: dict, method: str) -> dict[str, tuple[str | None
 
 
 def _covered_hops(q: dict, evidence: list[tuple[str | None, str]]) -> int:
-    quotes_by_hop = {e["relation_id"]: {_norm(s["quote"]) for s in e.get("sources", [])} for e in q.get("evidence", [])}
-    rel_ids = {rid for rid, _ in evidence}
-    quotes = {quote for _, quote in evidence}
-    # Cùng một câu trích (vd tiêu đề video) có thể là bằng chứng của cạnh khác cùng cặp; tính là đã lấy được bước đó.
-    return sum(1 for rid in q["expected_relations"] if rid in rel_ids or quotes_by_hop.get(rid, set()) & quotes)
+    rel_ids = {rid for rid, _ in evidence if rid}
+    return len(set(q["expected_relations"]) & rel_ids)
 
 
 def score_one(q: dict, method: str, result: dict, seconds: float) -> dict:
@@ -69,7 +67,7 @@ def score_one(q: dict, method: str, result: dict, seconds: float) -> dict:
     retrieved = _retrieved_evidence(result.get("retrieval", {}), method)
     cited = [retrieved[sid] for sid in result.get("source_ids", []) if sid in retrieved]
     answer = _norm(result.get("answer", "")) if result.get("status") == "ok" else ""
-    hits = [e for e in q["answer_entities"] if _norm(e) in answer]
+    hits = [e for e in q["answer_entities"] if re.search(rf"(?<!\w){re.escape(_norm(e))}(?!\w)", answer)]
     n_ans = len(q["answer_entities"])
     return {
         "question_id": q["question_id"],
@@ -91,6 +89,8 @@ def score_one(q: dict, method: str, result: dict, seconds: float) -> dict:
 
 
 def run(limit: int | None = None) -> pd.DataFrame:
+    from app.api.main import AskRequest, run_ask
+
     questions = load_questions()[:limit]
     if not questions:
         raise SystemExit("Chưa có câu hỏi nào trong data/gold/multihop_*.jsonl")
@@ -107,8 +107,7 @@ def run(limit: int | None = None) -> pd.DataFrame:
                 for method in METHODS:
                     start = time.perf_counter()
                     try:
-                        bundle = retrieval.retrieve_graph(session, q["question"]) if method == "graph" else retrieval.retrieve_vector(session, q["question"])
-                        result = retrieval.answer(q["question"], bundle, method)
+                        result = run_ask(AskRequest(question=q["question"], method=method), driver)
                     except Exception as ex:
                         result = {"status": f"error: {getattr(ex, 'detail', ex)}", "answer": "", "source_ids": [], "retrieval": {}}
                     row = score_one(q, method, result, time.perf_counter() - start)

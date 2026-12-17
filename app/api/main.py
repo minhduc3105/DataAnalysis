@@ -587,6 +587,9 @@ class AskRequest(BaseModel):
 
 
 class SuggestRequest(BaseModel):
+    relation_types: list[str] | None = None
+    date_from: str | None = None
+    date_to: str | None = None
     question: str | None = Field(default=None, max_length=1200)
     answer: str | None = Field(default=None, max_length=4000)
     entity_ids: list[str] = Field(default_factory=list, max_length=20)
@@ -905,6 +908,10 @@ def explain(body: ExplainRequest) -> dict:
 
 @app.post("/api/ask")
 def ask(body: AskRequest) -> dict:
+    return run_ask(body, DRIVER.get("neo4j"))
+
+
+def run_ask(body: AskRequest, driver, *, proof_only=False) -> dict:
     _validate_dates(body.date_from, body.date_to)
     if body.method not in {"graph", "vector"}:
         raise HTTPException(400, "method phải là graph hoặc vector")
@@ -914,7 +921,7 @@ def ask(body: AskRequest) -> dict:
     if not 4 <= len(question) <= 1200 or guardrails.unsafe(question) or guardrails.OFF_TOPIC.search(guardrails.folded(question)):
         retrieval.logger.info("Ask blocked: invalid_or_unsafe_input")
         raise HTTPException(400, guardrails.REFUSAL)
-    with DRIVER["neo4j"].session() as session:
+    with driver.session() as session:
         role_list = retrieval.season_role_list(
             session, question, body.date_from, body.date_to, body.relation_types,
         )
@@ -937,6 +944,9 @@ def ask(body: AskRequest) -> dict:
                 part, named=bool(part_seeds) or part_artist_intent,
             ))
         seeds = list(mentioned.values())[:8]
+        if proof_only and (len(parts) != 1 or not query_understanding.allowed(interpretations[0])
+                           or interpretations[0].intents == ("MUSIC_OTHER",)):
+            return {"status": "no_proof"}
         started = monotonic()
         status, analysis = query_understanding.classify(interpretations)
         retrieval.logger.info("Ask intent status=%s method=%s intents=%s duration_ms=%.0f",
@@ -956,6 +966,7 @@ def ask(body: AskRequest) -> dict:
                 suggestions = [f"Ai trình bày bài hát {name}?", f"Ai sáng tác bài hát {name}?"]
             else:
                 suggestions = []
+            suggestions = [q for q in suggestions if not proof_only and _verified(q, body, driver)]
             unclear = next((part.text for part in interpretations if not query_understanding.allowed(part)), question)
             return {"status": "ambiguous_intent",
                     "answer": f"Phần “{unclear}” chưa cho biết bạn muốn tìm thông tin gì.",
@@ -971,31 +982,34 @@ def ask(body: AskRequest) -> dict:
                 session, question, date_from=body.date_from, date_to=body.date_to, seeds=seeds,
                 analysis=analysis, relation_types=body.relation_types,
             )
-    return {**retrieval.answer(question, evidence_bundle, body.method), "query_analysis": analysis}
+    return {**retrieval.answer(question, evidence_bundle, body.method, proof_only=proof_only), "query_analysis": analysis}
 
 
 
 @app.post("/api/ask/suggestions")
 def ask_suggestions(body: SuggestRequest) -> dict:
-    """Không có câu hỏi trước: gợi ý theo tin mới nhất. Có câu hỏi trước: gợi ý hỏi tiếp quanh thực thể của câu đó."""
+    _validate_dates(body.date_from, body.date_to)
     question = guardrails.normalize(body.question or "")
     if question and (guardrails.unsafe(question) or guardrails.OFF_TOPIC.search(guardrails.folded(question))):
-        question = ""
-    answer = guardrails.normalize(body.answer or "")
-    if not guardrails.safe_output(answer):
-        answer = ""
+        return {"mode": "follow_up", "status": "empty", "questions": []}
     with DRIVER["neo4j"].session() as session:
-        if not question:
-            key, facts = ask_suggest.latest_facts_cached(session)
-            return ask_suggest.suggest(facts, cache_key=key)
-        ids = list(body.entity_ids)
-        if not ids:
-            seeds, _, _ = retrieval.resolve_question(session, question)
-            ids = [row["id"] for row in seeds if row.get("id")]
-        facts = ask_suggest.entity_facts(session, ids)
-        if not facts:
-            # Câu vừa hỏi không chạm nghệ sĩ nào trong danh sách theo dõi: gợi ý theo tin mới của danh sách.
-            key, facts = ask_suggest.latest_facts_cached(session)
-            return ask_suggest.suggest(facts, cache_key=key)
-    cache_key = "follow:" + guardrails.folded(question) + "|" + ",".join(sorted(ids)[:ask_suggest.MAX_ENTITIES])
-    return ask_suggest.suggest(facts, cache_key=cache_key, previous=question, answer=answer)
+        if question:
+            ids = body.entity_ids or [row["id"] for row in retrieval.resolve_question(session, question)[0]]
+            facts = ask_suggest.entity_facts(session, ids)
+        else:
+            _, facts = ask_suggest.latest_facts_cached(session)
+
+    return ask_suggest.verified_questions(facts, lambda q: _verified(q, body, DRIVER["neo4j"]), question)
+
+
+def _verified(candidate, body, driver):
+    try:
+        result = run_ask(AskRequest(question=candidate, relation_types=body.relation_types,
+                                    date_from=body.date_from, date_to=body.date_to),
+                         driver, proof_only=True)
+    except HTTPException as exc:
+        if exc.status_code == 400:
+            return False
+        raise
+    return (result.get("status") == "ok" and bool(result.get("source_ids"))
+            and result.get("model_version") == "graph-facts-v1")

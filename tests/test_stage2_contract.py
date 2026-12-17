@@ -184,7 +184,7 @@ class Stage2ContractTests(unittest.TestCase):
         bundle = {"method": "vector", "status": "ok", "items": [{"evidence_id": "E1", "quote": "Evidence sentence", "url": "https://news.test/a", "title": "Story"}]}
         client = ModelClient(base_url="http://model.test")
         response = {"schema_version": SCHEMA_VERSION, "model_version": "model-v1", "answer": "Supported answer", "source_ids": ["E1", "OTHER", "E1"]}
-        with patch.object(retrieval, "ModelClient", return_value=client), patch.object(client, "post", return_value=response):
+        with patch.object(retrieval, "ModelClient", return_value=client), patch.object(client, "post", side_effect=[response, {"schema_version": SCHEMA_VERSION, "approved": True}]):
             result = retrieval.answer("Question", bundle, "vector")
         self.assertEqual(result["status"], "ok")
         self.assertEqual(result["source_ids"], ["E1"])

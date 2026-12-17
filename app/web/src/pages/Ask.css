@@ -1,0 +1,29 @@
+.ask-submit {
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--ground);
+  font-size: .875rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ask-submit:enabled:hover {
+  border-color: var(--accent-strong);
+  background: var(--accent-strong);
+}
+
+.ask-submit:focus-visible {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: 3px;
+}
+
+.ask-submit:disabled {
+  border-color: var(--control);
+  background: var(--surface-raised);
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+.ask-submit[aria-busy="true"] {
+  cursor: wait;
+}

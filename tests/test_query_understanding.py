@@ -89,7 +89,7 @@ class RetrievalIntentTest(unittest.TestCase):
         session.run.side_effect = [
             [MagicMock(data=lambda row=row: row) for row in records],
             [MagicMock(data=lambda rid=rid: {"relation_id": rid, "published_at": "2026-12-01"})
-             for rid in ("A", "B")],
+             for rid in ("A", "B")] +
             [MagicMock(data=lambda rid=rid: {"relation_id": rid, "published_at": "2025-12-01"})
              for rid in ("C", "D")],
         ]

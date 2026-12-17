@@ -1,4 +1,4 @@
-"""Gợi ý câu hỏi cho trang Hỏi đáp. Mô hình tự đề xuất từ quan hệ trong đồ thị; code chỉ lấy dữ liệu và kiểm tra đầu ra."""
+"""Gợi ý câu hỏi cho trang Hỏi đáp. Ứng dụng chỉ hiển thị câu đã kiểm tra bằng đường truy xuất của Ask."""
 from __future__ import annotations
 
 import html
@@ -191,6 +191,11 @@ def entity_facts(session, entity_ids: list[str]) -> list[dict]:
                rel.source_type AS source_type, rel.target_type AS target_type,
                rel.source_id AS source_id, rel.target_id AS target_id
     """, ids=ids, per_entity=FACTS_PER_ENTITY * 4)]
+    priority = {identifier: i for i, identifier in enumerate(ids)}
+    rows.sort(key=lambda row: (
+        not (row["source_id"] in priority and row["target_id"] in priority),
+        priority.get(row["anchor"], len(ids)),
+    ))
     return _dedupe(_in_scope(rows, tracked_ids(session)), "anchor", FACTS_PER_ENTITY)
 
 
@@ -332,3 +337,32 @@ def suggest(facts: list[dict], *, cache_key: str, previous: str = "", answer: st
             _recent.clear()
         _recent[cache_key] = (questions + recent)[:RECENT_KEEP]
     return {"mode": mode, "status": "ok", "questions": questions}
+
+
+def verified_questions(facts, check, previous=""):
+    """Propose bounded, single-role questions and replay them before offering them."""
+    mode = "follow_up" if previous else "latest"
+    seen, questions = {_key(previous)}, []
+    candidates = []
+    for fact in facts:
+        role = fact["relation"]
+        if role not in {"PERFORMED", "COMPOSED", "PRODUCED"} or fact.get("target_type") != "Song":
+            continue
+        if not fact.get("source_tracked"):
+            continue
+        verb = RELATION_TEXT[role]
+        candidates.append(f'{fact["source"]} {verb} những bài hát nào?')
+        if previous:
+            candidates.append(f'Ai {verb} bài hát {fact["target"]}?')
+    attempts = 0
+    for candidate in candidates:
+        key = _key(candidate)
+        if key in seen or len(candidate) > 180 or not guardrails.safe_output(candidate):
+            continue
+        seen.add(key)
+        attempts += 1
+        if check(candidate):
+            questions.append(candidate)
+        if len(questions) == COUNT or attempts >= 8:
+            break
+    return {"mode": mode, "status": "ok" if questions else "empty", "questions": questions}

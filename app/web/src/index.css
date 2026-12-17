@@ -384,26 +384,11 @@ button { color: inherit; }
   font-weight: 600;
 }
 
-.ask-submit {
-  background: var(--ink);
-  color: var(--surface);
-  font-size: .875rem;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.ask-submit:enabled:hover { background: var(--accent-strong); }
-.ask-submit:disabled { background: var(--surface-raised); color: var(--muted); cursor: not-allowed; }
-.ask-submit[aria-busy="true"] { cursor: wait; }
-
 :root:not([data-theme="dark"]) .ask-methods .filter-chip[aria-pressed="true"] {
   border-color: var(--ink);
   background: var(--ink);
   color: #fff;
 }
-
-:root:not([data-theme="dark"]) .ask-submit { color: #fff; }
-:root:not([data-theme="dark"]) .ask-submit:disabled { background: var(--muted); }
 
 .ask-example { color: var(--accent-strong); font-size: .8125rem; cursor: pointer; }
 .ask-example:hover { text-decoration-thickness: 2px; }

@@ -18,7 +18,7 @@ VOCAL = re.compile(
     r"\b(?:feat(?:uring)?\.?|ft\.?|song ca|hat (?:chung|cung)|chung mic|gop giong)\b\.?(?=\s|$|[?!,])"
 )
 COLLABORATION = re.compile(
-    r"\b(?:hop tac|ket hop|cong tac|collab\w*|chung track|lam nhac chung|bat tay lam nhac)\b"
+    r"\b(?:hop tac|ket hop|cong tac|collab\w*|chung track|cung (?:hat|trinh bay|bieu dien|trinh dien)|(?:bai|ca khuc)(?: hat)? (?:nao |gi )?chung|lam nhac chung|bat tay lam nhac)\b"
 )
 WORK_ATTRIBUTION = re.compile(
     r"\b(?:la )?(?:tac pham|sang tac|ca khuc|bai hat) (?:goc )?cua ai\b"
@@ -28,7 +28,7 @@ PATTERNS = {
     "IDENTITY_COMPARE": r"\bcung (?:mot )?(?:nguoi|nghe si)\b|\bla mot nguoi\b|\bla .+ khong\b",
     "IDENTITY": r"\bla (?:ai|(?:mot )?(?:nghe si|ca si|rapper))\b|\b(?:nghe danh|ten that)\b",
     "DISCOGRAPHY": r"\b(?:co|hat|trinh bay|phat hanh) (?:(?:cac|nhung) )?(?:bai hat|ca khuc|bai|mv) (?:nao|gi)\b",
-    "SONG_CREDITS": r"\b(?:sang tac|viet loi|hoa am|san xuat|dao dien|ai viet bai)\b",
+    "SONG_CREDITS": r"\b(?:sang tac|viet loi|hoa am|san xuat|dao dien|ai viet bai|ai (?:hat|trinh bay|the hien)|do ai (?:hat|trinh bay)|trong album|thuoc album)\b",
     "RELEASE": r"\b(?:phat hanh|ra mat|ra (?:bai|nhac|mv|album)|(?:bai|nhac|ca khuc|mv|album) gi moi)\b",
     "PERFORMANCE": r"\b(?:bieu dien|trinh dien|dien o dau|dien tai)\b",
     "SHOW_PARTICIPATION": r"\b(?:thi sinh|giam khao|khach moi|huan luyen vien|tham gia (?:chuong trinh|show))\b",
@@ -89,6 +89,9 @@ def local_clause(text: str, named: bool = False) -> Clause:
     attribution = WORK_ATTRIBUTION.search(value)
     if attribution and "SONG_CREDITS" not in intents:
         intents.append("SONG_CREDITS")
+    if re.search(r"\bcung tham gia (?:chuong trinh|show) (?:nao|gi)\b", value):
+        if "COLLABORATION" not in intents:
+            intents.append("COLLABORATION")
     if "IDENTITY_COMPARE" in intents:
         intents = ["IDENTITY_COMPARE"]
     if "COLLABORATION" in intents and not re.search(r"\b(?:ra|phat hanh|ra mat)\b", value):
@@ -126,7 +129,7 @@ def canonical_question(question: str) -> str:
     elif guardrails.folded(target).startswith(("trong ", "o ", "bai ", "ca khuc ")):
         target = "ai"
     else:
-        target = re.split(r"\s+(?:trong|tại|tai)\s+", target, maxsplit=1, flags=re.I)[0]
+        target = re.split(r"\s+(?:trong|tại|tai|ở|o)\s+", target, maxsplit=1, flags=re.I)[0]
     return f"{subject} hợp tác với {target}"
 
 
@@ -151,6 +154,10 @@ def temporal(question: str, intents: tuple[str, ...], model_value: str = "") -> 
         end = now
     elif re.search(r"\bnam (?:ngoai|truoc)\b", value):
         start, end = date(now.year - 1, 1, 1), date(now.year - 1, 12, 31)
+    elif span := re.search(r"\b(?:tu )?(?:nam )?((?:19|20)\d{2})\s*(?:den|toi|[-–])\s*(?:nam )?((?:19|20)\d{2})\b", value):
+        start, end = date(int(span[1]), 1, 1), date(int(span[2]), 12, 31)
+    elif re.search(r"\bnam nay\b", value):
+        start, end = date(now.year, 1, 1), now
     elif year := re.search(r"\bnam ((?:19|20)\d{2})\b", value):
         start, end = date(int(year[1]), 1, 1), date(int(year[1]), 12, 31)
     mode = ("range" if start else "frequency" if re.search(r"\bnhieu nhat\b", value)
@@ -248,16 +255,30 @@ def classify(parts: list[Clause]) -> tuple[str, dict]:
         if specific:
             relations.difference_update(RELATIONS["SHOW_PARTICIPATION"])
             relations.update(specific)
-    if labels == ("SONG_CREDITS",):
-        value = guardrails.folded(question)
-        if re.search(r"\b(?:san xuat|hoa am)\b", value):
-            relations = {"PRODUCED"}
-        elif re.search(r"\b(?:sang tac|viet loi|ai viet|do ai viet|tac gia)\b", value):
-            relations = {"COMPOSED"}
+    value = guardrails.folded(question)
+    # Independent constraints can occur in either order in the same clause.
+    required = []
+    if "SONG_CREDITS" in labels:
+        for relation, pattern in (
+            ("PRODUCED", r"san xuat|hoa am|producer"),
+            ("COMPOSED", r"sang tac|viet loi|ai viet|do ai viet|tac gia|nhac si viet"),
+            ("PERFORMED", r"trinh bay|the hien|song ca|hat (?:chung|cung)|ai hat|(?:ca si|nghe si) nao hat|hat bai|hat ca khuc|hat$|hat(?=[?!.])|san xuat .+ cho"),
+            ("TRACK_OF", r"album"),
+            ("RELEASED_BY", r"phat hanh|hang dia"),
+        ):
+            if re.search(rf"\b(?:{pattern})\b", value):
+                required.append(relation)
+        if required and set(labels) <= {"SONG_CREDITS", "DISCOGRAPHY", "RELEASE", "AFFILIATION", "COLLABORATION"}:
+            relations = set(required)
+            if "PERFORMED" in required:
+                relations.add("FEATURED_ON")
+    show_question = bool("COLLABORATION" in labels and not required and re.search(r"\b(?:chuong trinh|show) (?:nao|gi)\b", value))
+    shared_song = bool("COLLABORATION" in labels and not required and not show_question
+                       and re.search(r"\b(?:bai(?: hat)?|ca khuc|tiet muc) (?:nao|gi|chung)\b", value))
     attribution = "SONG_CREDITS" in labels and any(
         WORK_ATTRIBUTION.search(guardrails.folded(part.text)) for part in parts
     )
-    return status, {"intents": list(labels), "vocal": vocal, "relation_types": sorted(relations),
-                    "work_attribution": attribution,
+    return status, {"clause_count": len(parts), "intents": list(labels), "vocal": vocal, "relation_types": sorted(relations),
+                    "work_attribution": attribution, "required_roles": required, "show_question": show_question, "shared_song": shared_song,
                     "temporal": temporal(question, labels, "recent" if recent else ""),
                     "method": "semantic" if semantic else "local"}
