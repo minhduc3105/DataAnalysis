@@ -1,0 +1,1424 @@
+{
+  "roster": 224,
+  "checked_at": "2026-12-17",
+  "artists_with_new_verified_fields": 224,
+  "verified_by_field": {
+    "role": 224,
+    "birth_date": 224,
+    "hometown": 117,
+    "aliases": 68,
+    "legal_name": 162,
+    "stage_name": 3
+  },
+  "missing": {
+    "PER_0221": {
+      "name": "14 CASPER",
+      "fields": [
+        "aliases"
+      ]
+    },
+    "PER_0144": {
+      "name": "52HZ",
+      "fields": []
+    },
+    "PER_0021": {
+      "name": "Ali Hoàng Dương",
+      "fields": [
+        "aliases"
+      ]
+    },
+    "PER_0004": {
+      "name": "Anh Tú",
+      "fields": []
+    },
+    "PER_0123": {
+      "name": "Anh Tú Atus",
+      "fields": []
+    },
+    "PER_0008": {
+      "name": "B Ray",
+      "fields": [
+        "legal_name"
+      ]
+    },
+    "PER_0092": {
+      "name": "BB TRẦN",
+      "fields": [
+        "aliases",
+        "hometown"
+      ]
+    },
+    "PER_0059": {
+      "name": "BINZ",
+      "fields": []
+    },
+    "PER_0054": {
+      "name": "BigDaddy",
+      "fields": []
+    },
+    "PER_0175": {
+      "name": "BÙI LAN HƯƠNG",
+      "fields": []
+    },
+    "PER_0282": {
+      "name": "Bích Phương",
+      "fields": [
+        "aliases"
+      ]
+    },
+    "PER_0006": {
+      "name": "Bùi Công Nam",
+      "fields": [
+        "aliases"
+      ]
+    },
+    "PER_3206": {
+      "name": "Bùi Duy Ngọc",
+      "fields": [
+        "aliases",
+        "hometown",
+        "legal_name"
+      ]
+    },
+    "PER_0109": {
+      "name": "BẢO ANH",
+      "fields": [
+        "aliases"
+      ]
+    },
+    "PER_0188": {
+      "name": "BẰNG KIỀU",
+      "fields": [
+        "hometown",
+        "legal_name"
+      ]
+    },
+    "PER_0040": {
+      "name": "CHENG",
+      "fields": [
+        "aliases",
+        "hometown",
+        "legal_name"
+      ]
+    },
+    "PER_0189": {
+      "name": "CHÂU TUYẾT VÂN",
+      "fields": [
+        "aliases",
+        "hometown"
+      ]
+    },
+    "PER_0110": {
+      "name": "CONGB",
+      "fields": [
+        "aliases"
+      ]
+    },
+    "PER_0024": {
+      "name": "Captain",
+      "fields": [
+        "aliases"
+      ]
+    },
+    "PER_0657": {
+      "name": "Chi Xê",
+      "fields": [
+        "aliases",
+        "hometown",
+        "legal_name"
+      ]
+    },
+    "PER_0369": {
+      "name": "Châu Bùi",
+      "fields": []
+    },
+    "PER_0065": {
+      "name": "Cody Nam Võ",
+      "fields": [
+        "aliases",
+        "hometown",
+        "legal_name"
+      ]
+    },
+    "PER_0014": {
+      "name": "CoolKid",
+      "fields": [
+        "aliases",
+        "hometown",
+        "legal_name"
+      ]
+    },
+    "PER_0137": {
+      "name": "Công Dương",
+      "fields": [
+        "aliases"
+      ]
+    },
+    "PER_0190": {
+      "name": "CƯỜNG SEVEN",
+      "fields": [
+        "aliases",
+        "hometown"
+      ]
+    },
+    "PER_3716": {
+      "name": "Cường Bạch",
+      "fields": []
+    },
+    "PER_3921": {
+      "name": "DANG HONG HAI",
+      "fields": [
+        "aliases",
+        "hometown",
+        "legal_name"
+      ]
+    },
+    "PER_0167": {
+      "name": "DANMY",
+      "fields": [
+        "aliases",
+        "hometown",
+        "legal_name"
+      ]
+    },
+    "PER_0213": {
+      "name": "DILLAN",
+      "fields": []
+    },
+    "PER_0252": {
+      "name": "DJ MIE",
+      "fields": [
+        "aliases",
+        "hometown"
+      ]
+    },
+    "PER_0060": {
+      "name": "DUY KHÁNH",
+      "fields": [
+        "hometown"
+      ]
+    },
+    "PER_3105": {
+      "name": "Diệp Lâm Anh",
+      "fields": [
+        "aliases",
+        "hometown"
+      ]
+    },
+    "PER_4402": {
+      "name": "Diệu Nhi",
+      "fields": []
+    },
+    "PER_3642": {
+      "name": "DŨNG DT",
+      "fields": [
+        "hometown"
+      ]
+    },
+    "PER_0101": {
+      "name": "DƯƠNG HOÀNG YẾN",
+      "fields": [
+        "aliases"
+      ]
+    },
+    "PER_0012": {
+      "name": "Dương Domic",
+      "fields": []
+    },
+    "PER_0011": {
+      "name": "Erik",
+      "fields": [
+        "aliases"
+      ]
+    },
+    "PER_0130": {
+      "name": "GIANG HỒNG NGỌC",
+      "fields": [
+        "aliases"
+      ]
+    },
+    "PER_0201": {
+      "name": "GIL LÊ",
+      "fields": [
+        "aliases",
+        "hometown"
+      ]
+    },
+    "PER_0038": {
+      "name": "GILL",
+      "fields": [
+        "aliases",
+        "hometown",
+        "legal_name"
+      ]
+    },
+    "PER_0131": {
+      "name": "Gin Tuấn Kiệt",
+      "fields": [
+        "aliases"
+      ]
+    },
+    "PER_4295": {
+      "name": "H'Hen Niê",
+      "fields": [
+        "aliases",
+        "hometown",
+        "legal_name"
+      ]
+    },
+    "PER_0147": {
+      "name": "HAN SARA",
+      "fields": [
+        "legal_name"
+      ]
+    },
+    "PER_0002": {
+      "name": "HIEUTHUHAI",
+      "fields": [
+        "aliases",
+        "legal_name"
+      ]
+    },
+    "PER_0010": {
+      "name": "HOÀNG DŨNG",
+      "fields": [
+        "aliases",
+        "legal_name"
+      ]
+    },
+    "PER_0176": {
+      "name": "HOÀNG ROB",
+      "fields": [
+        "aliases",
+        "hometown"
+      ]
+    },
+    "PER_0066": {
+      "name": "HOÀNG TÔN",
+      "fields": [
+        "aliases"
+      ]
+    },
+    "PER_0168": {
+      "name": "HOÀNG YẾN CHIBI",
+      "fields": [
+        "aliases"
+      ]
+    },
+    "PER_0022": {
+      "name": "HURRYKNG",
+      "fields": [
+        "aliases",
+        "hometown",
+        "legal_name"
+      ]
+    },
+    "PER_0224": {
+      "name": "HUYR",
+      "fields": [
+        "aliases",
+        "hometown"
+      ]
+    },
+    "PER_0177": {
+      "name": "HUỲNH LẬP",
+      "fields": [
+        "hometown"
+      ]
+    },
+    "PER_2682": {
+      "name": "HYO",
+      "fields": [
+        "aliases",
+        "hometown",
+        "legal_name"
+      ]
+    },
+    "PER_0288": {
+      "name": "Hoàng Duyên",
+      "fields": []
+    },
+    "PER_1161": {
+      "name": "Hoàng Long",
+      "fields": []
+    },
+    "PER_2564": {
+      "name": "Hoàng Oanh",
+      "fields": [
+        "aliases",
+        "hometown"
+      ]
+    },
+    "PER_1199": {
+      "name": "Huyền Baby",
+      "fields": [
+        "aliases",
+        "hometown",
+        "legal_name"
+      ]
+    },
+    "PER_0093": {
+      "name": "HÀ AN HUY",
+      "fields": [
+        "aliases",
+        "hometown"
+      ]
+    },
+    "PER_0202": {
+      "name": "HÀ LÊ",
+      "fields": [
+        "aliases",
+        "hometown"
+      ]
+    },
+    "PER_4240": {
+      "name": "Hà Kino",
+      "fields": [
+        "aliases",
+        "hometown",
+        "legal_name"
+      ]
+    },
+    "PER_0102": {
+      "name": "Hùng Huỳnh",
+      "fields": [
+        "aliases"
+      ]
+    },
+    "PER_0239": {
+      "name": "Hương Ly",
+      "fields": [
+        "aliases",
+        "hometown",
+        "legal_name"
+      ]
+    },
+    "PER_0214": {
+      "name": "HẠNH SINO",
+      "fields": [
+        "aliases",
+        "hometown"
+      ]
+    },
+    "PER_0215": {
+      "name": "Hải Nam",
+      "fields": [
+        "aliases",
+        "hometown",
+        "legal_name"
+      ]
+    },
+    "PER_0219": {
+      "name": "Hải Đăng Doo",
+      "fields": [
+        "aliases"
+      ]
+    },
+    "PER_3106": {
+      "name": "Hậu Hoàng",
+      "fields": [
+        "hometown"
+      ]
+    },
+    "PER_0112": {
+      "name": "HỒ ĐÔNG QUAN",
+      "fields": [
+        "aliases"
+      ]
+    },
+    "PER_0256": {
+      "name": "HỒNG NHUNG",
+      "fields": [
+        "hometown"
+      ]
+    },
+    "PER_3695": {
+      "name": "Hồng Sơn",
+      "fields": [
+        "aliases"
+      ]
+    },
+    "PER_3719": {
+      "name": "Hữu Sơn",
+      "fields": []
+    },
+    "PER_0062": {
+      "name": "IT'S CHARLES",
+      "fields": [
+        "hometown"
+      ]
+    },
+    "PER_4396": {
+      "name": "IVAN",
+      "fields": [
+        "aliases",
+        "hometown",
+        "legal_name"
+      ]
+    },
+    "PER_0055": {
+      "name": "Isaac",
+      "fields": [
+        "aliases"
+      ]
+    },
+    "PER_0150": {
+      "name": "JUKY SAN",
+      "fields": [
+        "aliases"
+      ]
+    },
+    "PER_0063": {
+      "name": "JUN PHẠM",
+      "fields": [
+        "aliases"
+      ]
+    },
+    "PER_0113": {
+      "name": "Jaysonlei",
+      "fields": [
+        "aliases",
+        "hometown"
+      ]
+    },
+    "PER_1737": {
+      "name": "Jey B",
+      "fields": [
+        "aliases",
+        "hometown",
+        "legal_name"
+      ]
+    },
+    "PER_0023": {
+      "name": "Jsol",
+      "fields": [
+        "aliases",
+        "hometown",
+        "legal_name"
+      ]
+    },
+    "PER_0178": {
+      "name": "K.O",
+      "fields": [
+        "aliases",
+        "hometown",
+        "legal_name"
+      ]
+    },
+    "PER_0068": {
+      "name": "KAY TRẦN",
+      "fields": [
+        "aliases",
+        "hometown"
+      ]
+    },
+    "PER_0240": {
+      "name": "KHOI VU",
+      "fields": [
+        "aliases",
+        "hometown",
+        "legal_name"
+      ]
+    },
+    "PER_0207": {
+      "name": "KIMLONG",
+      "fields": [
+        "aliases",
+        "hometown"
+      ]
+    },
+    "PER_0165": {
+      "name": "KIỀU ANH",
+      "fields": [
+        "hometown"
+      ]
+    },
+    "PER_0027": {
+      "name": "Karik",
+      "fields": [
+        "aliases"
+      ]
+    },
+    "PER_4401": {
+      "name": "Khổng Tú Quỳnh",
+      "fields": []
+    },
+    "PER_1657": {
+      "name": "Kiên Ứng",
+      "fields": [
+        "aliases"
+      ]
+    },
+    "PER_0152": {
+      "name": "LYHAN",
+      "fields": [
+        "aliases"
+      ]
+    },
+    "PER_0048": {
+      "name": "LYNK LEE",
+      "fields": [
+        "aliases"
+      ]
+    },
+    "PER_1075": {
+      "name": "Lamoon",
+      "fields": []
+    },
+    "PER_0216": {
+      "name": "Liu Grace",
+      "fields": []
+    },
+    "PER_0788": {
+      "name": "Liên Bỉnh Phát",
+      "fields": [
+        "aliases",
+        "hometown"
+      ]
+    },
+    "PER_1884": {
+      "name": "Lohan",
+      "fields": [
+        "aliases",
+        "hometown"
+      ]
+    },
+    "PER_0241": {
+      "name": "Lou Hoàng",
+      "fields": [
+        "aliases"
+      ]
+    },
+    "PER_0020": {
+      "name": "LyLy",
+      "fields": [
+        "aliases"
+      ]
+    },
+    "PER_3720": {
+      "name": "Lâm Anh",
+      "fields": []
+    },
+    "PER_0052": {
+      "name": "Lâm Bảo Ngọc",
+      "fields": []
+    },
+    "PER_4399": {
+      "name": "Lê Duy Lân",
+      "fields": []
+    },
+    "PER_3654": {
+      "name": "Lê Xuân Tiền",
+      "fields": [
+        "aliases",
+        "hometown",
+        "legal_name"
+      ]
+    },
+    "PER_1218": {
+      "name": "Lưu Hương Giang",
+      "fields": [
+        "aliases"
+      ]
+    },
+    "PER_0261": {
+      "name": "Lệ Quyên",
+      "fields": [
+        "hometown"
+      ]
+    },
+    "PER_0944": {
+      "name": "MAIQUINN",
+      "fields": []
+    },
+    "PER_0026": {
+      "name": "MEW AMAZING",
+      "fields": [
+        "aliases"
+      ]
+    },
+    "PER_0169": {
+      "name": "MINH HẰNG",
+      "fields": []
+    },
+    "PER_0192": {
+      "name": "MINH TUYẾT",
+      "fields": [
+        "hometown"
+      ]
+    },
+    "PER_0193": {
+      "name": "MISTHY",
+      "fields": [
+        "aliases",
+        "hometown"
+      ]
+    },
+    "PER_0265": {
+      "name": "MUỘIl",
+      "fields": [
+        "aliases",
+        "hometown"
+      ]
+    },
+    "PER_3645": {
+      "name": "Maitinhvi",
+      "fields": [
+        "aliases",
+        "hometown",
+        "legal_name"
+      ]
+    },
+    "PER_0114": {
+      "name": "Mason Nguyễn",
+      "fields": [
+        "aliases"
+      ]
+    },
+    "PER_2253": {
+      "name": "Minh Quân",
+      "fields": []
+    },
+    "PER_1665": {
+      "name": "Minh Tân",
+      "fields": []
+    },
+    "PER_4405": {
+      "name": "Miu Lê",
+      "fields": [
+        "aliases"
+      ]
+    },
+    "PER_4238": {
+      "name": "Mlee",
+      "fields": [
+        "aliases",
+        "hometown",
+        "legal_name"
+      ]
+    },
+    "PER_0067": {
+      "name": "Mỹ Linh",
+      "fields": [
+        "aliases",
+        "legal_name"
+      ]
+    },
+    "PER_1158": {
+      "name": "Mỹ Mỹ",
+      "fields": [
+        "aliases"
+      ]
+    },
+    "PER_0104": {
+      "name": "NEKO LÊ",
+      "fields": [
+        "aliases",
+        "hometown"
+      ]
+    },
+    "PER_3669": {
+      "name": "NGUYỄN TRẦN DUY NHẤT",
+      "fields": []
+    },
+    "PER_0076": {
+      "name": "NGUYỄN VĂN CHUNG",
+      "fields": [
+        "aliases"
+      ]
+    },
+    "PER_0180": {
+      "name": "NGỌC PHƯỚC",
+      "fields": [
+        "aliases",
+        "hometown",
+        "legal_name"
+      ]
+    },
+    "PER_0195": {
+      "name": "NGỌC THANH TÂM",
+      "fields": [
+        "aliases",
+        "hometown",
+        "legal_name"
+      ]
+    },
+    "PER_0015": {
+      "name": "Negav",
+      "fields": [
+        "aliases",
+        "hometown"
+      ]
+    },
+    "PER_0890": {
+      "name": "Nguyên Hà",
+      "fields": [
+        "aliases",
+        "hometown",
+        "legal_name"
+      ]
+    },
+    "PER_0226": {
+      "name": "Ngô Kiến Huy",
+      "fields": []
+    },
+    "PER_0049": {
+      "name": "Ngô Lan Hương",
+      "fields": [
+        "aliases"
+      ]
+    },
+    "PER_4404": {
+      "name": "Ngọc Ánh",
+      "fields": [
+        "aliases"
+      ]
+    },
+    "PER_0243": {
+      "name": "Nhâm Phương Nam",
+      "fields": [
+        "aliases",
+        "hometown",
+        "legal_name"
+      ]
+    },
+    "PER_0030": {
+      "name": "Nicky",
+      "fields": [
+        "aliases"
+      ]
+    },
+    "PER_1296": {
+      "name": "Ninh Dương Lan Ngọc",
+      "fields": [
+        "hometown"
+      ]
+    },
+    "PER_0100": {
+      "name": "OSAD",
+      "fields": [
+        "aliases",
+        "hometown"
+      ]
+    },
+    "PER_0035": {
+      "name": "OgeNus",
+      "fields": [
+        "aliases",
+        "hometown",
+        "legal_name"
+      ]
+    },
+    "PER_0005": {
+      "name": "Orange",
+      "fields": [
+        "aliases"
+      ]
+    },
+    "PER_N976ED7FDCCAF": {
+      "name": "Otis",
+      "fields": [
+        "aliases"
+      ]
+    },
+    "PER_0115": {
+      "name": "PHAN ĐINH TÙNG",
+      "fields": [
+        "hometown"
+      ]
+    },
+    "PER_0155": {
+      "name": "PHƯƠNG MỸ CHI",
+      "fields": []
+    },
+    "PER_0181": {
+      "name": "PHƯƠNG THANH",
+      "fields": [
+        "aliases",
+        "legal_name"
+      ]
+    },
+    "PER_0141": {
+      "name": "PHƯƠNG VY",
+      "fields": [
+        "aliases"
+      ]
+    },
+    "PER_0127": {
+      "name": "PHẠM KHÁNH HƯNG",
+      "fields": [
+        "aliases"
+      ]
+    },
+    "PER_2984": {
+      "name": "PHẠM LỊCH",
+      "fields": [
+        "aliases",
+        "hometown",
+        "legal_name"
+      ]
+    },
+    "PER_0095": {
+      "name": "PHẠM QUỲNH ANH",
+      "fields": [
+        "aliases"
+      ]
+    },
+    "PER_0156": {
+      "name": "Pháo",
+      "fields": [
+        "aliases"
+      ]
+    },
+    "PER_0009": {
+      "name": "Pháp Kiều",
+      "fields": [
+        "aliases"
+      ]
+    },
+    "PER_3631": {
+      "name": "Phùng Minh Cương",
+      "fields": [
+        "aliases",
+        "hometown"
+      ]
+    },
+    "PER_0269": {
+      "name": "Phúc Du",
+      "fields": [
+        "aliases"
+      ]
+    },
+    "PER_3717": {
+      "name": "Phúc Nguyên",
+      "fields": []
+    },
+    "PER_0287": {
+      "name": "Phương Ly",
+      "fields": [
+        "aliases"
+      ]
+    },
+    "PER_0091": {
+      "name": "Phạm Anh Duy",
+      "fields": [
+        "aliases",
+        "hometown",
+        "legal_name"
+      ]
+    },
+    "PER_0125": {
+      "name": "Phạm Đình Thái Ngân",
+      "fields": []
+    },
+    "PER_0170": {
+      "name": "QUỐC THIÊN",
+      "fields": [
+        "aliases"
+      ]
+    },
+    "PER_0013": {
+      "name": "Quang Hùng MasterD",
+      "fields": [
+        "aliases"
+      ]
+    },
+    "PER_0182": {
+      "name": "Quang Trung",
+      "fields": [
+        "aliases",
+        "hometown",
+        "legal_name"
+      ]
+    },
+    "PER_4241": {
+      "name": "Quynh Nga",
+      "fields": [
+        "aliases",
+        "hometown"
+      ]
+    },
+    "PER_0088": {
+      "name": "Quân A.P",
+      "fields": []
+    },
+    "PER_3919": {
+      "name": "Quỳnh Anh Shyn",
+      "fields": [
+        "aliases",
+        "hometown"
+      ]
+    },
+    "PER_0001": {
+      "name": "RHYDER",
+      "fields": []
+    },
+    "PER_0003": {
+      "name": "RHYMASTIC",
+      "fields": [
+        "hometown"
+      ]
+    },
+    "PER_0244": {
+      "name": "RIO",
+      "fields": []
+    },
+    "PER_0105": {
+      "name": "Robber",
+      "fields": []
+    },
+    "PER_4093": {
+      "name": "Ryn Lee",
+      "fields": [
+        "aliases",
+        "hometown",
+        "legal_name"
+      ]
+    },
+    "PER_0171": {
+      "name": "S.T SƠN THẠCH",
+      "fields": [
+        "hometown"
+      ]
+    },
+    "PER_0103": {
+      "name": "SOOBIN",
+      "fields": [
+        "hometown"
+      ]
+    },
+    "PER_0198": {
+      "name": "STRONG TRỌNG HIẾU",
+      "fields": []
+    },
+    "PER_0116": {
+      "name": "Saabirose",
+      "fields": [
+        "aliases",
+        "hometown",
+        "legal_name"
+      ]
+    },
+    "PER_0039": {
+      "name": "Song Luân",
+      "fields": []
+    },
+    "PER_0070": {
+      "name": "Sơn.K",
+      "fields": [
+        "aliases",
+        "hometown",
+        "legal_name"
+      ]
+    },
+    "PER_0056": {
+      "name": "THANH DUY",
+      "fields": [
+        "hometown"
+      ]
+    },
+    "PER_0172": {
+      "name": "THIỀU BẢO TRÂM",
+      "fields": [
+        "aliases"
+      ]
+    },
+    "PER_0196": {
+      "name": "THUẬN NGUYỄN",
+      "fields": [
+        "aliases",
+        "hometown"
+      ]
+    },
+    "PER_0106": {
+      "name": "THÁI LÊ MINH HIẾU",
+      "fields": [
+        "aliases"
+      ]
+    },
+    "PER_0183": {
+      "name": "THƠM",
+      "fields": [
+        "hometown"
+      ]
+    },
+    "PER_0166": {
+      "name": "THẢO TRANG",
+      "fields": []
+    },
+    "PER_0197": {
+      "name": "THỎ",
+      "fields": [
+        "hometown"
+      ]
+    },
+    "PER_0158": {
+      "name": "TIÊN TIÊN",
+      "fields": [
+        "aliases"
+      ]
+    },
+    "PER_0173": {
+      "name": "TIẾN LUẬT",
+      "fields": [
+        "aliases",
+        "hometown"
+      ]
+    },
+    "PER_0046": {
+      "name": "TRANG PHÁP",
+      "fields": []
+    },
+    "PER_0210": {
+      "name": "TRƯƠNG THẾ VINH",
+      "fields": []
+    },
+    "PER_0119": {
+      "name": "TRỊNH THĂNG BÌNH",
+      "fields": [
+        "aliases",
+        "hometown"
+      ]
+    },
+    "PER_0108": {
+      "name": "TUIMI",
+      "fields": [
+        "aliases",
+        "hometown",
+        "legal_name"
+      ]
+    },
+    "PER_0117": {
+      "name": "TUẤN HƯNG",
+      "fields": [
+        "aliases",
+        "hometown"
+      ]
+    },
+    "PER_0229": {
+      "name": "Tage",
+      "fields": [
+        "aliases",
+        "hometown",
+        "legal_name"
+      ]
+    },
+    "PER_0120": {
+      "name": "Tez",
+      "fields": [
+        "aliases",
+        "hometown",
+        "legal_name"
+      ]
+    },
+    "PER_3993": {
+      "name": "Thanh Ngoc",
+      "fields": [
+        "aliases",
+        "hometown",
+        "legal_name"
+      ]
+    },
+    "PER_4397": {
+      "name": "Thiên Minh",
+      "fields": [
+        "hometown"
+      ]
+    },
+    "PER_3808": {
+      "name": "Thu Ngọc",
+      "fields": [
+        "aliases",
+        "hometown",
+        "legal_name"
+      ]
+    },
+    "PER_4400": {
+      "name": "Thu Phương",
+      "fields": [
+        "aliases",
+        "hometown"
+      ]
+    },
+    "PER_4398": {
+      "name": "Thành Trung",
+      "fields": [
+        "aliases"
+      ]
+    },
+    "PER_1948": {
+      "name": "Thái Trinh",
+      "fields": [
+        "aliases"
+      ]
+    },
+    "PER_0053": {
+      "name": "Thái VG",
+      "fields": [
+        "aliases",
+        "hometown",
+        "legal_name"
+      ]
+    },
+    "PER_3649": {
+      "name": "Thúy Hiền",
+      "fields": [
+        "aliases",
+        "hometown"
+      ]
+    },
+    "PER_1883": {
+      "name": "Thể Thiên",
+      "fields": [
+        "aliases",
+        "hometown",
+        "legal_name"
+      ]
+    },
+    "PER_3652": {
+      "name": "Toki Thành Thỏ",
+      "fields": [
+        "aliases",
+        "hometown",
+        "legal_name"
+      ]
+    },
+    "PER_0069": {
+      "name": "TÓC TIÊN",
+      "fields": [
+        "aliases"
+      ]
+    },
+    "PER_3653": {
+      "name": "Tùng Mint",
+      "fields": [
+        "aliases",
+        "hometown",
+        "legal_name"
+      ]
+    },
+    "PER_4239": {
+      "name": "Tú Vi",
+      "fields": [
+        "aliases",
+        "hometown",
+        "legal_name"
+      ]
+    },
+    "PER_0286": {
+      "name": "Tăng Phúc",
+      "fields": [
+        "aliases",
+        "hometown"
+      ]
+    },
+    "PER_0199": {
+      "name": "TỰ LONG",
+      "fields": []
+    },
+    "PER_0290": {
+      "name": "Uyên Linh",
+      "fields": [
+        "aliases"
+      ]
+    },
+    "PER_4403": {
+      "name": "Vân Hugo",
+      "fields": [
+        "aliases",
+        "hometown"
+      ]
+    },
+    "PER_0018": {
+      "name": "Vũ Cát Tường",
+      "fields": []
+    },
+    "PER_3806": {
+      "name": "Vũ Ngọc Anh",
+      "fields": [
+        "aliases",
+        "hometown",
+        "legal_name"
+      ]
+    },
+    "PER_0057": {
+      "name": "Vũ Thảo My",
+      "fields": [
+        "aliases"
+      ]
+    },
+    "PER_2740": {
+      "name": "Vũ Thịnh",
+      "fields": [
+        "aliases",
+        "hometown",
+        "legal_name"
+      ]
+    },
+    "PER_0249": {
+      "name": "VƯƠNG ANH TÚ",
+      "fields": []
+    },
+    "PER_0043": {
+      "name": "Vương Bình",
+      "fields": []
+    },
+    "PER_0037": {
+      "name": "WEAN",
+      "fields": []
+    },
+    "PER_0184": {
+      "name": "WILL",
+      "fields": [
+        "aliases",
+        "hometown"
+      ]
+    },
+    "PER_0044": {
+      "name": "Wren Evans",
+      "fields": [
+        "aliases"
+      ]
+    },
+    "PER_0185": {
+      "name": "XUÂN NGHI",
+      "fields": [
+        "aliases"
+      ]
+    },
+    "PER_4350": {
+      "name": "Xuân Định K.Y",
+      "fields": [
+        "aliases",
+        "hometown",
+        "legal_name"
+      ]
+    },
+    "PER_0162": {
+      "name": "YEOLAN",
+      "fields": [
+        "aliases"
+      ]
+    },
+    "PER_4000": {
+      "name": "Yến Trang",
+      "fields": [
+        "aliases"
+      ]
+    },
+    "PER_0951": {
+      "name": "buitruonglinh",
+      "fields": [
+        "aliases",
+        "legal_name"
+      ]
+    },
+    "PER_0096": {
+      "name": "Ái Phương",
+      "fields": [
+        "aliases",
+        "legal_name"
+      ]
+    },
+    "PER_0087": {
+      "name": "Ánh Sáng AZA",
+      "fields": []
+    },
+    "PER_0186": {
+      "name": "ĐINH MẠNH NINH",
+      "fields": [
+        "aliases"
+      ]
+    },
+    "PER_0118": {
+      "name": "ĐINH TIẾN ĐẠT",
+      "fields": [
+        "hometown"
+      ]
+    },
+    "PER_4237": {
+      "name": "Đoan Trang",
+      "fields": [
+        "aliases",
+        "legal_name"
+      ]
+    },
+    "PER_0278": {
+      "name": "ĐÀO TỬ A1J",
+      "fields": [
+        "aliases",
+        "hometown",
+        "legal_name"
+      ]
+    },
+    "PER_0174": {
+      "name": "ĐÔNG HÙNG",
+      "fields": [
+        "aliases"
+      ]
+    },
+    "PER_0136": {
+      "name": "ĐĂNG KHÔI",
+      "fields": [
+        "aliases",
+        "legal_name"
+      ]
+    },
+    "PER_3656": {
+      "name": "Đại Nghĩa",
+      "fields": [
+        "aliases",
+        "hometown"
+      ]
+    },
+    "PER_1452": {
+      "name": "Đồng Ánh Quỳnh",
+      "fields": [
+        "aliases",
+        "hometown"
+      ]
+    },
+    "PER_3674": {
+      "name": "Đỗ Hoàng Hiệp",
+      "fields": [
+        "aliases",
+        "hometown",
+        "legal_name"
+      ]
+    },
+    "PER_1885": {
+      "name": "Đỗ Nam Sơn",
+      "fields": [
+        "aliases",
+        "hometown",
+        "legal_name"
+      ]
+    },
+    "PER_0279": {
+      "name": "Đỗ Phú Quí",
+      "fields": [
+        "aliases",
+        "hometown",
+        "legal_name"
+      ]
+    },
+    "PER_3731": {
+      "name": "ĐỨC DUY",
+      "fields": []
+    },
+    "PER_0032": {
+      "name": "Đức Phúc",
+      "fields": []
+    }
+  },
+  "review": [],
+  "fetch_errors": [],
+  "expected_public_coverage": {
+    "stage_name": 224,
+    "birth_date": 224,
+    "role": 224,
+    "legal_name": 162,
+    "hometown": 117,
+    "aliases": 68
+  }
+}

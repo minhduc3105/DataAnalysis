@@ -1,0 +1,73 @@
+artist_id,field,value,source_url,evidence
+PER_0221,legal_name,Nguyễn Mạnh Cường,https://ngoisao.vnexpress.net/14-casper-chuong-trinh-am-nhac-anh-trai-vuot-ngan-chong-gai-ca-si-nhac-si-5094860.html,Nguyễn Mạnh Cường
+PER_0221,birth_date,1999,https://svvn.tienphong.vn/14-casper-am-nhac-doi-voi-minh-cung-la-mot-mon-an-post1408102.tpo,sinh năm 1999
+PER_0221,hometown,Hà Nội (nơi sinh),https://kenh14.vn/nam-ca-si-viet-22-tuoi-la-tong-tai-mo-cong-ty-rieng-chua-noi-tieng-da-co-hit-100-trieu-view-ca-nuoc-thuoc-long-215260722140342974.chn,sinh năm 1999 tại Hà Nội
+PER_0221,role,"Ca sĩ, nhạc sĩ, nhà sản xuất âm nhạc",https://ngoisao.vnexpress.net/14-casper-chuong-trinh-am-nhac-anh-trai-vuot-ngan-chong-gai-ca-si-nhac-si-5094860.html,ca sĩ nhạc sĩ kiêm nhà sản xuất âm nhạc
+PER_0054,legal_name,Trần Tất Vũ,https://ngoisao.vnexpress.net/bigdaddy-lam-moi-ban-hit-12-nam-tuoi-5155024.html,Trần Tất Vũ
+PER_0054,birth_date,1991,https://ngoisao.vnexpress.net/bigdaddy-lam-moi-ban-hit-12-nam-tuoi-5155024.html,1991
+PER_0054,hometown,Hà Nội (nơi sinh),https://ngoisao.vnexpress.net/bigdaddy-lam-moi-ban-hit-12-nam-tuoi-5155024.html,Hà Nội (nơi sinh)
+PER_0054,role,Rapper,https://ngoisao.vnexpress.net/bigdaddy-lam-moi-ban-hit-12-nam-tuoi-5155024.html,Rapper
+PER_0288,legal_name,Hoàng Thị Mỹ Duyên,https://hoahoctro.tienphong.vn/tan-binh-hoang-duyen-toi-tu-tin-khoang-90-kha-nang-hat-live-post1327371.tpo,Hoàng Thị Mỹ Duyên
+PER_0288,birth_date,1999,https://vnexpress.net/hoang-duyen-tan-binh-duoc-mong-cho-cua-lang-nhac-4422217.html,1999
+PER_0288,hometown,Tây Ninh,https://vnexpress.net/hoang-duyen-tan-binh-duoc-mong-cho-cua-lang-nhac-4422217.html,Tây Ninh
+PER_0288,role,Ca sĩ,https://vnexpress.net/hoang-duyen-tan-binh-duoc-mong-cho-cua-lang-nhac-4422217.html,Ca sĩ
+PER_0219,legal_name,Đỗ Hải Đăng,https://hoahoctro.tienphong.vn/nam-ca-si-viet-ke-trai-nghiem-kinh-hoang-khi-chay-khoi-dong-dat-o-thai-lan-post1729181.tpo,Đỗ Hải Đăng
+PER_0219,birth_date,2000,https://hoahoctro.tienphong.vn/nam-ca-si-viet-ke-trai-nghiem-kinh-hoang-khi-chay-khoi-dong-dat-o-thai-lan-post1729181.tpo,2000
+PER_0219,hometown,Hà Giang,https://hoahoctro.tienphong.vn/nam-ca-si-viet-ke-trai-nghiem-kinh-hoang-khi-chay-khoi-dong-dat-o-thai-lan-post1729181.tpo,Hà Giang
+PER_0219,role,"Ca sĩ, nhà sáng tạo nội dung",https://hoahoctro.tienphong.vn/nam-ca-si-viet-ke-trai-nghiem-kinh-hoang-khi-chay-khoi-dong-dat-o-thai-lan-post1729181.tpo,"Ca sĩ, nhà sáng tạo nội dung"
+PER_3719,legal_name,Nguyễn Hữu Sơn,https://hoahoctro.tienphong.vn/tan-binh-toan-nang-ngua-chien-huu-son-dat-diem-9-giong-hat-la-ai-post1754545.tpo,Nguyễn Hữu Sơn
+PER_3719,birth_date,2002,https://hoahoctro.tienphong.vn/tan-binh-toan-nang-ngua-chien-huu-son-dat-diem-9-giong-hat-la-ai-post1754545.tpo,2002
+PER_3719,aliases,Swan Nguyễn,https://hoahoctro.tienphong.vn/tan-binh-toan-nang-ngua-chien-huu-son-dat-diem-9-giong-hat-la-ai-post1754545.tpo,Swan Nguyễn
+PER_0150,legal_name,Trần Thị Dung,https://thanhnien.vn/juky-san-nhieu-nguoi-thac-mac-sao-toi-lam-ca-si-ma-de-me-ban-xoi-185230823104351485.htm,Trần Thị Dung
+PER_0150,birth_date,1998,https://thanhnien.vn/juky-san-nhieu-nguoi-thac-mac-sao-toi-lam-ca-si-ma-de-me-ban-xoi-185230823104351485.htm,1998
+PER_0150,role,Ca sĩ,https://thanhnien.vn/juky-san-nhieu-nguoi-thac-mac-sao-toi-lam-ca-si-ma-de-me-ban-xoi-185230823104351485.htm,Ca sĩ
+PER_0150,hometown,Hưng Yên (Thái Bình cũ),https://vnexpress.net/juky-san-gen-z-pha-ken-sau-7-nam-ca-hat-5006117.html,Hưng Yên (Thái Bình cũ)
+PER_0114,legal_name,Nguyễn Xuân Bách,https://vnexpress.net/mason-nguyen-rapper-truong-thanh-tu-loat-show-dinh-dam-5053876.html,Nguyễn Xuân Bách
+PER_0114,birth_date,2000,https://vnexpress.net/mason-nguyen-rapper-truong-thanh-tu-loat-show-dinh-dam-5053876.html,2000
+PER_0114,hometown,Hà Nội,https://vnexpress.net/mason-nguyen-rapper-truong-thanh-tu-loat-show-dinh-dam-5053876.html,Hà Nội
+PER_0114,role,"Ca sĩ, rapper",https://vnexpress.net/mason-nguyen-rapper-truong-thanh-tu-loat-show-dinh-dam-5053876.html,"Ca sĩ, rapper"
+PER_2253,legal_name,Lê Phạm Minh Quân,https://yeah1.com/tv-show/le-pham-minh-quan-co-may-nhay-ben-bi-tren-hanh-trinh-thang-hang-tai-tan-binh-toan-nang-a412-d125671.html,Lê Phạm Minh Quân
+PER_2253,birth_date,2002,https://yeah1.com/tv-show/le-pham-minh-quan-co-may-nhay-ben-bi-tren-hanh-trinh-thang-hang-tai-tan-binh-toan-nang-a412-d125671.html,2002
+PER_2253,role,Vũ công,https://yeah1.com/tv-show/le-pham-minh-quan-co-may-nhay-ben-bi-tren-hanh-trinh-thang-hang-tai-tan-binh-toan-nang-a412-d125671.html,Vũ công
+PER_1665,legal_name,Đỗ Minh Tân,https://muctim.tuoitre.vn/kham-pha-biet-danh-cua-11-tan-binh-toan-nang-101251108104838887.htm,Đỗ Minh Tân
+PER_1665,aliases,Minhtin,https://muctim.tuoitre.vn/kham-pha-biet-danh-cua-11-tan-binh-toan-nang-101251108104838887.htm,Minhtin
+PER_0049,birth_date,1998,https://tamviet.tienphong.vn/ngo-lan-huong-ke-ve-hanh-trinh-vuot-qua-bao-luc-mang-post1573688.tpo,1998
+PER_0049,hometown,Thanh Hóa,https://tamviet.tienphong.vn/ngo-lan-huong-ke-ve-hanh-trinh-vuot-qua-bao-luc-mang-post1573688.tpo,Thanh Hóa
+PER_0049,role,Ca sĩ,https://tamviet.tienphong.vn/ngo-lan-huong-ke-ve-hanh-trinh-vuot-qua-bao-luc-mang-post1573688.tpo,Ca sĩ
+PER_0088,legal_name,Phạm Anh Quân,https://ngoisao.vnexpress.net/ngoi-sao-nam-2020/user-vote/quan-ap-7-214.html,Phạm Anh Quân
+PER_0088,birth_date,1997,https://ngoisao.vnexpress.net/ngoi-sao-nam-2020/user-vote/quan-ap-7-214.html,1997
+PER_0088,hometown,Hà Nội (nơi sinh),https://ngoisao.vnexpress.net/ngoi-sao-nam-2020/user-vote/quan-ap-7-214.html,Hà Nội (nơi sinh)
+PER_0088,role,Ca sĩ,https://ngoisao.vnexpress.net/ngoi-sao-nam-2020/user-vote/quan-ap-7-214.html,Ca sĩ
+PER_0105,legal_name,Nguyễn Lê Minh Huy,https://tuoitre.vn/robber-nguoi-dam-thua-nhan-yeu-duoi-20251110095214503.htm,Nguyễn Lê Minh Huy
+PER_0105,birth_date,1996,https://tuoitre.vn/robber-nguoi-dam-thua-nhan-yeu-duoi-20251110095214503.htm,1996
+PER_0105,hometown,Đà Nẵng,https://tuoitre.vn/robber-nguoi-dam-thua-nhan-yeu-duoi-20251110095214503.htm,Đà Nẵng
+PER_0105,role,Rapper,https://tuoitre.vn/robber-nguoi-dam-thua-nhan-yeu-duoi-20251110095214503.htm,Rapper
+PER_0105,aliases,Hustlang Robber,https://tuoitre.vn/robber-nguoi-dam-thua-nhan-yeu-duoi-20251110095214503.htm,Hustlang Robber
+PER_0087,legal_name,Nguyễn Lê Ngọc Ánh Sáng,https://dep.com.vn/futuremakers-ca-si-anh-sang-aza-am-nhac-la-tam-guong-chan-that/,Nguyễn Lê Ngọc Ánh Sáng
+PER_0087,birth_date,2006,https://dep.com.vn/futuremakers-ca-si-anh-sang-aza-am-nhac-la-tam-guong-chan-that/,2006
+PER_0087,role,Ca sĩ,https://dep.com.vn/futuremakers-ca-si-anh-sang-aza-am-nhac-la-tam-guong-chan-that/,Ca sĩ
+PER_0199,birth_date,1973-12-22,https://thethaovanhoa.vn/nsnd-tu-long-nhin-tu-chieu-cheo-kinh-bac-20201217233128073.htm,1973-12-22
+PER_0199,hometown,Bắc Ninh (nơi sinh),https://thethaovanhoa.vn/nsnd-tu-long-nhin-tu-chieu-cheo-kinh-bac-20201217233128073.htm,Bắc Ninh (nơi sinh)
+PER_0199,role,"Nghệ sĩ chèo, diễn viên",https://thethaovanhoa.vn/nsnd-tu-long-nhin-tu-chieu-cheo-kinh-bac-20201217233128073.htm,"Nghệ sĩ chèo, diễn viên"
+PER_3716,role,Thành viên nhóm UPRIZE,https://vtv.vn/lo-trinh-khung-cho-nhom-nhac-nam-buoc-ra-tu-tan-binh-toan-nang-100260120235524331.htm,Thành viên nhóm UPRIZE
+PER_3716,aliases,Bex,https://vtv.vn/lo-trinh-khung-cho-nhom-nhac-nam-buoc-ra-tu-tan-binh-toan-nang-100260120235524331.htm,Bex
+PER_1161,role,Thành viên nhóm UPRIZE,https://vtv.vn/lo-trinh-khung-cho-nhom-nhac-nam-buoc-ra-tu-tan-binh-toan-nang-100260120235524331.htm,Thành viên nhóm UPRIZE
+PER_1161,aliases,Leon,https://vtv.vn/lo-trinh-khung-cho-nhom-nhac-nam-buoc-ra-tu-tan-binh-toan-nang-100260120235524331.htm,Leon
+PER_3720,role,Thành viên nhóm UPRIZE,https://vtv.vn/lo-trinh-khung-cho-nhom-nhac-nam-buoc-ra-tu-tan-binh-toan-nang-100260120235524331.htm,Thành viên nhóm UPRIZE
+PER_3720,aliases,LAVM,https://vtv.vn/lo-trinh-khung-cho-nhom-nhac-nam-buoc-ra-tu-tan-binh-toan-nang-100260120235524331.htm,LAVM
+PER_4399,role,Thành viên nhóm UPRIZE,https://vtv.vn/lo-trinh-khung-cho-nhom-nhac-nam-buoc-ra-tu-tan-binh-toan-nang-100260120235524331.htm,Thành viên nhóm UPRIZE
+PER_4399,aliases,Dylan,https://vtv.vn/lo-trinh-khung-cho-nhom-nhac-nam-buoc-ra-tu-tan-binh-toan-nang-100260120235524331.htm,Dylan
+PER_3717,role,Thành viên nhóm UPRIZE,https://vtv.vn/lo-trinh-khung-cho-nhom-nhac-nam-buoc-ra-tu-tan-binh-toan-nang-100260120235524331.htm,Thành viên nhóm UPRIZE
+PER_3717,aliases,PN,https://vtv.vn/lo-trinh-khung-cho-nhom-nhac-nam-buoc-ra-tu-tan-binh-toan-nang-100260120235524331.htm,PN
+PER_3731,role,Thành viên nhóm UPRIZE,https://vtv.vn/lo-trinh-khung-cho-nhom-nhac-nam-buoc-ra-tu-tan-binh-toan-nang-100260120235524331.htm,Thành viên nhóm UPRIZE
+PER_3731,aliases,O.D,https://vtv.vn/lo-trinh-khung-cho-nhom-nhac-nam-buoc-ra-tu-tan-binh-toan-nang-100260120235524331.htm,O.D
+PER_2253,role,Thành viên nhóm UPRIZE,https://vtv.vn/lo-trinh-khung-cho-nhom-nhac-nam-buoc-ra-tu-tan-binh-toan-nang-100260120235524331.htm,Thành viên nhóm UPRIZE
+PER_2253,aliases,Wonbi,https://vtv.vn/lo-trinh-khung-cho-nhom-nhac-nam-buoc-ra-tu-tan-binh-toan-nang-100260120235524331.htm,Wonbi
+PER_3719,role,Nghệ sĩ solo,https://dantri.com.vn/giai-tri/nhom-nhac-nam-7-thanh-vien-chinh-thuc-ra-mat-sau-tan-binh-toan-nang-20260121115149175.htm,Nghệ sĩ solo
+PER_1665,role,Nghệ sĩ solo,https://dantri.com.vn/giai-tri/nhom-nhac-nam-7-thanh-vien-chinh-thuc-ra-mat-sau-tan-binh-toan-nang-20260121115149175.htm,Nghệ sĩ solo
+PER_0024,stage_name,Captain Boy,https://voh.com.vn/tieu-su-sao/tieu-su-captain-boy-541959.html,Captain Boy
+PER_3642,stage_name,Dũng DT,https://vtv.vn/anh-tai-dung-dt-toi-choi-mot-chut-thoi-roi-lai-ve-100260508103604207.htm,Dũng DT
+PER_0213,stage_name,DILLAN,https://ngoisao.vnexpress.net/dillan-ra-mat-ep-sau-khi-bi-loai-khoi-tinh-ha-say-hi-5113036.html,DILLAN
+PER_0213,legal_name,Phan Đức Nhật Hoàng,https://ngoisao.vnexpress.net/dillan-ra-mat-ep-sau-khi-bi-loai-khoi-tinh-ha-say-hi-5113036.html,Phan Đức Nhật Hoàng
+PER_0213,hometown,Huế (nơi sinh),https://ngoisao.vnexpress.net/dillan-ra-mat-ep-sau-khi-bi-loai-khoi-tinh-ha-say-hi-5113036.html,Huế (nơi sinh)
+PER_0213,aliases,Dillan Hoàng Phan,https://ngoisao.vnexpress.net/dillan-ra-mat-ep-sau-khi-bi-loai-khoi-tinh-ha-say-hi-5113036.html,Dillan Hoàng Phan

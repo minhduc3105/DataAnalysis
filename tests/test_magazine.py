@@ -148,5 +148,156 @@ class MagazineTests(unittest.TestCase):
         self.assertEqual(web_res["items"][0]["document_id"], "DOC_WEB_1")
 
 
+class ArtistArchiveTests(unittest.TestCase):
+    def setUp(self):
+        self.base = {
+            "artist_id": "PER_A", "artist_name": "Cùng tên", "source": "Báo A",
+            "relation_id": None, "quote": None, "platform": "web",
+        }
+        self.documents = [
+            dict(self.base, document_id="DOC_1", title="Một bài báo", published_at="2020-01-02",
+                 url="https://example.org/a"),
+            dict(self.base, document_id="DOC_2", title="Tên lưu ở bản sao", body="Văn bản có dấu",
+                 published_at="2020-01-02", url="https://example.org/a?utm_source=test"),
+            dict(self.base, document_id="DOC_3", title="Ngày trùng", published_at="2020-01-02",
+                 url="https://example.org/b"),
+            dict(self.base, document_id="DOC_4", title="Ngày để trống", published_at=None,
+                 url="https://example.org/c"),
+            dict(self.base, artist_id="PER_B", document_id="DOC_OTHER", title="Người trùng tên",
+                 published_at="2020-01-02", url="https://example.org/d"),
+        ]
+
+        def run(query, **params):
+            if "CONTESTANT_ON" in query:
+                return [{"id": key, "name": "Cùng tên", "show_entity_id": "SHO_0001"}
+                        for key in ("PER_A", "PER_B", "PER_EMPTY")]
+            if "HAS_MAGAZINE_CLAIM" in query:
+                return [{"claims": []}]
+            self.assertIsNone(params["since"])
+            return [row for row in self.documents if row["artist_id"] in params["artist_ids"]]
+
+        self.routes = {route.path: route.endpoint for route in create_router(run).routes}
+
+    def test_pages_filter_and_historical_detail(self):
+        articles = self.routes["/api/magazine/artists/{artist_id}/articles"]
+        result = articles("PER_A", cursor=None, limit=1)
+        self.assertEqual(result["total"], 3)
+        ids = []
+        while True:
+            ids.extend(item["document_id"] for item in result["items"])
+            if result["next_cursor"] is None:
+                break
+            result = articles("PER_A", cursor=result["next_cursor"], limit=1)
+        self.assertEqual(ids, ["DOC_3", "DOC_1", "DOC_4"])
+        for query in ("van ban co dau", "ten luu o ban sao"):
+            filtered = articles("PER_A", q=query, cursor=None, limit=1)
+            self.assertEqual(filtered["total"], 1)
+            self.assertEqual(filtered["items"][0]["document_ids"], ["DOC_1", "DOC_2"])
+        detail = self.routes["/api/magazine/articles/{document_id}"]
+        self.assertEqual(detail("DOC_2", artist_id="PER_A")["document_id"], "DOC_1")
+
+    def test_video_deduplicates_platform_id_and_counts_work_once(self):
+        video = dict(self.base, platform="youtube", source="Kênh A", content_tag="mv_audio",
+                     related_labels=["Song"], related_id="SON_1", related_name="Tác phẩm",
+                     artist_is_source=True, credit_verified=True, published_at="2021-06-15")
+        self.documents += [
+            dict(video, document_id="DOC_YT_12345678901", title="MV", video_type="official_mv",
+                 relation_id="REL_P", relation="PERFORMED"),
+            dict(video, document_id="DOC_ALIAS", title="MV", url="https://youtu.be/12345678901",
+                 relation_id="REL_C", relation="COMPOSED"),
+            dict(video, document_id="DOC_YT_12345678902", title="Live", content_tag="performance_show",
+                 relation_id="REL_P", relation="PERFORMED"),
+            dict(video, document_id="DOC_YT_12345678903", title="Phỏng vấn",
+                 relation_id=None),
+        ]
+        videos = self.routes["/api/magazine/artists/{artist_id}/videos"]
+        all_videos = videos("PER_A", cursor=None, limit=20)
+        self.assertEqual(all_videos["stats"], {"videos": 3, "official_mvs": 1, "works": 1})
+        filtered = videos("PER_A", q="tac pham", role="composer", kind="official_mv", cursor=None, limit=1)
+        self.assertEqual(filtered["stats"], {"videos": 1, "official_mvs": 1, "works": 1})
+        self.assertEqual(filtered["items"][0]["roles"], ["composer", "performer"])
+
+    def test_empty_profile_and_unknown_id(self):
+        from fastapi import HTTPException
+
+        profile = self.routes["/api/magazine/artists/{artist_id}"]
+        self.assertEqual(profile("PER_EMPTY")["fields"]["legal_name"]["status"], "missing")
+        with self.assertRaises(HTTPException) as caught:
+            profile("PER_UNKNOWN")
+        self.assertEqual(caught.exception.status_code, 404)
+
+
+    def test_claim_history_keeps_unrelated_fields(self):
+        def claim(field, value, status="verified", valid_to=None):
+            return {"field": field, "value": value, "status": status,
+                    "source_url": "https://example.org/profile", "verified_at": "2024-01-01",
+                    "valid_from": "2024-01-01", "valid_to": valid_to}
+
+        def run(query, **params):
+            if "CONTESTANT_ON" in query:
+                return [{"id": "PER_A", "name": "Nghệ sĩ", "show_entity_id": "SHO_0001"}]
+            return [{"claims": [
+                claim("stage_name", "Nghệ danh A", valid_to="2025-01-01"),
+                claim("stage_name", "Nghệ danh B"),
+                claim("stage_name", "Tên đang duyệt", status="pending"),
+                claim("hometown", "Huế"),
+            ]}]
+
+        routes = {route.path: route.endpoint for route in create_router(run).routes}
+        fields = routes["/api/magazine/artists/{artist_id}"]("PER_A")["fields"]
+        self.assertEqual([claim["value"] for claim in fields["stage_name"]["values"]], ["Nghệ danh B"])
+        self.assertEqual(len(fields["stage_name"]["history"]), 3)
+        self.assertEqual(fields["hometown"]["values"][0]["value"], "Huế")
+
+    def test_backfill_can_replay_after_a_batch_failure(self):
+        from scripts.backfill_artist_archive import publish
+
+        class Session:
+            def __init__(self):
+                self.documents = {}
+                self.fail = True
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *exc):
+                pass
+
+            def session(self):
+                return self
+
+            def execute_write(self, operation):
+                return operation(self)
+
+            def run(self, query, rows=None):
+                if rows:
+                    if self.fail and rows[0]["id"] == "DOC_2":
+                        raise RuntimeError("batch interrupted")
+                    for row in rows:
+                        self.documents[row["id"]] = row
+                    return self.Result(len(rows))
+                return self.Result(0)
+
+            class Result:
+                def __init__(self, count):
+                    self.count = count
+
+                def consume(self):
+                    pass
+
+                def single(self):
+                    return {"updated": self.count}
+
+        session = Session()
+        batch = [{"id": f"DOC_{i}"} for i in range(1, 4)]
+        with self.assertRaises(RuntimeError):
+            publish(session, batch, [], batch_size=1)
+        self.assertEqual(list(session.documents), ["DOC_1"])
+        session.fail = False
+        publish(session, batch, [], batch_size=1)
+        publish(session, batch, [], batch_size=1)
+        self.assertEqual(list(session.documents.values()), batch)
+
+
 if __name__ == "__main__":
     unittest.main()

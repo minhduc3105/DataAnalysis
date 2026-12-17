@@ -45,6 +45,7 @@ def publish_news() -> dict:
                 "source": source["source_name"], "source_type": source["source_type"],
                 "published": published.isoformat(), "collected": row.get("collected_at", ""),
                 "mentions": sorted(mentions[document_id]),
+                "body": row.get("content") or None,
             }
             current = by_url.get(url)
             if current:
@@ -68,7 +69,8 @@ def publish_news() -> dict:
                 SET d.title = row.title, d.url = row.url, d.source_name = row.source,
                     d.source_type = row.source_type, d.published_at = row.published,
                     d.platform = 'web', d.content_tag = 'press',
-                    d.live_source_article = true, d.source_mention_ids = row.mentions
+                    d.live_source_article = true, d.source_mention_ids = row.mentions,
+                    d.magazine_body = coalesce(row.body, d.magazine_body)
                 RETURN count(d) AS documents
             """, documents=documents).single()
             return {"status": "ok", "documents": result["documents"]}

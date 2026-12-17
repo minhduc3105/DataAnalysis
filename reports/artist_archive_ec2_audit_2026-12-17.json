@@ -1,0 +1,1369 @@
+{
+  "checked_at": "2026-12-17T16:35:58+07:00",
+  "artists": {
+    "PER_0221": {
+      "articles": 14,
+      "videos": 45,
+      "ms_for_all_pages": 515
+    },
+    "PER_0144": {
+      "articles": 10,
+      "videos": 33,
+      "ms_for_all_pages": 182
+    },
+    "PER_0021": {
+      "articles": 40,
+      "videos": 41,
+      "ms_for_all_pages": 183
+    },
+    "PER_0004": {
+      "articles": 591,
+      "videos": 116,
+      "ms_for_all_pages": 1452
+    },
+    "PER_0123": {
+      "articles": 98,
+      "videos": 21,
+      "ms_for_all_pages": 158
+    },
+    "PER_0008": {
+      "articles": 37,
+      "videos": 73,
+      "ms_for_all_pages": 166
+    },
+    "PER_0092": {
+      "articles": 19,
+      "videos": 27,
+      "ms_for_all_pages": 150
+    },
+    "PER_0059": {
+      "articles": 61,
+      "videos": 83,
+      "ms_for_all_pages": 254
+    },
+    "PER_0054": {
+      "articles": 33,
+      "videos": 58,
+      "ms_for_all_pages": 152
+    },
+    "PER_0175": {
+      "articles": 20,
+      "videos": 40,
+      "ms_for_all_pages": 155
+    },
+    "PER_0282": {
+      "articles": 115,
+      "videos": 39,
+      "ms_for_all_pages": 252
+    },
+    "PER_0006": {
+      "articles": 202,
+      "videos": 128,
+      "ms_for_all_pages": 1161
+    },
+    "PER_3206": {
+      "articles": 2,
+      "videos": 1,
+      "ms_for_all_pages": 159
+    },
+    "PER_0109": {
+      "articles": 79,
+      "videos": 69,
+      "ms_for_all_pages": 188
+    },
+    "PER_0188": {
+      "articles": 13,
+      "videos": 15,
+      "ms_for_all_pages": 247
+    },
+    "PER_0040": {
+      "articles": 6,
+      "videos": 21,
+      "ms_for_all_pages": 447
+    },
+    "PER_0189": {
+      "articles": 6,
+      "videos": 8,
+      "ms_for_all_pages": 271
+    },
+    "PER_0110": {
+      "articles": 66,
+      "videos": 24,
+      "ms_for_all_pages": 480
+    },
+    "PER_0024": {
+      "articles": 6,
+      "videos": 48,
+      "ms_for_all_pages": 528
+    },
+    "PER_0657": {
+      "articles": 8,
+      "videos": 0,
+      "ms_for_all_pages": 224
+    },
+    "PER_0369": {
+      "articles": 35,
+      "videos": 5,
+      "ms_for_all_pages": 167
+    },
+    "PER_0065": {
+      "articles": 40,
+      "videos": 19,
+      "ms_for_all_pages": 177
+    },
+    "PER_0014": {
+      "articles": 20,
+      "videos": 38,
+      "ms_for_all_pages": 179
+    },
+    "PER_0137": {
+      "articles": 1,
+      "videos": 5,
+      "ms_for_all_pages": 164
+    },
+    "PER_0190": {
+      "articles": 14,
+      "videos": 34,
+      "ms_for_all_pages": 173
+    },
+    "PER_3716": {
+      "articles": 2,
+      "videos": 2,
+      "ms_for_all_pages": 164
+    },
+    "PER_3921": {
+      "articles": 17,
+      "videos": 0,
+      "ms_for_all_pages": 176
+    },
+    "PER_0167": {
+      "articles": 0,
+      "videos": 29,
+      "ms_for_all_pages": 164
+    },
+    "PER_0213": {
+      "articles": 17,
+      "videos": 14,
+      "ms_for_all_pages": 161
+    },
+    "PER_0252": {
+      "articles": 4,
+      "videos": 44,
+      "ms_for_all_pages": 153
+    },
+    "PER_0060": {
+      "articles": 37,
+      "videos": 50,
+      "ms_for_all_pages": 183
+    },
+    "PER_3105": {
+      "articles": 9,
+      "videos": 2,
+      "ms_for_all_pages": 269
+    },
+    "PER_4402": {
+      "articles": 20,
+      "videos": 6,
+      "ms_for_all_pages": 146
+    },
+    "PER_3642": {
+      "articles": 1,
+      "videos": 0,
+      "ms_for_all_pages": 145
+    },
+    "PER_0101": {
+      "articles": 27,
+      "videos": 108,
+      "ms_for_all_pages": 258
+    },
+    "PER_0012": {
+      "articles": 42,
+      "videos": 43,
+      "ms_for_all_pages": 174
+    },
+    "PER_0011": {
+      "articles": 50,
+      "videos": 106,
+      "ms_for_all_pages": 303
+    },
+    "PER_0130": {
+      "articles": 5,
+      "videos": 68,
+      "ms_for_all_pages": 152
+    },
+    "PER_0201": {
+      "articles": 9,
+      "videos": 14,
+      "ms_for_all_pages": 144
+    },
+    "PER_0038": {
+      "articles": 6,
+      "videos": 61,
+      "ms_for_all_pages": 151
+    },
+    "PER_0131": {
+      "articles": 7,
+      "videos": 52,
+      "ms_for_all_pages": 147
+    },
+    "PER_4295": {
+      "articles": 16,
+      "videos": 2,
+      "ms_for_all_pages": 141
+    },
+    "PER_0147": {
+      "articles": 7,
+      "videos": 59,
+      "ms_for_all_pages": 154
+    },
+    "PER_0002": {
+      "articles": 122,
+      "videos": 80,
+      "ms_for_all_pages": 431
+    },
+    "PER_0010": {
+      "articles": 415,
+      "videos": 111,
+      "ms_for_all_pages": 1644
+    },
+    "PER_0176": {
+      "articles": 15,
+      "videos": 14,
+      "ms_for_all_pages": 153
+    },
+    "PER_0066": {
+      "articles": 32,
+      "videos": 54,
+      "ms_for_all_pages": 155
+    },
+    "PER_0168": {
+      "articles": 18,
+      "videos": 18,
+      "ms_for_all_pages": 163
+    },
+    "PER_0022": {
+      "articles": 32,
+      "videos": 34,
+      "ms_for_all_pages": 170
+    },
+    "PER_0224": {
+      "articles": 0,
+      "videos": 35,
+      "ms_for_all_pages": 221
+    },
+    "PER_0177": {
+      "articles": 29,
+      "videos": 40,
+      "ms_for_all_pages": 151
+    },
+    "PER_2682": {
+      "articles": 6,
+      "videos": 1,
+      "ms_for_all_pages": 147
+    },
+    "PER_0288": {
+      "articles": 7,
+      "videos": 9,
+      "ms_for_all_pages": 142
+    },
+    "PER_1161": {
+      "articles": 17,
+      "videos": 4,
+      "ms_for_all_pages": 142
+    },
+    "PER_2564": {
+      "articles": 12,
+      "videos": 0,
+      "ms_for_all_pages": 237
+    },
+    "PER_1199": {
+      "articles": 9,
+      "videos": 1,
+      "ms_for_all_pages": 160
+    },
+    "PER_0093": {
+      "articles": 55,
+      "videos": 25,
+      "ms_for_all_pages": 165
+    },
+    "PER_0202": {
+      "articles": 16,
+      "videos": 41,
+      "ms_for_all_pages": 155
+    },
+    "PER_4240": {
+      "articles": 0,
+      "videos": 0,
+      "ms_for_all_pages": 161
+    },
+    "PER_0102": {
+      "articles": 3,
+      "videos": 16,
+      "ms_for_all_pages": 163
+    },
+    "PER_0239": {
+      "articles": 242,
+      "videos": 161,
+      "ms_for_all_pages": 559
+    },
+    "PER_0214": {
+      "articles": 2,
+      "videos": 15,
+      "ms_for_all_pages": 145
+    },
+    "PER_0215": {
+      "articles": 83,
+      "videos": 23,
+      "ms_for_all_pages": 154
+    },
+    "PER_0219": {
+      "articles": 0,
+      "videos": 18,
+      "ms_for_all_pages": 145
+    },
+    "PER_3106": {
+      "articles": 76,
+      "videos": 7,
+      "ms_for_all_pages": 151
+    },
+    "PER_0112": {
+      "articles": 29,
+      "videos": 13,
+      "ms_for_all_pages": 144
+    },
+    "PER_0256": {
+      "articles": 32,
+      "videos": 15,
+      "ms_for_all_pages": 156
+    },
+    "PER_3695": {
+      "articles": 13,
+      "videos": 1,
+      "ms_for_all_pages": 290
+    },
+    "PER_3719": {
+      "articles": 4,
+      "videos": 1,
+      "ms_for_all_pages": 323
+    },
+    "PER_0062": {
+      "articles": 12,
+      "videos": 23,
+      "ms_for_all_pages": 371
+    },
+    "PER_4396": {
+      "articles": 1,
+      "videos": 0,
+      "ms_for_all_pages": 344
+    },
+    "PER_0055": {
+      "articles": 16,
+      "videos": 51,
+      "ms_for_all_pages": 398
+    },
+    "PER_0150": {
+      "articles": 15,
+      "videos": 67,
+      "ms_for_all_pages": 378
+    },
+    "PER_0063": {
+      "articles": 56,
+      "videos": 72,
+      "ms_for_all_pages": 203
+    },
+    "PER_0113": {
+      "articles": 28,
+      "videos": 21,
+      "ms_for_all_pages": 158
+    },
+    "PER_1737": {
+      "articles": 2,
+      "videos": 2,
+      "ms_for_all_pages": 150
+    },
+    "PER_0023": {
+      "articles": 30,
+      "videos": 30,
+      "ms_for_all_pages": 164
+    },
+    "PER_0178": {
+      "articles": 13,
+      "videos": 15,
+      "ms_for_all_pages": 145
+    },
+    "PER_0068": {
+      "articles": 12,
+      "videos": 19,
+      "ms_for_all_pages": 150
+    },
+    "PER_0240": {
+      "articles": 9,
+      "videos": 46,
+      "ms_for_all_pages": 149
+    },
+    "PER_0207": {
+      "articles": 8,
+      "videos": 18,
+      "ms_for_all_pages": 198
+    },
+    "PER_0165": {
+      "articles": 20,
+      "videos": 17,
+      "ms_for_all_pages": 155
+    },
+    "PER_0027": {
+      "articles": 351,
+      "videos": 82,
+      "ms_for_all_pages": 472
+    },
+    "PER_4401": {
+      "articles": 0,
+      "videos": 13,
+      "ms_for_all_pages": 159
+    },
+    "PER_1657": {
+      "articles": 7,
+      "videos": 7,
+      "ms_for_all_pages": 142
+    },
+    "PER_0152": {
+      "articles": 6,
+      "videos": 20,
+      "ms_for_all_pages": 148
+    },
+    "PER_0048": {
+      "articles": 5,
+      "videos": 65,
+      "ms_for_all_pages": 148
+    },
+    "PER_1075": {
+      "articles": 5,
+      "videos": 5,
+      "ms_for_all_pages": 142
+    },
+    "PER_0216": {
+      "articles": 3,
+      "videos": 28,
+      "ms_for_all_pages": 154
+    },
+    "PER_0788": {
+      "articles": 17,
+      "videos": 5,
+      "ms_for_all_pages": 143
+    },
+    "PER_1884": {
+      "articles": 2,
+      "videos": 2,
+      "ms_for_all_pages": 140
+    },
+    "PER_0241": {
+      "articles": 7,
+      "videos": 22,
+      "ms_for_all_pages": 162
+    },
+    "PER_0020": {
+      "articles": 45,
+      "videos": 82,
+      "ms_for_all_pages": 164
+    },
+    "PER_3720": {
+      "articles": 44,
+      "videos": 1,
+      "ms_for_all_pages": 238
+    },
+    "PER_0052": {
+      "articles": 29,
+      "videos": 78,
+      "ms_for_all_pages": 159
+    },
+    "PER_4399": {
+      "articles": 0,
+      "videos": 0,
+      "ms_for_all_pages": 138
+    },
+    "PER_3654": {
+      "articles": 11,
+      "videos": 3,
+      "ms_for_all_pages": 141
+    },
+    "PER_1218": {
+      "articles": 2,
+      "videos": 2,
+      "ms_for_all_pages": 143
+    },
+    "PER_0261": {
+      "articles": 31,
+      "videos": 35,
+      "ms_for_all_pages": 148
+    },
+    "PER_0944": {
+      "articles": 6,
+      "videos": 1,
+      "ms_for_all_pages": 166
+    },
+    "PER_0026": {
+      "articles": 19,
+      "videos": 39,
+      "ms_for_all_pages": 176
+    },
+    "PER_0169": {
+      "articles": 119,
+      "videos": 26,
+      "ms_for_all_pages": 278
+    },
+    "PER_0192": {
+      "articles": 6,
+      "videos": 34,
+      "ms_for_all_pages": 158
+    },
+    "PER_0193": {
+      "articles": 2,
+      "videos": 9,
+      "ms_for_all_pages": 142
+    },
+    "PER_0265": {
+      "articles": 8,
+      "videos": 11,
+      "ms_for_all_pages": 144
+    },
+    "PER_3645": {
+      "articles": 1,
+      "videos": 6,
+      "ms_for_all_pages": 145
+    },
+    "PER_0114": {
+      "articles": 22,
+      "videos": 35,
+      "ms_for_all_pages": 256
+    },
+    "PER_2253": {
+      "articles": 22,
+      "videos": 20,
+      "ms_for_all_pages": 152
+    },
+    "PER_1665": {
+      "articles": 8,
+      "videos": 4,
+      "ms_for_all_pages": 140
+    },
+    "PER_4405": {
+      "articles": 1,
+      "videos": 24,
+      "ms_for_all_pages": 147
+    },
+    "PER_4238": {
+      "articles": 2,
+      "videos": 0,
+      "ms_for_all_pages": 141
+    },
+    "PER_0067": {
+      "articles": 63,
+      "videos": 83,
+      "ms_for_all_pages": 159
+    },
+    "PER_1158": {
+      "articles": 25,
+      "videos": 4,
+      "ms_for_all_pages": 144
+    },
+    "PER_0104": {
+      "articles": 3,
+      "videos": 24,
+      "ms_for_all_pages": 146
+    },
+    "PER_3669": {
+      "articles": 7,
+      "videos": 2,
+      "ms_for_all_pages": 140
+    },
+    "PER_0076": {
+      "articles": 282,
+      "videos": 159,
+      "ms_for_all_pages": 459
+    },
+    "PER_0180": {
+      "articles": 25,
+      "videos": 10,
+      "ms_for_all_pages": 157
+    },
+    "PER_0195": {
+      "articles": 22,
+      "videos": 12,
+      "ms_for_all_pages": 168
+    },
+    "PER_0015": {
+      "articles": 46,
+      "videos": 47,
+      "ms_for_all_pages": 209
+    },
+    "PER_0890": {
+      "articles": 7,
+      "videos": 3,
+      "ms_for_all_pages": 163
+    },
+    "PER_0226": {
+      "articles": 58,
+      "videos": 43,
+      "ms_for_all_pages": 176
+    },
+    "PER_0049": {
+      "articles": 12,
+      "videos": 47,
+      "ms_for_all_pages": 154
+    },
+    "PER_4404": {
+      "articles": 19,
+      "videos": 0,
+      "ms_for_all_pages": 143
+    },
+    "PER_0243": {
+      "articles": 2,
+      "videos": 15,
+      "ms_for_all_pages": 181
+    },
+    "PER_0030": {
+      "articles": 8,
+      "videos": 9,
+      "ms_for_all_pages": 144
+    },
+    "PER_1296": {
+      "articles": 89,
+      "videos": 6,
+      "ms_for_all_pages": 159
+    },
+    "PER_0100": {
+      "articles": 35,
+      "videos": 66,
+      "ms_for_all_pages": 149
+    },
+    "PER_0035": {
+      "articles": 5,
+      "videos": 42,
+      "ms_for_all_pages": 167
+    },
+    "PER_0005": {
+      "articles": 275,
+      "videos": 129,
+      "ms_for_all_pages": 1188
+    },
+    "PER_N976ED7FDCCAF": {
+      "articles": 1,
+      "videos": 0,
+      "ms_for_all_pages": 367
+    },
+    "PER_0115": {
+      "articles": 4,
+      "videos": 56,
+      "ms_for_all_pages": 331
+    },
+    "PER_0155": {
+      "articles": 138,
+      "videos": 76,
+      "ms_for_all_pages": 729
+    },
+    "PER_0181": {
+      "articles": 71,
+      "videos": 86,
+      "ms_for_all_pages": 193
+    },
+    "PER_0141": {
+      "articles": 5,
+      "videos": 30,
+      "ms_for_all_pages": 161
+    },
+    "PER_0127": {
+      "articles": 0,
+      "videos": 35,
+      "ms_for_all_pages": 154
+    },
+    "PER_2984": {
+      "articles": 3,
+      "videos": 1,
+      "ms_for_all_pages": 142
+    },
+    "PER_0095": {
+      "articles": 10,
+      "videos": 35,
+      "ms_for_all_pages": 160
+    },
+    "PER_0156": {
+      "articles": 40,
+      "videos": 43,
+      "ms_for_all_pages": 172
+    },
+    "PER_0009": {
+      "articles": 54,
+      "videos": 62,
+      "ms_for_all_pages": 159
+    },
+    "PER_3631": {
+      "articles": 11,
+      "videos": 5,
+      "ms_for_all_pages": 150
+    },
+    "PER_0269": {
+      "articles": 17,
+      "videos": 33,
+      "ms_for_all_pages": 148
+    },
+    "PER_3717": {
+      "articles": 5,
+      "videos": 1,
+      "ms_for_all_pages": 153
+    },
+    "PER_0287": {
+      "articles": 47,
+      "videos": 22,
+      "ms_for_all_pages": 172
+    },
+    "PER_0091": {
+      "articles": 6,
+      "videos": 75,
+      "ms_for_all_pages": 204
+    },
+    "PER_0125": {
+      "articles": 16,
+      "videos": 58,
+      "ms_for_all_pages": 180
+    },
+    "PER_0170": {
+      "articles": 61,
+      "videos": 81,
+      "ms_for_all_pages": 176
+    },
+    "PER_0013": {
+      "articles": 37,
+      "videos": 80,
+      "ms_for_all_pages": 241
+    },
+    "PER_0182": {
+      "articles": 41,
+      "videos": 25,
+      "ms_for_all_pages": 170
+    },
+    "PER_4241": {
+      "articles": 16,
+      "videos": 0,
+      "ms_for_all_pages": 162
+    },
+    "PER_0088": {
+      "articles": 86,
+      "videos": 54,
+      "ms_for_all_pages": 172
+    },
+    "PER_3919": {
+      "articles": 13,
+      "videos": 0,
+      "ms_for_all_pages": 147
+    },
+    "PER_0001": {
+      "articles": 46,
+      "videos": 63,
+      "ms_for_all_pages": 174
+    },
+    "PER_0003": {
+      "articles": 45,
+      "videos": 80,
+      "ms_for_all_pages": 187
+    },
+    "PER_0244": {
+      "articles": 1,
+      "videos": 25,
+      "ms_for_all_pages": 153
+    },
+    "PER_0105": {
+      "articles": 4,
+      "videos": 75,
+      "ms_for_all_pages": 171
+    },
+    "PER_4093": {
+      "articles": 0,
+      "videos": 0,
+      "ms_for_all_pages": 154
+    },
+    "PER_0171": {
+      "articles": 17,
+      "videos": 28,
+      "ms_for_all_pages": 149
+    },
+    "PER_0103": {
+      "articles": 70,
+      "videos": 62,
+      "ms_for_all_pages": 283
+    },
+    "PER_0198": {
+      "articles": 16,
+      "videos": 11,
+      "ms_for_all_pages": 163
+    },
+    "PER_0116": {
+      "articles": 5,
+      "videos": 27,
+      "ms_for_all_pages": 160
+    },
+    "PER_0039": {
+      "articles": 19,
+      "videos": 45,
+      "ms_for_all_pages": 169
+    },
+    "PER_0070": {
+      "articles": 29,
+      "videos": 21,
+      "ms_for_all_pages": 187
+    },
+    "PER_0056": {
+      "articles": 31,
+      "videos": 54,
+      "ms_for_all_pages": 185
+    },
+    "PER_0172": {
+      "articles": 18,
+      "videos": 42,
+      "ms_for_all_pages": 166
+    },
+    "PER_0196": {
+      "articles": 10,
+      "videos": 10,
+      "ms_for_all_pages": 170
+    },
+    "PER_0106": {
+      "articles": 30,
+      "videos": 13,
+      "ms_for_all_pages": 153
+    },
+    "PER_0183": {
+      "articles": 7,
+      "videos": 33,
+      "ms_for_all_pages": 162
+    },
+    "PER_0166": {
+      "articles": 13,
+      "videos": 12,
+      "ms_for_all_pages": 149
+    },
+    "PER_0197": {
+      "articles": 14,
+      "videos": 29,
+      "ms_for_all_pages": 159
+    },
+    "PER_0158": {
+      "articles": 23,
+      "videos": 11,
+      "ms_for_all_pages": 155
+    },
+    "PER_0173": {
+      "articles": 62,
+      "videos": 11,
+      "ms_for_all_pages": 190
+    },
+    "PER_0046": {
+      "articles": 25,
+      "videos": 38,
+      "ms_for_all_pages": 162
+    },
+    "PER_0210": {
+      "articles": 7,
+      "videos": 18,
+      "ms_for_all_pages": 145
+    },
+    "PER_0119": {
+      "articles": 18,
+      "videos": 101,
+      "ms_for_all_pages": 228
+    },
+    "PER_0108": {
+      "articles": 3,
+      "videos": 46,
+      "ms_for_all_pages": 148
+    },
+    "PER_0117": {
+      "articles": 26,
+      "videos": 45,
+      "ms_for_all_pages": 162
+    },
+    "PER_0229": {
+      "articles": 1,
+      "videos": 15,
+      "ms_for_all_pages": 165
+    },
+    "PER_0120": {
+      "articles": 3,
+      "videos": 25,
+      "ms_for_all_pages": 171
+    },
+    "PER_3993": {
+      "articles": 3,
+      "videos": 0,
+      "ms_for_all_pages": 163
+    },
+    "PER_4397": {
+      "articles": 3,
+      "videos": 0,
+      "ms_for_all_pages": 161
+    },
+    "PER_3808": {
+      "articles": 3,
+      "videos": 4,
+      "ms_for_all_pages": 170
+    },
+    "PER_4400": {
+      "articles": 3,
+      "videos": 0,
+      "ms_for_all_pages": 141
+    },
+    "PER_4398": {
+      "articles": 15,
+      "videos": 0,
+      "ms_for_all_pages": 145
+    },
+    "PER_1948": {
+      "articles": 9,
+      "videos": 3,
+      "ms_for_all_pages": 141
+    },
+    "PER_0053": {
+      "articles": 19,
+      "videos": 66,
+      "ms_for_all_pages": 294
+    },
+    "PER_3649": {
+      "articles": 10,
+      "videos": 5,
+      "ms_for_all_pages": 164
+    },
+    "PER_1883": {
+      "articles": 4,
+      "videos": 2,
+      "ms_for_all_pages": 163
+    },
+    "PER_3652": {
+      "articles": 15,
+      "videos": 7,
+      "ms_for_all_pages": 404
+    },
+    "PER_0069": {
+      "articles": 82,
+      "videos": 54,
+      "ms_for_all_pages": 329
+    },
+    "PER_3653": {
+      "articles": 4,
+      "videos": 9,
+      "ms_for_all_pages": 348
+    },
+    "PER_4239": {
+      "articles": 29,
+      "videos": 0,
+      "ms_for_all_pages": 388
+    },
+    "PER_0286": {
+      "articles": 25,
+      "videos": 99,
+      "ms_for_all_pages": 397
+    },
+    "PER_0199": {
+      "articles": 68,
+      "videos": 6,
+      "ms_for_all_pages": 168
+    },
+    "PER_0290": {
+      "articles": 7,
+      "videos": 58,
+      "ms_for_all_pages": 175
+    },
+    "PER_4403": {
+      "articles": 0,
+      "videos": 0,
+      "ms_for_all_pages": 157
+    },
+    "PER_0018": {
+      "articles": 15,
+      "videos": 74,
+      "ms_for_all_pages": 173
+    },
+    "PER_3806": {
+      "articles": 6,
+      "videos": 6,
+      "ms_for_all_pages": 142
+    },
+    "PER_0057": {
+      "articles": 13,
+      "videos": 51,
+      "ms_for_all_pages": 172
+    },
+    "PER_2740": {
+      "articles": 13,
+      "videos": 3,
+      "ms_for_all_pages": 197
+    },
+    "PER_0249": {
+      "articles": 118,
+      "videos": 127,
+      "ms_for_all_pages": 351
+    },
+    "PER_0043": {
+      "articles": 36,
+      "videos": 19,
+      "ms_for_all_pages": 179
+    },
+    "PER_0037": {
+      "articles": 8,
+      "videos": 61,
+      "ms_for_all_pages": 183
+    },
+    "PER_0184": {
+      "articles": 4,
+      "videos": 37,
+      "ms_for_all_pages": 164
+    },
+    "PER_0044": {
+      "articles": 174,
+      "videos": 73,
+      "ms_for_all_pages": 286
+    },
+    "PER_0185": {
+      "articles": 5,
+      "videos": 14,
+      "ms_for_all_pages": 171
+    },
+    "PER_4350": {
+      "articles": 1,
+      "videos": 4,
+      "ms_for_all_pages": 169
+    },
+    "PER_0162": {
+      "articles": 11,
+      "videos": 16,
+      "ms_for_all_pages": 165
+    },
+    "PER_4000": {
+      "articles": 7,
+      "videos": 0,
+      "ms_for_all_pages": 140
+    },
+    "PER_0951": {
+      "articles": 26,
+      "videos": 1,
+      "ms_for_all_pages": 165
+    },
+    "PER_0096": {
+      "articles": 12,
+      "videos": 62,
+      "ms_for_all_pages": 159
+    },
+    "PER_0087": {
+      "articles": 6,
+      "videos": 27,
+      "ms_for_all_pages": 286
+    },
+    "PER_0186": {
+      "articles": 25,
+      "videos": 46,
+      "ms_for_all_pages": 172
+    },
+    "PER_0118": {
+      "articles": 1,
+      "videos": 23,
+      "ms_for_all_pages": 153
+    },
+    "PER_4237": {
+      "articles": 2,
+      "videos": 0,
+      "ms_for_all_pages": 140
+    },
+    "PER_0278": {
+      "articles": 10,
+      "videos": 21,
+      "ms_for_all_pages": 161
+    },
+    "PER_0174": {
+      "articles": 32,
+      "videos": 79,
+      "ms_for_all_pages": 151
+    },
+    "PER_0136": {
+      "articles": 22,
+      "videos": 22,
+      "ms_for_all_pages": 149
+    },
+    "PER_3656": {
+      "articles": 50,
+      "videos": 4,
+      "ms_for_all_pages": 144
+    },
+    "PER_1452": {
+      "articles": 6,
+      "videos": 9,
+      "ms_for_all_pages": 158
+    },
+    "PER_3674": {
+      "articles": 13,
+      "videos": 5,
+      "ms_for_all_pages": 172
+    },
+    "PER_1885": {
+      "articles": 3,
+      "videos": 2,
+      "ms_for_all_pages": 168
+    },
+    "PER_0279": {
+      "articles": 0,
+      "videos": 35,
+      "ms_for_all_pages": 161
+    },
+    "PER_3731": {
+      "articles": 2,
+      "videos": 0,
+      "ms_for_all_pages": 164
+    },
+    "PER_0032": {
+      "articles": 68,
+      "videos": 96,
+      "ms_for_all_pages": 189
+    }
+  },
+  "PER_0221": {
+    "web": [
+      {
+        "document_id": "DOC_WEB_a8a5f709ddc962e02de7",
+        "source": "Tiền Phong",
+        "url": "https://hoahoctro.tienphong.vn/cheng-don-tim-fan-vi-anh-nhin-danh-cho-14-casper-hau-concert-atvncg-2026-post1901382.tpo",
+        "published_at": "2026-12-09"
+      },
+      {
+        "document_id": "DOC_WEB_59bf584e811ac0550f1c",
+        "source": "Dân Trí",
+        "url": "https://dantri.com.vn/giai-tri/khan-gia-bat-khoc-vi-khuc-hat-tinh-cha-con-o-concert-anh-trai-chong-gai-20261207015219779.htm",
+        "published_at": "2026-12-07"
+      },
+      {
+        "document_id": "DOC_WEB_51b912962d123a094316",
+        "source": "VTV",
+        "url": "https://vtv.vn/14-casper-khong-the-cu-ngoi-yen-ma-cho-co-hoi-100261205003045543.htm",
+        "published_at": "2026-12-05"
+      },
+      {
+        "document_id": "DOC_WEB_c05bd3329326dfecac23",
+        "source": "Kênh14",
+        "url": "https://kenh14.vn/weyoung-2026-nong-len-tung-ngay-voi-hang-muc-vinh-danh-nghe-si-ca-cong-dong-no-nuc-de-cu-weyoung-artist-215261203175656413.chn",
+        "published_at": "2026-12-03"
+      },
+      {
+        "document_id": "DOC_WEB_882fcca0b151554b3d92",
+        "source": "Thanh Niên",
+        "url": "https://thanhnien.vn/vo-ha-tram-hoang-dung-14-casper-tang-phuc-khuay-dao-bua-tiec-am-nhac-sinh-vien-185261122155717627.htm",
+        "published_at": "2026-11-23"
+      },
+      {
+        "document_id": "DOC_WEB_c2de78f8cd12568623aa",
+        "source": "Kênh14",
+        "url": "https://kenh14.vn/14-casper-gay-sot-tai-ha-noi-voi-meet-greet-cung-cocolux-x-loreal-paris-215261111211415359.chn",
+        "published_at": "2026-11-12"
+      },
+      {
+        "document_id": "DOC_WEB_f955566c3d833c442a01",
+        "source": "Thanh Niên",
+        "url": "https://thanhnien.vn/xep-hang-casper-cup-2026-moi-nhat-doi-tuyen-viet-nam-dan-dau-dau-kyrgyzstan-ngay-nao-185261111210301056.htm",
+        "published_at": "2026-11-11"
+      },
+      {
+        "document_id": "DOC_WEB_2d9d78424e4d71509873",
+        "source": "Tuổi Trẻ Online",
+        "url": "https://tuoitre.vn/cocolux-loreal-paris-va-14-casper-mang-am-nhac-den-khong-gian-mua-sam-100261111165454967.htm",
+        "published_at": "2026-11-11"
+      },
+      {
+        "document_id": "DOC_WEB_76fe89a8bfc98391f8d8",
+        "source": "VTV",
+        "url": "https://vtv.vn/showtime-sau-anh-trai-vuot-ngan-chong-gai-14-casper-khong-muon-tro-lai-vung-an-toan-100261102031035625.htm",
+        "published_at": "2026-11-02"
+      },
+      {
+        "document_id": "DOC_WEB_cb1da814b096ba249fa4",
+        "source": "VTV",
+        "url": "https://vtv.vn/14-casper-ke-ve-nhung-lan-vuot-qua-su-nhut-nhat-de-buoc-ra-anh-sang-trong-showtime-100261031140730272.htm",
+        "published_at": "2026-11-01"
+      }
+    ],
+    "youtube": [
+      {
+        "document_id": "DOC_YT_qLo_id5UmNU",
+        "source": "YEAH1 MUSIC",
+        "url": "https://www.youtube.com/watch?v=qLo_id5UmNU",
+        "published_at": "2026-10-11"
+      },
+      {
+        "document_id": "DOC_YT_RKd3P1R2G0Q",
+        "source": "YEAH1 MUSIC",
+        "url": "https://www.youtube.com/watch?v=RKd3P1R2G0Q",
+        "published_at": "2026-10-04"
+      }
+    ]
+  },
+  "indexes": [
+    {
+      "name": "document_id",
+      "state": "ONLINE",
+      "labelsOrTypes": [
+        "Document"
+      ],
+      "properties": [
+        "document_id"
+      ]
+    },
+    {
+      "name": "entity_id",
+      "state": "ONLINE",
+      "labelsOrTypes": [
+        "Entity"
+      ],
+      "properties": [
+        "entity_id"
+      ]
+    },
+    {
+      "name": "entity_name",
+      "state": "ONLINE",
+      "labelsOrTypes": [
+        "Entity"
+      ],
+      "properties": [
+        "name"
+      ]
+    },
+    {
+      "name": "evidence_id",
+      "state": "ONLINE",
+      "labelsOrTypes": [
+        "Evidence"
+      ],
+      "properties": [
+        "evidence_id"
+      ]
+    },
+    {
+      "name": "evidence_relation",
+      "state": "ONLINE",
+      "labelsOrTypes": [
+        "Evidence"
+      ],
+      "properties": [
+        "relation_id"
+      ]
+    },
+    {
+      "name": "index_1b9dcc97",
+      "state": "ONLINE",
+      "labelsOrTypes": null,
+      "properties": null
+    },
+    {
+      "name": "index_460996c0",
+      "state": "ONLINE",
+      "labelsOrTypes": null,
+      "properties": null
+    },
+    {
+      "name": "magazine_claim_id",
+      "state": "ONLINE",
+      "labelsOrTypes": [
+        "MagazineProfileClaim"
+      ],
+      "properties": [
+        "claim_id"
+      ]
+    },
+    {
+      "name": "stage2_review_event_id",
+      "state": "ONLINE",
+      "labelsOrTypes": [
+        "ReviewEvent"
+      ],
+      "properties": [
+        "event_id"
+      ]
+    }
+  ],
+  "PER_0221_feed_before": [
+    {
+      "document_id": "DOC_WEB_a8a5f709ddc962e02de7",
+      "title": "Cheng \"đốn tim\" fan vì ánh nhìn dành cho 14 Casper hậu Concert ATVNCG 2026",
+      "source": "Tiền Phong",
+      "platform": "web",
+      "url": "https://hoahoctro.tienphong.vn/cheng-don-tim-fan-vi-anh-nhin-danh-cho-14-casper-hau-concert-atvncg-2026-post1901382.tpo",
+      "published_at": "2026-12-09"
+    },
+    {
+      "document_id": "DOC_WEB_855c0435fde9f557abe9",
+      "title": "14 CASPER: Không thể cứ ngồi yên mà chờ cơ hội",
+      "source": "VTV",
+      "platform": "web",
+      "url": "https://vtv.vn/14-casper-khong-the-cu-ngoi-yen-ma-cho-co-hoi-100261205003045543.htm",
+      "published_at": "2026-12-05"
+    },
+    {
+      "document_id": "DOC_WEB_882fcca0b151554b3d92",
+      "title": "Võ Hạ Trâm, Hoàng Dũng, 14 Casper, Tăng Phúc… khuấy đảo bữa tiệc âm nhạc sinh viên",
+      "source": "Thanh Niên",
+      "platform": "web",
+      "url": "https://thanhnien.vn/vo-ha-tram-hoang-dung-14-casper-tang-phuc-khuay-dao-bua-tiec-am-nhac-sinh-vien-185261122155717627.htm",
+      "published_at": "2026-11-23"
+    },
+    {
+      "document_id": "DOC_WEB_c2de78f8cd12568623aa",
+      "title": "14 Casper gây sốt tại Hà Nội với Meet &amp;amp; Greet cùng Cocolux x L’Oréal Paris",
+      "source": "Kênh14",
+      "platform": "web",
+      "url": "https://kenh14.vn/14-casper-gay-sot-tai-ha-noi-voi-meet-greet-cung-cocolux-x-loreal-paris-215261111211415359.chn",
+      "published_at": "2026-11-12"
+    },
+    {
+      "document_id": "DOC_WEB_f955566c3d833c442a01",
+      "title": "Xếp hạng Casper Cup 2026 mới nhất: Đội tuyển Việt Nam dẫn đầu, đấu Kyrgyzstan ngày nào?",
+      "source": "Thanh Niên",
+      "platform": "web",
+      "url": "https://thanhnien.vn/xep-hang-casper-cup-2026-moi-nhat-doi-tuyen-viet-nam-dan-dau-dau-kyrgyzstan-ngay-nao-185261111210301056.htm",
+      "published_at": "2026-11-11"
+    },
+    {
+      "document_id": "DOC_WEB_2d9d78424e4d71509873",
+      "title": "Cocolux, L’Oréal Paris và 14 Casper: Mang âm nhạc đến không gian mua sắm",
+      "source": "Tuổi Trẻ Online",
+      "platform": "web",
+      "url": "https://tuoitre.vn/cocolux-loreal-paris-va-14-casper-mang-am-nhac-den-khong-gian-mua-sam-100261111165454967.htm",
+      "published_at": "2026-11-11"
+    },
+    {
+      "document_id": "DOC_WEB_76fe89a8bfc98391f8d8",
+      "title": "Showtime: Sau Anh Trai Vượt Ngàn Chông Gai, 14 Casper không muốn trở lại vùng an toàn",
+      "source": "VTV",
+      "platform": "web",
+      "url": "https://vtv.vn/showtime-sau-anh-trai-vuot-ngan-chong-gai-14-casper-khong-muon-tro-lai-vung-an-toan-100261102031035625.htm",
+      "published_at": "2026-11-02"
+    },
+    {
+      "document_id": "DOC_WEB_cb1da814b096ba249fa4",
+      "title": "14 Casper kể về những lần vượt qua sự nhút nhát để bước ra ánh sáng trong Showtime",
+      "source": "VTV",
+      "platform": "web",
+      "url": "https://vtv.vn/14-casper-ke-ve-nhung-lan-vuot-qua-su-nhut-nhat-de-buoc-ra-anh-sang-trong-showtime-100261031140730272.htm",
+      "published_at": "2026-11-01"
+    },
+    {
+      "document_id": "DOC_YT_qLo_id5UmNU",
+      "title": "NGẦU ĐÉT - Tiết Mục Liên Minh Kỳ Tích | Anh Trai Vượt Ngàn Chông Gai 2026",
+      "source": "YEAH1 MUSIC",
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=qLo_id5UmNU",
+      "published_at": "2026-10-11"
+    },
+    {
+      "document_id": "DOC_YT_RKd3P1R2G0Q",
+      "title": "EM TÔI - Tiết Mục Liên Minh Kỳ Tích | Anh Trai Vượt Ngàn Chông Gai 2026",
+      "source": "YEAH1 MUSIC",
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=RKd3P1R2G0Q",
+      "published_at": "2026-10-04"
+    }
+  ]
+}

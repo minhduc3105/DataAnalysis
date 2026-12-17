@@ -76,6 +76,27 @@ export interface MagazineArticle {
   context?: { name: string; role: string; artist_id: string; relation_id: string | null; related_id: string | null; related_name: string | null }[]
   related_articles?: (MagazineArticle & { reason: string })[]
 }
+export interface MagazineProfileClaim {
+  value: string; source_url: string; verified_at: string | null
+  valid_from: string | null; valid_to: string | null; status: string
+}
+export interface MagazineProfile extends Omit<MagazineArtist, 'shows'> {
+  shows: MagazineShow[]; verification_status: string | null; updated_at: string | null
+  fields: Record<string, { values: MagazineProfileClaim[]; history: MagazineProfileClaim[]; status: string }>
+}
+export interface MagazineArchiveItem extends MagazineArticle {
+  document_ids: string[]; link_methods: string[]; video_type?: string; roles?: string[]
+  release_date?: string | null; video_source_url?: string | null; works?: { id: string; name: string }[]
+}
+export interface MagazineArchive {
+  total: number; items: MagazineArchiveItem[]; next_cursor: string | null
+  stats?: { videos: number; official_mvs: number; works: number }
+  works?: { id: string; name: string }[]
+}
+export class ApiError extends Error {
+  readonly status: number
+  constructor(message: string, status: number) { super(message); this.status = status }
+}
 export interface MagazineBundle {
   shows: MagazineShow[]; items: MagazineArticle[]; total: number; period: { from: string; to: string; days: number }
   daily: { date: string; documents: number }[]; platforms?: { platform: string; documents: number }[]
@@ -206,15 +227,23 @@ async function get<T>(path: string, params: Record<string, string | number | str
     else qs.set(key, String(value))
   })
   const res = await fetch(`/api${path}${qs.size ? `?${qs}` : ''}`)
-  if (!res.ok) throw new Error((await res.json().catch(() => null))?.detail ?? res.statusText)
+  if (!res.ok) throw new ApiError((await res.json().catch(() => null))?.detail ?? res.statusText, res.status)
   return readSourceJson<T>(res)
 }
 
 export const api = {
+  magazineProfile: (id: string) => get<MagazineProfile>(`/magazine/artists/${encodeURIComponent(id)}`),
+  magazineArchive: (id: string, section: 'articles' | 'videos', filters: Record<string, string | undefined>) =>
+    get<MagazineArchive>(`/magazine/artists/${encodeURIComponent(id)}/${section}`, filters),
   magazineShows: () => get<MagazineShow[]>('/magazine/shows'),
   magazineArtists: (show_id?: string) => get<MagazineArtist[]>('/magazine/artists', { show_id }),
   magazineArticles: (params: { days?: number; show_id?: string; artist_id?: string; source?: string; activity?: string; date_from?: string; date_to?: string; platform?: string; limit?: number; offset?: number } = {}) => get<MagazineBundle>('/magazine/articles', params),
-  magazineArticle: (documentId: string) => get<MagazineArticle>(`/magazine/articles/${encodeURIComponent(documentId)}`),
+  magazineThumbnail: async (documentId: string): Promise<{ thumbnail_url: string | null }> => {
+    const response = await fetch(`/api/magazine/articles/${encodeURIComponent(documentId)}/thumbnail`, { method: 'POST' })
+    if (!response.ok) throw new Error(response.statusText)
+    return response.json()
+  },
+  magazineArticle: (documentId: string, artist_id?: string) => get<MagazineArticle>(`/magazine/articles/${encodeURIComponent(documentId)}`, { artist_id }),
   network: (graph_version?: string) => get<NetworkBundle>('/network', { graph_version }),
   snapshots: () => get<AnalysisSnapshot[]>('/analysis/snapshots'),
   rankings: (measure: string, role?: string, limit = 30, graph_version?: string) => get<Row[]>('/rankings', { measure, role, limit, graph_version }),
@@ -231,7 +260,7 @@ export const api = {
   updateStatus: () => get<UpdateStatus>('/update-status'),
   explain: (body: { source: string; target: string; max_hops: number; relation_types?: string[]; date_from?: string; date_to?: string }) =>
     fetch('/api/explain', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).then(async (res) => {
-      if (!res.ok) throw new Error((await res.json().catch(() => null))?.detail ?? res.statusText)
+      if (!res.ok) throw new ApiError((await res.json().catch(() => null))?.detail ?? res.statusText, res.status)
       return readSourceJson<PathResult>(res)
     }),
   ask: (body: { question: string; method: 'graph' | 'vector'; max_hops?: number; relation_types?: string[]; date_from?: string; date_to?: string }) =>
@@ -244,7 +273,7 @@ export const api = {
     }),
   askSuggestions: (body: { question?: string; answer?: string; entity_ids?: string[]; date_from?: string; date_to?: string; relation_types?: string[] } = {}) =>
     fetch('/api/ask/suggestions', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout(45_000) }).then(async (res) => {
-      if (!res.ok) throw new Error((await res.json().catch(() => null))?.detail ?? res.statusText)
+      if (!res.ok) throw new ApiError((await res.json().catch(() => null))?.detail ?? res.statusText, res.status)
       return (await res.json()) as AskSuggestions
     }),
 }

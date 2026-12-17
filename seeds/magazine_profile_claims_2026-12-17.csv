@@ -1,0 +1,799 @@
+artist_id,field,value,source_url,status,verified_at,valid_from,valid_to,evidence
+PER_0001,aliases,Quang Anh Rhyder,https://vi.wikipedia.org/wiki/Rhyder,verified,2026-12-17,,,Quang Anh Rhyder
+PER_0001,birth_date,2001-03-18,https://vi.wikipedia.org/wiki/Rhyder,verified,2026-12-17,,,"Nguyễn Quang Anh 18 tháng 3, 2001 (25 tuổi) Thanh Hóa, Việt Nam"
+PER_0001,hometown,"Thành phố Hồ Chí Minh, Việt Nam",https://vi.wikipedia.org/wiki/Rhyder,verified,2026-12-17,,,"nguyên quán Thành phố Hồ Chí Minh, Việt Nam"
+PER_0001,legal_name,Nguyễn Quang Anh,https://vi.wikipedia.org/wiki/Rhyder,verified,2026-12-17,,,Nguyễn Quang Anh
+PER_0001,role,"Ca sĩ kiêm sáng tác nhạc, Rapper, Nhà sản xuất thu âm",https://vi.wikipedia.org/wiki/Rhyder,verified,2026-12-17,,,"Ca sĩ kiêm sáng tác nhạc, Rapper, Nhà sản xuất thu âm"
+PER_0002,birth_date,1999-09-28,https://vi.wikipedia.org/wiki/HIEUTHUHAI,verified,2026-12-17,,,"Trần Minh Hiếu 28 tháng 9, 1999 (27 tuổi) Thành phố Hồ Chí Minh, Việt Nam"
+PER_0002,hometown,"Thành phố Hồ Chí Minh, Việt Nam",https://vi.wikipedia.org/wiki/HIEUTHUHAI,verified,2026-12-17,,,"nguyên quán Thành phố Hồ Chí Minh, Việt Nam"
+PER_0002,role,"Rapper, Ca sĩ kiêm sáng tác nhạc",https://vi.wikipedia.org/wiki/HIEUTHUHAI,verified,2026-12-17,,,"Rapper, Ca sĩ kiêm sáng tác nhạc"
+PER_0003,aliases,"Young Crizzal, YC",https://vi.wikipedia.org/wiki/Rhymastic,verified,2026-12-17,,,"Young Crizzal, YC"
+PER_0003,birth_date,1991-04-08,https://vi.wikipedia.org/wiki/Rhymastic,verified,2026-12-17,,,"Vũ Đức Thiện 8 tháng 4, 1991 (35 tuổi) Hà Nội, Việt Nam"
+PER_0003,legal_name,Vũ Đức Thiện,https://vi.wikipedia.org/wiki/Rhymastic,verified,2026-12-17,,,Vũ Đức Thiện
+PER_0003,role,"Rapper, Ca sĩ, Nhạc sĩ, Nhà sản xuất thu âm",https://vi.wikipedia.org/wiki/Rhymastic,verified,2026-12-17,,,"Rapper, Ca sĩ, Nhạc sĩ, Nhà sản xuất thu âm"
+PER_0004,aliases,Anh Tú The Voice Anh Tú Rap Việt Voi Bản Đôn Anh Tú Voi Anh hàng xóm,https://vi.wikipedia.org/wiki/Anh_T%C3%BA_(sinh_1992),verified,2026-12-17,,,Anh Tú The Voice Anh Tú Rap Việt Voi Bản Đôn Anh Tú Voi Anh hàng xóm
+PER_0004,birth_date,1992-05-30,https://vi.wikipedia.org/wiki/Anh_T%C3%BA_(sinh_1992),verified,2026-12-17,,,"Nguyễn Anh Tú 30 tháng 5, 1992 (34 tuổi) Thái Bình, Việt Nam"
+PER_0004,hometown,"Thành phố Hồ Chí Minh, Việt Nam",https://vi.wikipedia.org/wiki/Anh_T%C3%BA_(sinh_1992),verified,2026-12-17,,,"nguyên quán Thành phố Hồ Chí Minh, Việt Nam"
+PER_0004,legal_name,Nguyễn Anh Tú,https://vi.wikipedia.org/wiki/Anh_T%C3%BA_(sinh_1992),verified,2026-12-17,,,Nguyễn Anh Tú
+PER_0004,role,Ca sĩ,https://vi.wikipedia.org/wiki/Anh_T%C3%BA_(sinh_1992),verified,2026-12-17,,,Ca sĩ
+PER_0005,birth_date,1997-02-15,https://vi.wikipedia.org/wiki/Orange_(ca_s%C4%A9),verified,2026-12-17,,,"Khương Hoàn Mỹ 15 tháng 2, 1997 (29 tuổi) Thành phố Hồ Chí Minh, Việt Nam"
+PER_0005,hometown,"Thành phố Hồ Chí Minh, Việt Nam",https://vi.wikipedia.org/wiki/Orange_(ca_s%C4%A9),verified,2026-12-17,,,"nguyên quán Thành phố Hồ Chí Minh, Việt Nam"
+PER_0005,legal_name,Khương Hoàn Mỹ,https://vi.wikipedia.org/wiki/Orange_(ca_s%C4%A9),verified,2026-12-17,,,Khương Hoàn Mỹ
+PER_0005,role,Ca sĩ kiêm sáng tác nhạc,https://vi.wikipedia.org/wiki/Orange_(ca_s%C4%A9),verified,2026-12-17,,,Ca sĩ kiêm sáng tác nhạc
+PER_0006,birth_date,1993-08-03,https://vi.wikipedia.org/wiki/B%C3%B9i_C%C3%B4ng_Nam,verified,2026-12-17,,,"3 tháng 8, 1993 (33 tuổi) Krông Ana, Đắk Lắk, Việt Nam"
+PER_0006,hometown,Quảng Nam (nay là Đà Nẵng),https://vi.wikipedia.org/wiki/B%C3%B9i_C%C3%B4ng_Nam,verified,2026-12-17,,,quê quán Quảng Nam (nay là Đà Nẵng)
+PER_0006,legal_name,Bùi Công Nam,https://vi.wikipedia.org/wiki/B%C3%B9i_C%C3%B4ng_Nam,verified,2026-12-17,,,Bùi Công Nam
+PER_0006,role,"Ca sĩ kiêm nhạc sĩ sáng tác bài hát, Nhà sản xuất thu âm",https://vi.wikipedia.org/wiki/B%C3%B9i_C%C3%B4ng_Nam,verified,2026-12-17,,,"Ca sĩ kiêm nhạc sĩ sáng tác bài hát, Nhà sản xuất thu âm"
+PER_0008,aliases,Dương Thiên Bảo Anh Bảo Bảo Bảo,https://vi.wikipedia.org/wiki/B_Ray,verified,2026-12-17,,,Dương Thiên Bảo Anh Bảo Bảo Bảo
+PER_0008,birth_date,1993-10-11,https://vi.wikipedia.org/wiki/B_Ray,verified,2026-12-17,,,"Trần Thiện Thanh Bảo 11 tháng 10, 1993 (33 tuổi) Thành phố Hồ Chí Minh, Việt Nam"
+PER_0008,hometown,"Thành phố Hồ Chí Minh, Việt Nam",https://vi.wikipedia.org/wiki/B_Ray,verified,2026-12-17,,,"nguyên quán Thành phố Hồ Chí Minh, Việt Nam"
+PER_0008,role,"Rapper, người viết bài hát",https://vi.wikipedia.org/wiki/B_Ray,verified,2026-12-17,,,"Rapper, người viết bài hát"
+PER_0009,birth_date,2001-11-20,https://vi.wikipedia.org/wiki/Ph%C3%A1p_Ki%E1%BB%81u,verified,2026-12-17,,,"Nguyễn Thanh Pháp 20 tháng 11, 2001 (25 tuổi) Vĩnh Long, Việt Nam"
+PER_0009,hometown,"Thành phố Hồ Chí Minh, Việt Nam",https://vi.wikipedia.org/wiki/Ph%C3%A1p_Ki%E1%BB%81u,verified,2026-12-17,,,"nguyên quán Thành phố Hồ Chí Minh, Việt Nam"
+PER_0009,legal_name,Nguyễn Thanh Pháp,https://vi.wikipedia.org/wiki/Ph%C3%A1p_Ki%E1%BB%81u,verified,2026-12-17,,,Nguyễn Thanh Pháp
+PER_0009,role,"Rapper, Ca sĩ kiêm sáng tác nhạc",https://vi.wikipedia.org/wiki/Ph%C3%A1p_Ki%E1%BB%81u,verified,2026-12-17,,,"Rapper, Ca sĩ kiêm sáng tác nhạc"
+PER_0010,birth_date,1995-11-04,https://vi.wikipedia.org/wiki/Ho%C3%A0ng_D%C5%A9ng_(ca_s%C4%A9),verified,2026-12-17,,,"Nguyễn Hoàng Dũng 4 tháng 11, 1995 (31 tuổi) Bắc Thái, Việt Nam"
+PER_0010,hometown,"Thái Nguyên, Việt Nam",https://vi.wikipedia.org/wiki/Ho%C3%A0ng_D%C5%A9ng_(ca_s%C4%A9),verified,2026-12-17,,,"nguyên quán Thái Nguyên, Việt Nam"
+PER_0010,role,"Ca sĩ, Nhạc sĩ",https://vi.wikipedia.org/wiki/Ho%C3%A0ng_D%C5%A9ng_(ca_s%C4%A9),verified,2026-12-17,,,"Ca sĩ, Nhạc sĩ"
+PER_0011,birth_date,1997-10-13,https://vi.wikipedia.org/wiki/Erik_(ca_s%C4%A9_Vi%E1%BB%87t_Nam),verified,2026-12-17,,,"Lê Trung Thành 13 tháng 10, 1997 (29 tuổi) Hà Nội, Việt Nam"
+PER_0011,hometown,"Thành phố Hồ Chí Minh, Việt Nam",https://vi.wikipedia.org/wiki/Erik_(ca_s%C4%A9_Vi%E1%BB%87t_Nam),verified,2026-12-17,,,"nguyên quán Thành phố Hồ Chí Minh, Việt Nam"
+PER_0011,legal_name,Lê Trung Thành,https://vi.wikipedia.org/wiki/Erik_(ca_s%C4%A9_Vi%E1%BB%87t_Nam),verified,2026-12-17,,,Lê Trung Thành
+PER_0011,role,Ca sĩ,https://vi.wikipedia.org/wiki/Anh_trai_%22say_hi%22_(m%C3%B9a_1),verified,2026-12-17,,,Erik
+PER_0012,aliases,"Chàng Bống, Bống khờ",https://vi.wikipedia.org/wiki/D%C6%B0%C6%A1ng_Domic,verified,2026-12-17,,,"Chàng Bống, Bống khờ"
+PER_0012,birth_date,2000-08-31,https://vi.wikipedia.org/wiki/D%C6%B0%C6%A1ng_Domic,verified,2026-12-17,,,"Trần Đăng Dương 31 tháng 8, 2000 (26 tuổi) Hải Dương, Việt Nam"
+PER_0012,hometown,"Hải Dương, Việt Nam",https://vi.wikipedia.org/wiki/D%C6%B0%C6%A1ng_Domic,verified,2026-12-17,,,"quê quán Hải Dương, Việt Nam"
+PER_0012,legal_name,Trần Đăng Dương,https://vi.wikipedia.org/wiki/D%C6%B0%C6%A1ng_Domic,verified,2026-12-17,,,Trần Đăng Dương
+PER_0012,role,Ca sĩ kiêm sáng tác nhạc,https://vi.wikipedia.org/wiki/D%C6%B0%C6%A1ng_Domic,verified,2026-12-17,,,Ca sĩ kiêm sáng tác nhạc
+PER_0013,birth_date,1997-10-07,https://vi.wikipedia.org/wiki/Quang_H%C3%B9ng_MasterD,verified,2026-12-17,,,"Lê Quang Hùng 7 tháng 10, 1997 (29 tuổi) Huế, Việt Nam"
+PER_0013,hometown,"Huế, Việt Nam",https://vi.wikipedia.org/wiki/Quang_H%C3%B9ng_MasterD,verified,2026-12-17,,,"nguyên quán Huế, Việt Nam"
+PER_0013,legal_name,Lê Quang Hùng,https://vi.wikipedia.org/wiki/Quang_H%C3%B9ng_MasterD,verified,2026-12-17,,,Lê Quang Hùng
+PER_0013,role,"Ca sĩ kiêm sáng tác nhạc, Rapper, Nhà sản xuất thu âm",https://vi.wikipedia.org/wiki/Quang_H%C3%B9ng_MasterD,verified,2026-12-17,,,"Ca sĩ kiêm sáng tác nhạc, Rapper, Nhà sản xuất thu âm"
+PER_0014,birth_date,2003,https://vi.wikipedia.org/wiki/Tinh_h%C3%A0_%22say_hi%22_(m%C3%B9a_1),verified,2026-12-17,,,CoolKid
+PER_0014,role,"Ca sĩ, Nhạc sĩ, Rapper",https://vi.wikipedia.org/wiki/Tinh_h%C3%A0_%22say_hi%22_(m%C3%B9a_1),verified,2026-12-17,,,CoolKid
+PER_0015,birth_date,2001-04-12,https://vi.wikipedia.org/wiki/Negav,verified,2026-12-17,,,"Đặng Thành An 12 tháng 4, 2001 (25 tuổi) Thành phố Hồ Chí Minh, Việt Nam"
+PER_0015,legal_name,Đặng Thành An,https://vi.wikipedia.org/wiki/Negav,verified,2026-12-17,,,Đặng Thành An
+PER_0015,role,"Rapper, ca sĩ kiêm sáng tác nhạc",https://vi.wikipedia.org/wiki/Negav,verified,2026-12-17,,,"Rapper, ca sĩ kiêm sáng tác nhạc"
+PER_0018,aliases,VCT,https://vi.wikipedia.org/wiki/V%C5%A9_C%C3%A1t_T%C6%B0%E1%BB%9Dng,verified,2026-12-17,,,VCT
+PER_0018,birth_date,1992-10-02,https://vi.wikipedia.org/wiki/V%C5%A9_C%C3%A1t_T%C6%B0%E1%BB%9Dng,verified,2026-12-17,,,"2 tháng 10, 1992 (34 tuổi) Long Xuyên, An Giang, Việt Nam"
+PER_0018,hometown,"Thành phố Hồ Chí Minh, Việt Nam",https://vi.wikipedia.org/wiki/V%C5%A9_C%C3%A1t_T%C6%B0%E1%BB%9Dng,verified,2026-12-17,,,"nguyên quán Thành phố Hồ Chí Minh, Việt Nam"
+PER_0018,legal_name,Vũ Cát Tường,https://vi.wikipedia.org/wiki/V%C5%A9_C%C3%A1t_T%C6%B0%E1%BB%9Dng,verified,2026-12-17,,,Vũ Cát Tường
+PER_0018,role,"Ca sĩ kiêm sáng tác nhạc, Nhà sản xuất thu âm, Doanh nhân",https://vi.wikipedia.org/wiki/V%C5%A9_C%C3%A1t_T%C6%B0%E1%BB%9Dng,verified,2026-12-17,,,"Ca sĩ kiêm sáng tác nhạc, Nhà sản xuất thu âm, Doanh nhân"
+PER_0020,birth_date,1996-01-01,https://vi.wikipedia.org/wiki/LyLy,verified,2026-12-17,,,"Nguyễn Hoàng Lan 1 tháng 1, 1996 (30 tuổi) Quảng Nam – Đà Nẵng, Việt Nam"
+PER_0020,hometown,"Thành phố Hồ Chí Minh, Việt Nam",https://vi.wikipedia.org/wiki/LyLy,verified,2026-12-17,,,"nguyên quán Thành phố Hồ Chí Minh, Việt Nam"
+PER_0020,legal_name,Nguyễn Hoàng Lan,https://vi.wikipedia.org/wiki/LyLy,verified,2026-12-17,,,Nguyễn Hoàng Lan
+PER_0020,role,"Ca sĩ kiêm sáng tác nhạc, Diễn viên",https://vi.wikipedia.org/wiki/LyLy,verified,2026-12-17,,,"Ca sĩ kiêm sáng tác nhạc, Diễn viên"
+PER_0021,birth_date,1996-09-14,https://vi.wikipedia.org/wiki/Ali_Ho%C3%A0ng_D%C6%B0%C6%A1ng,verified,2026-12-17,,,"Nguyễn Ngọc Dương 14 tháng 9, 1996 (30 tuổi) Phan Thiết, Bình Thuận, Việt Nam"
+PER_0021,hometown,"Thành phố Hồ Chí Minh, Việt Nam",https://vi.wikipedia.org/wiki/Ali_Ho%C3%A0ng_D%C6%B0%C6%A1ng,verified,2026-12-17,,,"nguyên quán Thành phố Hồ Chí Minh, Việt Nam"
+PER_0021,legal_name,Nguyễn Ngọc Dương,https://vi.wikipedia.org/wiki/Ali_Ho%C3%A0ng_D%C6%B0%C6%A1ng,verified,2026-12-17,,,Nguyễn Ngọc Dương
+PER_0021,role,Ca sĩ,https://vi.wikipedia.org/wiki/Ali_Ho%C3%A0ng_D%C6%B0%C6%A1ng,verified,2026-12-17,,,Ca sĩ
+PER_0022,birth_date,1999,https://vi.wikipedia.org/wiki/Tinh_h%C3%A0_%22say_hi%22_(m%C3%B9a_1),verified,2026-12-17,,,HURRYKNG
+PER_0022,role,"Rapper, Ca sĩ",https://vi.wikipedia.org/wiki/Tinh_h%C3%A0_%22say_hi%22_(m%C3%B9a_1),verified,2026-12-17,,,HURRYKNG
+PER_0023,birth_date,1997,https://vi.wikipedia.org/wiki/Tinh_h%C3%A0_%22say_hi%22_(m%C3%B9a_1),verified,2026-12-17,,,JSOL
+PER_0023,role,Ca sĩ,https://vi.wikipedia.org/wiki/Tinh_h%C3%A0_%22say_hi%22_(m%C3%B9a_1),verified,2026-12-17,,,JSOL
+PER_0024,birth_date,2003-06-11,https://vi.wikipedia.org/wiki/Captain_Boy,verified,2026-12-17,,,"Hoàng Đức Duy 11 tháng 6, 2003 (23 tuổi) Hòa Bình, Việt Nam"
+PER_0024,hometown,"Thành phố Hồ Chí Minh, Việt Nam",https://vi.wikipedia.org/wiki/Captain_Boy,verified,2026-12-17,,,"nguyên quán Thành phố Hồ Chí Minh, Việt Nam"
+PER_0024,legal_name,Hoàng Đức Duy,https://vi.wikipedia.org/wiki/Captain_Boy,verified,2026-12-17,,,Hoàng Đức Duy
+PER_0024,role,"Ca sĩ kiêm sáng tác nhạc, Rapper, Nhà sản xuất thu âm",https://vi.wikipedia.org/wiki/Captain_Boy,verified,2026-12-17,,,"Ca sĩ kiêm sáng tác nhạc, Rapper, Nhà sản xuất thu âm"
+PER_0024,stage_name,Captain Boy,https://voh.com.vn/tieu-su-sao/tieu-su-captain-boy-541959.html,verified,2026-12-17,,,Captain Boy
+PER_0026,birth_date,1990-01-05,https://vi.wikipedia.org/wiki/Mew_Amazing,verified,2026-12-17,,,"Lê Đức Hùng 5 tháng 1, 1990 (36 tuổi) Thành phố Hồ Chí Minh, Việt Nam"
+PER_0026,hometown,"Thành phố Hồ Chí Minh, Việt Nam",https://vi.wikipedia.org/wiki/Mew_Amazing,verified,2026-12-17,,,"nguyên quán Thành phố Hồ Chí Minh, Việt Nam"
+PER_0026,legal_name,Lê Đức Hùng,https://vi.wikipedia.org/wiki/Mew_Amazing,verified,2026-12-17,,,Lê Đức Hùng
+PER_0026,role,"Nhạc sĩ, Ca sĩ, Nhà sản xuất thu âm",https://vi.wikipedia.org/wiki/Mew_Amazing,verified,2026-12-17,,,"Nhạc sĩ, Ca sĩ, Nhà sản xuất thu âm"
+PER_0027,birth_date,1989-04-12,https://vi.wikipedia.org/wiki/Karik,verified,2026-12-17,,,"Phạm Hoàng Khoa 12 tháng 4, 1989 (37 tuổi) Hà Nam Ninh, Việt Nam"
+PER_0027,hometown,"Thành phố Hồ Chí Minh, Việt Nam",https://vi.wikipedia.org/wiki/Karik,verified,2026-12-17,,,"nguyên quán Thành phố Hồ Chí Minh, Việt Nam"
+PER_0027,legal_name,Phạm Hoàng Khoa,https://vi.wikipedia.org/wiki/Karik,verified,2026-12-17,,,Phạm Hoàng Khoa
+PER_0027,role,"Rapper, Nhạc sĩ, Diễn viên",https://vi.wikipedia.org/wiki/Karik,verified,2026-12-17,,,"Rapper, Nhạc sĩ, Diễn viên"
+PER_0030,birth_date,1995-03-06,https://vi.wikipedia.org/wiki/Nicky,verified,2026-12-17,,,"Trần Phong Hào 6 tháng 3, 1995 (31 tuổi) Thanh Hóa, Việt Nam"
+PER_0030,hometown,"Thành phố Hồ Chí Minh, Việt Nam",https://vi.wikipedia.org/wiki/Nicky,verified,2026-12-17,,,"nguyên quán Thành phố Hồ Chí Minh, Việt Nam"
+PER_0030,legal_name,Trần Phong Hào,https://vi.wikipedia.org/wiki/Nicky,verified,2026-12-17,,,Trần Phong Hào
+PER_0030,role,"Ca sĩ kiêm sáng tác nhạc, Rapper, Vũ công",https://vi.wikipedia.org/wiki/Nicky,verified,2026-12-17,,,"Ca sĩ kiêm sáng tác nhạc, Rapper, Vũ công"
+PER_0032,aliases,"Chóe (ở nhà), Hoàng tử Valentine",https://vi.wikipedia.org/wiki/%C4%90%E1%BB%A9c_Ph%C3%BAc,verified,2026-12-17,,,"Chóe (ở nhà), Hoàng tử Valentine"
+PER_0032,birth_date,1996-10-15,https://vi.wikipedia.org/wiki/%C4%90%E1%BB%A9c_Ph%C3%BAc,verified,2026-12-17,,,"Nguyễn Đức Phúc 15 tháng 10, 1996 (30 tuổi) Hà Nội, Việt Nam"
+PER_0032,hometown,"Thành phố Hồ Chí Minh, Việt Nam",https://vi.wikipedia.org/wiki/%C4%90%E1%BB%A9c_Ph%C3%BAc,verified,2026-12-17,,,"nguyên quán Thành phố Hồ Chí Minh, Việt Nam"
+PER_0032,legal_name,Nguyễn Đức Phúc,https://vi.wikipedia.org/wiki/%C4%90%E1%BB%A9c_Ph%C3%BAc,verified,2026-12-17,,,Nguyễn Đức Phúc
+PER_0032,role,Ca sĩ,https://vi.wikipedia.org/wiki/%C4%90%E1%BB%A9c_Ph%C3%BAc,verified,2026-12-17,,,Ca sĩ
+PER_0035,birth_date,1997,https://vi.wikipedia.org/wiki/Anh_trai_%22say_hi%22_(m%C3%B9a_2),verified,2026-12-17,,,OgeNus
+PER_0035,role,"Ca sĩ, Nhạc sĩ, Rapper",https://vi.wikipedia.org/wiki/Anh_trai_%22say_hi%22_(m%C3%B9a_2),verified,2026-12-17,,,OgeNus
+PER_0037,aliases,Wean Lê,https://vi.wikipedia.org/wiki/Wean,verified,2026-12-17,,,Wean Lê
+PER_0037,birth_date,1998-10-07,https://vi.wikipedia.org/wiki/Wean,verified,2026-12-17,,,"Lê Thượng Long 7 tháng 10, 1998 (28 tuổi) Quảng Ngãi, Việt Nam"
+PER_0037,hometown,"Thành phố Hồ Chí Minh, Việt Nam",https://vi.wikipedia.org/wiki/Wean,verified,2026-12-17,,,"nguyên quán Thành phố Hồ Chí Minh, Việt Nam"
+PER_0037,legal_name,Lê Thượng Long,https://vi.wikipedia.org/wiki/Wean,verified,2026-12-17,,,Lê Thượng Long
+PER_0037,role,"Rapper, Ca sĩ kiêm sáng tác nhạc",https://vi.wikipedia.org/wiki/Wean,verified,2026-12-17,,,"Rapper, Ca sĩ kiêm sáng tác nhạc"
+PER_0038,birth_date,1999,https://vi.wikipedia.org/wiki/Anh_trai_%22say_hi%22_(m%C3%B9a_2),verified,2026-12-17,,,Gill
+PER_0038,role,Rapper,https://vi.wikipedia.org/wiki/Anh_trai_%22say_hi%22_(m%C3%B9a_2),verified,2026-12-17,,,Gill
+PER_0039,aliases,Nhím Uiza Anh Sinh Cụ Sinh,https://vi.wikipedia.org/wiki/Song_Lu%C3%A2n,verified,2026-12-17,,,Nhím Uiza Anh Sinh Cụ Sinh
+PER_0039,birth_date,1991-09-17,https://vi.wikipedia.org/wiki/Song_Lu%C3%A2n,verified,2026-12-17,,,"Nguyễn Trường Sinh 17 tháng 9, 1991 (35 tuổi) Đồng Nai, Việt Nam"
+PER_0039,hometown,"Đồng Nai, Việt Nam",https://vi.wikipedia.org/wiki/Song_Lu%C3%A2n,verified,2026-12-17,,,"quê quán Đồng Nai, Việt Nam"
+PER_0039,legal_name,Nguyễn Trường Sinh,https://vi.wikipedia.org/wiki/Song_Lu%C3%A2n,verified,2026-12-17,,,Nguyễn Trường Sinh
+PER_0039,role,"Diễn viên, Ca sĩ",https://vi.wikipedia.org/wiki/Song_Lu%C3%A2n,verified,2026-12-17,,,"Diễn viên, Ca sĩ"
+PER_0040,birth_date,1995,https://vi.wikipedia.org/wiki/Anh_trai_v%C6%B0%E1%BB%A3t_ng%C3%A0n_ch%C3%B4ng_gai_(m%C3%B9a_2),verified,2026-12-17,,,Cheng
+PER_0040,role,"Ca sĩ, Nhạc sĩ",https://vi.wikipedia.org/wiki/Anh_trai_v%C6%B0%E1%BB%A3t_ng%C3%A0n_ch%C3%B4ng_gai_(m%C3%B9a_2),verified,2026-12-17,,,Cheng
+PER_0043,aliases,Zino Bính Bè Út Tư,https://vi.wikipedia.org/wiki/V%C6%B0%C6%A1ng_B%C3%ACnh_(ca_s%C4%A9),verified,2026-12-17,,,Zino Bính Bè Út Tư
+PER_0043,birth_date,1996-07-11,https://vi.wikipedia.org/wiki/V%C6%B0%C6%A1ng_B%C3%ACnh_(ca_s%C4%A9),verified,2026-12-17,,,"Ngô Nguyên Bình 11 tháng 7, 1996 (30 tuổi) Bến Tre, Việt Nam"
+PER_0043,hometown,"Thành phố Hồ Chí Minh, Việt Nam",https://vi.wikipedia.org/wiki/V%C6%B0%C6%A1ng_B%C3%ACnh_(ca_s%C4%A9),verified,2026-12-17,,,"nguyên quán Thành phố Hồ Chí Minh, Việt Nam"
+PER_0043,legal_name,Ngô Nguyên Bình,https://vi.wikipedia.org/wiki/V%C6%B0%C6%A1ng_B%C3%ACnh_(ca_s%C4%A9),verified,2026-12-17,,,Ngô Nguyên Bình
+PER_0043,role,Ca sĩ,https://vi.wikipedia.org/wiki/V%C6%B0%C6%A1ng_B%C3%ACnh_(ca_s%C4%A9),verified,2026-12-17,,,Ca sĩ
+PER_0044,birth_date,2001-11-19,https://vi.wikipedia.org/wiki/Wren_Evans,verified,2026-12-17,,,"Lê Phan 19 tháng 11, 2001 (25 tuổi) Hà Nội, Việt Nam"
+PER_0044,hometown,"Thành phố Hồ Chí Minh, Việt Nam",https://vi.wikipedia.org/wiki/Wren_Evans,verified,2026-12-17,,,"nguyên quán Thành phố Hồ Chí Minh, Việt Nam"
+PER_0044,legal_name,Lê Phan,https://vi.wikipedia.org/wiki/Wren_Evans,verified,2026-12-17,,,Lê Phan
+PER_0044,role,"Ca sĩ kiêm sáng tác nhạc, Rapper, Nhà sản xuất thu âm",https://vi.wikipedia.org/wiki/Wren_Evans,verified,2026-12-17,,,"Ca sĩ kiêm sáng tác nhạc, Rapper, Nhà sản xuất thu âm"
+PER_0046,aliases,庄法,https://vi.wikipedia.org/wiki/Trang_Ph%C3%A1p,verified,2026-12-17,,,庄法
+PER_0046,birth_date,1989-01-25,https://vi.wikipedia.org/wiki/Trang_Ph%C3%A1p,verified,2026-12-17,,,"Nguyễn Thùy Trang 25 tháng 1, 1989 (37 tuổi) Hà Nội, Việt Nam"
+PER_0046,hometown,Hà Nội,https://vi.wikipedia.org/wiki/Trang_Ph%C3%A1p,verified,2026-12-17,,,quê quán Hà Nội
+PER_0046,legal_name,Nguyễn Thùy Trang,https://vi.wikipedia.org/wiki/Trang_Ph%C3%A1p,verified,2026-12-17,,,Nguyễn Thùy Trang
+PER_0046,role,"Ca sĩ, Nhạc sĩ, Nhà sản xuất thu âm, Diễn viên",https://vi.wikipedia.org/wiki/Trang_Ph%C3%A1p,verified,2026-12-17,,,"Ca sĩ, Nhạc sĩ, Nhà sản xuất thu âm, Diễn viên"
+PER_0048,birth_date,1988-10-24,https://vi.wikipedia.org/wiki/Lynk_Lee,verified,2026-12-17,,,"Tô Mạnh Linh (tên khai sinh) Tô Ngọc Bảo Linh (tên hiện tại) 24 tháng 10, 1988 (38 tuổi) Hà Bắc, Việt Nam (nay là Bắc Ninh)"
+PER_0048,hometown,Bắc Giang (nay là Bắc Ninh),https://vi.wikipedia.org/wiki/Lynk_Lee,verified,2026-12-17,,,quê quán Bắc Giang (nay là Bắc Ninh)
+PER_0048,legal_name,Tô Mạnh Linh,https://vi.wikipedia.org/wiki/Lynk_Lee,verified,2026-12-17,,,Tô Mạnh Linh
+PER_0048,role,Ca sĩ Nhạc sĩ,https://vi.wikipedia.org/wiki/Lynk_Lee,verified,2026-12-17,,,Ca sĩ Nhạc sĩ
+PER_0049,birth_date,1998,https://tamviet.tienphong.vn/ngo-lan-huong-ke-ve-hanh-trinh-vuot-qua-bao-luc-mang-post1573688.tpo,verified,2026-12-17,,,1998
+PER_0049,hometown,Thanh Hóa,https://tamviet.tienphong.vn/ngo-lan-huong-ke-ve-hanh-trinh-vuot-qua-bao-luc-mang-post1573688.tpo,verified,2026-12-17,,,Thanh Hóa
+PER_0049,legal_name,Ngô Lan Hương,https://vi.wikipedia.org/wiki/Ng%C3%B4_Lan_H%C6%B0%C6%A1ng_(ca_s%C4%A9),verified,2026-12-17,,,Ngô Lan Hương
+PER_0049,role,Ca sĩ,https://tamviet.tienphong.vn/ngo-lan-huong-ke-ve-hanh-trinh-vuot-qua-bao-luc-mang-post1573688.tpo,verified,2026-12-17,,,Ca sĩ
+PER_0052,aliases,"Nàng Mây, HippoHappy, Ngọc Tũn",https://vi.wikipedia.org/wiki/L%C3%A2m_B%E1%BA%A3o_Ng%E1%BB%8Dc,verified,2026-12-17,,,"Nàng Mây, HippoHappy, Ngọc Tũn"
+PER_0052,birth_date,1996-08-17,https://vi.wikipedia.org/wiki/L%C3%A2m_B%E1%BA%A3o_Ng%E1%BB%8Dc,verified,2026-12-17,,,"17 tháng 8, 1996 (30 tuổi) Nam Hà, Việt Nam"
+PER_0052,hometown,"Thành phố Hồ Chí Minh, Việt Nam",https://vi.wikipedia.org/wiki/L%C3%A2m_B%E1%BA%A3o_Ng%E1%BB%8Dc,verified,2026-12-17,,,"nguyên quán Thành phố Hồ Chí Minh, Việt Nam"
+PER_0052,legal_name,Lâm Bảo Ngọc,https://vi.wikipedia.org/wiki/L%C3%A2m_B%E1%BA%A3o_Ng%E1%BB%8Dc,verified,2026-12-17,,,Lâm Bảo Ngọc
+PER_0052,role,Ca sĩ,https://vi.wikipedia.org/wiki/L%C3%A2m_B%E1%BA%A3o_Ng%E1%BB%8Dc,verified,2026-12-17,,,Ca sĩ
+PER_0053,birth_date,1983,https://vi.wikipedia.org/wiki/Anh_trai_v%C6%B0%E1%BB%A3t_ng%C3%A0n_ch%C3%B4ng_gai_(m%C3%B9a_2),verified,2026-12-17,,,Thái VG
+PER_0053,role,Rapper,https://vi.wikipedia.org/wiki/Anh_trai_v%C6%B0%E1%BB%A3t_ng%C3%A0n_ch%C3%B4ng_gai_(m%C3%B9a_2),verified,2026-12-17,,,Thái VG
+PER_0054,aliases,Bố bự,https://vi.wikipedia.org/wiki/BigDaddy,verified,2026-12-17,,,Bố bự
+PER_0054,birth_date,1991,https://ngoisao.vnexpress.net/bigdaddy-lam-moi-ban-hit-12-nam-tuoi-5155024.html,verified,2026-12-17,,,1991
+PER_0054,hometown,Hà Nội (nơi sinh),https://ngoisao.vnexpress.net/bigdaddy-lam-moi-ban-hit-12-nam-tuoi-5155024.html,verified,2026-12-17,,,Hà Nội (nơi sinh)
+PER_0054,legal_name,Trần Tất Vũ,https://ngoisao.vnexpress.net/bigdaddy-lam-moi-ban-hit-12-nam-tuoi-5155024.html,verified,2026-12-17,,,Trần Tất Vũ
+PER_0054,role,Rapper,https://ngoisao.vnexpress.net/bigdaddy-lam-moi-ban-hit-12-nam-tuoi-5155024.html,verified,2026-12-17,,,Rapper
+PER_0055,birth_date,1988-06-13,https://vi.wikipedia.org/wiki/Isaac_(ca_s%C4%A9),verified,2026-12-17,,,"Phạm Lưu Tuấn Tài 13 tháng 6, 1988 (38 tuổi) Cần Thơ, Việt Nam"
+PER_0055,hometown,"Thành phố Hồ Chí Minh, Việt Nam",https://vi.wikipedia.org/wiki/Isaac_(ca_s%C4%A9),verified,2026-12-17,,,"nguyên quán Thành phố Hồ Chí Minh, Việt Nam"
+PER_0055,legal_name,Phạm Lưu Tuấn Tài,https://vi.wikipedia.org/wiki/Isaac_(ca_s%C4%A9),verified,2026-12-17,,,Phạm Lưu Tuấn Tài
+PER_0055,role,"Ca sĩ, Diễn viên",https://vi.wikipedia.org/wiki/Isaac_(ca_s%C4%A9),verified,2026-12-17,,,"Ca sĩ, Diễn viên"
+PER_0056,aliases,"Thanh Duy Idol, Delilah",https://vi.wikipedia.org/wiki/Thanh_Duy,verified,2026-12-17,,,"Thanh Duy Idol, Delilah"
+PER_0056,birth_date,1986-11-30,https://vi.wikipedia.org/wiki/Thanh_Duy,verified,2026-12-17,,,"Phạm Trần Thanh Duy 30 tháng 11, 1986 (40 tuổi) Cửu Long, Việt Nam"
+PER_0056,legal_name,Phạm Trần Thanh Duy,https://vi.wikipedia.org/wiki/Thanh_Duy,verified,2026-12-17,,,Phạm Trần Thanh Duy
+PER_0056,role,"Ca sĩ, Diễn viên",https://vi.wikipedia.org/wiki/Thanh_Duy,verified,2026-12-17,,,"Ca sĩ, Diễn viên"
+PER_0057,birth_date,1997-09-13,https://vi.wikipedia.org/wiki/V%C5%A9_Th%E1%BA%A3o_My,verified,2026-12-17,,,"Vũ Thảo My 13 tháng 9, 1997 (29 tuổi) Nam Định, Việt Nam"
+PER_0057,hometown,Nam Định (Ninh Bình),https://vi.wikipedia.org/wiki/V%C5%A9_Th%E1%BA%A3o_My,verified,2026-12-17,,,quê quán Nam Định (Ninh Bình)
+PER_0057,legal_name,Vũ Thảo My,https://vi.wikipedia.org/wiki/V%C5%A9_Th%E1%BA%A3o_My,verified,2026-12-17,,,Vũ Thảo My
+PER_0057,role,Ca sĩ,https://vi.wikipedia.org/wiki/V%C5%A9_Th%E1%BA%A3o_My,verified,2026-12-17,,,Ca sĩ
+PER_0059,aliases,"Binz Da Poet, Binz Da Monet, Xuân Đan",https://vi.wikipedia.org/wiki/Binz_(rapper),verified,2026-12-17,,,"Binz Da Poet, Binz Da Monet, Xuân Đan"
+PER_0059,birth_date,1988-05-24,https://vi.wikipedia.org/wiki/Binz_(rapper),verified,2026-12-17,,,"Lê Nguyễn Trung Đan 24 tháng 5, 1988 (38 tuổi) Gia Lai – Kon Tum, Việt Nam"
+PER_0059,hometown,"Thành phố Hồ Chí Minh, Việt Nam",https://vi.wikipedia.org/wiki/Binz_(rapper),verified,2026-12-17,,,"nguyên quán Thành phố Hồ Chí Minh, Việt Nam"
+PER_0059,legal_name,Lê Nguyễn Trung Đan,https://vi.wikipedia.org/wiki/Binz_(rapper),verified,2026-12-17,,,Lê Nguyễn Trung Đan
+PER_0059,role,"Rapper, Ca sĩ kiêm sáng tác nhạc",https://vi.wikipedia.org/wiki/Binz_(rapper),verified,2026-12-17,,,"Rapper, Ca sĩ kiêm sáng tác nhạc"
+PER_0060,aliases,Duy Khánh ZhouZhou,https://vi.wikipedia.org/wiki/Duy_Kh%C3%A1nh_(di%E1%BB%85n_vi%C3%AAn),verified,2026-12-17,,,Duy Khánh ZhouZhou
+PER_0060,birth_date,1995-01-04,https://vi.wikipedia.org/wiki/Duy_Kh%C3%A1nh_(di%E1%BB%85n_vi%C3%AAn),verified,2026-12-17,,,"Nguyễn Hữu Duy Khánh 4 tháng 1, 1995 (31 tuổi) Thành phố Hồ Chí Minh, Việt Nam"
+PER_0060,legal_name,Nguyễn Hữu Duy Khánh,https://vi.wikipedia.org/wiki/Duy_Kh%C3%A1nh_(di%E1%BB%85n_vi%C3%AAn),verified,2026-12-17,,,Nguyễn Hữu Duy Khánh
+PER_0060,role,"Diễn viên, Nghệ sĩ hài, Người dẫn chương trình",https://vi.wikipedia.org/wiki/Duy_Kh%C3%A1nh_(di%E1%BB%85n_vi%C3%AAn),verified,2026-12-17,,,"Diễn viên, Nghệ sĩ hài, Người dẫn chương trình"
+PER_0062,aliases,Charles Huỳnh Chạc Chiến thần theme song,https://vi.wikipedia.org/wiki/It's_CHARLES.,verified,2026-12-17,,,Charles Huỳnh Chạc Chiến thần theme song
+PER_0062,birth_date,1994-07-19,https://vi.wikipedia.org/wiki/It's_CHARLES.,verified,2026-12-17,,,"Huỳnh Phương Duy 19 tháng 7, 1994 (32 tuổi) Rạch Giá, Kiên Giang, Việt Nam"
+PER_0062,legal_name,Huỳnh Phương Duy,https://vi.wikipedia.org/wiki/It's_CHARLES.,verified,2026-12-17,,,Huỳnh Phương Duy
+PER_0062,role,"Ca sĩ, Nhạc sĩ, Nhà sản xuất thu âm",https://vi.wikipedia.org/wiki/It's_CHARLES.,verified,2026-12-17,,,"Ca sĩ, Nhạc sĩ, Nhà sản xuất thu âm"
+PER_0063,birth_date,1989-07-24,https://vi.wikipedia.org/wiki/Jun_Ph%E1%BA%A1m,verified,2026-12-17,,,"Phạm Duy Thuận 24 tháng 7, 1989 (37 tuổi) Thành phố Hồ Chí Minh, Việt Nam"
+PER_0063,hometown,"Thành phố Hồ Chí Minh, Việt Nam",https://vi.wikipedia.org/wiki/Jun_Ph%E1%BA%A1m,verified,2026-12-17,,,"nguyên quán Thành phố Hồ Chí Minh, Việt Nam"
+PER_0063,legal_name,Phạm Duy Thuận,https://vi.wikipedia.org/wiki/Jun_Ph%E1%BA%A1m,verified,2026-12-17,,,Phạm Duy Thuận
+PER_0063,role,"Ca sĩ, Diễn viên, Nhà văn, Người dẫn chương trình",https://vi.wikipedia.org/wiki/Jun_Ph%E1%BA%A1m,verified,2026-12-17,,,"Ca sĩ, Diễn viên, Nhà văn, Người dẫn chương trình"
+PER_0065,birth_date,1996,https://vi.wikipedia.org/wiki/Tinh_h%C3%A0_%22say_hi%22_(m%C3%B9a_1),verified,2026-12-17,,,Cody Nam Võ
+PER_0065,role,"Ca sĩ, Diễn viên",https://vi.wikipedia.org/wiki/Tinh_h%C3%A0_%22say_hi%22_(m%C3%B9a_1),verified,2026-12-17,,,Cody Nam Võ
+PER_0066,birth_date,1988-11-15,https://vi.wikipedia.org/wiki/Ho%C3%A0ng_T%C3%B4n,verified,2026-12-17,,,"Nguyễn Hoàng Tôn 15 tháng 11, 1988 (38 tuổi) Hà Nội, Việt Nam"
+PER_0066,hometown,"Thành phố Hồ Chí Minh, Việt Nam",https://vi.wikipedia.org/wiki/Ho%C3%A0ng_T%C3%B4n,verified,2026-12-17,,,"nguyên quán Thành phố Hồ Chí Minh, Việt Nam"
+PER_0066,legal_name,Nguyễn Hoàng Tôn,https://vi.wikipedia.org/wiki/Ho%C3%A0ng_T%C3%B4n,verified,2026-12-17,,,Nguyễn Hoàng Tôn
+PER_0066,role,Ca sĩ kiêm sáng tác nhạc,https://vi.wikipedia.org/wiki/Ho%C3%A0ng_T%C3%B4n,verified,2026-12-17,,,Ca sĩ kiêm sáng tác nhạc
+PER_0067,birth_date,1975-08-19,https://vi.wikipedia.org/wiki/M%E1%BB%B9_Linh,verified,2026-12-17,,,"Đỗ Mỹ Linh 19 tháng 8, 1975 (51 tuổi) Hà Nội, Việt Nam Dân chủ Cộng hòa"
+PER_0067,hometown,"Nam Định, Việt Nam",https://vi.wikipedia.org/wiki/M%E1%BB%B9_Linh,verified,2026-12-17,,,"quê quán Nam Định, Việt Nam"
+PER_0067,role,"Ca sĩ, nhà viết ca từ, huấn luyện viên thanh nhạc",https://vi.wikipedia.org/wiki/M%E1%BB%B9_Linh,verified,2026-12-17,,,"Ca sĩ, nhà viết ca từ, huấn luyện viên thanh nhạc"
+PER_0068,birth_date,1994-05-06,https://vi.wikipedia.org/wiki/Kay_Tr%E1%BA%A7n,verified,2026-12-17,,,"Trần Anh Khoa 6 tháng 5, 1994 (32 tuổi) Thành phố Hồ Chí Minh, Việt Nam"
+PER_0068,legal_name,Trần Anh Khoa,https://vi.wikipedia.org/wiki/Kay_Tr%E1%BA%A7n,verified,2026-12-17,,,Trần Anh Khoa
+PER_0068,role,"Ca sĩ, Nhạc sĩ, Rapper, Vũ công, Diễn viên",https://vi.wikipedia.org/wiki/Kay_Tr%E1%BA%A7n,verified,2026-12-17,,,"Ca sĩ, Nhạc sĩ, Rapper, Vũ công, Diễn viên"
+PER_0069,birth_date,1989-05-13,https://vi.wikipedia.org/wiki/T%C3%B3c_Ti%C3%AAn_(ca_s%C4%A9),verified,2026-12-17,,,"Nguyễn Khoa Tóc Tiên 13 tháng 5, 1989 (37 tuổi) Thành phố Hồ Chí Minh, Việt Nam"
+PER_0069,hometown,"Thành phố Hồ Chí Minh, Việt Nam",https://vi.wikipedia.org/wiki/T%C3%B3c_Ti%C3%AAn_(ca_s%C4%A9),verified,2026-12-17,,,"nguyên quán Thành phố Hồ Chí Minh, Việt Nam"
+PER_0069,legal_name,Nguyễn Khoa Tóc Tiên,https://vi.wikipedia.org/wiki/T%C3%B3c_Ti%C3%AAn_(ca_s%C4%A9),verified,2026-12-17,,,Nguyễn Khoa Tóc Tiên
+PER_0069,role,"Ca sĩ, Diễn viên",https://vi.wikipedia.org/wiki/T%C3%B3c_Ti%C3%AAn_(ca_s%C4%A9),verified,2026-12-17,,,"Ca sĩ, Diễn viên"
+PER_0070,birth_date,2001,https://vi.wikipedia.org/wiki/Tinh_h%C3%A0_%22say_hi%22_(m%C3%B9a_1),verified,2026-12-17,,,Sơn.K
+PER_0070,role,"Ca sĩ, Nhạc sĩ",https://vi.wikipedia.org/wiki/Tinh_h%C3%A0_%22say_hi%22_(m%C3%B9a_1),verified,2026-12-17,,,Sơn.K
+PER_0076,birth_date,1983-04-12,https://vi.wikipedia.org/wiki/Nguy%E1%BB%85n_V%C4%83n_Chung_(nh%E1%BA%A1c_s%C4%A9),verified,2026-12-17,,,"12 tháng 4, 1983 (43 tuổi) Thành phố Hồ Chí Minh, Việt Nam"
+PER_0076,hometown,"Thành phố Hồ Chí Minh, Việt Nam",https://vi.wikipedia.org/wiki/Nguy%E1%BB%85n_V%C4%83n_Chung_(nh%E1%BA%A1c_s%C4%A9),verified,2026-12-17,,,"nguyên quán Thành phố Hồ Chí Minh, Việt Nam"
+PER_0076,legal_name,Nguyễn Văn Chung,https://vi.wikipedia.org/wiki/Nguy%E1%BB%85n_V%C4%83n_Chung_(nh%E1%BA%A1c_s%C4%A9),verified,2026-12-17,,,Nguyễn Văn Chung
+PER_0076,role,Nhạc sĩ,https://vi.wikipedia.org/wiki/Nguy%E1%BB%85n_V%C4%83n_Chung_(nh%E1%BA%A1c_s%C4%A9),verified,2026-12-17,,,Nhạc sĩ
+PER_0087,aliases,Bóng đèn Bột sữa lấp lánh,https://vi.wikipedia.org/wiki/%C3%81nh_S%C3%A1ng_AZA,verified,2026-12-17,,,Bóng đèn Bột sữa lấp lánh
+PER_0087,birth_date,2006,https://dep.com.vn/futuremakers-ca-si-anh-sang-aza-am-nhac-la-tam-guong-chan-that/,verified,2026-12-17,,,2006
+PER_0087,hometown,"Thành phố Hồ Chí Minh, Việt Nam",https://vi.wikipedia.org/wiki/%C3%81nh_S%C3%A1ng_AZA,verified,2026-12-17,,,"nguyên quán Thành phố Hồ Chí Minh, Việt Nam"
+PER_0087,legal_name,Nguyễn Lê Ngọc Ánh Sáng,https://dep.com.vn/futuremakers-ca-si-anh-sang-aza-am-nhac-la-tam-guong-chan-that/,verified,2026-12-17,,,Nguyễn Lê Ngọc Ánh Sáng
+PER_0087,role,Ca sĩ,https://dep.com.vn/futuremakers-ca-si-anh-sang-aza-am-nhac-la-tam-guong-chan-that/,verified,2026-12-17,,,Ca sĩ
+PER_0088,aliases,Boy phố Tám nhỏ Quân (Tám bé Quân) Cúc Hà Tây (Cúc) Ù Uôi Dol-la-la,https://vi.wikipedia.org/wiki/Qu%C3%A2n_A.P,verified,2026-12-17,,,Boy phố Tám nhỏ Quân (Tám bé Quân) Cúc Hà Tây (Cúc) Ù Uôi Dol-la-la
+PER_0088,birth_date,1997,https://ngoisao.vnexpress.net/ngoi-sao-nam-2020/user-vote/quan-ap-7-214.html,verified,2026-12-17,,,1997
+PER_0088,hometown,Hà Nội (nơi sinh),https://ngoisao.vnexpress.net/ngoi-sao-nam-2020/user-vote/quan-ap-7-214.html,verified,2026-12-17,,,Hà Nội (nơi sinh)
+PER_0088,legal_name,Phạm Anh Quân,https://ngoisao.vnexpress.net/ngoi-sao-nam-2020/user-vote/quan-ap-7-214.html,verified,2026-12-17,,,Phạm Anh Quân
+PER_0088,role,Ca sĩ,https://ngoisao.vnexpress.net/ngoi-sao-nam-2020/user-vote/quan-ap-7-214.html,verified,2026-12-17,,,Ca sĩ
+PER_0091,birth_date,1992,https://vi.wikipedia.org/wiki/Anh_trai_%22say_hi%22_(m%C3%B9a_1),verified,2026-12-17,,,Phạm Anh Duy
+PER_0091,role,Ca sĩ,https://vi.wikipedia.org/wiki/Anh_trai_%22say_hi%22_(m%C3%B9a_1),verified,2026-12-17,,,Phạm Anh Duy
+PER_0092,birth_date,1990-08-20,https://vi.wikipedia.org/wiki/BB_Tr%E1%BA%A7n,verified,2026-12-17,,,"Trần Phan Quốc Bảo 20 tháng 8, 1990 (36 tuổi) Châu Đốc, An Giang, Việt Nam"
+PER_0092,legal_name,Trần Phan Quốc Bảo,https://vi.wikipedia.org/wiki/BB_Tr%E1%BA%A7n,verified,2026-12-17,,,Trần Phan Quốc Bảo
+PER_0092,role,"Diễn viên, Người mẫu",https://vi.wikipedia.org/wiki/BB_Tr%E1%BA%A7n,verified,2026-12-17,,,"Diễn viên, Người mẫu"
+PER_0093,birth_date,2002-08-20,https://vi.wikipedia.org/wiki/H%C3%A0_An_Huy,verified,2026-12-17,,,"20 tháng 8, 2002 (24 tuổi) Hà Nội, Việt Nam"
+PER_0093,legal_name,Hà An Huy,https://vi.wikipedia.org/wiki/H%C3%A0_An_Huy,verified,2026-12-17,,,Hà An Huy
+PER_0093,role,Ca sĩ kiêm nhạc sĩ sáng tác bài hát,https://vi.wikipedia.org/wiki/H%C3%A0_An_Huy,verified,2026-12-17,,,Ca sĩ kiêm nhạc sĩ sáng tác bài hát
+PER_0095,birth_date,1984-08-24,https://vi.wikipedia.org/wiki/Ph%E1%BA%A1m_Qu%E1%BB%B3nh_Anh,verified,2026-12-17,,,"Phạm Quỳnh Anh 24 tháng 8, 1984 (42 tuổi) Hà Nội, Việt Nam"
+PER_0095,hometown,"Thành phố Hồ Chí Minh, Việt Nam",https://vi.wikipedia.org/wiki/Ph%E1%BA%A1m_Qu%E1%BB%B3nh_Anh,verified,2026-12-17,,,"nguyên quán Thành phố Hồ Chí Minh, Việt Nam"
+PER_0095,legal_name,Phạm Quỳnh Anh,https://vi.wikipedia.org/wiki/Ph%E1%BA%A1m_Qu%E1%BB%B3nh_Anh,verified,2026-12-17,,,Phạm Quỳnh Anh
+PER_0095,role,"Ca sĩ, Diễn viên",https://vi.wikipedia.org/wiki/Ph%E1%BA%A1m_Qu%E1%BB%B3nh_Anh,verified,2026-12-17,,,"Ca sĩ, Diễn viên"
+PER_0096,birth_date,1989-11-20,https://vi.wikipedia.org/wiki/%C3%81i_Ph%C6%B0%C6%A1ng,verified,2026-12-17,,,"Phan Lê Ái Phương 20 tháng 11, 1989 (37 tuổi) Thành phố Hồ Chí Minh, Việt Nam"
+PER_0096,hometown,"Thành phố Hồ Chí Minh, Việt Nam",https://vi.wikipedia.org/wiki/%C3%81i_Ph%C6%B0%C6%A1ng,verified,2026-12-17,,,"nguyên quán Thành phố Hồ Chí Minh, Việt Nam"
+PER_0096,role,"Ca sĩ, Nhạc sĩ, Diễn viên, Người mẫu",https://vi.wikipedia.org/wiki/%C3%81i_Ph%C6%B0%C6%A1ng,verified,2026-12-17,,,"Ca sĩ, Nhạc sĩ, Diễn viên, Người mẫu"
+PER_0100,birth_date,1997-10-03,https://vi.wikipedia.org/wiki/Osad,verified,2026-12-17,,,"Mai Quang Nam 3 tháng 10, 1997 (29 tuổi) Hưng Yên, Việt Nam"
+PER_0100,legal_name,Mai Quang Nam,https://vi.wikipedia.org/wiki/Osad,verified,2026-12-17,,,Mai Quang Nam
+PER_0100,role,"Ca sĩ kiêm sáng tác nhạc, Rapper",https://vi.wikipedia.org/wiki/Osad,verified,2026-12-17,,,"Ca sĩ kiêm sáng tác nhạc, Rapper"
+PER_0101,birth_date,1991-06-15,https://vi.wikipedia.org/wiki/D%C6%B0%C6%A1ng_Ho%C3%A0ng_Y%E1%BA%BFn,verified,2026-12-17,,,"15 tháng 6, 1991 (35 tuổi) Hà Nội, Việt Nam"
+PER_0101,hometown,"Bắc Ninh, Việt Nam",https://vi.wikipedia.org/wiki/D%C6%B0%C6%A1ng_Ho%C3%A0ng_Y%E1%BA%BFn,verified,2026-12-17,,,"quê quán Bắc Ninh, Việt Nam"
+PER_0101,legal_name,Dương Hoàng Yến,https://vi.wikipedia.org/wiki/D%C6%B0%C6%A1ng_Ho%C3%A0ng_Y%E1%BA%BFn,verified,2026-12-17,,,Dương Hoàng Yến
+PER_0101,role,"Ca sĩ, Giảng viên",https://vi.wikipedia.org/wiki/D%C6%B0%C6%A1ng_Ho%C3%A0ng_Y%E1%BA%BFn,verified,2026-12-17,,,"Ca sĩ, Giảng viên"
+PER_0102,birth_date,1999-06-05,https://vi.wikipedia.org/wiki/Gemini_H%C3%B9ng_Hu%E1%BB%B3nh,verified,2026-12-17,,,"Huỳnh Hoàng Hùng 5 tháng 6, 1999 (27 tuổi) Đồng Nai, Việt Nam"
+PER_0102,hometown,"Thành phố Hồ Chí Minh, Việt Nam",https://vi.wikipedia.org/wiki/Gemini_H%C3%B9ng_Hu%E1%BB%B3nh,verified,2026-12-17,,,"nguyên quán Thành phố Hồ Chí Minh, Việt Nam"
+PER_0102,legal_name,Huỳnh Hoàng Hùng,https://vi.wikipedia.org/wiki/Gemini_H%C3%B9ng_Hu%E1%BB%B3nh,verified,2026-12-17,,,Huỳnh Hoàng Hùng
+PER_0102,role,"Ca sĩ, Vũ công, Người mẫu",https://vi.wikipedia.org/wiki/Gemini_H%C3%B9ng_Hu%E1%BB%B3nh,verified,2026-12-17,,,"Ca sĩ, Vũ công, Người mẫu"
+PER_0103,aliases,Soobin Hoàng Sơn,https://vi.wikipedia.org/wiki/Soobin_Ho%C3%A0ng_S%C6%A1n,verified,2026-12-17,,,Soobin Hoàng Sơn
+PER_0103,birth_date,1992-09-10,https://vi.wikipedia.org/wiki/Soobin_Ho%C3%A0ng_S%C6%A1n,verified,2026-12-17,,,"Nguyễn Huỳnh Sơn 10 tháng 9, 1992 (34 tuổi) Hà Nội, Việt Nam"
+PER_0103,legal_name,Nguyễn Huỳnh Sơn,https://vi.wikipedia.org/wiki/Soobin_Ho%C3%A0ng_S%C6%A1n,verified,2026-12-17,,,Nguyễn Huỳnh Sơn
+PER_0103,role,"Ca sĩ kiêm sáng tác nhạc, Nhà sản xuất thu âm",https://vi.wikipedia.org/wiki/Soobin_Ho%C3%A0ng_S%C6%A1n,verified,2026-12-17,,,"Ca sĩ kiêm sáng tác nhạc, Nhà sản xuất thu âm"
+PER_0104,birth_date,1990-02-23,https://vi.wikipedia.org/wiki/Neko_L%C3%AA,verified,2026-12-17,,,"Lê Trường Sơn 23 tháng 2, 1990 (36 tuổi) Rostov, CHXHCNXV Liên bang Nga, Liên Xô"
+PER_0104,legal_name,Lê Trường Sơn,https://vi.wikipedia.org/wiki/Neko_L%C3%AA,verified,2026-12-17,,,Lê Trường Sơn
+PER_0104,role,"Đạo diễn, Rapper, Nhà sáng tạo nội dung",https://vi.wikipedia.org/wiki/Neko_L%C3%AA,verified,2026-12-17,,,"Đạo diễn, Rapper, Nhà sáng tạo nội dung"
+PER_0105,aliases,Hustlang Robber,https://tuoitre.vn/robber-nguoi-dam-thua-nhan-yeu-duoi-20251110095214503.htm,verified,2026-12-17,,,Hustlang Robber
+PER_0105,birth_date,1996,https://tuoitre.vn/robber-nguoi-dam-thua-nhan-yeu-duoi-20251110095214503.htm,verified,2026-12-17,,,1996
+PER_0105,hometown,Đà Nẵng,https://tuoitre.vn/robber-nguoi-dam-thua-nhan-yeu-duoi-20251110095214503.htm,verified,2026-12-17,,,Đà Nẵng
+PER_0105,legal_name,Nguyễn Lê Minh Huy,https://tuoitre.vn/robber-nguoi-dam-thua-nhan-yeu-duoi-20251110095214503.htm,verified,2026-12-17,,,Nguyễn Lê Minh Huy
+PER_0105,role,Rapper,https://tuoitre.vn/robber-nguoi-dam-thua-nhan-yeu-duoi-20251110095214503.htm,verified,2026-12-17,,,Rapper
+PER_0106,birth_date,2002-06-27,https://vi.wikipedia.org/wiki/T%C3%A2n_binh_to%C3%A0n_n%C4%83ng_(m%C3%B9a_1),verified,2026-12-17,,,Thái Lê Minh Hiếu
+PER_0106,hometown,Quảng Bình,https://vi.wikipedia.org/wiki/T%C3%A2n_binh_to%C3%A0n_n%C4%83ng_(m%C3%B9a_1),verified,2026-12-17,,,Thái Lê Minh Hiếu
+PER_0106,legal_name,Thái Lê Minh Hiếu,https://vi.wikipedia.org/wiki/T%C3%A2n_binh_to%C3%A0n_n%C4%83ng_(m%C3%B9a_1),verified,2026-12-17,,,Thái Lê Minh Hiếu
+PER_0106,role,"Ca sĩ, Người mẫu",https://vi.wikipedia.org/wiki/Anh_trai_v%C6%B0%E1%BB%A3t_ng%C3%A0n_ch%C3%B4ng_gai_(m%C3%B9a_2),verified,2026-12-17,,,Thái Lê Minh Hiếu
+PER_0108,birth_date,1994,https://vi.wikipedia.org/wiki/Ch%E1%BB%8B_%C4%91%E1%BA%B9p_%C4%91%E1%BA%A1p_gi%C3%B3_r%E1%BA%BD_s%C3%B3ng_(m%C3%B9a_2),verified,2026-12-17,,,Tuimi
+PER_0108,role,"Ca sĩ, Nhạc sĩ, Nhà sản xuất âm nhạc",https://vi.wikipedia.org/wiki/Ch%E1%BB%8B_%C4%91%E1%BA%B9p_%C4%91%E1%BA%A1p_gi%C3%B3_r%E1%BA%BD_s%C3%B3ng_(m%C3%B9a_2),verified,2026-12-17,,,Tuimi
+PER_0109,birth_date,1992-09-03,https://vi.wikipedia.org/wiki/B%E1%BA%A3o_Anh_(ca_s%C4%A9),verified,2026-12-17,,,"Nguyễn Hoài Bảo Anh 3 tháng 9, 1992 (34 tuổi) Thành phố Hồ Chí Minh, Việt Nam"
+PER_0109,hometown,"Thành phố Hồ Chí Minh, Việt Nam",https://vi.wikipedia.org/wiki/B%E1%BA%A3o_Anh_(ca_s%C4%A9),verified,2026-12-17,,,"nguyên quán Thành phố Hồ Chí Minh, Việt Nam"
+PER_0109,legal_name,Nguyễn Hoài Bảo Anh,https://vi.wikipedia.org/wiki/B%E1%BA%A3o_Anh_(ca_s%C4%A9),verified,2026-12-17,,,Nguyễn Hoài Bảo Anh
+PER_0109,role,"Ca sĩ, Diễn viên",https://vi.wikipedia.org/wiki/B%E1%BA%A3o_Anh_(ca_s%C4%A9),verified,2026-12-17,,,"Ca sĩ, Diễn viên"
+PER_0110,birth_date,2000-12-08,https://vi.wikipedia.org/wiki/CongB,verified,2026-12-17,,,"Nguyễn Thành Công 8 tháng 12, 2000 (26 tuổi) Hà Tây, Việt Nam"
+PER_0110,hometown,"Thành phố Hồ Chí Minh, Việt Nam",https://vi.wikipedia.org/wiki/CongB,verified,2026-12-17,,,"nguyên quán Thành phố Hồ Chí Minh, Việt Nam"
+PER_0110,legal_name,Nguyễn Thành Công,https://vi.wikipedia.org/wiki/CongB,verified,2026-12-17,,,Nguyễn Thành Công
+PER_0110,role,"Ca sĩ, Vũ công",https://vi.wikipedia.org/wiki/CongB,verified,2026-12-17,,,"Ca sĩ, Vũ công"
+PER_0112,birth_date,1999-11-10,https://vi.wikipedia.org/wiki/T%C3%A2n_binh_to%C3%A0n_n%C4%83ng_(m%C3%B9a_1),verified,2026-12-17,,,Hồ Đông Quan
+PER_0112,hometown,Bạc Liêu,https://vi.wikipedia.org/wiki/T%C3%A2n_binh_to%C3%A0n_n%C4%83ng_(m%C3%B9a_1),verified,2026-12-17,,,Hồ Đông Quan
+PER_0112,legal_name,Hồ Đông Quan,https://vi.wikipedia.org/wiki/T%C3%A2n_binh_to%C3%A0n_n%C4%83ng_(m%C3%B9a_1),verified,2026-12-17,,,Hồ Đông Quan
+PER_0112,role,Ca sĩ,https://vi.wikipedia.org/wiki/Anh_trai_v%C6%B0%E1%BB%A3t_ng%C3%A0n_ch%C3%B4ng_gai_(m%C3%B9a_2),verified,2026-12-17,,,Hồ Đông Quan
+PER_0113,birth_date,2003-04-24,https://vi.wikipedia.org/wiki/Jaysonlei,verified,2026-12-17,,,"Lê Hồ Phước Thịnh 24 tháng 4, 2003 (23 tuổi) Bình Thạnh, Thành phố Hồ Chí Minh, Việt Nam"
+PER_0113,legal_name,Lê Hồ Phước Thịnh,https://vi.wikipedia.org/wiki/Jaysonlei,verified,2026-12-17,,,Lê Hồ Phước Thịnh
+PER_0113,role,Ca sĩ kiêm sáng tác nhạc,https://vi.wikipedia.org/wiki/Jaysonlei,verified,2026-12-17,,,Ca sĩ kiêm sáng tác nhạc
+PER_0114,birth_date,2000,https://vnexpress.net/mason-nguyen-rapper-truong-thanh-tu-loat-show-dinh-dam-5053876.html,verified,2026-12-17,,,2000
+PER_0114,hometown,Hà Nội,https://vnexpress.net/mason-nguyen-rapper-truong-thanh-tu-loat-show-dinh-dam-5053876.html,verified,2026-12-17,,,Hà Nội
+PER_0114,legal_name,Nguyễn Xuân Bách,https://vnexpress.net/mason-nguyen-rapper-truong-thanh-tu-loat-show-dinh-dam-5053876.html,verified,2026-12-17,,,Nguyễn Xuân Bách
+PER_0114,role,"Ca sĩ, rapper",https://vnexpress.net/mason-nguyen-rapper-truong-thanh-tu-loat-show-dinh-dam-5053876.html,verified,2026-12-17,,,"Ca sĩ, rapper"
+PER_0115,aliases,"Trung Tùng (2000 – 2003), Phan Đinh Tùng (2004 – nay)",https://vi.wikipedia.org/wiki/Phan_%C4%90inh_T%C3%B9ng,verified,2026-12-17,,,"Trung Tùng (2000 – 2003), Phan Đinh Tùng (2004 – nay)"
+PER_0115,birth_date,1975-12-26,https://vi.wikipedia.org/wiki/Phan_%C4%90inh_T%C3%B9ng,verified,2026-12-17,,,"26 tháng 12, 1975 (50 tuổi) Sài Gòn – Gia Định, Cộng hòa miền Nam Việt Nam"
+PER_0115,legal_name,Phan Thy Phương Tùng,https://vi.wikipedia.org/wiki/Phan_%C4%90inh_T%C3%B9ng,verified,2026-12-17,,,Phan Thy Phương Tùng
+PER_0115,role,"Ca sĩ, Nhạc sĩ",https://vi.wikipedia.org/wiki/Phan_%C4%90inh_T%C3%B9ng,verified,2026-12-17,,,"Ca sĩ, Nhạc sĩ"
+PER_0116,birth_date,2002,https://vi.wikipedia.org/wiki/Em_xinh_%22say_hi%22_(m%C3%B9a_1),verified,2026-12-17,,,Saabirose
+PER_0116,role,"Ca sĩ, Nhạc sĩ, Rapper",https://vi.wikipedia.org/wiki/Em_xinh_%22say_hi%22_(m%C3%B9a_1),verified,2026-12-17,,,Saabirose
+PER_0117,birth_date,1978-10-05,https://vi.wikipedia.org/wiki/Tu%E1%BA%A5n_H%C6%B0ng,verified,2026-12-17,,,"Nguyễn Tuấn Hưng 5 tháng 10, 1978 (48 tuổi) Hà Nội, Việt Nam"
+PER_0117,legal_name,Nguyễn Tuấn Hưng,https://vi.wikipedia.org/wiki/Tu%E1%BA%A5n_H%C6%B0ng,verified,2026-12-17,,,Nguyễn Tuấn Hưng
+PER_0117,role,Ca sĩ,https://vi.wikipedia.org/wiki/Tu%E1%BA%A5n_H%C6%B0ng,verified,2026-12-17,,,Ca sĩ
+PER_0118,aliases,"Mr. Dee, Tiến Đạt",https://vi.wikipedia.org/wiki/%C4%90inh_Ti%E1%BA%BFn_%C4%90%E1%BA%A1t,verified,2026-12-17,,,"Mr. Dee, Tiến Đạt"
+PER_0118,birth_date,1981-01-24,https://vi.wikipedia.org/wiki/%C4%90inh_Ti%E1%BA%BFn_%C4%90%E1%BA%A1t,verified,2026-12-17,,,"Đinh Tiến Đạt 24 tháng 1, 1981 (45 tuổi) Thành phố Hồ Chí Minh, Việt Nam"
+PER_0118,legal_name,Đinh Tiến Đạt,https://vi.wikipedia.org/wiki/%C4%90inh_Ti%E1%BA%BFn_%C4%90%E1%BA%A1t,verified,2026-12-17,,,Đinh Tiến Đạt
+PER_0118,role,"Ca sĩ, Rapper, Vũ công",https://vi.wikipedia.org/wiki/%C4%90inh_Ti%E1%BA%BFn_%C4%90%E1%BA%A1t,verified,2026-12-17,,,"Ca sĩ, Rapper, Vũ công"
+PER_0119,birth_date,1988-04-30,https://vi.wikipedia.org/wiki/Tr%E1%BB%8Bnh_Th%C4%83ng_B%C3%ACnh,verified,2026-12-17,,,"30 tháng 4, 1988 (38 tuổi) Thành phố Hồ Chí Minh, Việt Nam"
+PER_0119,legal_name,Trịnh Thăng Bình,https://vi.wikipedia.org/wiki/Tr%E1%BB%8Bnh_Th%C4%83ng_B%C3%ACnh,verified,2026-12-17,,,Trịnh Thăng Bình
+PER_0119,role,Ca sĩ Nhạc sĩ Diễn viên Nhà sản xuất âm nhạc Người dẫn chương trình,https://vi.wikipedia.org/wiki/Tr%E1%BB%8Bnh_Th%C4%83ng_B%C3%ACnh,verified,2026-12-17,,,Ca sĩ Nhạc sĩ Diễn viên Nhà sản xuất âm nhạc Người dẫn chương trình
+PER_0120,birth_date,2001,https://vi.wikipedia.org/wiki/Anh_trai_%22say_hi%22_(m%C3%B9a_2),verified,2026-12-17,,,Tez
+PER_0120,role,Rapper,https://vi.wikipedia.org/wiki/Anh_trai_%22say_hi%22_(m%C3%B9a_2),verified,2026-12-17,,,Tez
+PER_0123,aliases,"Atus, Tú Tút",https://vi.wikipedia.org/wiki/Anh_T%C3%BA_(sinh_1993),verified,2026-12-17,,,"Atus, Tú Tút"
+PER_0123,birth_date,1993-10-03,https://vi.wikipedia.org/wiki/Anh_T%C3%BA_(sinh_1993),verified,2026-12-17,,,"Bùi Anh Tú 3 tháng 10, 1993 (33 tuổi) Hà Nội, Việt Nam"
+PER_0123,hometown,Hà Nội,https://vi.wikipedia.org/wiki/Anh_T%C3%BA_(sinh_1993),verified,2026-12-17,,,quê quán Hà Nội
+PER_0123,legal_name,Bùi Anh Tú,https://vi.wikipedia.org/wiki/Anh_T%C3%BA_(sinh_1993),verified,2026-12-17,,,Bùi Anh Tú
+PER_0123,role,"Diễn viên, Ca sĩ",https://vi.wikipedia.org/wiki/Anh_T%C3%BA_(sinh_1993),verified,2026-12-17,,,"Diễn viên, Ca sĩ"
+PER_0125,aliases,Ngân Kook,https://vi.wikipedia.org/wiki/Ph%E1%BA%A1m_%C4%90%C3%ACnh_Th%C3%A1i_Ng%C3%A2n,verified,2026-12-17,,,Ngân Kook
+PER_0125,birth_date,1993-08-17,https://vi.wikipedia.org/wiki/Ph%E1%BA%A1m_%C4%90%C3%ACnh_Th%C3%A1i_Ng%C3%A2n,verified,2026-12-17,,,"17 tháng 8, 1993 (33 tuổi) Thành phố Hồ Chí Minh, Việt Nam"
+PER_0125,hometown,"Thành phố Hồ Chí Minh, Việt Nam",https://vi.wikipedia.org/wiki/Ph%E1%BA%A1m_%C4%90%C3%ACnh_Th%C3%A1i_Ng%C3%A2n,verified,2026-12-17,,,"nguyên quán Thành phố Hồ Chí Minh, Việt Nam"
+PER_0125,legal_name,Phạm Đình Thái Ngân,https://vi.wikipedia.org/wiki/Ph%E1%BA%A1m_%C4%90%C3%ACnh_Th%C3%A1i_Ng%C3%A2n,verified,2026-12-17,,,Phạm Đình Thái Ngân
+PER_0125,role,"Ca sĩ kiêm sáng tác nhạc, Nhà sản xuất thu âm",https://vi.wikipedia.org/wiki/Ph%E1%BA%A1m_%C4%90%C3%ACnh_Th%C3%A1i_Ng%C3%A2n,verified,2026-12-17,,,"Ca sĩ kiêm sáng tác nhạc, Nhà sản xuất thu âm"
+PER_0127,birth_date,1982-03-01,https://vi.wikipedia.org/wiki/Ph%E1%BA%A1m_Kh%C3%A1nh_H%C6%B0ng,verified,2026-12-17,,,"Phạm Quốc Hưng 1 tháng 3, 1982 (44 tuổi) Thành phố Hồ Chí Minh, Việt Nam"
+PER_0127,hometown,"Thành phố Hồ Chí Minh, Việt Nam",https://vi.wikipedia.org/wiki/Ph%E1%BA%A1m_Kh%C3%A1nh_H%C6%B0ng,verified,2026-12-17,,,"nguyên quán Thành phố Hồ Chí Minh, Việt Nam"
+PER_0127,legal_name,Phạm Quốc Hưng,https://vi.wikipedia.org/wiki/Ph%E1%BA%A1m_Kh%C3%A1nh_H%C6%B0ng,verified,2026-12-17,,,Phạm Quốc Hưng
+PER_0127,role,Ca sĩ kiêm sáng tác nhạc,https://vi.wikipedia.org/wiki/Ph%E1%BA%A1m_Kh%C3%A1nh_H%C6%B0ng,verified,2026-12-17,,,Ca sĩ kiêm sáng tác nhạc
+PER_0130,birth_date,1989-10-27,https://vi.wikipedia.org/wiki/Giang_H%E1%BB%93ng_Ng%E1%BB%8Dc,verified,2026-12-17,,,"Giang Thụy Hồng Ngọc 27 tháng 10, 1989 (37 tuổi) Đồng Nai, Việt Nam"
+PER_0130,hometown,"Thành phố Hồ Chí Minh, Việt Nam",https://vi.wikipedia.org/wiki/Giang_H%E1%BB%93ng_Ng%E1%BB%8Dc,verified,2026-12-17,,,"nguyên quán Thành phố Hồ Chí Minh, Việt Nam"
+PER_0130,legal_name,Giang Thụy Hồng Ngọc,https://vi.wikipedia.org/wiki/Giang_H%E1%BB%93ng_Ng%E1%BB%8Dc,verified,2026-12-17,,,Giang Thụy Hồng Ngọc
+PER_0130,role,Ca sĩ,https://vi.wikipedia.org/wiki/Giang_H%E1%BB%93ng_Ng%E1%BB%8Dc,verified,2026-12-17,,,Ca sĩ
+PER_0131,birth_date,1994-09-06,https://vi.wikipedia.org/wiki/Gin_Tu%E1%BA%A5n_Ki%E1%BB%87t,verified,2026-12-17,,,"Nguyễn Tuấn Kiệt 6 tháng 9, 1994 (32 tuổi) Thành phố Huế, Việt Nam"
+PER_0131,hometown,"Thành phố Hồ Chí Minh, Việt Nam",https://vi.wikipedia.org/wiki/Gin_Tu%E1%BA%A5n_Ki%E1%BB%87t,verified,2026-12-17,,,"nguyên quán Thành phố Hồ Chí Minh, Việt Nam"
+PER_0131,legal_name,Nguyễn Tuấn Kiệt,https://vi.wikipedia.org/wiki/Gin_Tu%E1%BA%A5n_Ki%E1%BB%87t,verified,2026-12-17,,,Nguyễn Tuấn Kiệt
+PER_0131,role,"Diễn viên, Ca sĩ",https://vi.wikipedia.org/wiki/Gin_Tu%E1%BA%A5n_Ki%E1%BB%87t,verified,2026-12-17,,,"Diễn viên, Ca sĩ"
+PER_0136,birth_date,1983-11-28,https://vi.wikipedia.org/wiki/%C4%90%C4%83ng_Kh%C3%B4i,verified,2026-12-17,,,"Nguyễn Đăng Khôi 28 tháng 11, 1983 (43 tuổi) Hà Nội, Việt Nam"
+PER_0136,hometown,"Thành phố Hồ Chí Minh, Việt Nam",https://vi.wikipedia.org/wiki/%C4%90%C4%83ng_Kh%C3%B4i,verified,2026-12-17,,,"nguyên quán Thành phố Hồ Chí Minh, Việt Nam"
+PER_0136,role,Ca sĩ,https://vi.wikipedia.org/wiki/%C4%90%C4%83ng_Kh%C3%B4i,verified,2026-12-17,,,Ca sĩ
+PER_0137,birth_date,1994-06-15,https://vi.wikipedia.org/wiki/C%C3%B4ng_D%C6%B0%C6%A1ng,verified,2026-12-17,,,"Công Văn Dương 15 tháng 6, 1994 (32 tuổi) Hà Nội, Việt Nam"
+PER_0137,hometown,"Thành phố Hồ Chí Minh, Việt Nam",https://vi.wikipedia.org/wiki/C%C3%B4ng_D%C6%B0%C6%A1ng,verified,2026-12-17,,,"nguyên quán Thành phố Hồ Chí Minh, Việt Nam"
+PER_0137,legal_name,Công Văn Dương,https://vi.wikipedia.org/wiki/C%C3%B4ng_D%C6%B0%C6%A1ng,verified,2026-12-17,,,Công Văn Dương
+PER_0137,role,"Diễn viên, Người mẫu, Ca sĩ",https://vi.wikipedia.org/wiki/C%C3%B4ng_D%C6%B0%C6%A1ng,verified,2026-12-17,,,"Diễn viên, Người mẫu, Ca sĩ"
+PER_0141,birth_date,1987-08-27,https://vi.wikipedia.org/wiki/Ph%C6%B0%C6%A1ng_Vy,verified,2026-12-17,,,"Nguyễn Ngọc Phương Vy 27 tháng 8, 1987 (39 tuổi) Thành phố Hồ Chí Minh, Việt Nam"
+PER_0141,hometown,"Thành phố Hồ Chí Minh, Việt Nam",https://vi.wikipedia.org/wiki/Ph%C6%B0%C6%A1ng_Vy,verified,2026-12-17,,,"nguyên quán Thành phố Hồ Chí Minh, Việt Nam"
+PER_0141,legal_name,Nguyễn Ngọc Phương Vy,https://vi.wikipedia.org/wiki/Ph%C6%B0%C6%A1ng_Vy,verified,2026-12-17,,,Nguyễn Ngọc Phương Vy
+PER_0141,role,Ca sĩ,https://vi.wikipedia.org/wiki/Ph%C6%B0%C6%A1ng_Vy,verified,2026-12-17,,,Ca sĩ
+PER_0144,aliases,Cá Voi,https://vi.wikipedia.org/wiki/52Hz,verified,2026-12-17,,,Cá Voi
+PER_0144,birth_date,1999-06-10,https://vi.wikipedia.org/wiki/52Hz,verified,2026-12-17,,,"Trần Thị Phương Thảo 10 tháng 6, 1999 (27 tuổi) Hải Phòng, Việt Nam"
+PER_0144,hometown,"Thành phố Hồ Chí Minh, Việt Nam",https://vi.wikipedia.org/wiki/52Hz,verified,2026-12-17,,,"nguyên quán Thành phố Hồ Chí Minh, Việt Nam"
+PER_0144,legal_name,Trần Thị Phương Thảo,https://vi.wikipedia.org/wiki/52Hz,verified,2026-12-17,,,Trần Thị Phương Thảo
+PER_0144,role,Ca sĩ kiêm sáng tác nhạc,https://vi.wikipedia.org/wiki/52Hz,verified,2026-12-17,,,Ca sĩ kiêm sáng tác nhạc
+PER_0147,aliases,Lạc đà Sahara,https://vi.wikipedia.org/wiki/Han_Sara,verified,2026-12-17,,,Lạc đà Sahara
+PER_0147,birth_date,2000-11-17,https://vi.wikipedia.org/wiki/Han_Sara,verified,2026-12-17,,,"17 tháng 11, 2000 (26 tuổi) Seoul, Hàn Quốc"
+PER_0147,hometown,"Thành phố Hồ Chí Minh, Việt Nam",https://vi.wikipedia.org/wiki/Han_Sara,verified,2026-12-17,,,"nguyên quán Thành phố Hồ Chí Minh, Việt Nam"
+PER_0147,role,"Ca sĩ, Diễn viên",https://vi.wikipedia.org/wiki/Han_Sara,verified,2026-12-17,,,"Ca sĩ, Diễn viên"
+PER_0150,birth_date,1998,https://thanhnien.vn/juky-san-nhieu-nguoi-thac-mac-sao-toi-lam-ca-si-ma-de-me-ban-xoi-185230823104351485.htm,verified,2026-12-17,,,1998
+PER_0150,hometown,Hưng Yên (Thái Bình cũ),https://vnexpress.net/juky-san-gen-z-pha-ken-sau-7-nam-ca-hat-5006117.html,verified,2026-12-17,,,Hưng Yên (Thái Bình cũ)
+PER_0150,legal_name,Trần Thị Dung,https://thanhnien.vn/juky-san-nhieu-nguoi-thac-mac-sao-toi-lam-ca-si-ma-de-me-ban-xoi-185230823104351485.htm,verified,2026-12-17,,,Trần Thị Dung
+PER_0150,role,Ca sĩ,https://thanhnien.vn/juky-san-nhieu-nguoi-thac-mac-sao-toi-lam-ca-si-ma-de-me-ban-xoi-185230823104351485.htm,verified,2026-12-17,,,Ca sĩ
+PER_0152,birth_date,1999-04-14,https://vi.wikipedia.org/wiki/Lyhan,verified,2026-12-17,,,"Trần Thị Thảo Linh 14 tháng 4, 1999 (27 tuổi) Thanh Hóa, Việt Nam"
+PER_0152,hometown,"Thành phố Hồ Chí Minh, Việt Nam",https://vi.wikipedia.org/wiki/Lyhan,verified,2026-12-17,,,"nguyên quán Thành phố Hồ Chí Minh, Việt Nam"
+PER_0152,legal_name,Trần Thị Thảo Linh,https://vi.wikipedia.org/wiki/Lyhan,verified,2026-12-17,,,Trần Thị Thảo Linh
+PER_0152,role,Ca sĩ kiêm sáng tác nhạc,https://vi.wikipedia.org/wiki/Lyhan,verified,2026-12-17,,,Ca sĩ kiêm sáng tác nhạc
+PER_0155,aliases,Chị 7 Chị Bảy,https://vi.wikipedia.org/wiki/Ph%C6%B0%C6%A1ng_M%E1%BB%B9_Chi,verified,2026-12-17,,,Chị 7 Chị Bảy
+PER_0155,birth_date,2003-01-13,https://vi.wikipedia.org/wiki/Ph%C6%B0%C6%A1ng_M%E1%BB%B9_Chi,verified,2026-12-17,,,"13 tháng 1, 2003 (23 tuổi) Thành phố Hồ Chí Minh, Việt Nam"
+PER_0155,hometown,"Thành phố Hồ Chí Minh, Việt Nam",https://vi.wikipedia.org/wiki/Ph%C6%B0%C6%A1ng_M%E1%BB%B9_Chi,verified,2026-12-17,,,"nguyên quán Thành phố Hồ Chí Minh, Việt Nam"
+PER_0155,legal_name,Phương Mỹ Chi,https://vi.wikipedia.org/wiki/Ph%C6%B0%C6%A1ng_M%E1%BB%B9_Chi,verified,2026-12-17,,,Phương Mỹ Chi
+PER_0155,role,"Ca sĩ, nhạc sĩ, diễn viên",https://vi.wikipedia.org/wiki/Ph%C6%B0%C6%A1ng_M%E1%BB%B9_Chi,verified,2026-12-17,,,"Ca sĩ, nhạc sĩ, diễn viên"
+PER_0156,birth_date,2003-03-28,https://vi.wikipedia.org/wiki/Ph%C3%A1o_Northside,verified,2026-12-17,,,"Nguyễn Diệu Huyền 28 tháng 3, 2003 (23 tuổi) Tuyên Quang, Việt Nam"
+PER_0156,hometown,"Thành phố Hồ Chí Minh, Việt Nam",https://vi.wikipedia.org/wiki/Ph%C3%A1o_Northside,verified,2026-12-17,,,"nguyên quán Thành phố Hồ Chí Minh, Việt Nam"
+PER_0156,legal_name,Nguyễn Diệu Huyền,https://vi.wikipedia.org/wiki/Ph%C3%A1o_Northside,verified,2026-12-17,,,Nguyễn Diệu Huyền
+PER_0156,role,"Rapper, ca sĩ kiêm sáng tác nhạc, diễn viên",https://vi.wikipedia.org/wiki/Ph%C3%A1o_Northside,verified,2026-12-17,,,"Rapper, ca sĩ kiêm sáng tác nhạc, diễn viên"
+PER_0158,birth_date,1991-01-23,https://vi.wikipedia.org/wiki/Ti%C3%AAn_Ti%C3%AAn,verified,2026-12-17,,,"Huỳnh Nữ Thủy Tiên 23 tháng 1, 1991 (35 tuổi) Bảo Lộc, Lâm Đồng, Việt Nam"
+PER_0158,hometown,"Thành phố Hồ Chí Minh, Việt Nam",https://vi.wikipedia.org/wiki/Ti%C3%AAn_Ti%C3%AAn,verified,2026-12-17,,,"nguyên quán Thành phố Hồ Chí Minh, Việt Nam"
+PER_0158,legal_name,Huỳnh Nữ Thủy Tiên,https://vi.wikipedia.org/wiki/Ti%C3%AAn_Ti%C3%AAn,verified,2026-12-17,,,Huỳnh Nữ Thủy Tiên
+PER_0158,role,"Ca sĩ, Nhạc sĩ, nhà sản xuất thu âm",https://vi.wikipedia.org/wiki/Ti%C3%AAn_Ti%C3%AAn,verified,2026-12-17,,,"Ca sĩ, Nhạc sĩ, nhà sản xuất thu âm"
+PER_0162,birth_date,1998-04-25,https://vi.wikipedia.org/wiki/Yeolan,verified,2026-12-17,,,"25 tháng 4, 1998 (28 tuổi) Hà Nội, Việt Nam"
+PER_0162,hometown,"Thành phố Hồ Chí Minh, Việt Nam",https://vi.wikipedia.org/wiki/Yeolan,verified,2026-12-17,,,"nguyên quán Thành phố Hồ Chí Minh, Việt Nam"
+PER_0162,legal_name,Trần Hoàng Phương Lan,https://vi.wikipedia.org/wiki/Yeolan,verified,2026-12-17,,,Trần Hoàng Phương Lan
+PER_0162,role,"Ca sĩ, người mẫu ảnh",https://vi.wikipedia.org/wiki/Yeolan,verified,2026-12-17,,,"Ca sĩ, người mẫu ảnh"
+PER_0165,aliases,Kành iu,https://vi.wikipedia.org/wiki/Ki%E1%BB%81u_Anh_(ca_s%C4%A9),verified,2026-12-17,,,Kành iu
+PER_0165,birth_date,1994-09-30,https://vi.wikipedia.org/wiki/Ki%E1%BB%81u_Anh_(ca_s%C4%A9),verified,2026-12-17,,,"Nguyễn Kiều Anh 30 tháng 9, 1994 (32 tuổi) Hà Nội, Việt Nam"
+PER_0165,legal_name,Nguyễn Kiều Anh,https://vi.wikipedia.org/wiki/Ki%E1%BB%81u_Anh_(ca_s%C4%A9),verified,2026-12-17,,,Nguyễn Kiều Anh
+PER_0165,role,Ca sĩ,https://vi.wikipedia.org/wiki/Ki%E1%BB%81u_Anh_(ca_s%C4%A9),verified,2026-12-17,,,Ca sĩ
+PER_0166,aliases,Thảo Trang Kỳ Đà Hoa,https://vi.wikipedia.org/wiki/Th%E1%BA%A3o_Trang,verified,2026-12-17,,,Thảo Trang Kỳ Đà Hoa
+PER_0166,birth_date,1987-11-17,https://vi.wikipedia.org/wiki/Th%E1%BA%A3o_Trang,verified,2026-12-17,,,"Nguyễn Thị Thảo Trang 17 tháng 11, 1987 (39 tuổi) Thành phố Hồ Chí Minh, Việt Nam"
+PER_0166,hometown,"Quảng Trị, Việt Nam",https://vi.wikipedia.org/wiki/Th%E1%BA%A3o_Trang,verified,2026-12-17,,,"quê quán Quảng Trị, Việt Nam"
+PER_0166,legal_name,Nguyễn Thị Thảo Trang,https://vi.wikipedia.org/wiki/Th%E1%BA%A3o_Trang,verified,2026-12-17,,,Nguyễn Thị Thảo Trang
+PER_0166,role,Ca sĩ,https://vi.wikipedia.org/wiki/Th%E1%BA%A3o_Trang,verified,2026-12-17,,,Ca sĩ
+PER_0167,birth_date,2003,https://vi.wikipedia.org/wiki/Em_xinh_%22say_hi%22_(m%C3%B9a_1),verified,2026-12-17,,,Danmy
+PER_0167,role,"Ca sĩ, Rapper",https://vi.wikipedia.org/wiki/Em_xinh_%22say_hi%22_(m%C3%B9a_1),verified,2026-12-17,,,Danmy
+PER_0168,birth_date,1995-12-08,https://vi.wikipedia.org/wiki/Ho%C3%A0ng_Y%E1%BA%BFn_Chibi,verified,2026-12-17,,,"Nguyễn Hoàng Yến 8 tháng 12, 1995 (31 tuổi) Hà Nội, Việt Nam"
+PER_0168,hometown,"Thành phố Hồ Chí Minh, Việt Nam",https://vi.wikipedia.org/wiki/Ho%C3%A0ng_Y%E1%BA%BFn_Chibi,verified,2026-12-17,,,"nguyên quán Thành phố Hồ Chí Minh, Việt Nam"
+PER_0168,legal_name,Nguyễn Hoàng Yến,https://vi.wikipedia.org/wiki/Ho%C3%A0ng_Y%E1%BA%BFn_Chibi,verified,2026-12-17,,,Nguyễn Hoàng Yến
+PER_0168,role,"Ca sĩ, Diễn viên, Người dẫn chương trình",https://vi.wikipedia.org/wiki/Ho%C3%A0ng_Y%E1%BA%BFn_Chibi,verified,2026-12-17,,,"Ca sĩ, Diễn viên, Người dẫn chương trình"
+PER_0169,aliases,"Bé Heo, Heo xinh",https://vi.wikipedia.org/wiki/Minh_H%E1%BA%B1ng,verified,2026-12-17,,,"Bé Heo, Heo xinh"
+PER_0169,birth_date,1987-06-22,https://vi.wikipedia.org/wiki/Minh_H%E1%BA%B1ng,verified,2026-12-17,,,"Lê Ngọc Minh Hằng 22 tháng 6, 1987 (39 tuổi) Thành phố Hồ Chí Minh, Việt Nam"
+PER_0169,hometown,"Thành phố Hồ Chí Minh, Việt Nam",https://vi.wikipedia.org/wiki/Minh_H%E1%BA%B1ng,verified,2026-12-17,,,"nguyên quán Thành phố Hồ Chí Minh, Việt Nam"
+PER_0169,legal_name,Lê Ngọc Minh Hằng,https://vi.wikipedia.org/wiki/Minh_H%E1%BA%B1ng,verified,2026-12-17,,,Lê Ngọc Minh Hằng
+PER_0169,role,"Ca sĩ, Diễn viên",https://vi.wikipedia.org/wiki/Minh_H%E1%BA%B1ng,verified,2026-12-17,,,"Ca sĩ, Diễn viên"
+PER_0170,birth_date,1988-04-09,https://vi.wikipedia.org/wiki/Qu%E1%BB%91c_Thi%C3%AAn,verified,2026-12-17,,,"Trần Quốc Thiên 9 tháng 4, 1988 (38 tuổi) Gia Kiệm, Đồng Nai, Việt Nam"
+PER_0170,hometown,"Hà Nội, Việt Nam",https://vi.wikipedia.org/wiki/Qu%E1%BB%91c_Thi%C3%AAn,verified,2026-12-17,,,"quê quán Hà Nội, Việt Nam"
+PER_0170,legal_name,Trần Quốc Thiên,https://vi.wikipedia.org/wiki/Qu%E1%BB%91c_Thi%C3%AAn,verified,2026-12-17,,,Trần Quốc Thiên
+PER_0170,role,Ca sĩ,https://vi.wikipedia.org/wiki/Qu%E1%BB%91c_Thi%C3%AAn,verified,2026-12-17,,,Ca sĩ
+PER_0171,aliases,"S.T Sơn Thạch, S.T",https://vi.wikipedia.org/wiki/S.T_S%C6%A1n_Th%E1%BA%A1ch,verified,2026-12-17,,,"S.T Sơn Thạch, S.T"
+PER_0171,birth_date,1990-12-10,https://vi.wikipedia.org/wiki/S.T_S%C6%A1n_Th%E1%BA%A1ch,verified,2026-12-17,,,"Nguyễn Cao Sơn Thạch 10 tháng 12, 1990 (36 tuổi) Thành phố Hồ Chí Minh, Việt Nam"
+PER_0171,legal_name,Nguyễn Cao Sơn Thạch,https://vi.wikipedia.org/wiki/S.T_S%C6%A1n_Th%E1%BA%A1ch,verified,2026-12-17,,,Nguyễn Cao Sơn Thạch
+PER_0171,role,"Ca sĩ, diễn viên",https://vi.wikipedia.org/wiki/S.T_S%C6%A1n_Th%E1%BA%A1ch,verified,2026-12-17,,,"Ca sĩ, diễn viên"
+PER_0172,birth_date,1994-09-20,https://vi.wikipedia.org/wiki/Thi%E1%BB%81u_B%E1%BA%A3o_Tr%C3%A2m,verified,2026-12-17,,,"Thiều Thị Trâm 20 tháng 9, 1994 (32 tuổi) Thanh Hóa, Việt Nam"
+PER_0172,hometown,"Thành phố Hồ Chí Minh, Việt Nam",https://vi.wikipedia.org/wiki/Thi%E1%BB%81u_B%E1%BA%A3o_Tr%C3%A2m,verified,2026-12-17,,,"nguyên quán Thành phố Hồ Chí Minh, Việt Nam"
+PER_0172,legal_name,Thiều Thị Trâm,https://vi.wikipedia.org/wiki/Thi%E1%BB%81u_B%E1%BA%A3o_Tr%C3%A2m,verified,2026-12-17,,,Thiều Thị Trâm
+PER_0172,role,Ca sĩ,https://vi.wikipedia.org/wiki/Thi%E1%BB%81u_B%E1%BA%A3o_Tr%C3%A2m,verified,2026-12-17,,,Ca sĩ
+PER_0173,birth_date,1982-10-10,https://vi.wikipedia.org/wiki/Ti%E1%BA%BFn_Lu%E1%BA%ADt,verified,2026-12-17,,,"Nguyễn Tiến Luật 10 tháng 10, 1982 (44 tuổi) Thành phố Hồ Chí Minh, Việt Nam"
+PER_0173,legal_name,Nguyễn Tiến Luật,https://vi.wikipedia.org/wiki/Ti%E1%BA%BFn_Lu%E1%BA%ADt,verified,2026-12-17,,,Nguyễn Tiến Luật
+PER_0173,role,"Diễn viên, Nghệ sĩ hài",https://vi.wikipedia.org/wiki/Ti%E1%BA%BFn_Lu%E1%BA%ADt,verified,2026-12-17,,,"Diễn viên, Nghệ sĩ hài"
+PER_0174,birth_date,1993-05-28,https://vi.wikipedia.org/wiki/%C4%90%C3%B4ng_H%C3%B9ng,verified,2026-12-17,,,"Nguyễn Đông Hùng 28 tháng 5, 1993 (33 tuổi) Hải Hưng, Việt Nam"
+PER_0174,hometown,"Hà Nội, Việt Nam",https://vi.wikipedia.org/wiki/%C4%90%C3%B4ng_H%C3%B9ng,verified,2026-12-17,,,"nguyên quán Hà Nội, Việt Nam"
+PER_0174,legal_name,Nguyễn Đông Hùng,https://vi.wikipedia.org/wiki/%C4%90%C3%B4ng_H%C3%B9ng,verified,2026-12-17,,,Nguyễn Đông Hùng
+PER_0174,role,Ca sĩ,https://vi.wikipedia.org/wiki/%C4%90%C3%B4ng_H%C3%B9ng,verified,2026-12-17,,,Ca sĩ
+PER_0175,aliases,Helena Bui,https://vi.wikipedia.org/wiki/B%C3%B9i_Lan_H%C6%B0%C6%A1ng,verified,2026-12-17,,,Helena Bui
+PER_0175,birth_date,1989-06-11,https://vi.wikipedia.org/wiki/B%C3%B9i_Lan_H%C6%B0%C6%A1ng,verified,2026-12-17,,,"11 tháng 6, 1989 (37 tuổi) Hà Nội, Việt Nam"
+PER_0175,hometown,"Hải Dương, Việt Nam (nay là Hải Phòng)",https://vi.wikipedia.org/wiki/B%C3%B9i_Lan_H%C6%B0%C6%A1ng,verified,2026-12-17,,,"quê quán Hải Dương, Việt Nam (nay là Hải Phòng)"
+PER_0175,legal_name,Bùi Lan Hương,https://vi.wikipedia.org/wiki/B%C3%B9i_Lan_H%C6%B0%C6%A1ng,verified,2026-12-17,,,Bùi Lan Hương
+PER_0175,role,Ca sĩ kiêm sáng tác nhạc,https://vi.wikipedia.org/wiki/B%C3%B9i_Lan_H%C6%B0%C6%A1ng,verified,2026-12-17,,,Ca sĩ kiêm sáng tác nhạc
+PER_0176,birth_date,1991-06-30,https://vi.wikipedia.org/wiki/Ho%C3%A0ng_Rob,verified,2026-12-17,,,"Trương Nhật Hoàng 30 tháng 6, 1991 (35 tuổi) Quảng Bình, Việt Nam"
+PER_0176,legal_name,Trương Nhật Hoàng,https://vi.wikipedia.org/wiki/Ho%C3%A0ng_Rob,verified,2026-12-17,,,Trương Nhật Hoàng
+PER_0176,role,"Nghệ sĩ vĩ cầm, Nhạc sĩ, Nhà soạn nhạc, Nhà sản xuất thu âm",https://vi.wikipedia.org/wiki/Ho%C3%A0ng_Rob,verified,2026-12-17,,,"Nghệ sĩ vĩ cầm, Nhạc sĩ, Nhà soạn nhạc, Nhà sản xuất thu âm"
+PER_0177,aliases,Huỳnh Lập Lờ,https://vi.wikipedia.org/wiki/Hu%E1%BB%B3nh_L%E1%BA%ADp,verified,2026-12-17,,,Huỳnh Lập Lờ
+PER_0177,birth_date,1993-05-17,https://vi.wikipedia.org/wiki/Hu%E1%BB%B3nh_L%E1%BA%ADp,verified,2026-12-17,,,"Huỳnh Ngọc Lập 17 tháng 5, 1993 (33 tuổi) Long Xuyên, An Giang, Việt Nam"
+PER_0177,legal_name,Huỳnh Ngọc Lập,https://vi.wikipedia.org/wiki/Hu%E1%BB%B3nh_L%E1%BA%ADp,verified,2026-12-17,,,Huỳnh Ngọc Lập
+PER_0177,role,"Diễn viên, Nghệ sĩ hài, Doanh nhân, Nhà làm phim",https://vi.wikipedia.org/wiki/Hu%E1%BB%B3nh_L%E1%BA%ADp,verified,2026-12-17,,,"Diễn viên, Nghệ sĩ hài, Doanh nhân, Nhà làm phim"
+PER_0178,birth_date,1995,https://vi.wikipedia.org/wiki/Anh_trai_v%C6%B0%E1%BB%A3t_ng%C3%A0n_ch%C3%B4ng_gai_(m%C3%B9a_2),verified,2026-12-17,,,K.O
+PER_0178,role,"Ca sĩ, Rapper",https://vi.wikipedia.org/wiki/Anh_trai_v%C6%B0%E1%BB%A3t_ng%C3%A0n_ch%C3%B4ng_gai_(m%C3%B9a_2),verified,2026-12-17,,,K.O
+PER_0180,birth_date,1995,https://vi.wikipedia.org/wiki/Ch%E1%BB%8B_%C4%91%E1%BA%B9p_%C4%91%E1%BA%A1p_gi%C3%B3_r%E1%BA%BD_s%C3%B3ng_(m%C3%B9a_2),verified,2026-12-17,,,Ngọc Phước
+PER_0180,role,Diễn viên,https://vi.wikipedia.org/wiki/Ch%E1%BB%8B_%C4%91%E1%BA%B9p_%C4%91%E1%BA%A1p_gi%C3%B3_r%E1%BA%BD_s%C3%B3ng_(m%C3%B9a_2),verified,2026-12-17,,,Ngọc Phước
+PER_0181,birth_date,1973-04-27,https://vi.wikipedia.org/wiki/Ph%C6%B0%C6%A1ng_Thanh,verified,2026-12-17,,,"Bùi Thị Phương Thanh 27 tháng 4, 1973 (53 tuổi) Nông Cống, Thanh Hóa, Việt Nam Dân chủ Cộng hòa"
+PER_0181,hometown,"Thành phố Hồ Chí Minh, Việt Nam",https://vi.wikipedia.org/wiki/Ph%C6%B0%C6%A1ng_Thanh,verified,2026-12-17,,,"nguyên quán Thành phố Hồ Chí Minh, Việt Nam"
+PER_0181,role,"Ca sĩ, Diễn viên",https://vi.wikipedia.org/wiki/Ph%C6%B0%C6%A1ng_Thanh,verified,2026-12-17,,,"Ca sĩ, Diễn viên"
+PER_0182,birth_date,1994,https://vi.wikipedia.org/wiki/Anh_trai_%22say_hi%22_(m%C3%B9a_1),verified,2026-12-17,,,Quang Trung
+PER_0182,role,"Diễn viên, Ca sĩ",https://vi.wikipedia.org/wiki/Anh_trai_%22say_hi%22_(m%C3%B9a_1),verified,2026-12-17,,,Quang Trung
+PER_0183,aliases,JGKiD Quách Văn Thơm,https://vi.wikipedia.org/wiki/Th%C6%A1m_(ca_s%C4%A9),verified,2026-12-17,,,JGKiD Quách Văn Thơm
+PER_0183,birth_date,1989-05-19,https://vi.wikipedia.org/wiki/Th%C6%A1m_(ca_s%C4%A9),verified,2026-12-17,,,"Võ Việt Phương 19 tháng 5, 1989 (37 tuổi) Hà Nội, Việt Nam"
+PER_0183,legal_name,Võ Việt Phương,https://vi.wikipedia.org/wiki/Th%C6%A1m_(ca_s%C4%A9),verified,2026-12-17,,,Võ Việt Phương
+PER_0183,role,"Ca sĩ kiêm sáng tác nhạc, Rapper",https://vi.wikipedia.org/wiki/Th%C6%A1m_(ca_s%C4%A9),verified,2026-12-17,,,"Ca sĩ kiêm sáng tác nhạc, Rapper"
+PER_0184,birth_date,1989-11-27,https://vi.wikipedia.org/wiki/Will_(ca_s%C4%A9),verified,2026-12-17,,,"Nguyễn Anh Tuấn 27 tháng 11, 1989 (37 tuổi) Thành phố Hồ Chí Minh, Việt Nam"
+PER_0184,legal_name,Nguyễn Anh Tuấn,https://vi.wikipedia.org/wiki/Will_(ca_s%C4%A9),verified,2026-12-17,,,Nguyễn Anh Tuấn
+PER_0184,role,"Ca sĩ, Diễn viên, Doanh nhân, Người dẫn chương trình",https://vi.wikipedia.org/wiki/Will_(ca_s%C4%A9),verified,2026-12-17,,,"Ca sĩ, Diễn viên, Doanh nhân, Người dẫn chương trình"
+PER_0185,birth_date,1994-05-13,https://vi.wikipedia.org/wiki/Xu%C3%A2n_Nghi,verified,2026-12-17,,,"Nguyễn Thị Xuân Nghi 13 tháng 5, 1994 (32 tuổi) Đà Lạt, Lâm Đồng, Việt Nam"
+PER_0185,hometown,"Thành phố Hồ Chí Minh, Việt Nam",https://vi.wikipedia.org/wiki/Xu%C3%A2n_Nghi,verified,2026-12-17,,,"nguyên quán Thành phố Hồ Chí Minh, Việt Nam"
+PER_0185,legal_name,Nguyễn Thị Xuân Nghi,https://vi.wikipedia.org/wiki/Xu%C3%A2n_Nghi,verified,2026-12-17,,,Nguyễn Thị Xuân Nghi
+PER_0185,role,"Ca sĩ kiêm nhạc sĩ sáng tác bài hát, Diễn viên",https://vi.wikipedia.org/wiki/Xu%C3%A2n_Nghi,verified,2026-12-17,,,"Ca sĩ kiêm nhạc sĩ sáng tác bài hát, Diễn viên"
+PER_0186,birth_date,1989-07-25,https://vi.wikipedia.org/wiki/%C4%90inh_M%E1%BA%A1nh_Ninh,verified,2026-12-17,,,"25 tháng 7, 1989 (37 tuổi) Hà Bắc, Việt Nam"
+PER_0186,hometown,"Bắc Giang, Việt Nam",https://vi.wikipedia.org/wiki/%C4%90inh_M%E1%BA%A1nh_Ninh,verified,2026-12-17,,,"quê quán Bắc Giang, Việt Nam"
+PER_0186,legal_name,Đinh Mạnh Ninh,https://vi.wikipedia.org/wiki/%C4%90inh_M%E1%BA%A1nh_Ninh,verified,2026-12-17,,,Đinh Mạnh Ninh
+PER_0186,role,Ca sĩ kiêm nhạc sĩ sáng tác bài hát,https://vi.wikipedia.org/wiki/%C4%90inh_M%E1%BA%A1nh_Ninh,verified,2026-12-17,,,Ca sĩ kiêm nhạc sĩ sáng tác bài hát
+PER_0188,aliases,Ếch Ca Ca,https://vi.wikipedia.org/wiki/B%E1%BA%B1ng_Ki%E1%BB%81u,verified,2026-12-17,,,Ếch Ca Ca
+PER_0188,birth_date,1973-07-13,https://vi.wikipedia.org/wiki/B%E1%BA%B1ng_Ki%E1%BB%81u,verified,2026-12-17,,,"Nguyễn Bằng Kiều 13 tháng 7, 1973 (53 tuổi) Hà Nội, Việt Nam Dân chủ Cộng hòa"
+PER_0188,role,"Ca sĩ, Nhạc sĩ, Diễn viên",https://vi.wikipedia.org/wiki/B%E1%BA%B1ng_Ki%E1%BB%81u,verified,2026-12-17,,,"Ca sĩ, Nhạc sĩ, Diễn viên"
+PER_0189,birth_date,1990-10-11,https://vi.wikipedia.org/wiki/Ch%C3%A2u_Tuy%E1%BA%BFt_V%C3%A2n,verified,2026-12-17,,,"11 tháng 10, 1990 (36 tuổi) Thành phố Hồ Chí Minh, Việt Nam"
+PER_0189,legal_name,Châu Tuyết Vân,https://vi.wikipedia.org/wiki/Ch%C3%A2u_Tuy%E1%BA%BFt_V%C3%A2n,verified,2026-12-17,,,Châu Tuyết Vân
+PER_0189,role,Vận động viên Taekwondo,https://vi.wikipedia.org/wiki/Ch%C3%A2u_Tuy%E1%BA%BFt_V%C3%A2n,verified,2026-12-17,,,Vận động viên Taekwondo
+PER_0190,birth_date,1989-01-04,https://vi.wikipedia.org/wiki/C%C6%B0%E1%BB%9Dng_Seven,verified,2026-12-17,,,"Nguyễn Việt Cường 4 tháng 1, 1989 (37 tuổi) Hà Nội, Việt Nam"
+PER_0190,legal_name,Nguyễn Việt Cường,https://vi.wikipedia.org/wiki/C%C6%B0%E1%BB%9Dng_Seven,verified,2026-12-17,,,Nguyễn Việt Cường
+PER_0190,role,"Vũ công, Ca sĩ, Diễn viên",https://vi.wikipedia.org/wiki/C%C6%B0%E1%BB%9Dng_Seven,verified,2026-12-17,,,"Vũ công, Ca sĩ, Diễn viên"
+PER_0192,aliases,Mẹ Tuyết Vietnamese Pop Princess (Công chúa nhạc pop Việt Nam),https://vi.wikipedia.org/wiki/Minh_Tuy%E1%BA%BFt,verified,2026-12-17,,,Mẹ Tuyết Vietnamese Pop Princess (Công chúa nhạc pop Việt Nam)
+PER_0192,birth_date,1976-10-15,https://vi.wikipedia.org/wiki/Minh_Tuy%E1%BA%BFt,verified,2026-12-17,,,"Trần Thị Minh Tuyết 15 tháng 10, 1976 (50 tuổi) Thành phố Hồ Chí Minh, Việt Nam"
+PER_0192,legal_name,Trần Thị Minh Tuyết,https://vi.wikipedia.org/wiki/Minh_Tuy%E1%BA%BFt,verified,2026-12-17,,,Trần Thị Minh Tuyết
+PER_0192,role,Ca sĩ,https://vi.wikipedia.org/wiki/Minh_Tuy%E1%BA%BFt,verified,2026-12-17,,,Ca sĩ
+PER_0193,birth_date,1995-11-12,https://vi.wikipedia.org/wiki/MisThy,verified,2026-12-17,,,"Lê Thy Ngọc 12 tháng 11, 1995 (31 tuổi) Đà Lạt, Lâm Đồng, Việt Nam"
+PER_0193,legal_name,Lê Thy Ngọc,https://vi.wikipedia.org/wiki/MisThy,verified,2026-12-17,,,Lê Thy Ngọc
+PER_0193,role,"Streamer, YouTuber, Diễn viên, Nhân vật truyền hình",https://vi.wikipedia.org/wiki/MisThy,verified,2026-12-17,,,"Streamer, YouTuber, Diễn viên, Nhân vật truyền hình"
+PER_0195,birth_date,1993-07-01,https://vi.wikipedia.org/wiki/Ng%E1%BB%8Dc_Thanh_T%C3%A2m,verified,2026-12-17,,,"Nguyễn Ngọc Thanh Tâm 1 tháng 7, 1993 (33 tuổi) Nha Trang, Khánh Hòa, Việt Nam"
+PER_0195,role,Diễn viên,https://vi.wikipedia.org/wiki/Ng%E1%BB%8Dc_Thanh_T%C3%A2m,verified,2026-12-17,,,Diễn viên
+PER_0196,birth_date,1992-04-28,https://vi.wikipedia.org/wiki/Thu%E1%BA%ADn_Nguy%E1%BB%85n,verified,2026-12-17,,,"Nguyễn Văn Thuận 28 tháng 4, 1992 (34 tuổi) Long An, Việt Nam"
+PER_0196,legal_name,Nguyễn Văn Thuận,https://vi.wikipedia.org/wiki/Thu%E1%BA%ADn_Nguy%E1%BB%85n,verified,2026-12-17,,,Nguyễn Văn Thuận
+PER_0196,role,"Diễn viên, Người mẫu",https://vi.wikipedia.org/wiki/Thu%E1%BA%ADn_Nguy%E1%BB%85n,verified,2026-12-17,,,"Diễn viên, Người mẫu"
+PER_0197,aliases,Rabbit Run,https://vi.wikipedia.org/wiki/Th%E1%BB%8F_(ca_s%C4%A9),verified,2026-12-17,,,Rabbit Run
+PER_0197,birth_date,1987-10-11,https://vi.wikipedia.org/wiki/Th%E1%BB%8F_(ca_s%C4%A9),verified,2026-12-17,,,"Nguyễn Trọng Đức 11 tháng 10, 1987 (39 tuổi) Hà Nội, Việt Nam"
+PER_0197,legal_name,Nguyễn Trọng Đức,https://vi.wikipedia.org/wiki/Th%E1%BB%8F_(ca_s%C4%A9),verified,2026-12-17,,,Nguyễn Trọng Đức
+PER_0197,role,"Ca sĩ kiêm sáng tác nhạc, Rapper",https://vi.wikipedia.org/wiki/Th%E1%BB%8F_(ca_s%C4%A9),verified,2026-12-17,,,"Ca sĩ kiêm sáng tác nhạc, Rapper"
+PER_0198,aliases,"TRONG, (S)TRONG Trọng Hiếu",https://vi.wikipedia.org/wiki/(S)TRONG_Tr%E1%BB%8Dng_Hi%E1%BA%BFu,verified,2026-12-17,,,"TRONG, (S)TRONG Trọng Hiếu"
+PER_0198,birth_date,1992-07-04,https://vi.wikipedia.org/wiki/(S)TRONG_Tr%E1%BB%8Dng_Hi%E1%BA%BFu,verified,2026-12-17,,,"Nguyễn Trọng Hiếu 4 tháng 7, 1992 (34 tuổi) Bad Kissingen, Đức"
+PER_0198,hometown,"Nam Định, Việt Nam",https://vi.wikipedia.org/wiki/(S)TRONG_Tr%E1%BB%8Dng_Hi%E1%BA%BFu,verified,2026-12-17,,,"quê quán Nam Định, Việt Nam"
+PER_0198,legal_name,Nguyễn Trọng Hiếu,https://vi.wikipedia.org/wiki/(S)TRONG_Tr%E1%BB%8Dng_Hi%E1%BA%BFu,verified,2026-12-17,,,Nguyễn Trọng Hiếu
+PER_0198,role,"Ca sĩ, Vũ công",https://vi.wikipedia.org/wiki/(S)TRONG_Tr%E1%BB%8Dng_Hi%E1%BA%BFu,verified,2026-12-17,,,"Ca sĩ, Vũ công"
+PER_0199,aliases,"Long Chèo, Phú Ông",https://vi.wikipedia.org/wiki/T%E1%BB%B1_Long,verified,2026-12-17,,,"Long Chèo, Phú Ông"
+PER_0199,birth_date,1973-12-22,https://thethaovanhoa.vn/nsnd-tu-long-nhin-tu-chieu-cheo-kinh-bac-20201217233128073.htm,verified,2026-12-17,,,1973-12-22
+PER_0199,hometown,Bắc Ninh (nơi sinh),https://thethaovanhoa.vn/nsnd-tu-long-nhin-tu-chieu-cheo-kinh-bac-20201217233128073.htm,verified,2026-12-17,,,Bắc Ninh (nơi sinh)
+PER_0199,legal_name,Vũ Tự Long,https://vi.wikipedia.org/wiki/T%E1%BB%B1_Long,verified,2026-12-17,,,Vũ Tự Long
+PER_0199,role,"Nghệ sĩ chèo, diễn viên",https://thethaovanhoa.vn/nsnd-tu-long-nhin-tu-chieu-cheo-kinh-bac-20201217233128073.htm,verified,2026-12-17,,,"Nghệ sĩ chèo, diễn viên"
+PER_0201,birth_date,1991-07-08,https://vi.wikipedia.org/wiki/Gil_L%C3%AA,verified,2026-12-17,,,"Lê Thanh Trúc 8 tháng 7, 1991 (35 tuổi) Thành phố Hồ Chí Minh, Việt Nam"
+PER_0201,legal_name,Lê Thanh Trúc,https://vi.wikipedia.org/wiki/Gil_L%C3%AA,verified,2026-12-17,,,Lê Thanh Trúc
+PER_0201,role,"Ca sĩ, Diễn viên, Người dẫn chương trình",https://vi.wikipedia.org/wiki/Gil_L%C3%AA,verified,2026-12-17,,,"Ca sĩ, Diễn viên, Người dẫn chương trình"
+PER_0202,birth_date,1984-09-26,https://vi.wikipedia.org/wiki/H%C3%A0_L%C3%AA,verified,2026-12-17,,,"Lê Vĩnh Hà 26 tháng 9, 1984 (42 tuổi) Hà Nội, Việt Nam"
+PER_0202,legal_name,Lê Vĩnh Hà,https://vi.wikipedia.org/wiki/H%C3%A0_L%C3%AA,verified,2026-12-17,,,Lê Vĩnh Hà
+PER_0202,role,"Ca sĩ, Rapper, Vũ công, Nhạc sĩ, Nhà sản xuất thu âm",https://vi.wikipedia.org/wiki/H%C3%A0_L%C3%AA,verified,2026-12-17,,,"Ca sĩ, Rapper, Vũ công, Nhạc sĩ, Nhà sản xuất thu âm"
+PER_0207,birth_date,2000-11-01,https://vi.wikipedia.org/wiki/KIMLONG,verified,2026-12-17,,,"Đỗ Kim Long 1 tháng 11, 2000 (26 tuổi) Bảo Lộc, Lâm Đồng"
+PER_0207,legal_name,Đỗ Kim Long,https://vi.wikipedia.org/wiki/KIMLONG,verified,2026-12-17,,,Đỗ Kim Long
+PER_0207,role,"Ca sĩ kiêm sáng tác nhạc, Nhà sản xuất thu âm",https://vi.wikipedia.org/wiki/KIMLONG,verified,2026-12-17,,,"Ca sĩ kiêm sáng tác nhạc, Nhà sản xuất thu âm"
+PER_0210,aliases,Voi biển Shark Vinh,https://vi.wikipedia.org/wiki/Tr%C6%B0%C6%A1ng_Th%E1%BA%BF_Vinh,verified,2026-12-17,,,Voi biển Shark Vinh
+PER_0210,birth_date,1984-05-22,https://vi.wikipedia.org/wiki/Tr%C6%B0%C6%A1ng_Th%E1%BA%BF_Vinh,verified,2026-12-17,,,"Nguyễn Xuân Vinh 22 tháng 5, 1984 (42 tuổi) Đà Nẵng, Việt Nam"
+PER_0210,hometown,"Thành phố Hồ Chí Minh, Việt Nam",https://vi.wikipedia.org/wiki/Tr%C6%B0%C6%A1ng_Th%E1%BA%BF_Vinh,verified,2026-12-17,,,"nguyên quán Thành phố Hồ Chí Minh, Việt Nam"
+PER_0210,legal_name,Nguyễn Xuân Vinh,https://vi.wikipedia.org/wiki/Tr%C6%B0%C6%A1ng_Th%E1%BA%BF_Vinh,verified,2026-12-17,,,Nguyễn Xuân Vinh
+PER_0210,role,"Ca sĩ, Diễn viên, Người mẫu, Người dẫn chương trình",https://vi.wikipedia.org/wiki/Tr%C6%B0%C6%A1ng_Th%E1%BA%BF_Vinh,verified,2026-12-17,,,"Ca sĩ, Diễn viên, Người mẫu, Người dẫn chương trình"
+PER_0213,aliases,Dillan Hoàng Phan,https://ngoisao.vnexpress.net/dillan-ra-mat-ep-sau-khi-bi-loai-khoi-tinh-ha-say-hi-5113036.html,verified,2026-12-17,,,Dillan Hoàng Phan
+PER_0213,birth_date,2000,https://vi.wikipedia.org/wiki/Tinh_h%C3%A0_%22say_hi%22_(m%C3%B9a_1),verified,2026-12-17,,,Dillan
+PER_0213,hometown,Huế (nơi sinh),https://ngoisao.vnexpress.net/dillan-ra-mat-ep-sau-khi-bi-loai-khoi-tinh-ha-say-hi-5113036.html,verified,2026-12-17,,,Huế (nơi sinh)
+PER_0213,legal_name,Phan Đức Nhật Hoàng,https://ngoisao.vnexpress.net/dillan-ra-mat-ep-sau-khi-bi-loai-khoi-tinh-ha-say-hi-5113036.html,verified,2026-12-17,,,Phan Đức Nhật Hoàng
+PER_0213,role,Ca sĩ,https://vi.wikipedia.org/wiki/Tinh_h%C3%A0_%22say_hi%22_(m%C3%B9a_1),verified,2026-12-17,,,Dillan
+PER_0213,stage_name,DILLAN,https://ngoisao.vnexpress.net/dillan-ra-mat-ep-sau-khi-bi-loai-khoi-tinh-ha-say-hi-5113036.html,verified,2026-12-17,,,DILLAN
+PER_0214,birth_date,1990-12-05,https://vi.wikipedia.org/wiki/H%E1%BA%A1nh_Sino,verified,2026-12-17,,,"Nguyễn Mỹ Hạnh 5 tháng 12, 1990 (36 tuổi) Hà Nội, Việt Nam"
+PER_0214,legal_name,Nguyễn Mỹ Hạnh,https://vi.wikipedia.org/wiki/H%E1%BA%A1nh_Sino,verified,2026-12-17,,,Nguyễn Mỹ Hạnh
+PER_0214,role,"Ca sĩ, Diễn viên",https://vi.wikipedia.org/wiki/H%E1%BA%A1nh_Sino,verified,2026-12-17,,,"Ca sĩ, Diễn viên"
+PER_0215,birth_date,1996,https://vi.wikipedia.org/wiki/Anh_trai_%22say_hi%22_(m%C3%B9a_2),verified,2026-12-17,,,Hải Nam
+PER_0215,role,Diễn viên,https://vi.wikipedia.org/wiki/Anh_trai_%22say_hi%22_(m%C3%B9a_2),verified,2026-12-17,,,Hải Nam
+PER_0216,aliases,Bé Nhi,https://vi.wikipedia.org/wiki/Liu_Grace,verified,2026-12-17,,,Bé Nhi
+PER_0216,birth_date,1997-02-22,https://vi.wikipedia.org/wiki/Liu_Grace,verified,2026-12-17,,,"Trần Nguyễn Thanh Nhi 22 tháng 2, 1997 (29 tuổi) Đồng Nai, Việt Nam"
+PER_0216,hometown,"Thành phố Hồ Chí Minh, Việt Nam",https://vi.wikipedia.org/wiki/Liu_Grace,verified,2026-12-17,,,"nguyên quán Thành phố Hồ Chí Minh, Việt Nam"
+PER_0216,legal_name,Trần Nguyễn Thanh Nhi,https://vi.wikipedia.org/wiki/Liu_Grace,verified,2026-12-17,,,Trần Nguyễn Thanh Nhi
+PER_0216,role,"Rapper, Ca sĩ kiêm sáng tác nhạc",https://vi.wikipedia.org/wiki/Liu_Grace,verified,2026-12-17,,,"Rapper, Ca sĩ kiêm sáng tác nhạc"
+PER_0219,birth_date,2000,https://hoahoctro.tienphong.vn/nam-ca-si-viet-ke-trai-nghiem-kinh-hoang-khi-chay-khoi-dong-dat-o-thai-lan-post1729181.tpo,verified,2026-12-17,,,2000
+PER_0219,hometown,Hà Giang,https://hoahoctro.tienphong.vn/nam-ca-si-viet-ke-trai-nghiem-kinh-hoang-khi-chay-khoi-dong-dat-o-thai-lan-post1729181.tpo,verified,2026-12-17,,,Hà Giang
+PER_0219,legal_name,Đỗ Hải Đăng,https://hoahoctro.tienphong.vn/nam-ca-si-viet-ke-trai-nghiem-kinh-hoang-khi-chay-khoi-dong-dat-o-thai-lan-post1729181.tpo,verified,2026-12-17,,,Đỗ Hải Đăng
+PER_0219,role,"Ca sĩ, nhà sáng tạo nội dung",https://hoahoctro.tienphong.vn/nam-ca-si-viet-ke-trai-nghiem-kinh-hoang-khi-chay-khoi-dong-dat-o-thai-lan-post1729181.tpo,verified,2026-12-17,,,"Ca sĩ, nhà sáng tạo nội dung"
+PER_0221,birth_date,1999,https://svvn.tienphong.vn/14-casper-am-nhac-doi-voi-minh-cung-la-mot-mon-an-post1408102.tpo,verified,2026-12-17,,,sinh năm 1999
+PER_0221,hometown,Hà Nội (nơi sinh),https://kenh14.vn/nam-ca-si-viet-22-tuoi-la-tong-tai-mo-cong-ty-rieng-chua-noi-tieng-da-co-hit-100-trieu-view-ca-nuoc-thuoc-long-215260722140342974.chn,verified,2026-12-17,,,sinh năm 1999 tại Hà Nội
+PER_0221,legal_name,Nguyễn Mạnh Cường,https://ngoisao.vnexpress.net/14-casper-chuong-trinh-am-nhac-anh-trai-vuot-ngan-chong-gai-ca-si-nhac-si-5094860.html,verified,2026-12-17,,,Nguyễn Mạnh Cường
+PER_0221,role,"Ca sĩ, nhạc sĩ, nhà sản xuất âm nhạc",https://ngoisao.vnexpress.net/14-casper-chuong-trinh-am-nhac-anh-trai-vuot-ngan-chong-gai-ca-si-nhac-si-5094860.html,verified,2026-12-17,,,ca sĩ nhạc sĩ kiêm nhà sản xuất âm nhạc
+PER_0224,birth_date,1995-08-20,https://vi.wikipedia.org/wiki/HuyR,verified,2026-12-17,,,"Vũ Văn Huy 20 tháng 8, 1995 (31 tuổi) Vĩnh Phú, Việt Nam"
+PER_0224,legal_name,Vũ Văn Huy,https://vi.wikipedia.org/wiki/HuyR,verified,2026-12-17,,,Vũ Văn Huy
+PER_0224,role,Ca sĩ kiêm sáng tác nhạc,https://vi.wikipedia.org/wiki/HuyR,verified,2026-12-17,,,Ca sĩ kiêm sáng tác nhạc
+PER_0226,aliases,Bắp Thỏ Đen,https://vi.wikipedia.org/wiki/Ng%C3%B4_Ki%E1%BA%BFn_Huy,verified,2026-12-17,,,Bắp Thỏ Đen
+PER_0226,birth_date,1988-06-29,https://vi.wikipedia.org/wiki/Ng%C3%B4_Ki%E1%BA%BFn_Huy,verified,2026-12-17,,,"Lê Thành Dương 29 tháng 6, 1988 (38 tuổi) Thành phố Hồ Chí Minh, Việt Nam"
+PER_0226,hometown,"Thành phố Hồ Chí Minh, Việt Nam",https://vi.wikipedia.org/wiki/Ng%C3%B4_Ki%E1%BA%BFn_Huy,verified,2026-12-17,,,"nguyên quán Thành phố Hồ Chí Minh, Việt Nam"
+PER_0226,legal_name,Lê Thành Dương,https://vi.wikipedia.org/wiki/Ng%C3%B4_Ki%E1%BA%BFn_Huy,verified,2026-12-17,,,Lê Thành Dương
+PER_0226,role,"Ca sĩ, Diễn viên, Người dẫn chương trình",https://vi.wikipedia.org/wiki/Ng%C3%B4_Ki%E1%BA%BFn_Huy,verified,2026-12-17,,,"Ca sĩ, Diễn viên, Người dẫn chương trình"
+PER_0229,birth_date,2001,https://vi.wikipedia.org/wiki/Anh_trai_%22say_hi%22_(m%C3%B9a_1),verified,2026-12-17,,,Tage
+PER_0229,role,Rapper,https://vi.wikipedia.org/wiki/Anh_trai_%22say_hi%22_(m%C3%B9a_1),verified,2026-12-17,,,Tage
+PER_0239,birth_date,1993,https://vi.wikipedia.org/wiki/Ch%E1%BB%8B_%C4%91%E1%BA%B9p_%C4%91%E1%BA%A1p_gi%C3%B3_r%E1%BA%BD_s%C3%B3ng_(m%C3%B9a_1),verified,2026-12-17,,,Hương Ly
+PER_0239,role,Ca sĩ,https://vi.wikipedia.org/wiki/Ch%E1%BB%8B_%C4%91%E1%BA%B9p_%C4%91%E1%BA%A1p_gi%C3%B3_r%E1%BA%BD_s%C3%B3ng_(m%C3%B9a_1),verified,2026-12-17,,,Hương Ly
+PER_0240,birth_date,1999,https://vi.wikipedia.org/wiki/Anh_trai_%22say_hi%22_(m%C3%B9a_2),verified,2026-12-17,,,Khoi Vu
+PER_0240,role,"Ca sĩ, Nhạc sĩ, Nhà sản xuất âm nhạc",https://vi.wikipedia.org/wiki/Anh_trai_%22say_hi%22_(m%C3%B9a_2),verified,2026-12-17,,,Khoi Vu
+PER_0241,birth_date,1994-03-06,https://vi.wikipedia.org/wiki/Lou_Ho%C3%A0ng,verified,2026-12-17,,,"Hoàng Kim Long 6 tháng 3, 1994 (32 tuổi) Hà Nội, Việt Nam"
+PER_0241,hometown,"Thành phố Hồ Chí Minh, Việt Nam",https://vi.wikipedia.org/wiki/Lou_Ho%C3%A0ng,verified,2026-12-17,,,"nguyên quán Thành phố Hồ Chí Minh, Việt Nam"
+PER_0241,legal_name,Hoàng Kim Long,https://vi.wikipedia.org/wiki/Lou_Ho%C3%A0ng,verified,2026-12-17,,,Hoàng Kim Long
+PER_0241,role,"Ca sĩ kiêm sáng tác nhạc, Rapper",https://vi.wikipedia.org/wiki/Lou_Ho%C3%A0ng,verified,2026-12-17,,,"Ca sĩ kiêm sáng tác nhạc, Rapper"
+PER_0243,birth_date,1994,https://vi.wikipedia.org/wiki/Anh_trai_%22say_hi%22_(m%C3%B9a_2),verified,2026-12-17,,,Nhâm Phương Nam
+PER_0243,role,"Ca sĩ, Người mẫu, Diễn viên",https://vi.wikipedia.org/wiki/Anh_trai_%22say_hi%22_(m%C3%B9a_2),verified,2026-12-17,,,Nhâm Phương Nam
+PER_0244,aliases,T-Up,https://vi.wikipedia.org/wiki/Rio,verified,2026-12-17,,,T-Up
+PER_0244,birth_date,1999-05-06,https://vi.wikipedia.org/wiki/Rio,verified,2026-12-17,,,"Đỗ Việt Tiến 6 tháng 5, 1999 (27 tuổi) Hà Nội, Việt Nam"
+PER_0244,hometown,"Thành phố Hồ Chí Minh, Việt Nam",https://vi.wikipedia.org/wiki/Rio,verified,2026-12-17,,,"nguyên quán Thành phố Hồ Chí Minh, Việt Nam"
+PER_0244,legal_name,Đỗ Việt Tiến,https://vi.wikipedia.org/wiki/Rio,verified,2026-12-17,,,Đỗ Việt Tiến
+PER_0244,role,"Ca sĩ kiêm sáng tác nhạc, Nhà sản xuất thu âm, Diễn viên",https://vi.wikipedia.org/wiki/Rio,verified,2026-12-17,,,"Ca sĩ kiêm sáng tác nhạc, Nhà sản xuất thu âm, Diễn viên"
+PER_0249,aliases,Buffalove,https://vi.wikipedia.org/wiki/V%C6%B0%C6%A1ng_Anh_T%C3%BA,verified,2026-12-17,,,Buffalove
+PER_0249,birth_date,1989-09-16,https://vi.wikipedia.org/wiki/V%C6%B0%C6%A1ng_Anh_T%C3%BA,verified,2026-12-17,,,"Vương Anh Tú 16 tháng 9, 1989 (37 tuổi) Thành phố Hồ Chí Minh, Việt Nam"
+PER_0249,hometown,"Thành phố Hồ Chí Minh, Việt Nam",https://vi.wikipedia.org/wiki/V%C6%B0%C6%A1ng_Anh_T%C3%BA,verified,2026-12-17,,,"nguyên quán Thành phố Hồ Chí Minh, Việt Nam"
+PER_0249,legal_name,Vương Anh Tú,https://vi.wikipedia.org/wiki/V%C6%B0%C6%A1ng_Anh_T%C3%BA,verified,2026-12-17,,,Vương Anh Tú
+PER_0249,role,"Ca sĩ, Nhạc sĩ, Nhà sản xuất thu âm",https://vi.wikipedia.org/wiki/V%C6%B0%C6%A1ng_Anh_T%C3%BA,verified,2026-12-17,,,"Ca sĩ, Nhạc sĩ, Nhà sản xuất thu âm"
+PER_0252,birth_date,1995-05-23,https://vi.wikipedia.org/wiki/Mie_(DJ),verified,2026-12-17,,,"Trương Tiểu My 23 tháng 5, 1995 (31 tuổi) Quảng Nam – Đà Nẵng, Việt Nam"
+PER_0252,legal_name,Trương Tiểu My,https://vi.wikipedia.org/wiki/Mie_(DJ),verified,2026-12-17,,,Trương Tiểu My
+PER_0252,role,"DJ, Diễn viên, Ca sĩ",https://vi.wikipedia.org/wiki/Mie_(DJ),verified,2026-12-17,,,"DJ, Diễn viên, Ca sĩ"
+PER_0256,aliases,Bống,https://vi.wikipedia.org/wiki/H%E1%BB%93ng_Nhung,verified,2026-12-17,,,Bống
+PER_0256,birth_date,1970-03-15,https://vi.wikipedia.org/wiki/H%E1%BB%93ng_Nhung,verified,2026-12-17,,,"Lê Hồng Nhung 15 tháng 3, 1970 (56 tuổi) Hà Nội, Việt Nam Dân chủ Cộng hòa"
+PER_0256,legal_name,Lê Hồng Nhung,https://vi.wikipedia.org/wiki/H%E1%BB%93ng_Nhung,verified,2026-12-17,,,Lê Hồng Nhung
+PER_0256,role,"Ca sĩ, nhạc sĩ",https://vi.wikipedia.org/wiki/H%E1%BB%93ng_Nhung,verified,2026-12-17,,,"Ca sĩ, nhạc sĩ"
+PER_0261,aliases,Thiên Nga Đen,https://vi.wikipedia.org/wiki/L%E1%BB%87_Quy%C3%AAn_(ca_s%C4%A9_sinh_1981),verified,2026-12-17,,,Thiên Nga Đen
+PER_0261,birth_date,1981-04-02,https://vi.wikipedia.org/wiki/L%E1%BB%87_Quy%C3%AAn_(ca_s%C4%A9_sinh_1981),verified,2026-12-17,,,"Vũ Lệ Quyên 2 tháng 4, 1981 (45 tuổi) Hà Nội, Việt Nam"
+PER_0261,legal_name,Vũ Lệ Quyên,https://vi.wikipedia.org/wiki/L%E1%BB%87_Quy%C3%AAn_(ca_s%C4%A9_sinh_1981),verified,2026-12-17,,,Vũ Lệ Quyên
+PER_0261,role,Ca sĩ,https://vi.wikipedia.org/wiki/L%E1%BB%87_Quy%C3%AAn_(ca_s%C4%A9_sinh_1981),verified,2026-12-17,,,Ca sĩ
+PER_0265,birth_date,2002-09-16,https://vi.wikipedia.org/wiki/Mu%E1%BB%99ii,verified,2026-12-17,,,"Hồ Võ Thanh Thảo 16 tháng 9, 2002 (24 tuổi) Thành phố Hồ Chí Minh, Việt Nam"
+PER_0265,legal_name,Hồ Võ Thanh Thảo,https://vi.wikipedia.org/wiki/Mu%E1%BB%99ii,verified,2026-12-17,,,Hồ Võ Thanh Thảo
+PER_0265,role,Ca sĩ kiêm sáng tác nhạc,https://vi.wikipedia.org/wiki/Mu%E1%BB%99ii,verified,2026-12-17,,,Ca sĩ kiêm sáng tác nhạc
+PER_0269,birth_date,1996-12-25,https://vi.wikipedia.org/wiki/Ph%C3%BAc_Du,verified,2026-12-17,,,"Trương Anh Phúc 25 tháng 12, 1996 (29 tuổi) Hà Nội, Việt Nam"
+PER_0269,hometown,"Đông Anh, Hà Nội, Việt Nam",https://vi.wikipedia.org/wiki/Ph%C3%BAc_Du,verified,2026-12-17,,,"quê quán Đông Anh, Hà Nội, Việt Nam"
+PER_0269,legal_name,Trương Anh Phúc,https://vi.wikipedia.org/wiki/Ph%C3%BAc_Du,verified,2026-12-17,,,Trương Anh Phúc
+PER_0269,role,Rapper,https://vi.wikipedia.org/wiki/Ph%C3%BAc_Du,verified,2026-12-17,,,Rapper
+PER_0278,birth_date,1999,https://vi.wikipedia.org/wiki/Em_xinh_%22say_hi%22_(m%C3%B9a_1),verified,2026-12-17,,,Đào Tử A1J
+PER_0278,role,"Ca sĩ, Nhạc sĩ, Rapper",https://vi.wikipedia.org/wiki/Em_xinh_%22say_hi%22_(m%C3%B9a_1),verified,2026-12-17,,,Đào Tử A1J
+PER_0279,birth_date,1993,https://vi.wikipedia.org/wiki/Anh_trai_%22say_hi%22_(m%C3%B9a_1),verified,2026-12-17,,,Đỗ Phú Quí
+PER_0279,role,"Diễn viên, Ca sĩ, MC",https://vi.wikipedia.org/wiki/Anh_trai_%22say_hi%22_(m%C3%B9a_1),verified,2026-12-17,,,Đỗ Phú Quí
+PER_0282,birth_date,1989-09-30,https://vi.wikipedia.org/wiki/B%C3%ADch_Ph%C6%B0%C6%A1ng,verified,2026-12-17,,,"Bùi Thị Bích Phương 30 tháng 9, 1989 (37 tuổi) Quảng Ninh, Việt Nam"
+PER_0282,hometown,"Thành phố Hồ Chí Minh, Việt Nam",https://vi.wikipedia.org/wiki/B%C3%ADch_Ph%C6%B0%C6%A1ng,verified,2026-12-17,,,"nguyên quán Thành phố Hồ Chí Minh, Việt Nam"
+PER_0282,legal_name,Bùi Thị Bích Phương,https://vi.wikipedia.org/wiki/B%C3%ADch_Ph%C6%B0%C6%A1ng,verified,2026-12-17,,,Bùi Thị Bích Phương
+PER_0282,role,Ca sĩ,https://vi.wikipedia.org/wiki/B%C3%ADch_Ph%C6%B0%C6%A1ng,verified,2026-12-17,,,Ca sĩ
+PER_0286,birth_date,1990-05-22,https://vi.wikipedia.org/wiki/T%C4%83ng_Ph%C3%BAc,verified,2026-12-17,,,"Tăng Vũ Minh Phúc 22 tháng 5, 1990 (36 tuổi) Sóc Trăng, Việt Nam"
+PER_0286,legal_name,Tăng Vũ Minh Phúc,https://vi.wikipedia.org/wiki/T%C4%83ng_Ph%C3%BAc,verified,2026-12-17,,,Tăng Vũ Minh Phúc
+PER_0286,role,Ca sĩ,https://vi.wikipedia.org/wiki/T%C4%83ng_Ph%C3%BAc,verified,2026-12-17,,,Ca sĩ
+PER_0287,birth_date,1990-10-28,https://vi.wikipedia.org/wiki/Ph%C6%B0%C6%A1ng_Ly,verified,2026-12-17,,,"Trần Phương Ly 28 tháng 10, 1990 (36 tuổi) Thanh Hóa, Việt Nam"
+PER_0287,hometown,"Thành phố Hồ Chí Minh, Việt Nam",https://vi.wikipedia.org/wiki/Ph%C6%B0%C6%A1ng_Ly,verified,2026-12-17,,,"nguyên quán Thành phố Hồ Chí Minh, Việt Nam"
+PER_0287,legal_name,Trần Phương Ly,https://vi.wikipedia.org/wiki/Ph%C6%B0%C6%A1ng_Ly,verified,2026-12-17,,,Trần Phương Ly
+PER_0287,role,Ca sĩ,https://vi.wikipedia.org/wiki/Ph%C6%B0%C6%A1ng_Ly,verified,2026-12-17,,,Ca sĩ
+PER_0288,aliases,Cô Ba,https://vi.wikipedia.org/wiki/Ho%C3%A0ng_Duy%C3%AAn,verified,2026-12-17,,,Cô Ba
+PER_0288,birth_date,1999,https://vnexpress.net/hoang-duyen-tan-binh-duoc-mong-cho-cua-lang-nhac-4422217.html,verified,2026-12-17,,,1999
+PER_0288,hometown,Tây Ninh,https://vnexpress.net/hoang-duyen-tan-binh-duoc-mong-cho-cua-lang-nhac-4422217.html,verified,2026-12-17,,,Tây Ninh
+PER_0288,legal_name,Hoàng Thị Mỹ Duyên,https://hoahoctro.tienphong.vn/tan-binh-hoang-duyen-toi-tu-tin-khoang-90-kha-nang-hat-live-post1327371.tpo,verified,2026-12-17,,,Hoàng Thị Mỹ Duyên
+PER_0288,role,Ca sĩ,https://vnexpress.net/hoang-duyen-tan-binh-duoc-mong-cho-cua-lang-nhac-4422217.html,verified,2026-12-17,,,Ca sĩ
+PER_0290,birth_date,1987-12-31,https://vi.wikipedia.org/wiki/Uy%C3%AAn_Linh,verified,2026-12-17,,,"Trần Nguyễn Uyên Linh 31 tháng 12, 1987 (38 tuổi) Thành phố Hồ Chí Minh, Việt Nam"
+PER_0290,hometown,"Thành phố Hồ Chí Minh, Việt Nam",https://vi.wikipedia.org/wiki/Uy%C3%AAn_Linh,verified,2026-12-17,,,"nguyên quán Thành phố Hồ Chí Minh, Việt Nam"
+PER_0290,legal_name,Trần Nguyễn Uyên Linh,https://vi.wikipedia.org/wiki/Uy%C3%AAn_Linh,verified,2026-12-17,,,Trần Nguyễn Uyên Linh
+PER_0290,role,Ca sĩ,https://vi.wikipedia.org/wiki/Uy%C3%AAn_Linh,verified,2026-12-17,,,Ca sĩ
+PER_0369,aliases,CB,https://vi.wikipedia.org/wiki/Ch%C3%A2u_B%C3%B9i,verified,2026-12-17,,,CB
+PER_0369,birth_date,1997-11-13,https://vi.wikipedia.org/wiki/Ch%C3%A2u_B%C3%B9i,verified,2026-12-17,,,"Bùi Thái Bảo Châu 13 tháng 11, 1997 (29 tuổi) Hà Nội, Việt Nam"
+PER_0369,hometown,Hà Nội,https://vi.wikipedia.org/wiki/Ch%C3%A2u_B%C3%B9i,verified,2026-12-17,,,quê quán Hà Nội
+PER_0369,legal_name,Bùi Thái Bảo Châu,https://vi.wikipedia.org/wiki/Ch%C3%A2u_B%C3%B9i,verified,2026-12-17,,,Bùi Thái Bảo Châu
+PER_0369,role,"Fashionista, Người mẫu, Diễn viên, Ca sĩ",https://vi.wikipedia.org/wiki/Ch%C3%A2u_B%C3%B9i,verified,2026-12-17,,,"Fashionista, Người mẫu, Diễn viên, Ca sĩ"
+PER_0657,birth_date,1999,https://vi.wikipedia.org/wiki/Em_xinh_%22say_hi%22_(m%C3%B9a_1),verified,2026-12-17,,,Chi Xê
+PER_0657,role,Ca sĩ,https://vi.wikipedia.org/wiki/Em_xinh_%22say_hi%22_(m%C3%B9a_1),verified,2026-12-17,,,Chi Xê
+PER_0788,birth_date,1990-11-25,https://vi.wikipedia.org/wiki/Li%C3%AAn_B%E1%BB%89nh_Ph%C3%A1t,verified,2026-12-17,,,"25 tháng 11, 1990 (36 tuổi) Kiên Giang, Việt Nam"
+PER_0788,legal_name,Liên Bỉnh Phát,https://vi.wikipedia.org/wiki/Li%C3%AAn_B%E1%BB%89nh_Ph%C3%A1t,verified,2026-12-17,,,Liên Bỉnh Phát
+PER_0788,role,Diễn viên,https://vi.wikipedia.org/wiki/Li%C3%AAn_B%E1%BB%89nh_Ph%C3%A1t,verified,2026-12-17,,,Diễn viên
+PER_0890,birth_date,1988,https://vi.wikipedia.org/wiki/Ch%E1%BB%8B_%C4%91%E1%BA%B9p_%C4%91%E1%BA%A1p_gi%C3%B3_r%E1%BA%BD_s%C3%B3ng_(m%C3%B9a_1),verified,2026-12-17,,,Nguyên Hà
+PER_0890,role,Ca sĩ,https://vi.wikipedia.org/wiki/Ch%E1%BB%8B_%C4%91%E1%BA%B9p_%C4%91%E1%BA%A1p_gi%C3%B3_r%E1%BA%BD_s%C3%B3ng_(m%C3%B9a_1),verified,2026-12-17,,,Nguyên Hà
+PER_0944,aliases,Quinn Hiền Mai,https://vi.wikipedia.org/wiki/MaiQuinn,verified,2026-12-17,,,Quinn Hiền Mai
+PER_0944,birth_date,1998-01-04,https://vi.wikipedia.org/wiki/MaiQuinn,verified,2026-12-17,,,"Nguyễn Hiền Mai 4 tháng 1, 1998 (28 tuổi) Phú Thọ, Việt Nam"
+PER_0944,hometown,"Thành phố Hồ Chí Minh, Việt Nam",https://vi.wikipedia.org/wiki/MaiQuinn,verified,2026-12-17,,,"nguyên quán Thành phố Hồ Chí Minh, Việt Nam"
+PER_0944,legal_name,Nguyễn Hiền Mai,https://vi.wikipedia.org/wiki/MaiQuinn,verified,2026-12-17,,,Nguyễn Hiền Mai
+PER_0944,role,Ca sĩ kiêm sáng tác nhạc,https://vi.wikipedia.org/wiki/MaiQuinn,verified,2026-12-17,,,Ca sĩ kiêm sáng tác nhạc
+PER_0951,birth_date,1999-04-06,https://vi.wikipedia.org/wiki/Buitruonglinh,verified,2026-12-17,,,"6 tháng 4, 1999 (27 tuổi) Hà Nội, Việt Nam"
+PER_0951,hometown,"Thành phố Hồ Chí Minh, Việt Nam",https://vi.wikipedia.org/wiki/Buitruonglinh,verified,2026-12-17,,,"nguyên quán Thành phố Hồ Chí Minh, Việt Nam"
+PER_0951,role,Ca sĩ kiêm sáng tác nhạc,https://vi.wikipedia.org/wiki/Buitruonglinh,verified,2026-12-17,,,Ca sĩ kiêm sáng tác nhạc
+PER_1075,aliases,Diễm Hằng Lamoon,https://vi.wikipedia.org/wiki/Lamoon,verified,2026-12-17,,,Diễm Hằng Lamoon
+PER_1075,birth_date,2003-08-18,https://vi.wikipedia.org/wiki/Lamoon,verified,2026-12-17,,,"Nguyễn Lê Diễm Hằng 18 tháng 8, 2003 (23 tuổi) Bình Định, Việt Nam"
+PER_1075,hometown,"Thành phố Hồ Chí Minh, Việt Nam",https://vi.wikipedia.org/wiki/Lamoon,verified,2026-12-17,,,"nguyên quán Thành phố Hồ Chí Minh, Việt Nam"
+PER_1075,legal_name,Nguyễn Lê Diễm Hằng,https://vi.wikipedia.org/wiki/Lamoon,verified,2026-12-17,,,Nguyễn Lê Diễm Hằng
+PER_1075,role,"Ca sĩ kiêm nhạc sĩ sáng tác bài hát, Diễn viên",https://vi.wikipedia.org/wiki/Lamoon,verified,2026-12-17,,,"Ca sĩ kiêm nhạc sĩ sáng tác bài hát, Diễn viên"
+PER_1158,birth_date,1996-06-08,https://vi.wikipedia.org/wiki/M%E1%BB%B9_M%E1%BB%B9,verified,2026-12-17,,,"Vũ Thị Ngân Mỹ 8 tháng 6, 1996 (30 tuổi) Bắc Thái, Việt Nam"
+PER_1158,hometown,"Thành phố Hồ Chí Minh, Việt Nam",https://vi.wikipedia.org/wiki/M%E1%BB%B9_M%E1%BB%B9,verified,2026-12-17,,,"nguyên quán Thành phố Hồ Chí Minh, Việt Nam"
+PER_1158,legal_name,Vũ Thị Ngân Mỹ,https://vi.wikipedia.org/wiki/M%E1%BB%B9_M%E1%BB%B9,verified,2026-12-17,,,Vũ Thị Ngân Mỹ
+PER_1158,role,"Ca sĩ, Vũ công",https://vi.wikipedia.org/wiki/M%E1%BB%B9_M%E1%BB%B9,verified,2026-12-17,,,"Ca sĩ, Vũ công"
+PER_1161,aliases,Leon,https://vtv.vn/lo-trinh-khung-cho-nhom-nhac-nam-buoc-ra-tu-tan-binh-toan-nang-100260120235524331.htm,verified,2026-12-17,,,Leon
+PER_1161,birth_date,2003-01-22,https://vi.wikipedia.org/wiki/T%C3%A2n_binh_to%C3%A0n_n%C4%83ng_(m%C3%B9a_1),verified,2026-12-17,,,Long Hoàng
+PER_1161,hometown,Hà Nội,https://vi.wikipedia.org/wiki/T%C3%A2n_binh_to%C3%A0n_n%C4%83ng_(m%C3%B9a_1),verified,2026-12-17,,,Long Hoàng
+PER_1161,legal_name,Tạ Hoàng Long,https://vi.wikipedia.org/wiki/T%C3%A2n_binh_to%C3%A0n_n%C4%83ng_(m%C3%B9a_1),verified,2026-12-17,,,Long Hoàng
+PER_1161,role,Thành viên nhóm UPRIZE,https://vtv.vn/lo-trinh-khung-cho-nhom-nhac-nam-buoc-ra-tu-tan-binh-toan-nang-100260120235524331.htm,verified,2026-12-17,,,Thành viên nhóm UPRIZE
+PER_1199,birth_date,1989,https://vi.wikipedia.org/wiki/Ch%E1%BB%8B_%C4%91%E1%BA%B9p_%C4%91%E1%BA%A1p_gi%C3%B3_r%E1%BA%BD_s%C3%B3ng_(m%C3%B9a_1),verified,2026-12-17,,,Huyền Baby
+PER_1199,role,"Ca sĩ, Diễn viên",https://vi.wikipedia.org/wiki/Ch%E1%BB%8B_%C4%91%E1%BA%B9p_%C4%91%E1%BA%A1p_gi%C3%B3_r%E1%BA%BD_s%C3%B3ng_(m%C3%B9a_1),verified,2026-12-17,,,Huyền Baby
+PER_1218,birth_date,1983-11-04,https://vi.wikipedia.org/wiki/L%C6%B0u_H%C6%B0%C6%A1ng_Giang,verified,2026-12-17,,,"4 tháng 11, 1983 (43 tuổi) Hà Nội, Việt Nam"
+PER_1218,hometown,"Nam Định, Việt Nam",https://vi.wikipedia.org/wiki/L%C6%B0u_H%C6%B0%C6%A1ng_Giang,verified,2026-12-17,,,"quê quán Nam Định, Việt Nam"
+PER_1218,legal_name,Lưu Hương Giang,https://vi.wikipedia.org/wiki/L%C6%B0u_H%C6%B0%C6%A1ng_Giang,verified,2026-12-17,,,Lưu Hương Giang
+PER_1218,role,Ca sĩ,https://vi.wikipedia.org/wiki/L%C6%B0u_H%C6%B0%C6%A1ng_Giang,verified,2026-12-17,,,Ca sĩ
+PER_1296,aliases,Tư Ngọc,https://vi.wikipedia.org/wiki/Ninh_D%C6%B0%C6%A1ng_Lan_Ng%E1%BB%8Dc,verified,2026-12-17,,,Tư Ngọc
+PER_1296,birth_date,1990-04-04,https://vi.wikipedia.org/wiki/Ninh_D%C6%B0%C6%A1ng_Lan_Ng%E1%BB%8Dc,verified,2026-12-17,,,"4 tháng 4, 1990 (36 tuổi) Thành phố Hồ Chí Minh, Việt Nam"
+PER_1296,legal_name,Ninh Dương Lan Ngọc,https://vi.wikipedia.org/wiki/Ninh_D%C6%B0%C6%A1ng_Lan_Ng%E1%BB%8Dc,verified,2026-12-17,,,Ninh Dương Lan Ngọc
+PER_1296,role,Diễn viên,https://vi.wikipedia.org/wiki/Ninh_D%C6%B0%C6%A1ng_Lan_Ng%E1%BB%8Dc,verified,2026-12-17,,,Diễn viên
+PER_1452,birth_date,1995-01-01,https://vi.wikipedia.org/wiki/%C4%90%E1%BB%93ng_%C3%81nh_Qu%E1%BB%B3nh,verified,2026-12-17,,,"Đồng Ánh Quỳnh 1 tháng 1, 1995 (31 tuổi) Hà Nội, Việt Nam"
+PER_1452,legal_name,Đồng Ánh Quỳnh,https://vi.wikipedia.org/wiki/%C4%90%E1%BB%93ng_%C3%81nh_Qu%E1%BB%B3nh,verified,2026-12-17,,,Đồng Ánh Quỳnh
+PER_1452,role,"Người mẫu, Diễn viên, Ca sĩ",https://vi.wikipedia.org/wiki/%C4%90%E1%BB%93ng_%C3%81nh_Qu%E1%BB%B3nh,verified,2026-12-17,,,"Người mẫu, Diễn viên, Ca sĩ"
+PER_1657,birth_date,1992-01-21,https://vi.wikipedia.org/wiki/Ki%C3%AAn_%E1%BB%A8ng,verified,2026-12-17,,,"Ứng Duy Kiên 21 tháng 1, 1992 (34 tuổi) Hà Nội, Việt Nam"
+PER_1657,hometown,"Thành phố Hồ Chí Minh, Việt Nam",https://vi.wikipedia.org/wiki/Ki%C3%AAn_%E1%BB%A8ng,verified,2026-12-17,,,"nguyên quán Thành phố Hồ Chí Minh, Việt Nam"
+PER_1657,legal_name,Ứng Duy Kiên,https://vi.wikipedia.org/wiki/Ki%C3%AAn_%E1%BB%A8ng,verified,2026-12-17,,,Ứng Duy Kiên
+PER_1657,role,Ca sĩ,https://vi.wikipedia.org/wiki/Ki%C3%AAn_%E1%BB%A8ng,verified,2026-12-17,,,Ca sĩ
+PER_1665,aliases,Minhtin,https://muctim.tuoitre.vn/kham-pha-biet-danh-cua-11-tan-binh-toan-nang-101251108104838887.htm,verified,2026-12-17,,,Minhtin
+PER_1665,birth_date,2004-08-29,https://vi.wikipedia.org/wiki/T%C3%A2n_binh_to%C3%A0n_n%C4%83ng_(m%C3%B9a_1),verified,2026-12-17,,,minhtin
+PER_1665,hometown,Thành phố Hồ Chí Minh,https://vi.wikipedia.org/wiki/T%C3%A2n_binh_to%C3%A0n_n%C4%83ng_(m%C3%B9a_1),verified,2026-12-17,,,minhtin
+PER_1665,legal_name,Đỗ Minh Tân,https://muctim.tuoitre.vn/kham-pha-biet-danh-cua-11-tan-binh-toan-nang-101251108104838887.htm,verified,2026-12-17,,,Đỗ Minh Tân
+PER_1665,role,Nghệ sĩ solo,https://dantri.com.vn/giai-tri/nhom-nhac-nam-7-thanh-vien-chinh-thuc-ra-mat-sau-tan-binh-toan-nang-20260121115149175.htm,verified,2026-12-17,,,Nghệ sĩ solo
+PER_1737,birth_date,1997,https://vi.wikipedia.org/wiki/Anh_trai_%22say_hi%22_(m%C3%B9a_2),verified,2026-12-17,,,Jey B
+PER_1737,role,Ca sĩ,https://vi.wikipedia.org/wiki/Anh_trai_%22say_hi%22_(m%C3%B9a_2),verified,2026-12-17,,,Jey B
+PER_1883,birth_date,1998,https://vi.wikipedia.org/wiki/Tinh_h%C3%A0_%22say_hi%22_(m%C3%B9a_1),verified,2026-12-17,,,Thể Thiên
+PER_1883,role,"Ca sĩ, Nhạc sĩ, Nhà tạo mẫu",https://vi.wikipedia.org/wiki/Tinh_h%C3%A0_%22say_hi%22_(m%C3%B9a_1),verified,2026-12-17,,,Thể Thiên
+PER_1884,birth_date,1994-10-14,https://vi.wikipedia.org/wiki/Lohan,verified,2026-12-17,,,"Dương Thành Đạt 14 tháng 10, 1994 (32 tuổi) Ninh Bình, Việt Nam"
+PER_1884,legal_name,Dương Thành Đạt,https://vi.wikipedia.org/wiki/Lohan,verified,2026-12-17,,,Dương Thành Đạt
+PER_1884,role,"Ca sĩ, Diễn viên",https://vi.wikipedia.org/wiki/Lohan,verified,2026-12-17,,,"Ca sĩ, Diễn viên"
+PER_1885,birth_date,2007,https://vi.wikipedia.org/wiki/Anh_trai_%22say_hi%22_(m%C3%B9a_2),verified,2026-12-17,,,Đỗ Nam Sơn
+PER_1885,role,Ca sĩ,https://vi.wikipedia.org/wiki/Anh_trai_%22say_hi%22_(m%C3%B9a_2),verified,2026-12-17,,,Đỗ Nam Sơn
+PER_1948,birth_date,1993-09-09,https://vi.wikipedia.org/wiki/Th%C3%A1i_Trinh,verified,2026-12-17,,,"Nguyễn Thị Thái Trinh 9 tháng 9, 1993 (33 tuổi) Thành phố Hồ Chí Minh, Việt Nam"
+PER_1948,hometown,"Thái Bình, Việt Nam (nay thuộc Hưng Yên)",https://vi.wikipedia.org/wiki/Th%C3%A1i_Trinh,verified,2026-12-17,,,"quê quán Thái Bình, Việt Nam (nay thuộc Hưng Yên)"
+PER_1948,legal_name,Nguyễn Thị Thái Trinh,https://vi.wikipedia.org/wiki/Th%C3%A1i_Trinh,verified,2026-12-17,,,Nguyễn Thị Thái Trinh
+PER_1948,role,Ca sĩ,https://vi.wikipedia.org/wiki/Th%C3%A1i_Trinh,verified,2026-12-17,,,Ca sĩ
+PER_2253,aliases,Wonbi,https://vtv.vn/lo-trinh-khung-cho-nhom-nhac-nam-buoc-ra-tu-tan-binh-toan-nang-100260120235524331.htm,verified,2026-12-17,,,Wonbi
+PER_2253,birth_date,2002,https://yeah1.com/tv-show/le-pham-minh-quan-co-may-nhay-ben-bi-tren-hanh-trinh-thang-hang-tai-tan-binh-toan-nang-a412-d125671.html,verified,2026-12-17,,,2002
+PER_2253,hometown,Thành phố Hồ Chí Minh,https://vi.wikipedia.org/wiki/T%C3%A2n_binh_to%C3%A0n_n%C4%83ng_(m%C3%B9a_1),verified,2026-12-17,,,Wonbi
+PER_2253,legal_name,Lê Phạm Minh Quân,https://yeah1.com/tv-show/le-pham-minh-quan-co-may-nhay-ben-bi-tren-hanh-trinh-thang-hang-tai-tan-binh-toan-nang-a412-d125671.html,verified,2026-12-17,,,Lê Phạm Minh Quân
+PER_2253,role,Vũ công,https://yeah1.com/tv-show/le-pham-minh-quan-co-may-nhay-ben-bi-tren-hanh-trinh-thang-hang-tai-tan-binh-toan-nang-a412-d125671.html,verified,2026-12-17,,,Vũ công
+PER_2564,birth_date,1990-09-10,https://vi.wikipedia.org/wiki/Ho%C3%A0ng_Oanh_(ng%C6%B0%E1%BB%9Di_d%E1%BA%ABn_ch%C6%B0%C6%A1ng_tr%C3%ACnh),verified,2026-12-17,,,"Vũ Ngọc Hoàng Oanh 10 tháng 9, 1990 (36 tuổi) Hà Nội, Việt Nam"
+PER_2564,legal_name,Vũ Ngọc Hoàng Oanh,https://vi.wikipedia.org/wiki/Ho%C3%A0ng_Oanh_(ng%C6%B0%E1%BB%9Di_d%E1%BA%ABn_ch%C6%B0%C6%A1ng_tr%C3%ACnh),verified,2026-12-17,,,Vũ Ngọc Hoàng Oanh
+PER_2564,role,"Người dẫn chương trình, Diễn viên, Người mẫu",https://vi.wikipedia.org/wiki/Ho%C3%A0ng_Oanh_(ng%C6%B0%E1%BB%9Di_d%E1%BA%ABn_ch%C6%B0%C6%A1ng_tr%C3%ACnh),verified,2026-12-17,,,"Người dẫn chương trình, Diễn viên, Người mẫu"
+PER_2682,birth_date,2003,https://vi.wikipedia.org/wiki/Tinh_h%C3%A0_%22say_hi%22_(m%C3%B9a_1),verified,2026-12-17,,,Hyo
+PER_2682,role,Ca sĩ,https://vi.wikipedia.org/wiki/Tinh_h%C3%A0_%22say_hi%22_(m%C3%B9a_1),verified,2026-12-17,,,Hyo
+PER_2740,birth_date,1995,https://vi.wikipedia.org/wiki/Anh_trai_%22say_hi%22_(m%C3%B9a_1),verified,2026-12-17,,,Vũ Thịnh
+PER_2740,role,Ca sĩ,https://vi.wikipedia.org/wiki/Anh_trai_%22say_hi%22_(m%C3%B9a_1),verified,2026-12-17,,,Vũ Thịnh
+PER_2984,birth_date,1990,https://vi.wikipedia.org/wiki/Ch%E1%BB%8B_%C4%91%E1%BA%B9p_%C4%91%E1%BA%A1p_gi%C3%B3_r%E1%BA%BD_s%C3%B3ng_(m%C3%B9a_1),verified,2026-12-17,,,Phạm Lịch
+PER_2984,role,"Vũ công, Biên đạo múa, Ca sĩ",https://vi.wikipedia.org/wiki/Ch%E1%BB%8B_%C4%91%E1%BA%B9p_%C4%91%E1%BA%A1p_gi%C3%B3_r%E1%BA%BD_s%C3%B3ng_(m%C3%B9a_1),verified,2026-12-17,,,Phạm Lịch
+PER_3105,birth_date,1989-08-22,https://vi.wikipedia.org/wiki/Di%E1%BB%87p_L%C3%A2m_Anh,verified,2026-12-17,,,"Nguyễn Diệp Anh 22 tháng 8, 1989 (37 tuổi) Hà Nội, Việt Nam"
+PER_3105,legal_name,Nguyễn Diệp Anh,https://vi.wikipedia.org/wiki/Di%E1%BB%87p_L%C3%A2m_Anh,verified,2026-12-17,,,Nguyễn Diệp Anh
+PER_3105,role,"Vũ công, Ca sĩ, Diễn viên, Người mẫu",https://vi.wikipedia.org/wiki/Di%E1%BB%87p_L%C3%A2m_Anh,verified,2026-12-17,,,"Vũ công, Ca sĩ, Diễn viên, Người mẫu"
+PER_3106,aliases,Nữ hoàng nhạc chế,https://vi.wikipedia.org/wiki/H%E1%BA%ADu_Ho%C3%A0ng,verified,2026-12-17,,,Nữ hoàng nhạc chế
+PER_3106,birth_date,1995-07-04,https://vi.wikipedia.org/wiki/H%E1%BA%ADu_Ho%C3%A0ng,verified,2026-12-17,,,"Hoàng Thúy Hậu 4 tháng 7, 1995 (31 tuổi) Hà Nội, Việt Nam"
+PER_3106,legal_name,Hoàng Thúy Hậu,https://vi.wikipedia.org/wiki/H%E1%BA%ADu_Ho%C3%A0ng,verified,2026-12-17,,,Hoàng Thúy Hậu
+PER_3106,role,"YouTuber, Vũ công, Ca sĩ",https://vi.wikipedia.org/wiki/H%E1%BA%ADu_Ho%C3%A0ng,verified,2026-12-17,,,"YouTuber, Vũ công, Ca sĩ"
+PER_3206,birth_date,1993,https://vi.wikipedia.org/wiki/Anh_trai_%22say_hi%22_(m%C3%B9a_2),verified,2026-12-17,,,Bùi Duy Ngọc
+PER_3206,role,Ca sĩ,https://vi.wikipedia.org/wiki/Anh_trai_%22say_hi%22_(m%C3%B9a_2),verified,2026-12-17,,,Bùi Duy Ngọc
+PER_3631,birth_date,2002-05-26,https://vi.wikipedia.org/wiki/Ph%C3%B9ng_Minh_C%C6%B0%C6%A1ng,verified,2026-12-17,,,"26 tháng 5, 2002 (24 tuổi) Hà Tây, Việt Nam"
+PER_3631,legal_name,Phùng Minh Cương,https://vi.wikipedia.org/wiki/Ph%C3%B9ng_Minh_C%C6%B0%C6%A1ng,verified,2026-12-17,,,Phùng Minh Cương
+PER_3631,role,Nghệ sĩ xiếc,https://vi.wikipedia.org/wiki/Ph%C3%B9ng_Minh_C%C6%B0%C6%A1ng,verified,2026-12-17,,,Nghệ sĩ xiếc
+PER_3642,aliases,"Dũng Đê Tiện, Cù Trọng Xoay, Dũng DT",https://vi.wikipedia.org/wiki/D%C5%A9ng_DT,verified,2026-12-17,,,"Dũng Đê Tiện, Cù Trọng Xoay, Dũng DT"
+PER_3642,birth_date,1981-10-05,https://vi.wikipedia.org/wiki/D%C5%A9ng_DT,verified,2026-12-17,,,"5 tháng 10, 1981 (45 tuổi) Hà Nam Ninh, Việt Nam"
+PER_3642,legal_name,Đinh Tiến Dũng,https://vi.wikipedia.org/wiki/D%C5%A9ng_DT,verified,2026-12-17,,,Đinh Tiến Dũng
+PER_3642,role,"Diễn viên, Nghệ sĩ hài, Người dẫn chương trình, Nhà biên kịch",https://vi.wikipedia.org/wiki/D%C5%A9ng_DT,verified,2026-12-17,,,"Diễn viên, Nghệ sĩ hài, Người dẫn chương trình, Nhà biên kịch"
+PER_3642,stage_name,Dũng DT,https://vtv.vn/anh-tai-dung-dt-toi-choi-mot-chut-thoi-roi-lai-ve-100260508103604207.htm,verified,2026-12-17,,,Dũng DT
+PER_3645,birth_date,1991,https://vi.wikipedia.org/wiki/Ch%E1%BB%8B_%C4%91%E1%BA%B9p_%C4%91%E1%BA%A1p_gi%C3%B3_r%E1%BA%BD_s%C3%B3ng_(m%C3%B9a_2),verified,2026-12-17,,,Maitinhvi
+PER_3645,role,Vũ công,https://vi.wikipedia.org/wiki/Ch%E1%BB%8B_%C4%91%E1%BA%B9p_%C4%91%E1%BA%A1p_gi%C3%B3_r%E1%BA%BD_s%C3%B3ng_(m%C3%B9a_2),verified,2026-12-17,,,Maitinhvi
+PER_3649,birth_date,1979-03-11,https://vi.wikipedia.org/wiki/Nguy%E1%BB%85n_Th%C3%BAy_Hi%E1%BB%81n_(v%E1%BA%ADn_%C4%91%E1%BB%99ng_vi%C3%AAn),verified,2026-12-17,,,"11 tháng 3, 1979 (47 tuổi) Gia Lâm, Hà Nội, Việt Nam"
+PER_3649,legal_name,Nguyễn Thúy Hiền,https://vi.wikipedia.org/wiki/Nguy%E1%BB%85n_Th%C3%BAy_Hi%E1%BB%81n_(v%E1%BA%ADn_%C4%91%E1%BB%99ng_vi%C3%AAn),verified,2026-12-17,,,Nguyễn Thúy Hiền
+PER_3649,role,Vận động viên wushu,https://vi.wikipedia.org/wiki/Nguy%E1%BB%85n_Th%C3%BAy_Hi%E1%BB%81n_(v%E1%BA%ADn_%C4%91%E1%BB%99ng_vi%C3%AAn),verified,2026-12-17,,,Vận động viên wushu
+PER_3652,birth_date,1993,https://vi.wikipedia.org/wiki/Anh_trai_v%C6%B0%E1%BB%A3t_ng%C3%A0n_ch%C3%B4ng_gai_(m%C3%B9a_2),verified,2026-12-17,,,Toki Thành Thỏ
+PER_3652,role,"Ca sĩ, Rapper",https://vi.wikipedia.org/wiki/Anh_trai_v%C6%B0%E1%BB%A3t_ng%C3%A0n_ch%C3%B4ng_gai_(m%C3%B9a_2),verified,2026-12-17,,,Toki Thành Thỏ
+PER_3653,birth_date,1986,https://vi.wikipedia.org/wiki/Anh_trai_v%C6%B0%E1%BB%A3t_ng%C3%A0n_ch%C3%B4ng_gai_(m%C3%B9a_2),verified,2026-12-17,,,Tùng Mint
+PER_3653,role,"Vũ công, Diễn viên",https://vi.wikipedia.org/wiki/Anh_trai_v%C6%B0%E1%BB%A3t_ng%C3%A0n_ch%C3%B4ng_gai_(m%C3%B9a_2),verified,2026-12-17,,,Tùng Mint
+PER_3654,birth_date,1996,https://vi.wikipedia.org/wiki/Anh_trai_v%C6%B0%E1%BB%A3t_ng%C3%A0n_ch%C3%B4ng_gai_(m%C3%B9a_2),verified,2026-12-17,,,Lê Xuân Tiền
+PER_3654,role,"Diễn viên, Người mẫu",https://vi.wikipedia.org/wiki/Anh_trai_v%C6%B0%E1%BB%A3t_ng%C3%A0n_ch%C3%B4ng_gai_(m%C3%B9a_2),verified,2026-12-17,,,Lê Xuân Tiền
+PER_3656,birth_date,1978-12-05,https://vi.wikipedia.org/wiki/%C4%90%E1%BA%A1i_Ngh%C4%A9a_(di%E1%BB%85n_vi%C3%AAn),verified,2026-12-17,,,"Bùi Đại Nghĩa 5 tháng 12, 1978 (48 tuổi) Thành phố Hồ Chí Minh, Việt Nam"
+PER_3656,legal_name,Bùi Đại Nghĩa,https://vi.wikipedia.org/wiki/%C4%90%E1%BA%A1i_Ngh%C4%A9a_(di%E1%BB%85n_vi%C3%AAn),verified,2026-12-17,,,Bùi Đại Nghĩa
+PER_3656,role,"Diễn viên, Người dẫn chương trình",https://vi.wikipedia.org/wiki/%C4%90%E1%BA%A1i_Ngh%C4%A9a_(di%E1%BB%85n_vi%C3%AAn),verified,2026-12-17,,,"Diễn viên, Người dẫn chương trình"
+PER_3669,aliases,"No.1, Cường 1, Độc Cô Cầu Bại",https://vi.wikipedia.org/wiki/Nguy%E1%BB%85n_Tr%E1%BA%A7n_Duy_Nh%E1%BA%A5t,verified,2026-12-17,,,"No.1, Cường 1, Độc Cô Cầu Bại"
+PER_3669,birth_date,1989-03-21,https://vi.wikipedia.org/wiki/Nguy%E1%BB%85n_Tr%E1%BA%A7n_Duy_Nh%E1%BA%A5t,verified,2026-12-17,,,"21 tháng 3, 1989 (37 tuổi) Nha Trang, Phú Khánh, Việt Nam"
+PER_3669,hometown,"Quảng Ngãi, Việt Nam",https://vi.wikipedia.org/wiki/Nguy%E1%BB%85n_Tr%E1%BA%A7n_Duy_Nh%E1%BA%A5t,verified,2026-12-17,,,"quê quán Quảng Ngãi, Việt Nam"
+PER_3669,legal_name,Nguyễn Trần Duy Nhất,https://vi.wikipedia.org/wiki/Nguy%E1%BB%85n_Tr%E1%BA%A7n_Duy_Nh%E1%BA%A5t,verified,2026-12-17,,,Nguyễn Trần Duy Nhất
+PER_3669,role,Võ sĩ,https://vi.wikipedia.org/wiki/Nguy%E1%BB%85n_Tr%E1%BA%A7n_Duy_Nh%E1%BA%A5t,verified,2026-12-17,,,Võ sĩ
+PER_3674,birth_date,1986,https://vi.wikipedia.org/wiki/Anh_trai_v%C6%B0%E1%BB%A3t_ng%C3%A0n_ch%C3%B4ng_gai_(m%C3%B9a_1),verified,2026-12-17,,,Đỗ Hoàng Hiệp
+PER_3674,role,"Ca sĩ, Nhạc sĩ",https://vi.wikipedia.org/wiki/Anh_trai_v%C6%B0%E1%BB%A3t_ng%C3%A0n_ch%C3%B4ng_gai_(m%C3%B9a_1),verified,2026-12-17,,,Đỗ Hoàng Hiệp
+PER_3695,birth_date,1970-10-09,https://vi.wikipedia.org/wiki/Nguy%E1%BB%85n_H%E1%BB%93ng_S%C6%A1n,verified,2026-12-17,,,"9 tháng 10, 1970 (56 tuổi)"
+PER_3695,hometown,"Hà Nội, Việt Nam Dân chủ Cộng hòa (nơi sinh)",https://vi.wikipedia.org/wiki/Nguy%E1%BB%85n_H%E1%BB%93ng_S%C6%A1n,verified,2026-12-17,,,"nơi sinh Hà Nội, Việt Nam Dân chủ Cộng hòa"
+PER_3695,legal_name,Nguyễn Sỹ Sơn,https://vi.wikipedia.org/wiki/Nguy%E1%BB%85n_H%E1%BB%93ng_S%C6%A1n,verified,2026-12-17,,,Nguyễn Sỹ Sơn
+PER_3695,role,Cầu thủ bóng đá,https://vi.wikipedia.org/wiki/Anh_trai_v%C6%B0%E1%BB%A3t_ng%C3%A0n_ch%C3%B4ng_gai_(m%C3%B9a_1),verified,2026-12-17,,,Hồng Sơn
+PER_3716,aliases,Bex,https://vtv.vn/lo-trinh-khung-cho-nhom-nhac-nam-buoc-ra-tu-tan-binh-toan-nang-100260120235524331.htm,verified,2026-12-17,,,Bex
+PER_3716,birth_date,2000-06-23,https://vi.wikipedia.org/wiki/T%C3%A2n_binh_to%C3%A0n_n%C4%83ng_(m%C3%B9a_1),verified,2026-12-17,,,Cường Bạch
+PER_3716,hometown,Nghệ An,https://vi.wikipedia.org/wiki/T%C3%A2n_binh_to%C3%A0n_n%C4%83ng_(m%C3%B9a_1),verified,2026-12-17,,,Cường Bạch
+PER_3716,legal_name,Bạch Hồng Cường,https://vi.wikipedia.org/wiki/T%C3%A2n_binh_to%C3%A0n_n%C4%83ng_(m%C3%B9a_1),verified,2026-12-17,,,Cường Bạch
+PER_3716,role,Thành viên nhóm UPRIZE,https://vtv.vn/lo-trinh-khung-cho-nhom-nhac-nam-buoc-ra-tu-tan-binh-toan-nang-100260120235524331.htm,verified,2026-12-17,,,Thành viên nhóm UPRIZE
+PER_3717,aliases,PN,https://vtv.vn/lo-trinh-khung-cho-nhom-nhac-nam-buoc-ra-tu-tan-binh-toan-nang-100260120235524331.htm,verified,2026-12-17,,,PN
+PER_3717,birth_date,2005-12-12,https://vi.wikipedia.org/wiki/T%C3%A2n_binh_to%C3%A0n_n%C4%83ng_(m%C3%B9a_1),verified,2026-12-17,,,Phúc Nguyên
+PER_3717,hometown,Lâm Đồng,https://vi.wikipedia.org/wiki/T%C3%A2n_binh_to%C3%A0n_n%C4%83ng_(m%C3%B9a_1),verified,2026-12-17,,,Phúc Nguyên
+PER_3717,legal_name,Nguyễn Thanh Phúc Nguyên,https://vi.wikipedia.org/wiki/T%C3%A2n_binh_to%C3%A0n_n%C4%83ng_(m%C3%B9a_1),verified,2026-12-17,,,Phúc Nguyên
+PER_3717,role,Thành viên nhóm UPRIZE,https://vtv.vn/lo-trinh-khung-cho-nhom-nhac-nam-buoc-ra-tu-tan-binh-toan-nang-100260120235524331.htm,verified,2026-12-17,,,Thành viên nhóm UPRIZE
+PER_3719,aliases,Swan Nguyễn,https://hoahoctro.tienphong.vn/tan-binh-toan-nang-ngua-chien-huu-son-dat-diem-9-giong-hat-la-ai-post1754545.tpo,verified,2026-12-17,,,Swan Nguyễn
+PER_3719,birth_date,2002,https://hoahoctro.tienphong.vn/tan-binh-toan-nang-ngua-chien-huu-son-dat-diem-9-giong-hat-la-ai-post1754545.tpo,verified,2026-12-17,,,2002
+PER_3719,hometown,Thanh Hóa,https://vi.wikipedia.org/wiki/T%C3%A2n_binh_to%C3%A0n_n%C4%83ng_(m%C3%B9a_1),verified,2026-12-17,,,Swan Nguyễn
+PER_3719,legal_name,Nguyễn Hữu Sơn,https://hoahoctro.tienphong.vn/tan-binh-toan-nang-ngua-chien-huu-son-dat-diem-9-giong-hat-la-ai-post1754545.tpo,verified,2026-12-17,,,Nguyễn Hữu Sơn
+PER_3719,role,Nghệ sĩ solo,https://dantri.com.vn/giai-tri/nhom-nhac-nam-7-thanh-vien-chinh-thuc-ra-mat-sau-tan-binh-toan-nang-20260121115149175.htm,verified,2026-12-17,,,Nghệ sĩ solo
+PER_3720,aliases,LAVM,https://vtv.vn/lo-trinh-khung-cho-nhom-nhac-nam-buoc-ra-tu-tan-binh-toan-nang-100260120235524331.htm,verified,2026-12-17,,,LAVM
+PER_3720,birth_date,2005-10-21,https://vi.wikipedia.org/wiki/T%C3%A2n_binh_to%C3%A0n_n%C4%83ng_(m%C3%B9a_1),verified,2026-12-17,,,Lâm Anh
+PER_3720,hometown,Hà Nội,https://vi.wikipedia.org/wiki/T%C3%A2n_binh_to%C3%A0n_n%C4%83ng_(m%C3%B9a_1),verified,2026-12-17,,,Lâm Anh
+PER_3720,legal_name,Nguyễn Lâm Anh,https://vi.wikipedia.org/wiki/T%C3%A2n_binh_to%C3%A0n_n%C4%83ng_(m%C3%B9a_1),verified,2026-12-17,,,Lâm Anh
+PER_3720,role,Thành viên nhóm UPRIZE,https://vtv.vn/lo-trinh-khung-cho-nhom-nhac-nam-buoc-ra-tu-tan-binh-toan-nang-100260120235524331.htm,verified,2026-12-17,,,Thành viên nhóm UPRIZE
+PER_3731,aliases,O.D,https://vtv.vn/lo-trinh-khung-cho-nhom-nhac-nam-buoc-ra-tu-tan-binh-toan-nang-100260120235524331.htm,verified,2026-12-17,,,O.D
+PER_3731,birth_date,2005-07-23,https://vi.wikipedia.org/wiki/T%C3%A2n_binh_to%C3%A0n_n%C4%83ng_(m%C3%B9a_1),verified,2026-12-17,,,Đức Duy
+PER_3731,hometown,Hà Nội,https://vi.wikipedia.org/wiki/T%C3%A2n_binh_to%C3%A0n_n%C4%83ng_(m%C3%B9a_1),verified,2026-12-17,,,Đức Duy
+PER_3731,legal_name,Đặng Đức Duy,https://vi.wikipedia.org/wiki/T%C3%A2n_binh_to%C3%A0n_n%C4%83ng_(m%C3%B9a_1),verified,2026-12-17,,,Đức Duy
+PER_3731,role,Thành viên nhóm UPRIZE,https://vtv.vn/lo-trinh-khung-cho-nhom-nhac-nam-buoc-ra-tu-tan-binh-toan-nang-100260120235524331.htm,verified,2026-12-17,,,Thành viên nhóm UPRIZE
+PER_3806,birth_date,1990,https://vi.wikipedia.org/wiki/Ch%E1%BB%8B_%C4%91%E1%BA%B9p_%C4%91%E1%BA%A1p_gi%C3%B3_r%E1%BA%BD_s%C3%B3ng_(m%C3%B9a_2),verified,2026-12-17,,,Vũ Ngọc Anh
+PER_3806,role,"Ca sĩ, Diễn viên",https://vi.wikipedia.org/wiki/Ch%E1%BB%8B_%C4%91%E1%BA%B9p_%C4%91%E1%BA%A1p_gi%C3%B3_r%E1%BA%BD_s%C3%B3ng_(m%C3%B9a_2),verified,2026-12-17,,,Vũ Ngọc Anh
+PER_3808,birth_date,1983,https://vi.wikipedia.org/wiki/Ch%E1%BB%8B_%C4%91%E1%BA%B9p_%C4%91%E1%BA%A1p_gi%C3%B3_r%E1%BA%BD_s%C3%B3ng_(m%C3%B9a_2),verified,2026-12-17,,,Thu Ngọc
+PER_3808,role,Ca sĩ,https://vi.wikipedia.org/wiki/Ch%E1%BB%8B_%C4%91%E1%BA%B9p_%C4%91%E1%BA%A1p_gi%C3%B3_r%E1%BA%BD_s%C3%B3ng_(m%C3%B9a_2),verified,2026-12-17,,,Thu Ngọc
+PER_3919,birth_date,1996-12-02,https://vi.wikipedia.org/wiki/Qu%E1%BB%B3nh_Anh_Shyn,verified,2026-12-17,,,"Phí Quỳnh Anh 2 tháng 12, 1996 (30 tuổi) Hà Nội, Việt Nam"
+PER_3919,legal_name,Phí Quỳnh Anh,https://vi.wikipedia.org/wiki/Qu%E1%BB%B3nh_Anh_Shyn,verified,2026-12-17,,,Phí Quỳnh Anh
+PER_3919,role,"Fashionista, Người mẫu, Diễn viên",https://vi.wikipedia.org/wiki/Qu%E1%BB%B3nh_Anh_Shyn,verified,2026-12-17,,,"Fashionista, Người mẫu, Diễn viên"
+PER_3921,birth_date,2003,https://vi.wikipedia.org/wiki/Tinh_h%C3%A0_%22say_hi%22_(m%C3%B9a_1),verified,2026-12-17,,,Dang Hong Hai
+PER_3921,role,Ca sĩ,https://vi.wikipedia.org/wiki/Tinh_h%C3%A0_%22say_hi%22_(m%C3%B9a_1),verified,2026-12-17,,,Dang Hong Hai
+PER_3993,birth_date,1983-08-13,https://vi.wikipedia.org/wiki/Thanh_Ng%E1%BB%8Dc_(ca_s%C4%A9),verified,2026-12-17,,,"Lê Thanh Ngọc 13 tháng 8, 1983 (43 tuổi) Thành phố Hồ Chí Minh, Việt Nam"
+PER_3993,role,"Ca sĩ, Diễn viên, Người dẫn chương trình",https://vi.wikipedia.org/wiki/Thanh_Ng%E1%BB%8Dc_(ca_s%C4%A9),verified,2026-12-17,,,"Ca sĩ, Diễn viên, Người dẫn chương trình"
+PER_4000,birth_date,1984-04-15,https://vi.wikipedia.org/wiki/Y%E1%BA%BFn_Trang,verified,2026-12-17,,,"Nguyễn Yến Trang 15 tháng 4, 1984 (42 tuổi) Thành phố Hồ Chí Minh, Việt Nam"
+PER_4000,hometown,"Thành phố Hồ Chí Minh, Việt Nam",https://vi.wikipedia.org/wiki/Y%E1%BA%BFn_Trang,verified,2026-12-17,,,"nguyên quán Thành phố Hồ Chí Minh, Việt Nam"
+PER_4000,legal_name,Nguyễn Yến Trang,https://vi.wikipedia.org/wiki/Y%E1%BA%BFn_Trang,verified,2026-12-17,,,Nguyễn Yến Trang
+PER_4000,role,Ca sĩ Diễn viên người dẫn chương trình,https://vi.wikipedia.org/wiki/Y%E1%BA%BFn_Trang,verified,2026-12-17,,,Ca sĩ Diễn viên người dẫn chương trình
+PER_4093,birth_date,2003,https://vi.wikipedia.org/wiki/Anh_trai_%22say_hi%22_(m%C3%B9a_2),verified,2026-12-17,,,Ryn Lee
+PER_4093,role,Ca sĩ,https://vi.wikipedia.org/wiki/Anh_trai_%22say_hi%22_(m%C3%B9a_2),verified,2026-12-17,,,Ryn Lee
+PER_4237,birth_date,1978-02-04,https://vi.wikipedia.org/wiki/%C4%90oan_Trang,verified,2026-12-17,,,"Cao Thị Đoan Trang 4 tháng 2, 1978 (48 tuổi) Đồng Nai, Việt Nam"
+PER_4237,hometown,"Thành phố Hồ Chí Minh, Việt Nam",https://vi.wikipedia.org/wiki/%C4%90oan_Trang,verified,2026-12-17,,,"nguyên quán Thành phố Hồ Chí Minh, Việt Nam"
+PER_4237,role,"Ca sĩ, Diễn viên, Người dẫn chương trình, Vũ công",https://vi.wikipedia.org/wiki/%C4%90oan_Trang,verified,2026-12-17,,,"Ca sĩ, Diễn viên, Người dẫn chương trình, Vũ công"
+PER_4238,birth_date,1992,https://vi.wikipedia.org/wiki/Ch%E1%BB%8B_%C4%91%E1%BA%B9p_%C4%91%E1%BA%A1p_gi%C3%B3_r%E1%BA%BD_s%C3%B3ng_(m%C3%B9a_1),verified,2026-12-17,,,MLee
+PER_4238,role,"Ca sĩ, Vũ công, Rapper",https://vi.wikipedia.org/wiki/Ch%E1%BB%8B_%C4%91%E1%BA%B9p_%C4%91%E1%BA%A1p_gi%C3%B3_r%E1%BA%BD_s%C3%B3ng_(m%C3%B9a_1),verified,2026-12-17,,,MLee
+PER_4239,birth_date,1986-01-26,https://vi.wikipedia.org/wiki/T%C3%BA_Vi,verified,2026-12-17,,,"Lê Thị Tú Vi 26 tháng 1, 1986 (40 tuổi) Thành phố Hồ Chí Minh, Việt Nam"
+PER_4239,role,"Diễn viên, Ca sĩ",https://vi.wikipedia.org/wiki/T%C3%BA_Vi,verified,2026-12-17,,,"Diễn viên, Ca sĩ"
+PER_4240,birth_date,1992,https://vi.wikipedia.org/wiki/Ch%E1%BB%8B_%C4%91%E1%BA%B9p_%C4%91%E1%BA%A1p_gi%C3%B3_r%E1%BA%BD_s%C3%B3ng_(m%C3%B9a_1),verified,2026-12-17,,,Hà Kino
+PER_4240,role,Người mẫu,https://vi.wikipedia.org/wiki/Ch%E1%BB%8B_%C4%91%E1%BA%B9p_%C4%91%E1%BA%A1p_gi%C3%B3_r%E1%BA%BD_s%C3%B3ng_(m%C3%B9a_1),verified,2026-12-17,,,Hà Kino
+PER_4241,birth_date,1988-09-07,https://vi.wikipedia.org/wiki/Qu%E1%BB%B3nh_Nga,verified,2026-12-17,,,"Phạm Thị Quỳnh Nga 7 tháng 9, 1988 (38 tuổi) Hà Nội, Việt Nam"
+PER_4241,legal_name,Phạm Thị Quỳnh Nga,https://vi.wikipedia.org/wiki/Qu%E1%BB%B3nh_Nga,verified,2026-12-17,,,Phạm Thị Quỳnh Nga
+PER_4241,role,"Diễn viên, Ca sĩ, Người dẫn chương trình",https://vi.wikipedia.org/wiki/Qu%E1%BB%B3nh_Nga,verified,2026-12-17,,,"Diễn viên, Ca sĩ, Người dẫn chương trình"
+PER_4295,birth_date,1992-05-15,https://vi.wikipedia.org/wiki/H'Hen_Ni%C3%AA,verified,2026-12-17,,,"15 tháng 5, 1992 (34 tuổi) Đắk Lắk, Việt Nam"
+PER_4295,role,"Người mẫu, Nhân vật truyền hình",https://vi.wikipedia.org/wiki/H'Hen_Ni%C3%AA,verified,2026-12-17,,,"Người mẫu, Nhân vật truyền hình"
+PER_4350,birth_date,1999,https://vi.wikipedia.org/wiki/Tinh_h%C3%A0_%22say_hi%22_(m%C3%B9a_1),verified,2026-12-17,,,Xuân Định KY
+PER_4350,role,"Ca sĩ, Nhạc sĩ, Nhà sản xuất âm nhạc",https://vi.wikipedia.org/wiki/Tinh_h%C3%A0_%22say_hi%22_(m%C3%B9a_1),verified,2026-12-17,,,Xuân Định KY
+PER_4396,birth_date,2001,https://vi.wikipedia.org/wiki/Tinh_h%C3%A0_%22say_hi%22_(m%C3%B9a_1),verified,2026-12-17,,,Ivan
+PER_4396,role,Ca sĩ,https://vi.wikipedia.org/wiki/Tinh_h%C3%A0_%22say_hi%22_(m%C3%B9a_1),verified,2026-12-17,,,Ivan
+PER_4397,aliases,Vương Thiên Minh,https://vi.wikipedia.org/wiki/Thi%C3%AAn_Minh,verified,2026-12-17,,,Vương Thiên Minh
+PER_4397,birth_date,1990-07-19,https://vi.wikipedia.org/wiki/Thi%C3%AAn_Minh,verified,2026-12-17,,,"Vương Bảo Trung 19 tháng 7, 1990 (36 tuổi) Kiên Giang, Việt Nam"
+PER_4397,legal_name,Vương Bảo Trung,https://vi.wikipedia.org/wiki/Thi%C3%AAn_Minh,verified,2026-12-17,,,Vương Bảo Trung
+PER_4397,role,"Ca sĩ, Nhiếp ảnh gia, Diễn viên, VJ",https://vi.wikipedia.org/wiki/Thi%C3%AAn_Minh,verified,2026-12-17,,,"Ca sĩ, Nhiếp ảnh gia, Diễn viên, VJ"
+PER_4398,birth_date,1983-01-27,https://vi.wikipedia.org/wiki/Th%C3%A0nh_Trung_(ng%C6%B0%E1%BB%9Di_d%E1%BA%ABn_ch%C6%B0%C6%A1ng_tr%C3%ACnh),verified,2026-12-17,,,"Võ Thành Trung 27 tháng 1, 1983 (43 tuổi) Hà Nội, Việt Nam"
+PER_4398,hometown,"Quảng Ngãi, Việt Nam",https://vi.wikipedia.org/wiki/Th%C3%A0nh_Trung_(ng%C6%B0%E1%BB%9Di_d%E1%BA%ABn_ch%C6%B0%C6%A1ng_tr%C3%ACnh),verified,2026-12-17,,,"quê quán Quảng Ngãi, Việt Nam"
+PER_4398,legal_name,Võ Thành Trung,https://vi.wikipedia.org/wiki/Th%C3%A0nh_Trung_(ng%C6%B0%E1%BB%9Di_d%E1%BA%ABn_ch%C6%B0%C6%A1ng_tr%C3%ACnh),verified,2026-12-17,,,Võ Thành Trung
+PER_4398,role,Người dẫn chương trình Diễn viên,https://vi.wikipedia.org/wiki/Th%C3%A0nh_Trung_(ng%C6%B0%E1%BB%9Di_d%E1%BA%ABn_ch%C6%B0%C6%A1ng_tr%C3%ACnh),verified,2026-12-17,,,Người dẫn chương trình Diễn viên
+PER_4399,aliases,Dylan,https://vtv.vn/lo-trinh-khung-cho-nhom-nhac-nam-buoc-ra-tu-tan-binh-toan-nang-100260120235524331.htm,verified,2026-12-17,,,Dylan
+PER_4399,birth_date,2003-04-30,https://vi.wikipedia.org/wiki/T%C3%A2n_binh_to%C3%A0n_n%C4%83ng_(m%C3%B9a_1),verified,2026-12-17,,,Duy Lân
+PER_4399,hometown,Hà Nội,https://vi.wikipedia.org/wiki/T%C3%A2n_binh_to%C3%A0n_n%C4%83ng_(m%C3%B9a_1),verified,2026-12-17,,,Duy Lân
+PER_4399,legal_name,Lê Duy Lân,https://vi.wikipedia.org/wiki/T%C3%A2n_binh_to%C3%A0n_n%C4%83ng_(m%C3%B9a_1),verified,2026-12-17,,,Duy Lân
+PER_4399,role,Thành viên nhóm UPRIZE,https://vtv.vn/lo-trinh-khung-cho-nhom-nhac-nam-buoc-ra-tu-tan-binh-toan-nang-100260120235524331.htm,verified,2026-12-17,,,Thành viên nhóm UPRIZE
+PER_4400,birth_date,1972-10-09,https://vi.wikipedia.org/wiki/Thu_Ph%C6%B0%C6%A1ng,verified,2026-12-17,,,"Nguyễn Thị Thu Phương 9 tháng 10, 1972 (54 tuổi) Kiến An, Hải Phòng, Việt Nam Dân chủ Cộng hòa"
+PER_4400,legal_name,Thu Phương,https://vi.wikipedia.org/wiki/Thu_Ph%C6%B0%C6%A1ng,verified,2026-12-17,,,Thu Phương
+PER_4400,role,"Ca sĩ, nhà sản xuất thu âm",https://vi.wikipedia.org/wiki/Thu_Ph%C6%B0%C6%A1ng,verified,2026-12-17,,,"Ca sĩ, nhà sản xuất thu âm"
+PER_4401,aliases,Dâu,https://vi.wikipedia.org/wiki/Kh%E1%BB%95ng_T%C3%BA_Qu%E1%BB%B3nh,verified,2026-12-17,,,Dâu
+PER_4401,birth_date,1991-11-22,https://vi.wikipedia.org/wiki/Kh%E1%BB%95ng_T%C3%BA_Qu%E1%BB%B3nh,verified,2026-12-17,,,"Khổng Tú Quỳnh 22 tháng 11, 1991 (35 tuổi) Thành phố Hồ Chí Minh, Việt Nam"
+PER_4401,hometown,"Thành phố Hồ Chí Minh, Việt Nam",https://vi.wikipedia.org/wiki/Kh%E1%BB%95ng_T%C3%BA_Qu%E1%BB%B3nh,verified,2026-12-17,,,"nguyên quán Thành phố Hồ Chí Minh, Việt Nam"
+PER_4401,legal_name,Khổng Tú Quỳnh,https://vi.wikipedia.org/wiki/Kh%E1%BB%95ng_T%C3%BA_Qu%E1%BB%B3nh,verified,2026-12-17,,,Khổng Tú Quỳnh
+PER_4401,role,"Ca sĩ, Diễn viên",https://vi.wikipedia.org/wiki/Kh%E1%BB%95ng_T%C3%BA_Qu%E1%BB%B3nh,verified,2026-12-17,,,"Ca sĩ, Diễn viên"
+PER_4402,aliases,Cherry,https://vi.wikipedia.org/wiki/Di%E1%BB%87u_Nhi,verified,2026-12-17,,,Cherry
+PER_4402,birth_date,1991-05-21,https://vi.wikipedia.org/wiki/Di%E1%BB%87u_Nhi,verified,2026-12-17,,,"Trần Thị Diệu Nhi 21 tháng 5, 1991 (35 tuổi) Mũi Né, Thuận Hải, Việt Nam (nay là Lâm Đồng)"
+PER_4402,hometown,Phan Thiết,https://vi.wikipedia.org/wiki/Di%E1%BB%87u_Nhi,verified,2026-12-17,,,quê quán Phan Thiết
+PER_4402,legal_name,Trần Thị Diệu Nhi,https://vi.wikipedia.org/wiki/Di%E1%BB%87u_Nhi,verified,2026-12-17,,,Trần Thị Diệu Nhi
+PER_4402,role,"Diễn viên, Nghệ sĩ hài, Người dẫn chương trình",https://vi.wikipedia.org/wiki/Di%E1%BB%87u_Nhi,verified,2026-12-17,,,"Diễn viên, Nghệ sĩ hài, Người dẫn chương trình"
+PER_4403,birth_date,1985-12-29,https://vi.wikipedia.org/wiki/V%C3%A2n_Hugo,verified,2026-12-17,,,"Nguyễn Thanh Vân 29 tháng 12, 1985 (40 tuổi) Hà Nội, Việt Nam"
+PER_4403,legal_name,Nguyễn Thanh Vân,https://vi.wikipedia.org/wiki/V%C3%A2n_Hugo,verified,2026-12-17,,,Nguyễn Thanh Vân
+PER_4403,role,"Diễn viên, Người dẫn chương trình",https://vi.wikipedia.org/wiki/V%C3%A2n_Hugo,verified,2026-12-17,,,"Diễn viên, Người dẫn chương trình"
+PER_4404,birth_date,1964-06-20,https://vi.wikipedia.org/wiki/Ng%E1%BB%8Dc_%C3%81nh,verified,2026-12-17,,,"Trương Thị Ngọc Ánh 20 tháng 6, 1964 (62 tuổi) Sài Gòn, Việt Nam Cộng hòa"
+PER_4404,hometown,"Quảng Nam, Việt Nam",https://vi.wikipedia.org/wiki/Ng%E1%BB%8Dc_%C3%81nh,verified,2026-12-17,,,"quê quán Quảng Nam, Việt Nam"
+PER_4404,legal_name,Trương Thị Ngọc Ánh,https://vi.wikipedia.org/wiki/Ng%E1%BB%8Dc_%C3%81nh,verified,2026-12-17,,,Trương Thị Ngọc Ánh
+PER_4404,role,Ca sĩ,https://vi.wikipedia.org/wiki/Ng%E1%BB%8Dc_%C3%81nh,verified,2026-12-17,,,Ca sĩ
+PER_4405,birth_date,1991-07-05,https://vi.wikipedia.org/wiki/Miu_L%C3%AA,verified,2026-12-17,,,"Lê Ánh Nhật 5 tháng 7, 1991 (35 tuổi) Thuận Hải, Việt Nam"
+PER_4405,hometown,"Huế, Việt Nam",https://vi.wikipedia.org/wiki/Miu_L%C3%AA,verified,2026-12-17,,,"quê quán Huế, Việt Nam"
+PER_4405,legal_name,Lê Ánh Nhật,https://vi.wikipedia.org/wiki/Miu_L%C3%AA,verified,2026-12-17,,,Lê Ánh Nhật
+PER_4405,role,"Ca sĩ, Diễn viên",https://vi.wikipedia.org/wiki/Miu_L%C3%AA,verified,2026-12-17,,,"Ca sĩ, Diễn viên"
+PER_N976ED7FDCCAF,birth_date,1997-08-28,https://vi.wikipedia.org/wiki/Otis_(di%E1%BB%85n_vi%C3%AAn),verified,2026-12-17,,,"Đỗ Nhật Trường 28 tháng 8, 1997 (29 tuổi) Phan Thiết, Bình Thuận, Việt Nam"
+PER_N976ED7FDCCAF,hometown,"Thành phố Hồ Chí Minh, Việt Nam",https://vi.wikipedia.org/wiki/Otis_(di%E1%BB%85n_vi%C3%AAn),verified,2026-12-17,,,"nguyên quán Thành phố Hồ Chí Minh, Việt Nam"
+PER_N976ED7FDCCAF,legal_name,Đỗ Nhật Trường,https://vi.wikipedia.org/wiki/Otis_(di%E1%BB%85n_vi%C3%AAn),verified,2026-12-17,,,Đỗ Nhật Trường
+PER_N976ED7FDCCAF,role,"Diễn viên, Ca sĩ",https://vi.wikipedia.org/wiki/Otis_(di%E1%BB%85n_vi%C3%AAn),verified,2026-12-17,,,"Diễn viên, Ca sĩ"

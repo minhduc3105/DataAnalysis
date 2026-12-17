@@ -113,8 +113,7 @@ def backfill_web_images(session, limit):
         MATCH (d:Document)
         WHERE (d.platform = 'web' OR (d.platform IS NULL AND d.document_id STARTS WITH 'DOC_WEB_'))
           AND d.url IS NOT NULL AND d.url <> ''
-          AND any(field IN ['image_url', 'image_source_url', 'image_credit', 'image_license']
-                  WHERE coalesce(d[field], '') = '')
+          AND coalesce(d.image_url, '') = ''
           AND (d.web_image_checked_at IS NULL OR d.web_image_checked_at < datetime() - duration('P7D'))
         RETURN d.document_id AS id, d.url AS url
         ORDER BY d.published_at DESC, d.document_id

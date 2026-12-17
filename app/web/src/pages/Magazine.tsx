@@ -1,7 +1,7 @@
 import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, ExternalLink, FileText, Newspaper, RotateCcw } from 'lucide-react'
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
-import { api, type MagazineArticle, type MagazineBundle, type MagazineShow } from '../api'
+import { api, ApiError, type MagazineArchive, type MagazineProfile, type MagazineArticle, type MagazineBundle, type MagazineShow } from '../api'
 import { EChart } from '../components/EChart'
 import { ErrorBox, Loading } from '../components/ui'
 import { useAsync, useDebounced } from '../hooks'
@@ -61,12 +61,32 @@ function ArticleMeta({ item }: { item: MagazineArticle }) {
 
 const articleImage = (item: MagazineArticle) => item.thumbnail_url || item.image_url
 
-function ArticleMedia({ item }: { item: MagazineArticle }) {
+function ArticleMedia({ item, to, external = false }: { item: MagazineArticle; to?: string; external?: boolean }) {
   const { kind, Icon } = articleKind(item)
-  const image = articleImage(item)
+  const [loaded, setLoaded] = useState<{ id: string; url: string } | null>(null)
+  const mediaRef = useRef<HTMLAnchorElement>(null)
+  const image = articleImage(item) || (loaded?.id === item.document_id ? loaded.url : null)
   const [failedUrl, setFailedUrl] = useState<string | null>(null)
+  const documentId = item.document_id
+  const platform = item.platform
+  const existingImage = articleImage(item)
+  useEffect(() => {
+    const node = mediaRef.current
+    if (!node || platform !== 'web' || existingImage) return
+    let active = true
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return
+      observer.disconnect()
+      api.magazineThumbnail(documentId).then((result) => {
+        if (active && result.thumbnail_url) setLoaded({ id: documentId, url: result.thumbnail_url })
+      }).catch(() => {})
+    }, { rootMargin: '200px' })
+    observer.observe(node)
+    return () => { active = false; observer.disconnect() }
+  }, [documentId, platform, existingImage])
   const showImage = image && image !== failedUrl
-  return <Link to={`/article/${encodeURIComponent(item.document_id)}`} className={`mag-media mag-media--${kind} ${showImage ? 'has-image' : 'is-typographic'}`} aria-label={title(item)}>
+  return <Link ref={mediaRef} to={to || `/article/${encodeURIComponent(item.document_id)}`}
+    target={external ? '_blank' : undefined} rel={external ? 'noreferrer' : undefined} className={`mag-media mag-media--${kind} ${showImage ? 'has-image' : 'is-typographic'}`} aria-label={title(item)}>
     {showImage ? <img src={image} alt="" loading="lazy" onError={() => setFailedUrl(image)} /> : <span className="mag-media-icon" aria-hidden="true"><Icon /></span>}
   </Link>
 }
@@ -217,9 +237,13 @@ export function MagazineTrends() {
 
 export function MagazineArticlePage() {
   const { id = '' } = useParams()
-  const state = useAsync(() => api.magazineArticle(id), [id])
+  const [params] = useSearchParams()
+  const artistId = params.get('artist_id') || undefined
+  const state = useAsync(() => api.magazineArticle(id, artistId), [id, artistId])
+  const fromVideos = new URLSearchParams(params.get('archive') || '').get('section') === 'videos'
+  const archiveUrl = artistId ? `/artists/${encodeURIComponent(artistId)}?${params.get('archive') || 'section=articles'}` : '/feed'
   const item = state.data
-  return <div className="mag-page mag-article-page"><Link to="/feed" className="mag-back">← Tất cả tin</Link>{state.loading ? <Loading /> : state.error ? <ErrorBox error={state.error} /> : item && <article>
+  return <div className="mag-page mag-article-page"><Link to={archiveUrl} className="mag-back">{artistId ? (fromVideos ? '← MV & video của nghệ sĩ' : '← Bài báo của nghệ sĩ') : '← Tất cả tin'}</Link>{state.loading ? <Loading /> : state.error ? <ErrorBox error={state.error} /> : item && <article>
     <ArticleMeta item={item} /><h1>{title(item)}</h1>
     {item.summary && <p className="mag-article-summary">{item.summary}</p>}
     <div className="mag-detail-layout"><div><ArticleImage item={item} /></div>
@@ -231,7 +255,7 @@ export function MagazineArticlePage() {
       <ul className="mag-article-evidence">{item.relations.map((rel) => <li key={JSON.stringify([rel.relation_id, rel.artist_id, rel.quote])}><p><Link to={`/artists/${encodeURIComponent(rel.artist_id)}`}>{rel.artist_name}</Link> · {RELATION_LABEL[rel.relation] || rel.relation} · {rel.related_name}</p>{rel.quote && <blockquote>“{rel.quote}”</blockquote>}</li>)}</ul>
       {item.url && <a className="mag-source-link" href={item.url} target="_blank" rel="noreferrer">Đọc tài liệu gốc <ExternalLink size={17} /></a>}
     </section>
-    {!!item.related_articles?.length && <section><h2>Đọc tiếp</h2><div className="mag-related-list">{item.related_articles.map((related) => <div key={related.document_id}><p>{related.reason}</p><Link to={`/article/${encodeURIComponent(related.document_id)}`}>{title(related)}</Link><small>{related.source} · {date(related.published_at)}</small></div>)}</div></section>}
+    {!!item.related_articles?.length && <section><h2>Đọc tiếp</h2><div className="mag-related-list">{item.related_articles.map((related) => <div key={related.document_id}><p>{related.reason}</p><Link to={`/article/${encodeURIComponent(related.document_id)}${artistId ? `?${params}` : ''}`}>{title(related)}</Link><small>{related.source} · {date(related.published_at)}</small></div>)}</div></section>}
     <p className="mag-scope-note">Ngày trên trang là ngày xuất bản; ngày thu thập: {date(item.collected_at)}. Quan hệ tham gia show có thể đang chờ kiểm tra.</p>
   </article>}</div>
 }
@@ -244,7 +268,194 @@ export function MagazineArtists() {
   return <div className="mag-page mag-artists"><div className="mag-page-heading"><h1>Nghệ sĩ từ các show</h1><p>Danh sách dựa trên quan hệ thí sinh trong đồ thị; trạng thái xác minh được hiển thị cho từng người.</p></div>{shows.data && <ShowFilter shows={shows.data} value={showId} onChange={(value) => { const next = new URLSearchParams(); if (value) next.set('show_id', value); setParams(next) }} />}{artists.loading ? <Loading /> : artists.error ? <ErrorBox error={artists.error} /> : <><p className="mag-results-line"><strong>{number(artists.data?.length || 0)} nghệ sĩ</strong></p><div className="mag-artist-list">{artists.data?.map((artist) => <Link key={artist.id} to={`/artists/${encodeURIComponent(artist.id)}`}><strong>{artist.name}</strong><span>{shows.data?.filter((show) => artist.shows.includes(show.id)).map((show) => show.name).join(' · ')}</span><small>{artist.verified_shows.length ? 'Có liên kết đã xác nhận' : 'Liên kết tham gia chờ kiểm tra'}</small><ArrowUpRight size={18} /></Link>)}</div></>}</div>
 }
 
+const profileLabels = {
+  stage_name: 'Nghệ danh', legal_name: 'Tên thật', birth_date: 'Ngày sinh',
+  hometown: 'Quê quán / nơi sinh', role: 'Vai trò', aliases: 'Tên gọi khác',
+}
+const videoKinds = {
+  official_mv: 'MV chính thức', lyric: 'Lyric video', performance: 'Biểu diễn',
+  interview: 'Phỏng vấn', other: 'Video liên quan',
+}
+const videoRoles = {
+  performer: 'Thể hiện', composer: 'Sáng tác', producer: 'Sản xuất',
+  featured: 'Góp giọng', mentioned: 'Được nhắc đến',
+}
+
+function ArtistFacts({ profile }: { profile: MagazineProfile }) {
+  return <dl className="mag-profile-facts">
+    {Object.entries(profileLabels).map(([key, label]) => {
+      const field = profile.fields[key]
+      return <div key={key}>
+        <dt>{label}</dt>
+        <dd>{field.values.length ? field.values.map((claim) =>
+          <div key={JSON.stringify(claim)}>
+            <strong>{key === 'birth_date' && /^\d{4}-\d{2}-\d{2}$/.test(claim.value) ? date(claim.value) : claim.value}</strong>
+            {' · '}<a href={claim.source_url} target="_blank" rel="noreferrer">Nguồn{claim.verified_at ? ` · ${date(claim.verified_at)}` : ''}</a>
+          </div>
+        ) : field.status === 'needs_review' ? 'Đang chờ đối chiếu' : 'Chưa có dữ liệu'}
+        {field.history.some((claim) => !field.values.includes(claim)) && <details>
+          <summary>Lịch sử nguồn</summary>
+          <ul>{field.history.filter((claim) => !field.values.includes(claim)).map((claim) => <li key={JSON.stringify(claim)}>
+            {claim.value} · <a href={claim.source_url} target="_blank" rel="noreferrer">Nguồn</a>
+            {claim.verified_at && ` · ${date(claim.verified_at)}`}
+            {claim.valid_from && ` · từ ${date(claim.valid_from)}`}
+            {claim.valid_to && ` · đến ${date(claim.valid_to)}`}
+          </li>)}</ul>
+        </details>}</dd>
+      </div>
+    })}
+  </dl>
+}
+
+function ArtistArchive({ id, section }: { id: string; section: 'articles' | 'videos' }) {
+  const [params, setParams] = useSearchParams()
+  const videos = section === 'videos'
+  const keys = videos ? ['q', 'channel', 'kind', 'role', 'work_id', 'date_from', 'date_to'] : ['q', 'source', 'date_from', 'date_to']
+  const filters = Object.fromEntries(keys.map((key) => [key, params.get(key) || undefined]))
+  const [archive, setArchive] = useState<MagazineArchive>()
+  const [error, setError] = useState<unknown>()
+  const [pending, setPending] = useState(false)
+  const [attempt, retry] = useState(0)
+  const first = useAsync(() => api.magazineArchive(id, section, filters), [id, section, filters, attempt])
+  const data = archive || first.data
+
+  function update(values: Record<string, string>) {
+    const next = new URLSearchParams(params)
+    for (const [key, value] of Object.entries(values)) {
+      if (value) next.set(key, value)
+      else next.delete(key)
+    }
+    setParams(next)
+  }
+
+  async function loadMore() {
+    const cursor = data?.next_cursor
+    if (!cursor || pending) return
+    setPending(true)
+    setError(undefined)
+    try {
+      const next = await api.magazineArchive(id, section, { ...filters, cursor })
+      const items = new Map(data.items.map((item) => [item.document_id, item]))
+      next.items.forEach((item) => items.set(item.document_id, item))
+      setArchive({ ...next, items: [...items.values()] })
+    } catch (failure) {
+      setError(failure)
+    } finally {
+      setPending(false)
+    }
+  }
+
+  const select = (name: string, label: string, choices: Record<string, string>) => <label>
+    {label}<select name={name} defaultValue={filters[name] || ''}>
+      <option value="">Tất cả</option>
+      {Object.entries(choices).map(([key, value]) => <option key={key} value={key}>{value}</option>)}
+    </select>
+  </label>
+
+  return <section aria-label={videos ? 'MV và video' : 'Bài báo'}>
+    <form className="mag-profile-filters" onSubmit={(event) => {
+      event.preventDefault()
+      const values = Object.fromEntries(new FormData(event.currentTarget)) as Record<string, string>
+      update({ ...values, q: values.q.trim() })
+    }}>
+      <div className="mag-profile-search">
+        <label>Từ khóa<input name="q" type="search" defaultValue={filters.q} placeholder={videos ? 'Tiêu đề hoặc tác phẩm' : 'Tiêu đề hoặc nội dung'} /></label>
+        <button type="submit">Áp dụng</button>
+      </div>
+      <details className="mag-profile-filter-details">
+        <summary>Bộ lọc{Object.entries(filters).some(([key, value]) => key !== 'q' && value) ? ' · đang áp dụng' : ''}</summary>
+        <div>
+          <label>{videos ? 'Kênh' : 'Nguồn báo'}<input name={videos ? 'channel' : 'source'} defaultValue={filters[videos ? 'channel' : 'source']} /></label>
+          {videos && select('kind', 'Loại video', videoKinds)}
+          {videos && select('role', 'Vai trò', videoRoles)}
+          <label>Từ ngày<input name="date_from" type="date" defaultValue={filters.date_from} /></label>
+          <label>Đến ngày<input name="date_to" type="date" defaultValue={filters.date_to} /></label>
+        </div>
+      </details>
+      {Object.values(filters).some(Boolean) && <Link to={`?section=${section}`}>Xóa bộ lọc</Link>}
+    </form>
+    {videos && <p className="mag-scope-note">Lọc theo ngày phát hành nếu có, hoặc ngày đăng video.</p>}
+    {first.loading ? <Loading /> : first.error ? <div role="alert"><ErrorBox error={first.error} /><button onClick={() => retry(attempt + 1)}>Thử lại</button></div> : data && <>
+      <div className="mag-profile-counts" aria-live="polite">
+        <strong>{number(data.total)} {videos ? 'video' : 'bài báo'}</strong>
+        {data.stats && <>
+          {data.stats.official_mvs > 0
+            ? <button type="button" onClick={() => update({ kind: 'official_mv' })}>{number(data.stats.official_mvs)} MV chính thức</button>
+            : <span>0 MV chính thức</span>}
+          <details><summary>{number(data.stats.works)} tác phẩm</summary>
+            {data.works?.length ? <ul>{data.works.map((work) => <li key={work.id}>
+              <button type="button" onClick={() => update({ work_id: work.id })}>{work.name}</button>
+            </li>)}</ul> : <p>Chưa có video gắn với tác phẩm đã xác định.</p>}
+          </details>
+        </>}
+      </div>
+      {filters.work_id && <p><button type="button" onClick={() => update({ work_id: '' })}>Bỏ lọc tác phẩm</button></p>}
+      {data.total ? <ul className="mag-profile-results">{data.items.map((item) => {
+        const detail = new URLSearchParams({ artist_id: id, archive: params.toString() })
+        const articleUrl = `/article/${encodeURIComponent(item.document_id)}?${detail}`
+        const videoUrl = videos ? item.url : null
+        return <li key={item.document_id}>
+          <ArticleMedia item={item} to={videoUrl || articleUrl} external={Boolean(videoUrl)} />
+          <div>
+            <p>{item.source || 'Chưa rõ nguồn'} · {item.release_date ? `Phát hành ${date(item.release_date)}` : date(item.published_at)}</p>
+            <h3>{videos && item.url
+              ? <a href={item.url} target="_blank" rel="noreferrer">{title(item)} <ArrowUpRight size={16} /></a>
+              : <Link to={articleUrl}>{title(item)}</Link>}</h3>
+            {item.video_type && <p>{videoKinds[item.video_type as keyof typeof videoKinds]} · {item.roles?.map((role) => videoRoles[role as keyof typeof videoRoles]).join(', ')}
+              {item.video_source_url && <> · <a href={item.video_source_url} target="_blank" rel="noreferrer">Nguồn phân loại</a></>}
+            </p>}
+            {!!item.works?.length && <p>{item.works.map((work) => work.name).join(' · ')}</p>}
+            {item.summary && <p>{item.summary}</p>}
+            {!item.summary && item.excerpt && <p>“{item.excerpt}”</p>}
+          </div>
+          {videos && item.relations.length > 0 && <Link className="mag-profile-source" to={`${articleUrl}#evidence`}>Bằng chứng</Link>}
+          {!videos && item.url && <a className="mag-profile-source" href={item.url} target="_blank" rel="noreferrer">Nguồn gốc <ArrowUpRight size={14} /></a>}
+        </li>
+      })}</ul> : <p className="mag-small-empty">{Object.values(filters).some(Boolean) ? 'Không có kết quả khớp bộ lọc.' : 'Chưa có dữ liệu.'}</p>}
+      {error && <div role="alert"><ErrorBox error={error} /></div>}
+      {data.next_cursor && <button className="mag-profile-more" type="button" disabled={pending} onClick={loadMore}>
+        {pending ? 'Đang tải…' : error ? 'Thử tải lại' : 'Tải thêm'}
+      </button>}
+    </>}
+  </section>
+}
+
 export function MagazineArtistPage() {
+  const { id = '' } = useParams()
+  const [params] = useSearchParams()
+  const [attempt, retry] = useState(0)
+  const legacy = import.meta.env.VITE_ARTIST_ARCHIVE === 'false'
+  const state = useAsync(() => legacy ? Promise.resolve(null) : api.magazineProfile(id), [id, legacy, attempt])
+  const profile = state.data
+  const requested = params.get('section')
+  const section = requested === 'articles' || requested === 'videos' ? requested : 'profile'
+  if (legacy) return <LegacyArtistPage />
+  return <div className="mag-page mag-artist-page">
+    <Link to="/artists" className="mag-back">← Nghệ sĩ</Link>
+    {state.loading ? <Loading /> : state.error instanceof ApiError && state.error.status === 404
+      ? <div className="mag-empty"><h1>Không tìm thấy nghệ sĩ</h1></div>
+      : state.error ? <div role="alert"><ErrorBox error={state.error} /><button onClick={() => retry(attempt + 1)}>Thử lại</button></div>
+        : profile && <>
+          <div className="mag-page-heading"><h1>{profile.name}</h1></div>
+          <div className="mag-profile-overview">
+            <ul>
+              {profile.verification_status && <li>Hồ sơ đồ thị · {profile.verification_status}</li>}{profile.shows.map((show) => <li key={show.id}>{show.name} · {profile.verified_shows.includes(show.id) ? 'Đã xác nhận' : 'Chờ kiểm tra'}</li>)}</ul>
+            <Link to={`/entity/${encodeURIComponent(id)}`}>Xem mạng quan hệ <ArrowRight size={16} /></Link>
+          </div>
+          <nav className="mag-profile-tabs" aria-label="Nội dung hồ sơ">
+            {Object.entries({ profile: 'Hồ sơ', articles: 'Bài báo', videos: 'MV & video' }).map(([key, label]) =>
+              <Link key={key} to={key === 'profile' ? '?' : `?section=${key}`} aria-current={section === key ? 'page' : undefined}>{label}</Link>
+            )}
+          </nav>
+          {section === 'profile' ? <>
+            {profile.updated_at && <p className="mag-scope-note">Nguồn xác minh gần nhất · {date(profile.updated_at)}</p>}
+            <ArtistFacts profile={profile} />
+          </> : <ArtistArchive key={`${id}:${params}`} id={id} section={section} />}
+        </>}
+  </div>
+}
+
+function LegacyArtistPage() {
   const { id = '' } = useParams()
   const artists = useAsync(() => api.magazineArtists(), [])
   const state = useAsync(() => api.magazineArticles({ days: 90, artist_id: id, limit: 50 }), [id])
