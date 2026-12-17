@@ -209,10 +209,13 @@ class ArtistArchiveTests(unittest.TestCase):
                  relation_id="REL_P", relation="PERFORMED"),
             dict(video, document_id="DOC_YT_12345678903", title="Phỏng vấn",
                  relation_id=None),
+            dict(video, document_id="DOC_YT_12345678904", title="MV nhắc nghệ sĩ",
+                 video_type="official_mv", relation_id=None),
         ]
         videos = self.routes["/api/magazine/artists/{artist_id}/videos"]
         all_videos = videos("PER_A", cursor=None, limit=20)
-        self.assertEqual(all_videos["stats"], {"videos": 3, "official_mvs": 1, "works": 1})
+        self.assertEqual(all_videos["stats"], {"videos": 4, "official_mvs": 1, "works": 1})
+        self.assertEqual(videos("PER_A", kind="official_mv", cursor=None, limit=20)["total"], 1)
         filtered = videos("PER_A", q="tac pham", role="composer", kind="official_mv", cursor=None, limit=1)
         self.assertEqual(filtered["stats"], {"videos": 1, "official_mvs": 1, "works": 1})
         self.assertEqual(filtered["items"][0]["roles"], ["composer", "performer"])

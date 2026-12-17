@@ -63,6 +63,10 @@ def video_metadata(item):
                 release_date=item.get("release_date") or None)
 
 
+def is_artist_mv(item):
+    return item["video_type"] == "official_mv" and item["roles"] != ["mentioned"]
+
+
 def history_page(items, *, videos, q, source, kind, role, work_id, date_from, date_to, cursor, limit):
     if date_from and date_to and date_from > date_to:
         raise HTTPException(400, "Khoảng ngày không hợp lệ")
@@ -79,6 +83,8 @@ def history_page(items, *, videos, q, source, kind, role, work_id, date_from, da
             continue
         if videos:
             video_metadata(item)
+            if kind == "official_mv" and not is_artist_mv(item):
+                continue
             if (kind and item["video_type"] != kind) or (role and role not in item["roles"]):
                 continue
             if work_id and not any(work["id"] == work_id for work in item["works"]):
@@ -95,7 +101,7 @@ def history_page(items, *, videos, q, source, kind, role, work_id, date_from, da
     if videos:
         result["stats"] = {
             "videos": len(filtered),
-            "official_mvs": sum(item["video_type"] == "official_mv" for _, item in filtered),
+            "official_mvs": sum(is_artist_mv(item) for _, item in filtered),
             "works": len({work["id"] for _, item in filtered for work in item["works"]}),
         }
         result["works"] = list({
