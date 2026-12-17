@@ -27,7 +27,7 @@ export function EntityPage() {
 
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-5">
         <Stat label="Liên kết" value={fmt(e.relation_counts.reduce((s, r) => s + r.n, 0))} />
-        <Stat label="PageRank" value={fmt(p.pagerank, 2)} hint="trong mạng hợp tác" />
+        <Stat label="PageRank" value={fmt(p.pagerank_normalized, 6)} hint="chuẩn hóa trên mạng hợp tác" />
         <Stat label="Cộng đồng" value={fmt(p.community)} />
         <Stat label="Lõi k-core" value={fmt(p.core)} />
         <Stat label="Tài liệu nhắc đến" value={fmt(p.n_documents)} />

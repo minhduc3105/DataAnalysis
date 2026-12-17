@@ -589,6 +589,7 @@ def companies_stats(session) -> None:
     _one(session, PROJECT_FULL, name="full_rank")
     ranked = _df(session, "CALL gds.pageRank.stream('full_rank') YIELD nodeId,score WITH gds.util.asNode(nodeId) AS n,score RETURN n.entity_id AS entity_id,n.name AS name,[l IN labels(n) WHERE l<>'Entity'][0] AS entity_type,score AS pagerank ORDER BY pagerank DESC")
     _drop(session, "full_rank")
+    ranked["pagerank_normalized"] = ranked.pagerank / ranked.pagerank.sum()
     _save(ranked[ranked.entity_type.isin(["Company", "Song"])].groupby("entity_type", group_keys=False).head(TOP), "pagerank_song_company.csv")
 
 
