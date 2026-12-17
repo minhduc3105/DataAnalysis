@@ -140,8 +140,8 @@ export function NetworkPage() {
       </div>
 
       <div className="grid gap-6 xl:grid-cols-2">
-        {(['Company', 'Song'] as const).map((kind) => <Card key={kind} title={kind === 'Company' ? 'Công ty theo PageRank' : 'Bài hát theo PageRank'} subtitle="Xếp hạng trên đồ thị tri thức đầy đủ, không chỉ mạng cộng tác nghệ sĩ.">
-          <ol className="divide-y divide-slate-100">{fullRanks.filter((row) => row.entity_type === kind).slice(0, 10).map((row, index) => <li key={String(row.entity_id)} className="flex items-center justify-between gap-3 py-2 text-sm"><span className="truncate"><span className="mr-3 font-mono text-xs text-slate-400">{index + 1}</span><Link to={`/entity/${row.entity_id}`} className="font-medium text-slate-800 hover:text-brand-600">{row.name}</Link></span><span className="font-mono text-xs tabular-nums text-slate-500">{fmt(row.pagerank, 4)}</span></li>)}</ol>
+        {(['Company', 'Song'] as const).map((kind) => <Card key={kind} title={kind === 'Company' ? 'Công ty theo PageRank' : 'Bài hát theo PageRank'} subtitle="PageRank chia cho tổng điểm của tất cả thực thể trong đồ thị tri thức.">
+          <ol className="divide-y divide-slate-100">{fullRanks.filter((row) => row.entity_type === kind).slice(0, 10).map((row, index) => <li key={String(row.entity_id)} className="flex items-center justify-between gap-3 py-2 text-sm"><span className="truncate"><span className="mr-3 font-mono text-xs text-slate-400">{index + 1}</span><Link to={`/entity/${row.entity_id}`} className="font-medium text-slate-800 hover:text-brand-600">{row.name}</Link></span><span className="font-mono text-xs tabular-nums text-slate-500">{fmt(row.pagerank_normalized, 6)}</span></li>)}</ol>
           {!fullRanks.some((row) => row.entity_type === kind) && <p className="text-sm text-slate-500">Chưa có dữ liệu cho loại nút này.</p>}
         </Card>)}
       </div>
@@ -150,7 +150,7 @@ export function NetworkPage() {
         <Card
           className="xl:col-span-3"
           title="Xếp hạng nút"
-          subtitle="Mỗi thước đo trả lời một câu hỏi khác: ảnh hưởng, độ rộng quan hệ hay vai trò cầu nối"
+          subtitle={measure === 'pagerank' ? 'PageRank chia cho tổng điểm của tất cả nghệ sĩ và nhóm nhạc trong mạng hợp tác, trước khi lọc vai trò.' : 'Mỗi thước đo trả lời một câu hỏi khác: ảnh hưởng, độ rộng quan hệ hay vai trò cầu nối'}
           action={
             <div className="flex flex-wrap justify-end gap-1.5">
               {MEASURES.map((m) => (
@@ -191,7 +191,7 @@ export function NetworkPage() {
                           <div className="h-2 flex-1 rounded-full bg-slate-100">
                             <div className="h-2 rounded-full bg-brand-500" style={{ width: `${(Number(r[measure]) / max) * 100}%` }} />
                           </div>
-                          <span className="w-16 text-right text-xs tabular-nums text-slate-600">{fmt(r[measure], measure === 'degree' ? 0 : 2)}</span>
+                          <span className="w-20 shrink-0 text-right text-xs tabular-nums text-slate-600">{measure === 'pagerank' ? fmt(r.pagerank_normalized, 6) : fmt(r[measure], measure === 'degree' ? 0 : 2)}</span>
                         </div>
                       </td>
                     </tr>

@@ -79,7 +79,7 @@ def health() -> dict:
 @app.get("/api/network")
 def network(graph_version: str | None = None) -> dict:
     """Số liệu phân tích mạng cho trang Chân dung mạng (kết quả của lệnh analyze)."""
-    return {
+    result = {
         name: table(name, graph_version)
         for name in [
             "overview", "collab_summary", "small_world", "distance_distribution", "small_world_paths", "community_methods",
@@ -87,6 +87,18 @@ def network(graph_version: str | None = None) -> dict:
             "pagerank_song_company", "community_bridges", "leiden_runs", "graph_enrichment_delta", "pagerank_change_after_enrichment", "relations_by_type", "nodes_by_type",
         ]
     }
+    ranks = result["pagerank_song_company"]
+    if ranks and "pagerank_normalized" not in ranks[0]:
+        # Legacy CSVs kept only the top songs and companies. On the undirected
+        # GDS projection, non-isolates conserve mass at each of the 20 steps.
+        overview = {row["metric"]: row["value"] for row in result["overview"]}
+        nodes, isolated = int(overview["Nút thực thể"]), int(overview["Nút cô lập"])
+        total = (nodes - isolated) * (1 - 0.85**20) + isolated * 0.15
+        result["pagerank_song_company"] = [
+            {**row, "pagerank_normalized": row["pagerank"] / total if total else None}
+            for row in ranks
+        ]
+    return result
 
 
 @app.get("/api/analysis/snapshots")
@@ -442,14 +454,23 @@ def overview(days: int = Query(7, ge=7, le=90), source: str | None = None) -> di
     }
 
 
+def _artist_scores(graph_version: str | None = None) -> list[dict]:
+    artists = table("artist_metrics", graph_version)
+    total = sum(row["pagerank"] for row in artists)
+    return [
+        {**row, "pagerank_normalized": row["pagerank"] / total if total else None}
+        for row in artists
+    ]
+
+
 @app.get("/api/rankings")
 def rankings(measure: str = "pagerank", role: str | None = None, limit: int = Query(30, le=200), graph_version: str | None = None) -> list[dict]:
-    rows = pd.DataFrame(table("artist_metrics", graph_version))
+    rows = pd.DataFrame(_artist_scores(graph_version))
     if measure not in {"pagerank", "degree", "strength", "betweenness", "eigenvector"}:
         raise HTTPException(400, "measure không hợp lệ")
     if role:
         rows = rows[rows.main_role == role]
-    cols = ["entity_id", "name", "entity_type", "main_role", "genre_group", "community", "core", "degree", "pagerank", "betweenness", "eigenvector"]
+    cols = ["entity_id", "name", "entity_type", "main_role", "genre_group", "community", "core", "degree", "pagerank", "pagerank_normalized", "betweenness", "eigenvector"]
     top = rows.nlargest(limit, measure)[cols]
     return top.astype(object).where(top.notna(), None).to_dict("records")
 
@@ -521,6 +542,10 @@ def entity(entity_id: str, limit: int = Query(60, le=300)) -> dict:
     newest = sorted(rows[limit:], key=lambda row: row["last_seen"] or "", reverse=True)[:RECENT_NEIGHBORS]
     neighbors = top + newest
     counts = run("MATCH (n:Entity {entity_id: $id})-[r]-(:Entity) RETURN type(r) AS relation, count(*) AS n ORDER BY n DESC", id=entity_id)
+    if found[0]["type"] in {"Person", "Group"} and (ANALYSIS_DIR / "artist_metrics.csv").exists():
+        found[0]["props"]["pagerank_normalized"] = next(
+            (row["pagerank_normalized"] for row in _artist_scores() if row["entity_id"] == found[0]["id"]), None
+        )
     return {**found[0], "neighbors": neighbors, "relation_counts": counts}
 
 
