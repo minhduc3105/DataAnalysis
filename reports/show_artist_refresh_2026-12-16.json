@@ -1,0 +1,327 @@
+{
+  "prepared_at": "2026-12-16T16:58:31+07:00",
+  "scope": "11 verified identities across the 9 confirmed seasons",
+  "source_of_truth": "seeds/magazine_contestants.csv",
+  "artist_count": 11,
+  "season_role_rows": 12,
+  "merged_duplicate": {
+    "canonical": "PER_3716",
+    "retired": "PER_3718",
+    "user_confirmed_same_person": true
+  },
+  "collection": {
+    "youtube": {
+      "verified_channels": 4,
+      "search_records": 72,
+      "channel_records": 1095
+    },
+    "spotify": {
+      "status": "blocked",
+      "http_status": 403,
+      "reason": "Spotify API app owner requires an active Premium subscription"
+    },
+    "press": {
+      "crawl_status": "completed",
+      "detached_run": {
+        "urls_attempted": 779,
+        "publisher_pages_fetched": 713,
+        "errors": 66
+      },
+      "target_article_and_candidate_counts": {
+        "articles_ready.csv:": 767,
+        "articles_review.csv:": 109,
+        "relation_candidates.csv:unreviewed": 111
+      }
+    }
+  },
+  "artists": [
+    {
+      "entity_id": "PER_4396",
+      "name": "IVAN",
+      "aliases": [
+        "Chen Ming Xuan",
+        "Chen Mingxuan",
+        "陈明轩"
+      ],
+      "shows": [
+        "SHOW_003"
+      ],
+      "identity_source_url": "https://hoahoctro.tienphong.vn/ivan-anh-trai-ngoai-quoc-dau-tien-cua-vu-tru-say-hi-co-gi-dang-trong-doi-post1847355.tpo"
+    },
+    {
+      "entity_id": "PER_4397",
+      "name": "Thiên Minh",
+      "aliases": [
+        "Vương Bảo Trung"
+      ],
+      "shows": [
+        "SHOW_004"
+      ],
+      "identity_source_url": "https://dantri.com.vn/giai-tri/thien-minh-hot-boy-roi-showbiz-14-nam-tro-lai-lay-nuoc-mat-trieu-nguoi-20240711080049084.htm"
+    },
+    {
+      "entity_id": "PER_4398",
+      "name": "Thành Trung",
+      "aliases": [
+        "MC Thành Trung"
+      ],
+      "shows": [
+        "SHOW_004"
+      ],
+      "identity_source_url": "https://vtv.vn/truyen-hinh/mc-thanh-trung-thu-suc-ca-hat-cung-anh-trai-vuot-ngan-chong-gai-2024-20240425143253226.htm"
+    },
+    {
+      "entity_id": "PER_3716",
+      "name": "Cường Bạch",
+      "aliases": [
+        "Bạch Hồng Cường"
+      ],
+      "shows": [
+        "SHOW_006"
+      ],
+      "identity_source_url": "https://vtv.vn/thuc-luc-cua-cac-tan-binh-qua-nhung-cuoc-thu-lua-100251221155237496.htm"
+    },
+    {
+      "entity_id": "PER_4399",
+      "name": "Lê Duy Lân",
+      "aliases": [],
+      "shows": [
+        "SHOW_006"
+      ],
+      "identity_source_url": ""
+    },
+    {
+      "entity_id": "PER_4400",
+      "name": "Thu Phương",
+      "aliases": [],
+      "shows": [
+        "SHOW_015",
+        "SHOW_016"
+      ],
+      "identity_source_url": ""
+    },
+    {
+      "entity_id": "PER_4401",
+      "name": "Khổng Tú Quỳnh",
+      "aliases": [],
+      "shows": [
+        "SHOW_015"
+      ],
+      "identity_source_url": ""
+    },
+    {
+      "entity_id": "PER_4402",
+      "name": "Diệu Nhi",
+      "aliases": [],
+      "shows": [
+        "SHOW_015"
+      ],
+      "identity_source_url": ""
+    },
+    {
+      "entity_id": "PER_4403",
+      "name": "Vân Hugo",
+      "aliases": [],
+      "shows": [
+        "SHOW_015"
+      ],
+      "identity_source_url": ""
+    },
+    {
+      "entity_id": "PER_4404",
+      "name": "Ngọc Ánh",
+      "aliases": [],
+      "shows": [
+        "SHOW_016"
+      ],
+      "identity_source_url": "https://vtv.vn/truyen-hinh/chi-dep-dap-gio-2024-tung-doi-hinh-moi-nhung-giong-ca-thuc-luc-xuat-hien-20240924203920832.htm"
+    },
+    {
+      "entity_id": "PER_4405",
+      "name": "Miu Lê",
+      "aliases": [],
+      "shows": [
+        "SHOW_029"
+      ],
+      "identity_source_url": ""
+    }
+  ],
+  "postprocess": {
+    "target_artist_count": 11,
+    "press": {
+      "recovery": {
+        "candidates": 0,
+        "recovered": 0,
+        "failures": [],
+        "status_mismatches": [],
+        "statuses": {},
+        "recovered_at": "2026-12-17T03:18:03+00:00",
+        "output": "/opt/vn-music-radar/data/processed/web/recovered_documents.csv"
+      },
+      "merge": {
+        "csv_rows": 11379,
+        "legacy_rows": 0,
+        "legacy_parse_errors": 0,
+        "recovery_rows": 0,
+        "merged_rows": 11379,
+        "unique_urls": 11379,
+        "unique_document_ids": 11379,
+        "conflicts": [],
+        "url_collisions": [],
+        "dry_run": false
+      },
+      "quality": {
+        "raw_documents": 11379,
+        "normalized": 11379,
+        "ready": 945,
+        "review": 2051,
+        "excluded": 8383,
+        "duplicate_rows": 1555,
+        "duplicate_groups": 265,
+        "entity_links": 43820,
+        "documents_for_entity_review": 1080,
+        "scope": [
+          "2016-01-01",
+          "2026-10-21"
+        ]
+      },
+      "relations": {
+        "normalized_articles": 945,
+        "signals": 199,
+        "statuses": {
+          "unreviewed": 199
+        },
+        "entity_catalog_size": 12578,
+        "candidate_output": "/opt/vn-music-radar/data/processed/web/relation_candidates.csv",
+        "decision_ledger": "/opt/vn-music-radar/data/processed/web/relation_decisions.csv"
+      },
+      "graph_export": {
+        "web_documents_ready": 945,
+        "candidate_signals": 199,
+        "accepted_signals": 0,
+        "relations": 0,
+        "evidence": 0,
+        "entities": 0,
+        "excluded_accepted_signals": []
+      }
+    },
+    "documents": 1139,
+    "graph_sync": {
+      "target_artist_ids": [
+        "PER_3716",
+        "PER_4396",
+        "PER_4397",
+        "PER_4398",
+        "PER_4399",
+        "PER_4400",
+        "PER_4401",
+        "PER_4402",
+        "PER_4403",
+        "PER_4404",
+        "PER_4405"
+      ],
+      "new_entities": 28,
+      "evidence_backed_target_relations": 58,
+      "new_relations": 58,
+      "new_documents": 40,
+      "new_evidence": 78,
+      "role_reconciliation": {
+        "coach_corrections": 0,
+        "confirmed": 254,
+        "unresolved": [],
+        "archived": [],
+        "dry_run": false
+      }
+    }
+  },
+  "neo4j_verified_artists": [
+    {
+      "id": "PER_3716",
+      "name": "Cường Bạch",
+      "confirmed_seasons": 1,
+      "other_edges": 2,
+      "youtube_evidence_documents": 2,
+      "web_evidence_documents": 0
+    },
+    {
+      "id": "PER_4396",
+      "name": "IVAN",
+      "confirmed_seasons": 1,
+      "other_edges": 0,
+      "youtube_evidence_documents": 0,
+      "web_evidence_documents": 0
+    },
+    {
+      "id": "PER_4397",
+      "name": "Thiên Minh",
+      "confirmed_seasons": 1,
+      "other_edges": 0,
+      "youtube_evidence_documents": 0,
+      "web_evidence_documents": 0
+    },
+    {
+      "id": "PER_4398",
+      "name": "Thành Trung",
+      "confirmed_seasons": 1,
+      "other_edges": 0,
+      "youtube_evidence_documents": 0,
+      "web_evidence_documents": 0
+    },
+    {
+      "id": "PER_4399",
+      "name": "Lê Duy Lân",
+      "confirmed_seasons": 1,
+      "other_edges": 0,
+      "youtube_evidence_documents": 0,
+      "web_evidence_documents": 0
+    },
+    {
+      "id": "PER_4400",
+      "name": "Thu Phương",
+      "confirmed_seasons": 2,
+      "other_edges": 0,
+      "youtube_evidence_documents": 0,
+      "web_evidence_documents": 0
+    },
+    {
+      "id": "PER_4401",
+      "name": "Khổng Tú Quỳnh",
+      "confirmed_seasons": 1,
+      "other_edges": 16,
+      "youtube_evidence_documents": 12,
+      "web_evidence_documents": 0
+    },
+    {
+      "id": "PER_4402",
+      "name": "Diệu Nhi",
+      "confirmed_seasons": 1,
+      "other_edges": 6,
+      "youtube_evidence_documents": 6,
+      "web_evidence_documents": 0
+    },
+    {
+      "id": "PER_4403",
+      "name": "Vân Hugo",
+      "confirmed_seasons": 1,
+      "other_edges": 0,
+      "youtube_evidence_documents": 0,
+      "web_evidence_documents": 0
+    },
+    {
+      "id": "PER_4404",
+      "name": "Ngọc Ánh",
+      "confirmed_seasons": 1,
+      "other_edges": 0,
+      "youtube_evidence_documents": 0,
+      "web_evidence_documents": 0
+    },
+    {
+      "id": "PER_4405",
+      "name": "Miu Lê",
+      "confirmed_seasons": 1,
+      "other_edges": 35,
+      "youtube_evidence_documents": 24,
+      "web_evidence_documents": 0
+    }
+  ]
+}

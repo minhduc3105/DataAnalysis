@@ -3873,9 +3873,8 @@ PER_3712,Person,Phi Long,,chưa xác minh,2026-12-10,,,,,,1,1
 PER_3713,Person,Văn Khang,,chưa xác minh,2026-12-10,,,,,,1,1
 PER_3714,Person,Văn Tâm,,chưa xác minh,2026-12-10,,,,,,1,1
 PER_3715,Person,Đông Quan,,chưa xác minh,2026-12-10,,,,,,1,1
-PER_3716,Person,Cường Bạch,CƯỜNG BẠCH,chưa xác minh,2026-12-10,,,,,,2,1
+PER_3716,Person,Cường Bạch,CƯỜNG BẠCH | Bạch Hồng Cường,đã xác minh,2026-12-10,,,,,PER_3716,2,1
 PER_3717,Person,Phúc Nguyên,PhucNguyen,chưa xác minh,2026-12-10,,,,,,2,5
-PER_3718,Person,BẠCH HỒNG CƯỜNG,,chưa xác minh,2026-12-10,,,,,,1,0
 PER_3719,Person,Hữu Sơn,,chưa xác minh,2026-12-10,,,,,,1,1
 PER_3720,Person,Lâm Anh,,chưa xác minh,2026-12-10,,,,,,1,1
 PER_3721,Person,itsnk,ITSNK,chưa xác minh,2026-12-10,,,,,,12,14
@@ -12789,3 +12788,13 @@ SON_9161,Song,anh bỏ hút thuốc chưa?,,chưa xác minh,2026-12-10,,2019,,ht
 SON_9162,Song,Tệ Hại & Xấu Xí,,chưa xác minh,2026-12-10,,2026,,https://www.youtube.com/watch?v=4vu3wIJA-D4,,1,1
 SON_9163,Song,Cho Con,,chưa xác minh,2026-12-10,,2026,,https://www.youtube.com/watch?v=ERABWON9Qck,,1,1
 SON_9164,Song,Cho Ba,,chưa xác minh,2026-12-10,,2020,,https://www.youtube.com/watch?v=ktHB3rZ50no,,1,1
+PER_4396,Person,IVAN,Chen Ming Xuan | Chen Mingxuan | 陈明轩,đã xác minh,2026-12-16,Artist profile from verified show roster; see seeds/magazine_contestants.csv.,,,,PER_4396,0,0
+PER_4397,Person,Thiên Minh,Vương Bảo Trung,đã xác minh,2026-12-16,Artist profile from verified show roster; see seeds/magazine_contestants.csv.,,,,PER_4397,0,0
+PER_4398,Person,Thành Trung,MC Thành Trung,đã xác minh,2026-12-16,Artist profile from verified show roster; see seeds/magazine_contestants.csv.,,,,PER_4398,0,0
+PER_4399,Person,Lê Duy Lân,,đã xác minh,2026-12-16,Artist profile from verified show roster; see seeds/magazine_contestants.csv.,,,,PER_4399,0,0
+PER_4400,Person,Thu Phương,,đã xác minh,2026-12-16,Artist profile from verified show roster; see seeds/magazine_contestants.csv.,,,,PER_4400,0,0
+PER_4401,Person,Khổng Tú Quỳnh,,đã xác minh,2026-12-16,Artist profile from verified show roster; see seeds/magazine_contestants.csv.,,,,PER_4401,0,0
+PER_4402,Person,Diệu Nhi,,đã xác minh,2026-12-16,Artist profile from verified show roster; see seeds/magazine_contestants.csv.,,,,PER_4402,0,0
+PER_4403,Person,Vân Hugo,,đã xác minh,2026-12-16,Artist profile from verified show roster; see seeds/magazine_contestants.csv.,,,,PER_4403,0,0
+PER_4404,Person,Ngọc Ánh,,đã xác minh,2026-12-16,Artist profile from verified show roster; see seeds/magazine_contestants.csv.,,,,PER_4404,0,0
+PER_4405,Person,Miu Lê,,đã xác minh,2026-12-16,Artist profile from verified show roster; see seeds/magazine_contestants.csv.,,,,PER_4405,0,0

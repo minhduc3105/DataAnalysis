@@ -26,6 +26,11 @@ def cmd_seeds(_args) -> None:
 
 
 def cmd_youtube(args) -> None:
+    if args.action == "search-works":
+        from crawler import youtube_works
+
+        youtube_works.run(args.seed, args.max_results)
+        return
     seeds = read_seeds()
     if youtube.normalize_manual_channels(seeds):
         write_seeds(seeds)
@@ -339,8 +344,8 @@ def main() -> None:
     sub.add_parser("seeds", help="Thống kê seeds.csv").set_defaults(func=cmd_seeds)
 
     yt = sub.add_parser("youtube", help="Dò kênh hoặc thu thập video")
-    yt.add_argument("action", choices=["resolve", "crawl", "search-people"])
-    yt.add_argument("--max-results", type=int, default=25, help="search-people: số kết quả tìm kiếm xét cho mỗi người")
+    yt.add_argument("action", choices=["resolve", "crawl", "search-people", "search-works"])
+    yt.add_argument("--max-results", type=int, default=25, help="Số kết quả YouTube tối đa mỗi truy vấn")
     yt.add_argument("--all", action="store_true", help="search-people: tìm cho cả người đã có kênh")
     yt.add_argument("--seed", nargs="*", help="Chỉ chạy các seed_id này")
     yt.add_argument("--backend", choices=["auto", "api", "ytdlp"], default="auto")

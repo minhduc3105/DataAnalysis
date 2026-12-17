@@ -36,12 +36,14 @@ _VERIFIED = {True: "có", False: "không", None: "không rõ"}
 PENDING = "cần kiểm tra"
 
 
-METHOD = {"yt-dlp": "yt-dlp", "youtube-search+api": "Tìm theo tên (yt-dlp) + API", None: "API"}
+METHOD = {"yt-dlp": "yt-dlp", "youtube-search+api": "Tìm theo tên (yt-dlp) + API",
+          "youtube-works": "Tìm tác phẩm YouTube và đối chiếu danh tính", None: "API"}
 
 
 def _youtube_docs(verified_channels: dict[str, str], seed_ids: set[str], show_ids: set[str]) -> dict[str, dict]:
     docs: dict[str, dict] = {}
-    paths = [p for p in sorted((RAW_DIR / "youtube").glob("*.jsonl")) if p.stem in verified_channels]
+    paths = sorted((RAW_DIR / "youtube_works").glob("*.jsonl"))
+    paths += [p for p in sorted((RAW_DIR / "youtube").glob("*.jsonl")) if p.stem in verified_channels]
     paths += [p for p in sorted((RAW_DIR / "youtube_search").glob("*.jsonl")) if p.stem in seed_ids]
     paths += [p for p in sorted((RAW_DIR / "youtube_shows").glob("*.jsonl")) if p.stem in show_ids]
     for r in iter_jsonl(paths):

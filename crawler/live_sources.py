@@ -34,9 +34,6 @@ def publish_news() -> dict:
             source = web._source_for_url(url, sources)
             if source["source_type"] == "website chưa xác minh":
                 continue
-            lead = " ".join(row.get(field) or "" for field in ("title", "article_lead", "abstract"))
-            if not web.MUSIC_CONTEXT_RE.search(lead):
-                continue
             try:
                 published = date.fromisoformat(row.get("published_at") or "")
             except ValueError:
