@@ -8,6 +8,7 @@ from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 from fastapi import APIRouter, HTTPException, Query
 
+from .media import catalog
 from .artist_history import PROFILE_FIELDS, history_page
 from crawler.config import ROOT, VN_TZ
 from crawler import web
@@ -60,11 +61,12 @@ def create_router(run):
         shows, people = roster()
         if show_id and show_id not in {show["id"] for show in shows}:
             raise HTTPException(400, "Show không thuộc phạm vi tạp chí")
-        return [person for person in people if not show_id or show_id in person["shows"]]
+        photos = catalog([p["id"] for p in people])
+        return [{**p, "photos": photos.get(p["id"], [])} for p in people if not show_id or show_id in p["shows"]]
 
     def articles_data(days: int | None, show_id: str | None, artist_id: str | None, source: str | None,
                       activity: str | None = None, date_from: str | None = None, date_to: str | None = None,
-                      platform: str | None = None, *, roster_data=None):
+                      platform: str | None = None, *, roster_data=None, metric=None):
         shows, people = roster_data if roster_data is not None else roster()
         if show_id and show_id not in {show["id"] for show in shows}:
             raise HTTPException(400, "Show không thuộc phạm vi tạp chí")
@@ -72,7 +74,16 @@ def create_router(run):
         if artist_id:
             selected = {artist_id: selected[artist_id]} if artist_id in selected else {}
         today = datetime.now(VN_TZ).date()
-        since = today - timedelta(days=days - 1) if days else None
+        try:
+            if date_to:
+                today = date.fromisoformat(date_to)
+            since = date.fromisoformat(date_from) if date_from else today - timedelta(days=days - 1) if days else None
+            if since:
+                days = (today - since).days + 1
+                if days < 1 or days > 36525 or today >= date.max:
+                    raise ValueError
+        except ValueError:
+            raise HTTPException(400, "Khoảng ngày không hợp lệ")
         until = today + timedelta(days=1)
         documents: dict[str, dict] = {}
         if selected:
@@ -95,7 +106,7 @@ def create_router(run):
                        artist.entity_id AS artist_id, artist.name AS artist_name,
                        type(r) AS relation, other.name AS related_name, other.entity_id AS related_id,
                        labels(other) AS related_labels, startNode(r) = artist AS artist_is_source, e.quote AS quote,
-                       e.relation_id AS relation_id,
+                       e.relation_id AS relation_id, coalesce(r.show_only,false) AS show_only,
                        (coalesce(e.youtube_release_verified, false) OR e.review_status IN ["đã xác minh", "đã duyệt", "verified", "approved", "accepted"]) AS credit_verified
                 UNION ALL
                 MATCH (d:Document)
@@ -117,7 +128,7 @@ def create_router(run):
                                AND toLower(d.title) =~ ".*(official music video|official mv).*" THEN "official_mv" END) AS video_type,
                        d.magazine_release_date AS release_date, d.magazine_video_source_url AS video_source_url, artist_id, null AS artist_name,
                        null AS relation, null AS related_name, null AS related_id, null AS related_labels,
-                       null AS artist_is_source, null AS quote, null AS relation_id, null AS credit_verified
+                       null AS artist_is_source, null AS quote, null AS relation_id, false AS show_only, null AS credit_verified
             """, artist_ids=list(selected), since=since.isoformat() if since else None, until=until.isoformat(), source=source, platform=platform)
             for row in rows:
                 doc_id = row["document_id"]
@@ -155,7 +166,7 @@ def create_router(run):
                     relation = item.setdefault("relations", {}).setdefault(evidence_key, {
                         "relation_id": row["relation_id"], "relation": row["relation"], "artist_id": row["artist_id"],
                         "artist_name": row["artist_name"], "related_name": row["related_name"], "related_id": row.get("related_id"),
-                        "related_labels": row.get("related_labels") or [], "artist_is_source": row.get("artist_is_source"), "quote": row["quote"]})
+                        "related_labels": row.get("related_labels") or [], "artist_is_source": row.get("artist_is_source"), "quote": row["quote"], "show_only": row.get("show_only", False)})
                     if days is None:
                         relation["credit_verified"] = relation.get("credit_verified", False) or bool(row.get("credit_verified"))
         grouped = {}
@@ -209,6 +220,8 @@ def create_router(run):
             day = str(item["published_at"])[:10]
             if (date_from and day < date_from) or (date_to and day > date_to):
                 continue
+            if metric and not activity_keys(item).get(metric):
+                continue
             items.append(item)
             daily[str(item["published_at"])[:10]] += 1
             platform_counts[(item.get("platform") or "unknown").lower()] += 1
@@ -230,14 +243,28 @@ def create_router(run):
             ) else "needs_review",
         }, aliases
 
+    @router.get("/overview")
+    def overview(days: int = Query(30, ge=1, le=365), show_id: str | None = None,
+                 date_from: str | None = None, date_to: str | None = None):
+        scope = roster()
+        current, _ = articles_data(days, show_id, None, None, date_from=date_from, date_to=date_to, roster_data=scope)
+        period = current["period"]
+        end = date.fromisoformat(period["from"]) - timedelta(days=1)
+        previous, _ = articles_data(period["days"], show_id, None, None, date_to=end.isoformat(), roster_data=scope)
+        now, ranking = summarize(current)
+        before, _ = summarize(previous)
+        current.pop("items")
+        return {**current, "items": [], "metrics": now, "previous": before, "ranking": ranking,
+                "previous_period": previous["period"]}
+
     @router.get("/articles")
-    def articles(days: int = Query(30, ge=7, le=90), show_id: str | None = None, artist_id: str | None = None,
+    def articles(days: int = Query(30, ge=1, le=365), show_id: str | None = None, artist_id: str | None = None,
                  source: str | None = None, activity: str | None = None, date_from: str | None = None,
                  date_to: str | None = None, limit: int = Query(20, ge=1, le=100), offset: int = Query(0, ge=0),
-                 platform: str | None = None):
+                 platform: str | None = None, metric: str | None = None):
         if date_from and date_to and date_from > date_to:
             raise HTTPException(400, "Khoảng ngày không hợp lệ")
-        data, _ = articles_data(days, show_id, artist_id, source, activity, date_from, date_to, platform=platform)
+        data, _ = articles_data(days, show_id, artist_id, source, activity, date_from, date_to, platform=platform, metric=metric)
         data["items"] = data["items"][offset:offset + limit]
         return data
 
@@ -330,7 +357,7 @@ def create_router(run):
                 field["status"] = "verified"
             elif any(claim["status"] == "pending" for claim in field["history"]):
                 field["status"] = "needs_review"
-        return {**person, "shows": [show for show in shows if show["id"] in person["shows"]],
+        return {**person, "photos": catalog([artist_id]).get(artist_id, []), "shows": [show for show in shows if show["id"] in person["shows"]],
                 "verification_status": metadata.get("verification_status"),
                 "updated_at": max(updates, default=None), "fields": fields}
 
@@ -410,3 +437,41 @@ def create_router(run):
         raise HTTPException(404, "Chưa có tài liệu này trong tạp chí")
 
     return router
+
+
+def activity_keys(item):
+    songs, pairs, activities = set(), set(), set()
+    credits = {}
+    for row in item["relations"]:
+        if row.get("show_only") or not row.get("quote") or not item.get("url"):
+            continue
+        artist, kind, other = row["artist_id"], row["relation"], row.get("related_id")
+        if not other:
+            continue
+        if kind in {"COMPOSED", "PRODUCED", "FEATURED_ON", "PERFORMED"}:
+            songs.add(other)
+            credits.setdefault(other, set()).add(artist)
+            activities.add((artist, kind, other))
+        elif kind in {"CONTESTANT_ON", "COACH_ON", "JUDGE_ON", "GUEST_ON", "PERFORMED_AT"}:
+            activities.add((artist, kind, other))
+        elif kind == "COLLABORATED_WITH":
+            pairs.add(tuple(sorted((artist, other))))
+    for pair in pairs:
+        for song, artists in credits.items():
+            if artists.issuperset(pair):
+                for artist in pair:
+                    activities.add((artist, "COLLABORATED_WITH", pair, song))
+    return {"songs": songs, "pairs": pairs, "active": activities}
+
+
+def summarize(bundle):
+    keys = {k: set() for k in ("songs", "pairs", "active")}
+    for item in bundle["items"]:
+        for k, values in activity_keys(item).items():
+            keys[k].update(values)
+    counts = Counter(entry[0] for entry in keys["active"])
+    ranking = sorted(({"id": a["id"], "name": a["name"], "documents": counts[a["id"]]}
+                      for a in bundle["top_artists"] if counts[a["id"]]),
+                     key=lambda a: (-a["documents"], a["name"]))
+    return {"documents": bundle["total"], "active": len(counts), "songs": len(keys["songs"]),
+            "pairs": len(keys["pairs"])}, ranking

@@ -22,6 +22,7 @@ from crawler.model_contract import RELATION_SIGNATURES
 from crawler import ask_operations, ask_suggest, guardrails, query_understanding, retrieval
 from crawler.config import VN_TZ, RAW_DIR, INTERIM_DIR
 from app.api.magazine import create_router as create_magazine_router
+from app.api import media
 
 load_dotenv()
 DRIVER = {}
@@ -44,6 +45,7 @@ def run(query: str, **params) -> list[dict]:
 
 
 app.include_router(create_magazine_router(run))
+app.include_router(media.create_router(run))
 
 
 @lru_cache(maxsize=256)
@@ -521,7 +523,7 @@ RECENT_NEIGHBORS = 12
 
 
 @app.get("/api/entity/{entity_id}")
-def entity(entity_id: str, limit: int = Query(60, le=300)) -> dict:
+def entity(entity_id: str, limit: int = Query(60, le=300), complete: bool = False) -> dict:
     found = run(f"MATCH (n:Entity) WHERE n.entity_id=$id OR $id IN coalesce(n.retired_ids,[]) RETURN {ENTITY_FIELDS}, properties(n) AS props", id=entity_id)
     if not found:
         raise HTTPException(404, "Không có thực thể này")
@@ -540,13 +542,14 @@ def entity(entity_id: str, limit: int = Query(60, le=300)) -> dict:
     top = rows[:limit]
     # Bài mới chưa có PageRank và mới 1 tài liệu nên luôn rơi khỏi top; giữ thêm các quan hệ mới nhất.
     newest = sorted(rows[limit:], key=lambda row: row["last_seen"] or "", reverse=True)[:RECENT_NEIGHBORS]
-    neighbors = top + newest
-    counts = run("MATCH (n:Entity {entity_id: $id})-[r]-(:Entity) RETURN type(r) AS relation, count(*) AS n ORDER BY n DESC", id=entity_id)
+    neighbors = rows if complete else top + newest
+    from collections import Counter
+    counts = [{"relation": kind, "n": n} for kind, n in Counter(r["relation"] for r in rows).most_common()]
     if found[0]["type"] in {"Person", "Group"} and (ANALYSIS_DIR / "artist_metrics.csv").exists():
         found[0]["props"]["pagerank_normalized"] = next(
             (row["pagerank_normalized"] for row in _artist_scores() if row["entity_id"] == found[0]["id"]), None
         )
-    return {**found[0], "neighbors": neighbors, "relation_counts": counts}
+    return {**found[0], "photos": media.catalog([entity_id]).get(entity_id, []), "neighbors": neighbors, "relation_counts": counts}
 
 
 @app.get("/api/evidence/{relation_id}")
@@ -563,39 +566,13 @@ def evidence(relation_id: str, limit: int = Query(10, le=50)) -> list[dict]:
 
 
 @app.get("/api/path")
-def path(source: str, target: str, max_hops: int = Query(3, ge=1, le=3)) -> dict:
-    """Đường đi ngắn nhất giữa hai thực thể, mỗi bước kèm một câu bằng chứng (nền của màn hình Vì sao liên quan)."""
-    rows = run(
-        f"""
-        MATCH (a:Entity), (b:Entity)
-        WHERE (a.entity_id=$s OR $s IN coalesce(a.retired_ids,[]))
-          AND (b.entity_id=$t OR $t IN coalesce(b.retired_ids,[]))
-        MATCH p = (a)-[:{'|'.join(sorted(RELATION_SIGNATURES))}*1..{max_hops}]-(b)
-        WHERE all(r IN relationships(p) WHERE type(r) IN $types AND {trusted_edge()} AND EXISTS {{
-            MATCH (ev:Evidence {{relation_id:r.relation_id}})-[:FROM_DOCUMENT]->(:Document)
-        }})
-        WITH p ORDER BY length(p), reduce(score=0.0,n IN nodes(p) | score + coalesce(n.pagerank,0.0)) DESC LIMIT 1
-        RETURN [n IN nodes(p) | {{id: n.entity_id, name: n.name, type: [l IN labels(n) WHERE l <> 'Entity'][0]}}] AS nodes,
-               [r IN relationships(p) | {{relation: type(r), relation_id: r.relation_id, source: startNode(r).entity_id, target: endNode(r).entity_id}}] AS edges
-        """,
-        s=source, t=target, types=sorted(RELATION_SIGNATURES),
-    )
-    if not rows:
-        return {"found": False, "nodes": [], "edges": []}
-    edges = rows[0]["edges"]
-    quotes = run(
-        """
-        UNWIND $ids AS rid
-        CALL (rid) { MATCH (e:Evidence {relation_id: rid})-[:FROM_DOCUMENT]->(d:Document) RETURN e.quote AS quote, d.url AS url, d.source_name AS src ORDER BY d.published_at DESC LIMIT 1 }
-        RETURN rid, quote, url, src
-        """,
-        ids=[e["relation_id"] for e in edges],
-    )
-    by_id = {q["rid"]: q for q in quotes}
-    for e in edges:
-        q = by_id.get(e["relation_id"], {})
-        e.update(quote=q.get("quote"), url=q.get("url"), source_name=q.get("src"))
-    return {"found": True, "hops": len(edges), "nodes": rows[0]["nodes"], "edges": edges}
+def path(source: str, target: str, max_hops: int | None = Query(None, ge=1)) -> dict:
+    result = explain(ExplainRequest(source=source, target=target, max_hops=max_hops))
+    for edge in result["edges"]:
+        if edge["evidence"]:
+            item = edge["evidence"][0]
+            edge.update(quote=item["quote"], url=item["url"], source_name=item["source"])
+    return result
 
 
 class WatchRequest(BaseModel):
@@ -634,7 +611,7 @@ class SuggestRequest(BaseModel):
 class ExplainRequest(BaseModel):
     source: str
     target: str
-    max_hops: int = Field(default=3, ge=1, le=3)
+    max_hops: int | None = Field(default=None, ge=1)
     relation_types: list[str] | None = None
     date_from: str | None = None
     date_to: str | None = None
@@ -921,26 +898,15 @@ def explain(body: ExplainRequest) -> dict:
     allowed = body.relation_types or sorted(RELATION_SIGNATURES)
     if any(r not in RELATION_SIGNATURES for r in allowed):
         raise HTTPException(400, "relation_types có giá trị không hợp lệ")
-    max_hops = min(body.max_hops, 3)
-    rows = run(f"""
-        MATCH (a:Entity),(b:Entity)
-        WHERE (a.entity_id=$source OR $source IN coalesce(a.retired_ids,[]))
-          AND (b.entity_id=$target OR $target IN coalesce(b.retired_ids,[]))
-        MATCH p=(a)-[:{'|'.join(sorted(allowed))}*1..{max_hops}]-(b)
-        WHERE all(r IN relationships(p) WHERE type(r) IN $types AND {trusted_edge()} AND EXISTS {{
-            MATCH (ev:Evidence {{relation_id:r.relation_id}})-[:FROM_DOCUMENT]->(d:Document)
-            WHERE ($date_from IS NULL OR d.published_at >= $date_from) AND ($date_to IS NULL OR d.published_at <= $date_to)
-        }})
-        WITH p ORDER BY length(p), reduce(score=0.0,n IN nodes(p) | score + coalesce(n.pagerank,0.0)) DESC LIMIT 1
-        RETURN [n IN nodes(p) | {{id:n.entity_id,name:n.name,type:[l IN labels(n) WHERE l<>'Entity'][0]}}] AS nodes,
-               [r IN relationships(p) | {{relation:type(r),relation_id:r.relation_id,source:startNode(r).entity_id,target:endNode(r).entity_id}}] AS edges
-    """, source=body.source, target=body.target, types=allowed, date_from=body.date_from, date_to=body.date_to)
-    if not rows:
-        return {"found": False, "nodes": [], "edges": []}
-    edge_rows = rows[0]["edges"]
+    from .connections import route
+    result = route(run, body, allowed)
+    edge_rows = result["edges"]
+    if not edge_rows:
+        return result
     sources = run("""
         UNWIND $ids AS rid MATCH (e:Evidence {relation_id:rid})-[:FROM_DOCUMENT]->(d:Document)
-        WHERE ($date_from IS NULL OR d.published_at >= $date_from) AND ($date_to IS NULL OR d.published_at <= $date_to)
+        WHERE ($date_from IS NULL OR left(toString(d.published_at),10) >= $date_from) AND ($date_to IS NULL OR left(toString(d.published_at),10) <= $date_to)
+          AND trim(coalesce(e.quote,''))<>'' AND trim(coalesce(d.url,''))<>''
         RETURN rid AS relation_id,e.quote AS quote,d.url AS url,d.title AS title,d.source_name AS source,d.published_at AS published_at
         ORDER BY d.published_at DESC
     """, ids=[e["relation_id"] for e in edge_rows], date_from=body.date_from, date_to=body.date_to)
@@ -949,7 +915,7 @@ def explain(body: ExplainRequest) -> dict:
         by_rel.setdefault(item["relation_id"], []).append(item)
     for edge in edge_rows:
         edge["evidence"] = by_rel.get(edge["relation_id"], [])[:3]
-    return {"found": True, "hops": len(edge_rows), "nodes": rows[0]["nodes"], "edges": edge_rows}
+    return result
 
 
 @app.post("/api/ask")
@@ -1137,3 +1103,15 @@ def _verified(candidate, body, driver):
         raise
     return (result.get("status") == "ok" and bool(result.get("source_ids"))
             and result.get("model_version") == "graph-facts-v1")
+
+
+@app.get("/api/network/graph")
+def music_map(full: int = Query(0, ge=0, le=1)):
+    from .music_map import graph
+    return graph(run, bool(full))
+
+
+@app.get("/api/network/periods")
+def music_periods():
+    from .music_map import periods
+    return periods(run, int(monotonic() // 900))

@@ -1,0 +1,512 @@
+{
+  "excluded": [
+    "00a823b2c659f0179b67",
+    "04d5451787461fa65147",
+    "072b581eb06d16a048b1",
+    "074428f94169a847d7bf",
+    "0b84d3b59226a5afb689",
+    "0d73e2df50333319a68e",
+    "0dd4d1b5a720fc797858",
+    "1cf6e37ed769bb36b374",
+    "261996d6f97933b0cc3b",
+    "31057d1b6bb342b91f42",
+    "32006597920764e8963b",
+    "33ecf9ffa67ab478e80b",
+    "375428db497edbe5f8aa",
+    "388d3d6dc2510023a118",
+    "3ad1e4294916d9fc5342",
+    "3ae22a48640048ea62a4",
+    "40d69ef6e6bcd8e8b5e2",
+    "4e3408207a86bd1ed430",
+    "56cfc7288b9662c7b529",
+    "5c3ede6e4f81351c6306",
+    "67125fe678ce6c9a7a86",
+    "67ee2ffba593307bd460",
+    "68775a067717720f646f",
+    "68ba738a230af86d2c32",
+    "7436ec47984a7fb42711",
+    "7b6fa6a2e6b80e2c9b3a",
+    "7f45f2e29cf073348879",
+    "807afa5958be0863e391",
+    "818ec76b216bbcf1fd81",
+    "85e14bba114ca52dfe45",
+    "88a1fbd0fa3b6b311037",
+    "8d9e3367cc3138c66921",
+    "91837d21fdc56d07802d",
+    "919bb0eeaff863a484ef",
+    "9bd53f0c1fe1d73de69e",
+    "9d38ec542c79d1c2449b",
+    "9d6702a883ddbee072ad",
+    "9f95b4436a6bd08a8aa1",
+    "a04cc51adc9d39ff8e3e",
+    "aaf11d2d3f155664308b",
+    "b6099159fd442579cae0",
+    "b73bec84ce647487cee3",
+    "b80a84fee75cfd747b7e",
+    "beb46ca4a8c1bab291b1",
+    "bfbe8344ddf4a13f0b09",
+    "c2624643139ef03aafc5",
+    "c40676e52ef551f3c13f",
+    "c57f81d259c5cfc77f0c",
+    "c8972957aacdb8bc88b2",
+    "d1233b0c7141db6d3216",
+    "d46538b311f7623419be",
+    "dfc2d51b09c5f0648a12",
+    "f5244ceb1cafd1f862a5",
+    "f8290391c0019b0bbb95",
+    "fb48acb6e8902f4f29a0",
+    "ff8b13d0faa6cc34cbf7"
+  ],
+  "portraits": {
+    "PER_0004": [
+      {
+        "name": "Anh Tú",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/ANHTU625_%28cropped%29.jpg/1280px-ANHTU625_%28cropped%29.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:ANHTU625_%28cropped%29.jpg",
+        "credit": "Phambeo.6se",
+        "license": "CC0",
+        "digest": "8bc6be53434e396a0a0e"
+      }
+    ],
+    "PER_0027": [
+      {
+        "name": "Karik",
+        "url": "https://static2.vieon.vn/vieplay-image/avatar/2020/07/21/puem1496_karik.jpg",
+        "source": "https://vieon.vn/nghe-si/karik",
+        "credit": "vieon.vn · Karik",
+        "license": "Ảnh chân dung",
+        "digest": "730126d528aeb32dde43"
+      }
+    ],
+    "PER_0068": [
+      {
+        "name": "KAY TRẦN",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Kay_Tr%E1%BA%A7n_CD5_ATVNCG.png/960px-Kay_Tr%E1%BA%A7n_CD5_ATVNCG.png",
+        "source": "https://commons.wikimedia.org/wiki/File:Kay_Tr%E1%BA%A7n_CD5_ATVNCG.png",
+        "credit": "YeaH1 Channel",
+        "license": "CC BY 4.0",
+        "digest": "0bce4c44bea602d2e69b"
+      }
+    ],
+    "PER_0100": [
+      {
+        "name": "OSAD",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Osad_2023.png/1280px-Osad_2023.png",
+        "source": "https://commons.wikimedia.org/wiki/File:Osad_2023.png",
+        "credit": "NOOMU",
+        "license": "CC BY 3.0",
+        "digest": "710f23f79ca2d4298ced"
+      }
+    ],
+    "PER_0104": [
+      {
+        "name": "NEKO LÊ",
+        "url": "https://static2.vieon.vn/vieplay-image/avatar/2021/10/11/3d69b7ha_neko.jpg",
+        "source": "https://vieon.vn/nghe-si/neko-le",
+        "credit": "vieon.vn · NEKO LÊ",
+        "license": "Ảnh chân dung",
+        "digest": "e9bfa7b76117abbfda30"
+      }
+    ],
+    "PER_0109": [
+      {
+        "name": "BẢO ANH",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/B%E1%BA%A3o_Anh.png/960px-B%E1%BA%A3o_Anh.png",
+        "source": "https://commons.wikimedia.org/wiki/File:B%E1%BA%A3o_Anh.png",
+        "credit": "MEOW ENTERTAINMENT",
+        "license": "CC BY 3.0",
+        "digest": "76a4e283824a9e38a7ee"
+      }
+    ],
+    "PER_0117": [
+      {
+        "name": "TUẤN HƯNG",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Tu%E1%BA%A5n_H%C6%B0ng_ATVNCG2024_%28cropped%29.jpg/960px-Tu%E1%BA%A5n_H%C6%B0ng_ATVNCG2024_%28cropped%29.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Tu%E1%BA%A5n_H%C6%B0ng_ATVNCG2024_%28cropped%29.jpg",
+        "credit": "YeaH1 Channel",
+        "license": "CC BY 3.0",
+        "digest": "89d0347a276a56bfa187"
+      }
+    ],
+    "PER_0118": [
+      {
+        "name": "ĐINH TIẾN ĐẠT",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Dinh_Tien_Dat.png/960px-Dinh_Tien_Dat.png",
+        "source": "https://commons.wikimedia.org/wiki/File:Dinh_Tien_Dat.png",
+        "credit": "YeaH1 Channel",
+        "license": "CC BY 3.0",
+        "digest": "b1ca36f58d033e036edf"
+      }
+    ],
+    "PER_0127": [
+      {
+        "name": "PHẠM KHÁNH HƯNG",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Ph%E1%BA%A1m_Kh%C3%A1nh_H%C6%B0ng_2024.jpg/960px-Ph%E1%BA%A1m_Kh%C3%A1nh_H%C6%B0ng_2024.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Ph%E1%BA%A1m_Kh%C3%A1nh_H%C6%B0ng_2024.jpg",
+        "credit": "YeaH1 Channel",
+        "license": "CC BY 3.0",
+        "digest": "0afffd2abb650778bc99"
+      }
+    ],
+    "PER_0131": [
+      {
+        "name": "Gin Tuấn Kiệt",
+        "url": "https://static2.vieon.vn/vieplay-image/avatar/2024/08/21/e83942g8_gintuankiet.png",
+        "source": "https://vieon.vn/nghe-si/gin-tuan-kiet",
+        "credit": "vieon.vn · Gin Tuấn Kiệt",
+        "license": "Ảnh chân dung",
+        "digest": "10f8b7064c177fcdcbda"
+      }
+    ],
+    "PER_0135": [
+      {
+        "name": "VŨ ĐINH TRỌNG THẮNG",
+        "url": "https://kenh14cdn.com/203336854389633024/2023/5/6/photo-1-16833400761141879326054.png",
+        "source": "https://kenh14.vn/ca-khuc-moi-cua-thanh-vien-ngot-gay-sot-khap-mxh-lot-top-trending-nhung-co-mot-cau-hat-gay-tranh-cai-20230506093728557.chn",
+        "credit": "kenh14.vn · VŨ ĐINH TRỌNG THẮNG",
+        "license": "Ảnh chân dung",
+        "digest": "0459754e15268b917966"
+      }
+    ],
+    "PER_0166": [
+      {
+        "name": "THẢO TRANG",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Thao_Trang.png/960px-Thao_Trang.png",
+        "source": "https://commons.wikimedia.org/wiki/File:Thao_Trang.png",
+        "credit": "Wikimedia Commons · THẢO TRANG",
+        "license": "Nguồn và giấy phép",
+        "digest": "23c7f015b1f155a4692f"
+      }
+    ],
+    "PER_0173": [
+      {
+        "name": "TIẾN LUẬT",
+        "url": "https://static2.vieon.vn/vieplay-image/avatar/2019/06/17/mrujpoyn_tien_luat.jpg",
+        "source": "https://vieon.vn/nghe-si/tien-luat",
+        "credit": "vieon.vn · TIẾN LUẬT",
+        "license": "Ảnh chân dung",
+        "digest": "3beae5e3b94b234dc27f"
+      }
+    ],
+    "PER_0175": [
+      {
+        "name": "BÙI LAN HƯƠNG",
+        "url": "https://static2.vieon.vn/vieplay-image/avatar/2021/11/25/usxxnz4m_builanhuong.jpg",
+        "source": "https://vieon.vn/nghe-si/bui-lan-huong",
+        "credit": "vieon.vn · BÙI LAN HƯƠNG",
+        "license": "Ảnh chân dung",
+        "digest": "c2f628a704e9056e58e8"
+      }
+    ],
+    "PER_0177": [
+      {
+        "name": "HUỲNH LẬP",
+        "url": "https://static2.vieon.vn/vieplay-image/avatar/2018/09/13/d6gygqde_huynh-lap.jpg",
+        "source": "https://vieon.vn/nghe-si/huynh-lap",
+        "credit": "vieon.vn · HUỲNH LẬP",
+        "license": "Ảnh chân dung",
+        "digest": "fa4992ddbc4010832343"
+      }
+    ],
+    "PER_0183": [
+      {
+        "name": "THƠM",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Th%C6%A1m_Da_Lab.png/960px-Th%C6%A1m_Da_Lab.png",
+        "source": "https://commons.wikimedia.org/wiki/File:Th%C6%A1m_Da_Lab.png",
+        "credit": "Wikimedia Commons · THƠM",
+        "license": "Nguồn và giấy phép",
+        "digest": "0f5591827fad8668c828"
+      }
+    ],
+    "PER_0184": [
+      {
+        "name": "WILL",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Will_365_ATVNCG.jpg/960px-Will_365_ATVNCG.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Will_365_ATVNCG.jpg",
+        "credit": "Wikimedia Commons · WILL",
+        "license": "Nguồn và giấy phép",
+        "digest": "c311be9c9c34a4a4e5c0"
+      }
+    ],
+    "PER_0185": [
+      {
+        "name": "XUÂN NGHI",
+        "url": "https://i1-giaitri.vnecdn.net/2024/11/03/xuan-nghi-top.jpg?w=1200&h=675&q=100&dpr=1&fit=crop&s=l5yGcINdswA1Nk_xYW4jNA",
+        "source": "https://vnexpress.net/xuan-nghi-thay-doi-hinh-anh-4811585.html",
+        "credit": "vnexpress.net · XUÂN NGHI",
+        "license": "Ảnh chân dung",
+        "digest": "cffd23141a71a9e591e7"
+      }
+    ],
+    "PER_0186": [
+      {
+        "name": "ĐINH MẠNH NINH",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Dinh_Manh_Ninh_2019.png/960px-Dinh_Manh_Ninh_2019.png",
+        "source": "https://commons.wikimedia.org/wiki/File:Dinh_Manh_Ninh_2019.png",
+        "credit": "Đinh Mạnh Ninh",
+        "license": "CC BY 3.0",
+        "digest": "f6a2efa4915b45fdc87c"
+      }
+    ],
+    "PER_0189": [
+      {
+        "name": "CHÂU TUYẾT VÂN",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/CH%C3%82U_TUY%E1%BA%BET_V%C3%82N.jpg/960px-CH%C3%82U_TUY%E1%BA%BET_V%C3%82N.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:CH%C3%82U_TUY%E1%BA%BET_V%C3%82N.jpg",
+        "credit": "Wikimedia Commons · CHÂU TUYẾT VÂN",
+        "license": "Nguồn và giấy phép",
+        "digest": "35fbd2b15fb620abac23"
+      }
+    ],
+    "PER_0197": [
+      {
+        "name": "THỎ",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Th%E1%BB%8F_Da_Lab.png/960px-Th%E1%BB%8F_Da_Lab.png",
+        "source": "https://commons.wikimedia.org/wiki/File:Th%E1%BB%8F_Da_Lab.png",
+        "credit": "Wikimedia Commons · THỎ",
+        "license": "Nguồn và giấy phép",
+        "digest": "2262e7263dc465bc63c2"
+      }
+    ],
+    "PER_0199": [
+      {
+        "name": "TỰ LONG",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/T%E1%BB%B1_Long_2026.png/1280px-T%E1%BB%B1_Long_2026.png",
+        "source": "https://commons.wikimedia.org/wiki/File:T%E1%BB%B1_Long_2026.png",
+        "credit": "Wikimedia Commons · TỰ LONG",
+        "license": "Nguồn và giấy phép",
+        "digest": "4cce09b0666be8470d1d"
+      }
+    ],
+    "PER_0201": [
+      {
+        "name": "GIL LÊ",
+        "url": "https://static2.vieon.vn/vieplay-image/avatar/2019/06/18/7mtpfw2b_26169640_1558752927534392_3710082651901497383_n.jpg",
+        "source": "https://vieon.vn/nghe-si/gil-le",
+        "credit": "vieon.vn · GIL LÊ",
+        "license": "Ảnh chân dung",
+        "digest": "bce40cf583a82b82383a"
+      }
+    ],
+    "PER_0239": [
+      {
+        "name": "Hương Ly",
+        "url": "https://kenh14cdn.com/thumb_w/1200/203336854389633024/2023/2/17/photo1676638716643-16766387170611440506839.jpg",
+        "source": "https://kenh14.vn/thanh-nu-cover-huong-ly-cac-anh-chi-nghe-si-de-nghi-toi-cover-toi-khong-lay-mot-dong-20230217200039451.chn",
+        "credit": "kenh14.vn · Hương Ly",
+        "license": "Ảnh chân dung",
+        "digest": "ca692de88ea777bfc97a"
+      }
+    ],
+    "PER_0243": [
+      {
+        "name": "Nhâm Phương Nam",
+        "url": "https://static2.vieon.vn/vieplay-image/avatar/2024/08/01/0nxtjacu_nhanphuong.jpg",
+        "source": "https://vieon.vn/nghe-si/nham-phuong-nam",
+        "credit": "vieon.vn · Nhâm Phương Nam",
+        "license": "Ảnh chân dung",
+        "digest": "add7e23805e8458c8d07"
+      }
+    ],
+    "PER_0261": [
+      {
+        "name": "Lệ Quyên",
+        "url": "https://ss-images.saostar.vn/wp700/cms2026/uploads/932873449_4818885341677017_7114939838101030020_n_jpg_0dfc4eb6b0.jpeg",
+        "source": "https://www.saostar.vn/am-nhac/ca-si-le-quyen-gap-su-co-o-nuoc-ngoai-202611300911488539.html",
+        "credit": "www.saostar.vn · Lệ Quyên",
+        "license": "Ảnh chân dung",
+        "digest": "8113c0715d736955d49b"
+      }
+    ],
+    "PER_1199": [
+      {
+        "name": "Huyền Baby",
+        "url": "https://i1-giaitri.vnecdn.net/2024/01/20/10huye-n-baby-jpg-jpeg-1705749913.jpg?w=1200&h=675&q=100&dpr=1&fit=crop&s=z7IHfGugJ6ZJqj-doFARzA",
+        "source": "https://vnexpress.net/sac-voc-chi-dep-huyen-baby-4703123.html",
+        "credit": "vnexpress.net · Huyền Baby",
+        "license": "Ảnh chân dung",
+        "digest": "f4b18cda5b69129438bc"
+      }
+    ],
+    "PER_1452": [
+      {
+        "name": "Đồng Ánh Quỳnh",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/%C4%90%E1%BB%93ng_%C3%81nh_Qu%E1%BB%B3nh.png/960px-%C4%90%E1%BB%93ng_%C3%81nh_Qu%E1%BB%B3nh.png",
+        "source": "https://commons.wikimedia.org/wiki/File:%C4%90%E1%BB%93ng_%C3%81nh_Qu%E1%BB%B3nh.png",
+        "credit": "Wikimedia Commons · Đồng Ánh Quỳnh",
+        "license": "Nguồn và giấy phép",
+        "digest": "324f78141e21573d73a5"
+      }
+    ],
+    "PER_1657": [
+      {
+        "name": "Kiên Ứng",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/KI%C3%8AN_%E1%BB%A8NG_%28cropped%29.jpg/960px-KI%C3%8AN_%E1%BB%A8NG_%28cropped%29.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:KI%C3%8AN_%E1%BB%A8NG_%28cropped%29.jpg",
+        "credit": "Wikimedia Commons · Kiên Ứng",
+        "license": "Nguồn và giấy phép",
+        "digest": "a19016bab67a331c1c4a"
+      }
+    ],
+    "PER_1665": [
+      {
+        "name": "Minh Tân",
+        "url": "https://cdn2.tuoitre.vn/thumb_w/1200/471584752817336320/2025/11/8/image009-17625736691771840987935-107-0-671-1077-crop-1762573673578999918295.jpg",
+        "source": "https://muctim.tuoitre.vn/kham-pha-biet-danh-cua-11-tan-binh-toan-nang-101251108104838887.htm",
+        "credit": "muctim.tuoitre.vn · Minh Tân",
+        "license": "Ảnh chân dung",
+        "digest": "1cc892fa2f821cf0d308"
+      }
+    ],
+    "PER_3631": [
+      {
+        "name": "Phùng Minh Cương",
+        "url": "https://cdn-images.vtv.vn/thumb_w/1200/66349b6076cb4dee98746cf1/2026/08/27/786375698-1427040105937355-6303598594039465074-n-33004596475781975846091-60293691887526862650634.jfif",
+        "source": "https://vtv.vn/nam-than-lang-xiec-phung-minh-cuong-khien-studio-cua-sao-check-tang-nhiet-100260827133744382.htm",
+        "credit": "vtv.vn · Phùng Minh Cương",
+        "license": "Ảnh chân dung",
+        "digest": "09d50161e2da94b6f12d"
+      }
+    ],
+    "PER_3649": [
+      {
+        "name": "Thúy Hiền",
+        "url": "https://images2.thanhnien.vn/thumb_w/640/528068263637045248/2025/12/7/thuy-hien-9-1765130364607916138680.jpg",
+        "source": "https://thanhnien.vn/nu-hoang-wushu-thuy-hien-toi-khong-con-dat-nang-chuyen-hon-nhan-185251208010335728.htm",
+        "credit": "thanhnien.vn · Thúy Hiền",
+        "license": "Ảnh chân dung",
+        "digest": "1bbc0abece80f1b04a75"
+      }
+    ],
+    "PER_3652": [
+      {
+        "name": "Toki Thành Thỏ",
+        "url": "https://kenh14cdn.com/203336854389633024/2026/5/27/70343400515245174390433417622889672030406869n-093853-1779850558418-17798505595501687491398.jpg",
+        "source": "https://kenh14.vn/nam-than-tuong-viet-vua-comeback-da-bi-keu-goi-tay-chay-dung-ai-che-anh-khien-dong-nghiep-phai-len-tieng-giai-cuu-215260527100239042.chn",
+        "credit": "kenh14.vn · Toki Thành Thỏ",
+        "license": "Ảnh chân dung",
+        "digest": "4ffe6da9e02da57f4f29"
+      }
+    ],
+    "PER_3653": [
+      {
+        "name": "Tùng Mint",
+        "url": "https://i1-ngoisao.vnecdn.net/2026/08/29/0bns1246-1788014164-4881-1788014351.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=IhAImYz3UTY_gQ7oqhTBLw",
+        "source": "https://ngoisao.vnexpress.net/tung-mint-anh-trai-vuot-ngan-chong-gai-dien-vien-5115056.html",
+        "credit": "ngoisao.vnexpress.net · Tùng Mint",
+        "license": "Ảnh chân dung",
+        "digest": "9314303527308fb8f108"
+      }
+    ],
+    "PER_3656": [
+      {
+        "name": "Đại Nghĩa",
+        "url": "https://images2.thanhnien.vn/528068263637045248/2025/7/28/edit-dai-nghia-17536763521851094006120.jpeg",
+        "source": "https://thanhnien.vn/dai-nghia-bac-tin-don-viet-di-chuc-cho-tu-thien-chia-se-hanh-trinh-an-chay-185250728114148094.htm",
+        "credit": "thanhnien.vn · Đại Nghĩa",
+        "license": "Ảnh chân dung",
+        "digest": "2cfe3af03424f1478c54"
+      }
+    ],
+    "PER_3674": [
+      {
+        "name": "Đỗ Hoàng Hiệp",
+        "url": "https://cdnphoto.dantri.com.vn/qx_0FQP_atHr1BsdjdUmmDLOP-4=/zoom/1200_630/2025/08/30/anh-trai-chong-gai-do-hoang-hiep-tai-sinh-tu-so-0-tu-hao-duoc-dien-o-a80-cropped-1756564333054.jpg",
+        "source": "https://dantri.com.vn/giai-tri/anh-trai-chong-gai-do-hoang-hiep-tai-sinh-tu-so-0-tu-hao-bieu-dien-o-a80-20250830214147088.htm",
+        "credit": "dantri.com.vn · Đỗ Hoàng Hiệp",
+        "license": "Ảnh chân dung",
+        "digest": "86f3359544cbf399e2a4"
+      }
+    ],
+    "PER_3695": [
+      {
+        "name": "Hồng Sơn",
+        "url": "https://cdnphoto.dantri.com.vn/TqhiH123KIJ2cXTTYXezUt78CRg=/zoom/1200_630/2024/08/22/danh-thu-hong-sonthanh-dong10-crop-1724324297966.jpeg",
+        "source": "https://dantri.com.vn/doi-song/danh-thu-hong-son-ke-man-to-tinh-1000-bong-hoa-hen-ho-co-me-vo-di-cung-20240822182103870.htm",
+        "credit": "dantri.com.vn · Hồng Sơn",
+        "license": "Ảnh chân dung",
+        "digest": "241b8c9bed54ed9b137d"
+      }
+    ],
+    "PER_3716": [
+      {
+        "name": "Cường Bạch",
+        "url": "https://cdnphoto.dantri.com.vn/GQQUuV0lm24sQwreQ9rI_-oyZXg=/zoom/1200_630/2025/10/17/hinh-anh-cuong-bach-trong-bai-exposure-cropped-1760677722845.jpg",
+        "source": "https://dantri.com.vn/giai-tri/chang-trai-lanh-lung-bat-ngo-duoc-san-don-trong-tan-binh-toan-nang-la-ai-20251017122531781.htm",
+        "credit": "dantri.com.vn · Cường Bạch",
+        "license": "Ảnh chân dung",
+        "digest": "f6c1c516a2940e6dcca6"
+      }
+    ],
+    "PER_3806": [
+      {
+        "name": "Vũ Ngọc Anh",
+        "url": "https://cdnphoto.dantri.com.vn/wUhCbFY2RrtHM2hlqcnvjVeLcMY=/thumb_w/320/2026/10/21/vna0-1792591939954.jpg",
+        "source": "https://dantri.com.vn/giai-tri/vu-ngoc-anh-nong-bong-tuoi-36-he-lo-cach-cuong-seven-lat-mem-buoc-chat-20261021194716255.htm",
+        "credit": "dantri.com.vn · Vũ Ngọc Anh",
+        "license": "Ảnh chân dung",
+        "digest": "8ff2a4b3ca6a410f6cc3"
+      }
+    ],
+    "PER_4403": [
+      {
+        "name": "Vân Hugo",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/1985ThanhVanHugo.jpg/960px-1985ThanhVanHugo.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:1985ThanhVanHugo.jpg",
+        "credit": "Wikimedia Commons · Vân Hugo",
+        "license": "Nguồn và giấy phép",
+        "digest": "4c7120528cb47b558fd5"
+      }
+    ],
+    "PER_0304": [
+      {
+        "name": "MCK",
+        "url": "https://cdn.tienphong.vn/images/vfxVTqNZg61oqW4AULbiy6UwOM0VrBw8nF6bVW5eUEpD0sdqZXtfh49Q3-UntnCtOT-CocBNX_ZqC7iuicrFMg1S59EfE8znMNuhrOrb_xU/mck-5-17308227946751283804802.jpg.webp",
+        "source": "https://tienphong.vn/su-dien-ro-cua-mck-post1852248.tpo",
+        "credit": "tienphong.vn · MCK",
+        "license": "Ảnh chân dung",
+        "digest": "83c98b9baa1bf9f95370"
+      }
+    ],
+    "PER_2740": [
+      {
+        "name": "Vũ Thịnh",
+        "url": "https://cdn.tienphong.vn/images/vfxVTqNZg61oqW4AULbiy8m3fXuhCyBvGlFRpFgWFpfNABSse32QUHkLLB8tsBA5dEn0UNVmT2LPHjANvH6jbFBCEvZ0aDMQEJbzDVy5y18/20231212-220311-1101.jpg.webp",
+        "source": "https://tienphong.vn/post-1595169.tpo",
+        "credit": "tienphong.vn · Vũ Thịnh",
+        "license": "Ảnh chân dung",
+        "digest": "80f239b86e64ff6a0a3f"
+      }
+    ],
+    "PER_3645": [
+      {
+        "name": "Maitinhvi",
+        "url": "https://cdnphoto.dantri.com.vn/dA0E3NbBQSL_3aAUEfmGOYonC44=/2025/12/01/maitinhvi-1764596446773.jpg",
+        "source": "https://dantri.com.vn/giai-tri/chi-dep-maitinhvi-hanh-phuc-tro-lai-san-dau-doat-quan-quan-cuoc-thi-nhay-20251201210209087.htm",
+        "credit": "dantri.com.vn · Maitinhvi",
+        "license": "Ảnh chân dung",
+        "digest": "22b97bc6da812a8a3366"
+      }
+    ],
+    "PER_3719": [
+      {
+        "name": "Hữu Sơn",
+        "url": "https://cdn.tienphong.vn/images/vfxVTqNZg61oqW4AULbiywNd2el8YrBqaN9qo1rzl7Kc4RoyHQCfDjx7ZxUxeEKg5MvuafhcDDtqQ82yx9QyAmWN6sllvF_8XaYuq4pEmPLwyn6pVgTxgBtZCEJ-fwD-/25aa427c-7239-44dc-827d-bc5fcc95a483.jpg.webp",
+        "source": "https://svvn.tienphong.vn/v-pop-co-them-mot-giong-ca-moi-duoc-vi-la-vocalist-manh-nhat-tai-chuong-trinh-tan-binh-toan-nang-post1828774.tpo",
+        "credit": "svvn.tienphong.vn · Hữu Sơn",
+        "license": "Ảnh chân dung",
+        "digest": "ec24f48f05798148fb2d"
+      }
+    ],
+    "PER_2550": [
+      {
+        "name": "Puppy",
+        "url": "https://yt3.googleusercontent.com/ewhvTSPQpNs5r5g5S77CpxXdh10JZiLtEmNff4duRaQMMFxCxmmQA7-tTwvZbfJErVk1PhRu=s900-c-k-c0x00ffffff-no-rj",
+        "source": "https://www.youtube.com/channel/UCQIaKIHcNBe6m39J15zdq0Q",
+        "credit": "YouTube · YoungPuppy",
+        "license": "Ảnh xem trước",
+        "digest": "be3c5e99a3eccd73b49e"
+      }
+    ]
+  }
+}
