@@ -14,7 +14,9 @@ from .graphdb import connect
 
 OUT = INTERIM_DIR / "analysis"
 COLLAB = "collab"
-PERIODS = [(2016, 2020), (2021, 2026)]
+from datetime import datetime
+_THIS_YEAR = datetime.now(VN_TZ).year
+PERIODS = [(y, min(y + 1, _THIS_YEAR)) for y in range(2016, _THIS_YEAR + 1, 2)]
 TOP = 30
 METRIC_PROPS = ["community", "pagerank", "betweenness", "collab_degree", "collab_strength", "component", "eigenvector", "core", "leiden"]
 RANDOM_GRAPHS = 20
@@ -549,14 +551,16 @@ def community_structure(session, metrics: pd.DataFrame) -> None:
 
 
 def temporal(session) -> None:
-    print("RQ3: thay đổi theo thời gian (năm đăng tài liệu bằng chứng sớm nhất)")
+    print("RQ3: thay đổi theo thời gian (năm đăng tài liệu bằng chứng)")
     rows, ranks = [], []
     for y0, y1 in PERIODS:
         name = f"{COLLAB}_{y0}"
         n, e = _project_collab(session, name, True, y0, y1)
         if n:
             rows.append({"period": f"{y0}–{y1}", **_network_stats(session, name, n, e)})
-            top = _df(session, f"CALL gds.pageRank.stream('{name}', {{relationshipWeightProperty: 'weight'}}) YIELD nodeId, score RETURN gds.util.asNode(nodeId).name AS name, score ORDER BY score DESC LIMIT 10")
+            top = _df(session, f"CALL gds.pageRank.stream('{name}', {{relationshipWeightProperty: 'weight'}}) YIELD nodeId, score RETURN gds.util.asNode(nodeId).name AS name, score ORDER BY score DESC, name")
+            top["score"] /= top["score"].sum()
+            top = top.head(10)
             ranks.append(top.assign(period=f"{y0}–{y1}", rank=range(1, len(top) + 1)))
         _drop(session, name)
     _save(pd.DataFrame(rows), "collab_by_period.csv")
