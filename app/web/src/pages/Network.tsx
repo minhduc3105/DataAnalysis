@@ -5,7 +5,9 @@ import { api, type Row } from '../api'
 import { Card, Chip, ErrorBox, Loading, PageHeader, Stat } from '../components/ui'
 import { EChart } from '../components/EChart'
 import { useAsync } from '../hooks'
-import { fmt } from '../labels'
+import { GraphCanvas } from '../components/EgoGraph'
+import { fold } from '../labels'
+import { RELATION_LABEL, fmt } from '../labels'
 
 const MEASURES = [
   { key: 'pagerank', label: 'PageRank' },
@@ -101,8 +103,8 @@ function CommunityExplorer({ rows }: { rows: Row[] }) {
 
 export function NetworkPage() {
   const snapshots = useAsync(api.snapshots, [])
-  const [graphVersion, setGraphVersion] = useState('')
-  const selectedVersion = graphVersion || undefined
+  const selectedVersion = snapshots.data?.[0]?.graph_version
+  const leaders=useAsync(api.leaders,[])
   const net = useAsync(() => api.network(selectedVersion), [selectedVersion])
   const comms = useAsync(() => api.communities(selectedVersion), [selectedVersion])
   const [measure, setMeasure] = useState('pagerank')
@@ -158,30 +160,18 @@ export function NetworkPage() {
     { label: 'Ngẫu nhiên giữ bậc', L: metric(sw, 'L ngẫu nhiên giữ'), C: metric(sw, 'C ngẫu nhiên giữ') },
   ]
   const kmax = net.data.kcore_distribution?.at(-1)
-  const periods = [...new Set(net.data.pagerank_by_period.map((r) => String(r.period)))]
   const fullRanks = net.data.pagerank_song_company ?? []
 
   return (
     <div className="space-y-6">
-      <PageHeader title="Chân dung mạng" subtitle="Cấu trúc mạng hợp tác ca sĩ, nhạc sĩ, producer Việt Nam: thế giới nhỏ, xếp hạng nút, cộng đồng và hạt nhân. Số liệu từ đồ thị tri thức trên Neo4j." />
-
-      <div className="flex flex-wrap items-center gap-3 text-xs text-slate-500">
-        <label>Snapshot đồ thị
-          <select value={graphVersion} onChange={(e) => setGraphVersion(e.target.value)} className="ml-2 h-9 rounded-lg border border-slate-300 bg-white px-2 text-sm text-slate-800">
-            <option value="">Mới nhất</option>
-            {(snapshots.data ?? []).map((snapshot) => <option key={snapshot.graph_version} value={snapshot.graph_version}>{snapshot.graph_version} · {snapshot.generated_at?.slice(0, 10)}</option>)}
-          </select>
-        </label>
-        {net.data?.overview?.length ? <span>{String(net.data.overview.find((row) => row.metric === 'Nút thực thể')?.value ?? '')} nút · graph {graphVersion || snapshots.data?.[0]?.graph_version || 'latest'}</span> : null}
-      </div>
-
+      <PageHeader title="Mạng âm nhạc" subtitle={'Mạng hợp tác của ca sĩ, nhạc sĩ và nhà sản xuất Việt Nam. '+(snapshots.data?.[0]?.generated_at?'Phân tích ngày '+snapshots.data[0].generated_at.slice(0,10).split('-').reverse().join('/'):'')}/>
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4 xl:grid-cols-6">
-        <Stat label="Nút thực thể" value={fmt(metric(overview, 'Nút thực thể'))} hint="toàn đồ thị tri thức" />
-        <Stat label="Cạnh có bằng chứng" value={fmt(metric(overview, 'Cạnh nghiệp vụ'))} hint={`${fmt(metric(overview, 'Loại quan hệ'))} loại quan hệ`} />
-        <Stat label="Nghệ sĩ trong mạng hợp tác" value={fmt(collab?.nodes)} hint={`${fmt(collab?.edges)} cặp hợp tác`} />
-        <Stat label="Khoảng cách trung bình" value={fmt(L, 2)} hint="bước giữa hai nghệ sĩ bất kỳ" accent />
-        <Stat label="σ thế giới nhỏ" value={fmt(metric(sw, 'σ so với đồ thị giữ'), 1)} hint="> 1 là thế giới nhỏ" accent />
-        <Stat label="Modularity (Louvain)" value={fmt(louvain?.modularity, 3)} hint={`${fmt(louvain?.communities)} cộng đồng`} />
+        <Stat label="Nút" value={fmt(metric(overview, 'Nút thực thể'))} hint="toàn đồ thị tri thức" />
+        <Stat label="Cạnh" value={fmt(metric(overview, 'Cạnh nghiệp vụ'))} hint={`${fmt(metric(overview, 'Loại quan hệ'))} loại quan hệ`} />
+        <Stat label="Nghệ sĩ" value={fmt(collab?.nodes)} hint={`${fmt(collab?.edges)} cặp hợp tác`} />
+        <Stat label="Số bước trung bình" value={fmt(L, 2)} hint="trong thành phần liên thông lớn nhất" accent />
+        <Stat label="Chỉ số thế giới nhỏ" value={fmt(metric(sw, 'σ so với đồ thị giữ'), 1)} hint="σ so với mạng ngẫu nhiên giữ bậc" accent />
+        <Stat label="Độ phân tách cộng đồng" value={fmt(louvain?.modularity, 3)} hint={`${fmt(louvain?.communities)} cộng đồng`} />
       </div>
 
       <div className="grid gap-6 xl:grid-cols-5">
@@ -286,44 +276,75 @@ export function NetworkPage() {
           <Card title="Hạt nhân k-core" subtitle={`Lõi cứng nhất: k = ${kmax?.k}, gồm ${kmax?.n_nodes} nghệ sĩ`}>
             <EChart option={kcoreOption} height={200} />
           </Card>
-          <Card title="Người dẫn đầu theo giai đoạn" subtitle="Top 3 PageRank trong mạng hợp tác của từng giai đoạn">
-            <div className="grid grid-cols-2 gap-3">
-              {periods.map((p) => (
-                <div key={p} className="rounded-xl bg-slate-50 p-3">
-                  <div className="text-xs font-semibold text-brand-700">{p}</div>
-                  <ol className="mt-1 space-y-0.5 text-sm">
-                    {net.data!.pagerank_by_period
-                      .filter((r) => r.period === p && Number(r.rank) <= 3)
-                      .map((r) => (
-                        <li key={String(r.name)} className="truncate text-slate-700">
-                          {r.rank}. {r.name}
-                        </li>
-                      ))}
-                  </ol>
-                </div>
-              ))}
-            </div>
+          <Card title="Người dẫn đầu theo giai đoạn" subtitle="Top 3 PageRank chuẩn hóa theo mạng hợp tác từng kỳ · tính theo năm đăng nguồn">
+            {leaders.error?<ErrorBox error={leaders.error}/>:leaders.loading?<Loading/>:<div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              {leaders.data?.map(p=><div key={p.period} className="rounded-xl bg-slate-50 p-3 text-sm">
+                <strong>{p.period}</strong><p className="mb-2 text-xs">{p.nodes} nghệ sĩ · {p.edges} cặp</p>
+                {p.leaders.map((n,i)=><Link className="flex justify-between gap-2" key={n.id} to={'/entity/'+n.id}><span className="truncate">{i+1}. {n.name}</span><small>{fmt(n.score,6)}</small></Link>)}
+              </div>)}</div>}
           </Card>
         </div>
       </div>
 
       {comms.error ? <ErrorBox error={comms.error} /> : comms.loading ? <Loading /> :
-        <CommunityExplorer key={graphVersion} rows={comms.data ?? []} />}
+        <CommunityExplorer key={selectedVersion} rows={comms.data ?? []} />}
 
-      <Card title="Cầu nối giữa cộng đồng" subtitle="Cạnh liên cộng đồng xếp theo betweenness có trọng số nghịch đảo của trọng số hợp tác.">
-        {!(net.data.community_bridges ?? []).length ? <p className="text-sm text-slate-500">Không có cạnh cầu nối trong snapshot này.</p> : <ol className="grid gap-x-8 md:grid-cols-2">{(net.data.community_bridges ?? []).slice(0, 20).map((row, index) => <li key={String(row.relation_id)} className="flex items-center justify-between gap-3 border-t border-slate-100 py-2 text-sm"><span className="min-w-0 truncate"><span className="mr-2 font-mono text-xs text-slate-400">{index + 1}</span><Link to={`/entity/${row.a}`} className="text-slate-800 hover:text-brand-600">{row.a_name}</Link><span className="px-1 text-slate-400">↔</span><Link to={`/entity/${row.b}`} className="text-slate-800 hover:text-brand-600">{row.b_name}</Link><span className="ml-2 text-xs text-slate-400">{row.community_a}–{row.community_b}</span></span><span className="shrink-0 font-mono text-xs text-slate-500">{fmt(row.edge_betweenness, 4)}</span></li>)}</ol>}
-      </Card>
-
-      <Card title="Đường nối giữa các dòng nhạc" subtitle="Đường đi ngắn nhất giữa nghệ sĩ có PageRank cao nhất của mỗi dòng nhạc">
-        <ul className="divide-y divide-slate-100 text-sm">
-          {net.data.small_world_paths.map((p, i) => (
-            <li key={i} className="flex flex-wrap items-center gap-2 py-2">
-              <span className="w-14 shrink-0 text-xs text-slate-400">{p.hops} bước</span>
-              <span className="text-slate-700">{p.path}</span>
-            </li>
-          ))}
-        </ul>
-      </Card>
+      <MusicMap/>
     </div>
   )
+}
+
+function MusicMap(){
+  const [full,setFull]=useState(false)
+  return <Card title="Bản đồ mạng âm nhạc" subtitle="Hình tròn là nghệ sĩ, hình thoi là chương trình. Màu thể hiện cộng đồng, màu xám khi chưa phân nhóm. Kích thước theo PageRank mạng hợp tác.">
+    <div className="radar-chips">{['Trong phạm vi chương trình','Toàn bộ mạng'].map((name,i)=><button key={name} aria-pressed={full===!!i} onClick={()=>setFull(!!i)}>{name}</button>)}</div>
+    <MapView key={String(full)} full={full}/>
+  </Card>
+}
+
+const programRelations = ['COLLABORATED_WITH', 'GUEST_ON', 'COACH_ON', 'JUDGE_ON', 'DISPUTED_WITH']
+
+function MapView({full}:{full:boolean}){
+  const data=useAsync(()=>api.map(full),[full])
+  const [shows,choose]=useState<string[]>([])
+  const [hidden,hide]=useState<string[]>([])
+  const [q,search]=useState('')
+  const [focus,select]=useState('')
+  const [edge,pick]=useState('')
+  const nodes=useMemo(()=>data.data?.nodes.filter(n=>!shows.length||n.shows.some(s=>shows.includes(s)))??[],[data.data,shows])
+  const edges=useMemo(()=>{
+    const ids=new Set(nodes.map(n=>n.id))
+    return data.data?.edges.filter(e=>ids.has(e.source)&&ids.has(e.target))??[]
+  },[nodes,data.data])
+  const proof=useAsync(()=>edge?api.evidence(edge):Promise.resolve([]),[edge])
+  if(data.error)return <ErrorBox error={data.error}/>
+  if(!data.data)return <Loading/>
+  const visible=edges.filter(e=>!hidden.includes(e.relation))
+  const counts = new Map<string, number>()
+  for (const e of edges) counts.set(e.relation, (counts.get(e.relation) ?? 0) + 1)
+  const relations = full ? [...counts.keys()] : programRelations
+  const node=nodes.find(n=>n.id===focus)
+  const active=visible.find(e=>e.relation_id===edge)
+  function clear(){select('');pick('');search('')}
+  return <>
+    {!full&&<div className="radar-chips"><button aria-pressed={!shows.length} onClick={()=>{clear();choose([])}}>Tất cả</button>
+      {data.data.shows.map(s=><button key={s.id} aria-pressed={shows.includes(s.id)} onClick={()=>{clear();choose(shows.includes(s.id)?shows.filter(x=>x!==s.id):[...shows,s.id])}}>{s.name}</button>)}</div>}
+    <div className="radar-chips"><input placeholder="Tìm trên bản đồ" value={q} onChange={e=>search(e.target.value)}/>
+    {q&&nodes.filter(n=>fold(n.name).includes(fold(q))).slice(0,5).map(n=><button key={n.id} onClick={()=>{clear();select(n.id)}}>{n.name}</button>)}
+    {relations.map(r=>{
+      const count = counts.get(r) ?? 0
+      return <button key={r} disabled={!count} className="disabled:opacity-60"
+        title={count ? undefined : 'Chưa có cạnh có nguồn trong phạm vi đã chọn'}
+        aria-pressed={count > 0 && !hidden.includes(r)}
+        onClick={()=>{pick('');hide(hidden.includes(r)?hidden.filter(k=>k!==r):[...hidden,r])}}>
+        {RELATION_LABEL[r]}{!full && ' · ' + count}
+      </button>
+    })}</div>
+    {!full && <p className="mb-2 text-sm">Chương trình xác định những người được hiển thị. Họ có thể hợp tác hoặc tranh chấp ngoài chương trình. Số 0 nghĩa là chưa có liên kết đủ bằng chứng.</p>}
+    <p className="mb-3 text-sm">{nodes.length} nút · {visible.length} cạnh · {new Set(nodes.map(n=>n.community).filter(c=>c!=null)).size} cộng đồng · Dữ liệu trực tiếp lúc {new Date(data.data.generated_at).toLocaleString('vi-VN')}</p>
+    {nodes.length>0&&<GraphCanvas nodes={nodes} edges={edges} hidden={hidden} focus={focus} selected={edge} onEdge={id=>{clear();pick(id)}} onNode={id=>{clear();select(id)}}/>}
+    {node&&<Link to={'/entity/'+node.id}>Mở hồ sơ {node.name} · {visible.filter(e=>e.source===node.id||e.target===node.id).length} cạnh trong phạm vi ↗</Link>}
+    {active&&<div><strong>{nodes.find(n=>n.id===active.source)?.name} · {RELATION_LABEL[active.relation]} · {nodes.find(n=>n.id===active.target)?.name}</strong>
+      {proof.loading?<Loading/>:proof.error?<ErrorBox error={proof.error}/>:proof.data?.slice(0,3).map((d,i)=><a className="block py-2 text-sm" key={i} href={d.url} target="_blank" rel="noreferrer">{d.quote||d.title} ↗</a>)}</div>}
+  </>
 }

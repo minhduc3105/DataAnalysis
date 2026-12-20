@@ -1,10 +1,19 @@
 import { Search } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
-import { api, type SearchHit } from '../api'
+import { api, resolveMedia, type SearchHit } from '../api'
 import { useDebounced } from '../hooks'
+import { fold } from '../labels'
 import { TypeBadge } from './ui'
 
-export function EntitySearch({ onSelect, placeholder = 'Tìm nghệ sĩ, bài hát, công ty…', initialValue = '' }: { onSelect: (hit: SearchHit) => void; placeholder?: string; initialValue?: string }) {
+export function EntitySearch({
+  onSelect,
+  placeholder = 'Tìm nghệ sĩ, bài hát, công ty…',
+  initialValue = '',
+}: {
+  onSelect: (hit: SearchHit) => void
+  placeholder?: string
+  initialValue?: string
+}) {
   const [q, setQ] = useState(initialValue)
   const [result, setResult] = useState<{ query: string; hits: SearchHit[]; failed: boolean } | null>(null)
   const [open, setOpen] = useState(false)
@@ -12,6 +21,13 @@ export function EntitySearch({ onSelect, placeholder = 'Tìm nghệ sĩ, bài h�
   const query = q.trim()
   const active = result?.query === query ? result : null
   const visibleHits = active?.hits ?? []
+  useEffect(() => {
+    if (!active) return
+    const exact = active.hits.filter((hit) => fold(hit.name) === fold(active.query))
+    if (exact.length !== 1) return
+    const timer = setTimeout(() => void resolveMedia(exact[0].id).catch(() => {}), 400)
+    return () => clearTimeout(timer)
+  }, [active])
   const showOptions = open && query !== '' && query !== initialValue.trim()
   const box = useRef<HTMLDivElement>(null)
 
@@ -20,8 +36,12 @@ export function EntitySearch({ onSelect, placeholder = 'Tìm nghệ sĩ, bài h�
     if (!query || query === initialValue.trim()) return
     let alive = true
     api.search(query).then(
-      (hits) => { if (alive) setResult({ query, hits, failed: false }) },
-      () => { if (alive) setResult({ query, hits: [], failed: true }) },
+      (hits) => {
+        if (alive) setResult({ query, hits, failed: false })
+      },
+      () => {
+        if (alive) setResult({ query, hits: [], failed: true })
+      },
     )
     return () => {
       alive = false
@@ -44,7 +64,9 @@ export function EntitySearch({ onSelect, placeholder = 'Tìm nghệ sĩ, bài h�
           setOpen(true)
         }}
         onFocus={() => setOpen(true)}
-        onKeyDown={(event) => { if (event.key === 'Escape') setOpen(false) }}
+        onKeyDown={(event) => {
+          if (event.key === 'Escape') setOpen(false)
+        }}
         placeholder={placeholder}
         className="w-full rounded-xl border border-slate-200 bg-white py-2 pl-9 pr-3 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
       />

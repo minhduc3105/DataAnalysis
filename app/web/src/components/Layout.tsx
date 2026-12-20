@@ -5,7 +5,7 @@ import { EntitySearch } from './EntitySearch'
 
 const NAV = [
   { to: '/', label: 'Trang chủ' }, { to: '/feed', label: 'Tin mới' }, { to: '/artists', label: 'Nghệ sĩ' },
-  { to: '/trends', label: 'Xu hướng' },
+
 ]
 const EXPLORE = [
   { to: '/explain', label: 'Vì sao liên quan?' }, { to: '/ask', label: 'Hỏi đáp' }, { to: '/network', label: 'Mạng âm nhạc' },
@@ -31,6 +31,6 @@ export function Layout() {
     </header>
     {menuOpen && <nav id="mag-mobile-nav" className="mag-mobile-nav" aria-label="Điều hướng di động">{[...NAV, ...EXPLORE].map((item) => <NavLink end={item.to === '/'} key={item.to} to={item.to} onClick={() => setMenuOpen(false)}>{item.label}</NavLink>)}</nav>}
     <main id="main-content" tabIndex={-1} className="app-main"><div className="page-content"><Outlet /></div></main>
-    <footer className="mag-footer"><Link to="/" className="mag-brand">VN<span>Music</span>Radar<i>.</i></Link><p>Tin, hoạt động và dữ liệu âm nhạc Việt. Mọi thông tin dẫn về nguồn đã thu thập.</p><div><Link to="/feed">Tin mới</Link><Link to="/trends">Xu hướng</Link><Link to="/network">Phân tích mạng</Link></div></footer>
+    <footer className="mag-footer"><Link to="/" className="mag-brand">VN<span>Music</span>Radar<i>.</i></Link><p>Tin, hoạt động và dữ liệu âm nhạc Việt. Mọi thông tin dẫn về nguồn đã thu thập.</p><div><Link to="/feed">Tin mới</Link><Link to="/network">Phân tích mạng</Link></div></footer>
   </div>
 }

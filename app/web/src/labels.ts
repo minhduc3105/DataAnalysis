@@ -41,3 +41,5 @@ export const RELATION_LABEL: Record<string, string> = {
 
 export const fmt = (v: unknown, digits = 0) =>
   typeof v === 'number' ? v.toLocaleString('vi-VN', { maximumFractionDigits: digits, minimumFractionDigits: digits }) : String(v ?? '–')
+
+export const fold=(s:string)=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replaceAll('đ','d')

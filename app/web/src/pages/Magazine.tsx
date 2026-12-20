@@ -1,6 +1,8 @@
 import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, ExternalLink, FileText, Newspaper, RotateCcw } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
+import { Cover } from '../components/Cover'
+import { fold } from '../labels'
+import { Navigate, Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { api, ApiError, type MagazineArchive, type MagazineProfile, type MagazineArticle, type MagazineBundle, type MagazineShow } from '../api'
 import { EChart } from '../components/EChart'
 import { ErrorBox, Loading } from '../components/ui'
@@ -17,10 +19,24 @@ function ScopeNote({ bundle }: { bundle: MagazineBundle }) {
 }
 
 function ShowFilter({ shows, value, onChange }: { shows: MagazineShow[]; value: string; onChange: (value: string) => void }) {
-  return <div className="mag-show-filter" role="group" aria-label="Lọc theo chương trình">
+  const rail=useRef<HTMLDivElement>(null)
+  const [ends,setEnds]=useState([true,false])
+  useEffect(()=>{
+    const box=rail.current!
+    function sync(){setEnds([box.scrollLeft<2,box.scrollLeft+box.clientWidth>=box.scrollWidth-2])}
+    const observer=new ResizeObserver(sync)
+    observer.observe(box)
+    const active=box.querySelector<HTMLElement>('[aria-pressed=true]')
+    if(active)box.scrollBy({left:active.getBoundingClientRect().left-box.getBoundingClientRect().left-(box.clientWidth-active.offsetWidth)/2})
+    box.addEventListener('scroll',sync)
+    sync()
+    return ()=>{observer.disconnect();box.removeEventListener('scroll',sync)}
+  },[shows,value])
+  function scroll(direction:number){rail.current?.scrollBy({left:direction*rail.current.clientWidth*.78})}
+  return <div className="show-rail"><button aria-label="Chương trình trước" disabled={ends[0]} onClick={()=>scroll(-1)}><ChevronLeft/></button><div ref={rail} className="mag-show-filter" role="group" aria-label="Lọc theo chương trình">
     <button aria-pressed={!value} onClick={() => onChange('')}>Tất cả show</button>
     {shows.map((show) => <button key={show.id} aria-pressed={value === show.id} onClick={() => onChange(show.id)}>{show.name}</button>)}
-  </div>
+  </div><button aria-label="Chương trình sau" disabled={ends[1]} onClick={()=>scroll(1)}><ChevronRight/></button></div>
 }
 
 function YouTubeIcon({ size = 24 }: { size?: number }) {
@@ -118,51 +134,92 @@ function ArticleCard({ item, lead = false }: { item: MagazineArticle; lead?: boo
   </article>
 }
 
-function PeriodFilter({ days, onChange }: { days: number; onChange: (days: number) => void }) {
-  return <div className="mag-period" role="group" aria-label="Khoảng thời gian">{[7, 30, 90].map((value) => <button key={value} aria-pressed={days === value} onClick={() => onChange(value)}>{value} ngày</button>)}</div>
+const periods = [[1,'1 ngày'],[7,'1 tuần'],[30,'1 tháng'],[365,'1 năm']] as const
+function Overview({showId}:{showId:string}){
+  const [params,set]=useSearchParams()
+  const days=[1,7,30,90,365].includes(Number(params.get('days')))?Number(params.get('days')):30
+  const from=params.get('date_from')||'',to=params.get('date_to')||''
+  const [custom,toggle]=useState(!!from)
+  // Publication dates have day precision. Include yesterday and today's partial data.
+  const sinceYesterday=days===1&&!from&&!to
+  const windowDays=sinceYesterday?2:days
+  const state=useAsync(()=>api.magazineOverview({show_id:showId,days:windowDays,date_from:from,date_to:to}),[showId,windowDays,from,to])
+  useEffect(()=>{if(location.hash==='#am-nhac-qua-so-lieu')document.getElementById('am-nhac-qua-so-lieu')?.scrollIntoView()},[])
+  return <section className="mag-data" id="am-nhac-qua-so-lieu"><div className="mag-section-head"><h2>Xu hướng</h2>
+    <div className="radar-chips">{periods.map(([d,label])=><button key={d} aria-pressed={!custom&&days===d} onClick={()=>{toggle(false);set({show_id:showId,days:String(d)})}}>{label}</button>)}
+    <button aria-pressed={custom} onClick={()=>toggle(true)}>Tùy chọn</button></div></div>
+    {custom&&<form className="radar-chips" onSubmit={e=>{
+      e.preventDefault()
+      const values=new FormData(e.currentTarget)
+      set({show_id:showId,date_from:String(values.get('from')),date_to:String(values.get('to'))})
+    }}>Từ <input aria-label="Từ ngày" name="from" type="date" defaultValue={from} required/> đến <input aria-label="Đến ngày" name="to" type="date" defaultValue={to} required/><button>Áp dụng</button></form>}
+    {state.loading?<Loading/>:state.error?<ErrorBox error={state.error}/>:state.data&&<DataSection bundle={state.data} showId={showId} sinceYesterday={sinceYesterday}/>}
+  </section>
 }
 
-function DataSection({ bundle, showId, days }: { bundle: MagazineBundle; showId: string; days: number }) {
+function DataSection({bundle,showId,sinceYesterday}:{sinceYesterday:boolean;bundle:Awaited<ReturnType<typeof api.magazineOverview>>;showId:string}){
+  const ranking=bundle.ranking
+  const days=bundle.period.days
+  const bins=useMemo(()=>{
+    if(days===1)return (bundle.platforms??[]).map(p=>({label:p.platform,params:'platform='+p.platform,documents:p.documents}))
+    const groups=new Map<string,typeof bundle.daily>()
+    bundle.daily.forEach((d,i)=>{
+      const k=days>180?d.date.slice(0,7):days>60?String(Math.floor(i/7)):d.date
+      if(!groups.has(k))groups.set(k,[])
+      groups.get(k)!.push(d)
+    })
+    return Array.from(groups.values(),rows=>({label:days>180?rows[0].date.slice(0,7):date(rows[0].date),params:'date_from='+rows[0].date+'&date_to='+rows.at(-1)!.date,documents:rows.reduce((n,r)=>n+r.documents,0)}))
+  },[bundle,days])
   const navigate = useNavigate()
   const [sortBy, setSortBy] = useState<'documents' | 'name'>('documents')
   const chart = useMemo(() => ({
     color: ['#F24D3D'],
     tooltip: { trigger: 'axis', formatter: (params: { name: string; value: number }[]) => `${params[0]?.name || ''}<br/>${params[0]?.value || 0} tài liệu` },
     grid: { left: 34, right: 12, top: 20, bottom: 38 },
-    xAxis: { type: 'category', data: bundle.daily.map((row) => row.date), axisLabel: { color: '#697077', hideOverlap: true, formatter: (value: string) => value.slice(5).replace('-', '/') }, axisTick: { show: false } },
+    xAxis: { type: 'category', data: bins.map(row=>row.label), axisLabel: { color: '#697077', hideOverlap: true, formatter: (value:string)=>value }, axisTick: { show: false } },
     yAxis: { type: 'value', minInterval: 1, axisLabel: { color: '#697077' }, splitLine: { lineStyle: { color: '#dedbd4' } } },
-    series: [{ type: 'bar', data: bundle.daily.map((row) => row.documents), barMaxWidth: 16, itemStyle: { borderRadius: [2, 2, 0, 0] } }],
-  }), [bundle.daily])
-  const filterBase = showId ? `show_id=${encodeURIComponent(showId)}&` : ''
-  return <section className="mag-data" aria-labelledby="mag-data-title">
-    <div className="mag-section-head"><div><h2 id="mag-data-title">Âm nhạc qua số liệu</h2><p>{number(bundle.total)} tài liệu có nguồn · {bundle.period.from} đến {bundle.period.to}</p></div><Link to={`/trends${showQuery(showId, days)}`}>Xem toàn bộ xu hướng <ArrowRight size={17} /></Link></div>
-    <div className="mag-data-grid"><div className="mag-chart"><h3>Nhịp tin theo ngày xuất bản</h3><p>Chọn một cột để mở tài liệu của ngày đó.</p><EChart option={chart} height={255} onClick={(params) => { if (params.name) navigate(`/feed?${filterBase}days=${days}&date_from=${params.name}&date_to=${params.name}`) }} /></div>
-      <div className="mag-ranking"><h3>Nghệ sĩ được nhắc trong nguồn</h3>{bundle.top_artists.length ? <ol>{bundle.top_artists.slice(0, 6).map((artist, index) => <li key={artist.id}><span>{String(index + 1).padStart(2, '0')}</span><Link to={`/feed?${filterBase}days=${days}&artist_id=${encodeURIComponent(artist.id)}`}>{artist.name}</Link><strong>{number(artist.documents)}</strong><div className="mag-bar-track"><span style={{ width: `${artist.documents / bundle.top_artists[0].documents * 100}%` }} /></div></li>)}</ol> : <p>Chưa có lượt nhắc trong kỳ.</p>}</div></div>
+    series: [{ type: 'bar', data: bins.map(row=>row.documents), barMaxWidth: 16, itemStyle: { borderRadius: [2, 2, 0, 0] } }],
+  }), [bins])
+  const base=showId?'show_id='+encodeURIComponent(showId)+'&':''
+  const filterBase=base+'date_from='+bundle.period.from+'&date_to='+bundle.period.to+'&'
+  const titles:Record<string,string>={documents:'Tài liệu',active:'Nghệ sĩ hoạt động',songs:'Tác phẩm',pairs:'Cặp hợp tác'}
+  const leaders=bundle.ranking.filter(a=>a.documents===bundle.ranking[0]?.documents)
+  return <div>
+    <div className="period-brief"><h3>Điểm nhấn trong kỳ</h3>
+      <p>{date(bundle.period.from)} – {date(bundle.period.to)} · {number(bundle.total)} tài liệu, {bundle.metrics.active} nghệ sĩ có hoạt động được ghi nhận. {leaders.length?leaders.slice(0,4).map(a=>a.name).join(', ')+(leaders.length>4?' và '+(leaders.length-4)+' người khác':'')+' dẫn đầu với '+leaders[0].documents+' hoạt động.':'Chưa đủ dữ liệu để xếp hạng hoạt động.'}</p>
+      <small>{sinceYesterday&&'Từ 00:00 hôm qua đến hiện tại (giờ Việt Nam). Số liệu hôm nay có thể chưa đầy đủ. '}So với {date(bundle.previous_period.from)} – {date(bundle.previous_period.to)}. Tính theo ngày đăng nguồn, mỗi vai trò trên một tác phẩm hoặc sự kiện được đếm một lần. {bundle.daily.filter(d=>d.documents).length}/{days} ngày có tài liệu. Ngày trống có thể do thiếu nguồn.</small>
+    </div>
+    <div className="period-metrics">{Object.entries(titles).map(([key,label])=>{
+      const n=bundle.metrics[key],old=bundle.previous[key],delta=n-old
+      return <Link key={key} to={'/feed?'+filterBase+(key==='documents'?'':'metric='+key)}>{label} ↗<strong>{number(n)}</strong><small>{delta>0?'+':''}{old?(delta*100/old).toLocaleString("vi-VN",{maximumFractionDigits:1})+'%':delta+' so với kỳ trước'}</small></Link>
+    })}</div>
+    <div className="mag-data-grid"><div className="mag-chart"><h3>Nhịp tin theo {days===1?'nguồn':days<=60?'ngày':days<=180?'tuần':'tháng'}</h3><p>Chọn một cột để đọc tài liệu.</p><EChart option={chart} height={255} onClick={p=>{
+      const bin=bins.find(b=>b.label===p.name)
+      if(bin)navigate('/feed?'+(days===1?filterBase:base)+bin.params)
+    }}/></div>
+    <div className="mag-ranking"><h3>Hoạt động nổi bật</h3>
+    <ol>{ranking.slice(0,6).map(a=><li key={a.id}><span>{ranking.findIndex(x=>x.documents===a.documents)+1}</span><Link to={'/feed?'+filterBase+'artist_id='+a.id+'&metric=active'}>{a.name}</Link><strong>{a.documents}</strong><div className="mag-bar-track"><span style={{width:(100*a.documents/ranking[0].documents)+'%'}}/></div></li>)}</ol></div></div>
     <div className="mag-activity"><h3>Loại hoạt động được ghi nhận</h3><p>Nhóm suy từ loại quan hệ có bằng chứng; một tài liệu có thể thuộc nhiều nhóm.</p><div>{bundle.activity.length ? bundle.activity.map((kind) => <Link key={kind.name} to={`/feed?${filterBase}days=${days}&activity=${encodeURIComponent(kind.name)}`}><span>{kind.name}</span><strong>{number(kind.documents)} tài liệu</strong><ArrowUpRight size={15} /><i className="mag-activity-bar" style={{ width: `${kind.documents / bundle.activity[0].documents * 100}%` }} /></Link>) : <p>Chưa có hoạt động được ghi nhận trong kỳ.</p>}</div></div>
     {bundle.top_artists.length > 0 && <div className="mag-data-table"><div><h3>Bảng lượt nhắc nghệ sĩ</h3><p>Đếm tài liệu phân biệt theo ID trong kỳ; chọn tên để xem tin.</p></div><div className="mag-table-scroll"><table><thead><tr><th><button onClick={() => setSortBy('name')} aria-label="Sắp xếp theo tên nghệ sĩ">Nghệ sĩ {sortBy === 'name' ? '↑' : ''}</button></th><th><button onClick={() => setSortBy('documents')} aria-label="Sắp xếp theo số tài liệu">Tài liệu {sortBy === 'documents' ? '↓' : ''}</button></th></tr></thead><tbody>{[...bundle.top_artists].sort((a, b) => sortBy === 'name' ? a.name.localeCompare(b.name, 'vi') : b.documents - a.documents || a.name.localeCompare(b.name, 'vi')).slice(0, 20).map((artist) => <tr key={artist.id}><td><Link to={`/feed?${filterBase}days=${days}&artist_id=${encodeURIComponent(artist.id)}`}>{artist.name}</Link></td><td>{number(artist.documents)}</td></tr>)}</tbody></table></div></div>}
     <ScopeNote bundle={bundle} />
-  </section>
+  </div>
 }
 
 export function MagazineHome() {
   const [params, setParams] = useSearchParams()
   const showId = params.get('show_id') || ''
-  const days = [7, 30, 90].includes(Number(params.get('days'))) ? Number(params.get('days')) : 30
   const [reload, setReload] = useState(0)
-  const state = useAsync(() => api.magazineArticles({ days, show_id: showId || undefined, limit: 12 }), [days, showId, reload])
+  const state = useAsync(() => api.magazineArticles({ days:365, show_id: showId || undefined, limit: 4 }), [showId, reload])
   const setFilter = (key: string, value: string) => { const next = new URLSearchParams(params); if (value) next.set(key, value); else next.delete(key); setParams(next) }
   const bundle = state.data
-  const pressCount = bundle?.platforms?.find((row) => row.platform === 'web')?.documents || 0
   return <div className="mag-page mag-home">
-    <div className="mag-intro"><div><h1>Nhịp mới của <em>âm nhạc Việt.</em></h1><p>Theo dấu hoạt động của nghệ sĩ sau những sân khấu truyền hình, qua tài liệu và nguồn có thể đối chiếu.</p></div><button onClick={() => setReload((n) => n + 1)} disabled={state.loading} aria-label="Tải lại tin mới"><RotateCcw size={17} /> Tải lại</button></div>
-    {bundle && <><ShowFilter shows={bundle.shows} value={showId} onChange={(value) => setFilter('show_id', value)} /><div className="mag-window"><span>Tin và hoạt động trong {days} ngày</span><PeriodFilter days={days} onChange={(value) => setFilter('days', String(value))} /></div>{bundle.roster_status === 'needs_review' && <p className="mag-roster-banner">Danh sách thí sinh trong đồ thị đang chờ kiểm tra. Tin dưới đây được lọc theo các liên kết hiện có.</p>}</>}
+    <div className="mag-intro"><div><h1>Nhịp mới của <em>âm nhạc Việt.</em></h1><p>Theo dấu hoạt động của nghệ sĩ sau những sân khấu truyền hình, qua tài liệu và nguồn có thể đối chiếu.</p></div></div>
+    {bundle && <><ShowFilter shows={bundle.shows} value={showId} onChange={(value) => setFilter('show_id', value)} />{bundle.roster_status === 'needs_review' && <p className="mag-roster-banner">Danh sách thí sinh trong đồ thị đang chờ kiểm tra. Tin dưới đây được lọc theo các liên kết hiện có.</p>}</>}
     {state.loading && !bundle ? <Loading label="Đang đọc tin nghệ sĩ…" /> : state.error ? <ErrorBox error={state.error} onRetry={() => setReload((n) => n + 1)} /> : bundle && <>
-      <section className="mag-lead-section" aria-labelledby="mag-latest"><div className="mag-section-head"><div><h2 id="mag-latest">Tin mới nhất trong dữ liệu</h2><p>{bundle.items[0] ? `Nguồn xuất bản gần nhất: ${date(bundle.items[0].published_at)}` : 'Chưa có ngày xuất bản trong kỳ'}</p></div><Link to={`/feed${showQuery(showId, days)}`}>Đọc tất cả tin <ArrowRight size={17} /></Link></div>
-        {bundle.items.length ? <div className="mag-lead-grid"><ArticleCard item={bundle.items[0]} lead /><div className="mag-secondary-stories">{bundle.items.slice(1, 4).map((item) => <ArticleCard key={item.document_id} item={item} />)}</div></div> : <div className="mag-empty"><h3>Chưa có tin trong khoảng đang xem</h3><p>Thử chọn 90 ngày hoặc một show khác. Những liên kết tham gia chương trình hiện cũng đang được đối chiếu.</p></div>}
+      <section className="mag-lead-section" aria-labelledby="mag-latest"><div className="mag-section-head"><div><h2 id="mag-latest">Tin mới nhất</h2><p>{bundle.items[0] ? `Nguồn xuất bản gần nhất: ${date(bundle.items[0].published_at)}` : 'Chưa có ngày xuất bản trong kỳ'}</p></div><div className="radar-chips news-actions"><Link to={`/feed${showQuery(showId,365)}`}>Đọc tất cả tin <ArrowRight size={17} /></Link><button disabled={state.loading} title="Làm mới" onClick={()=>setReload(reload+1)}><RotateCcw className={state.loading?'animate-spin':''} size={16}/> Làm mới</button></div></div>
+        {bundle.items.length ? <div className="mag-lead-grid"><ArticleCard item={bundle.items[0]} lead /><div className="mag-secondary-stories">{bundle.items.slice(1, 4).map((item) => <ArticleCard key={item.document_id} item={item} />)}</div></div> : <div className="mag-empty"><h3>Chưa có tin trong khoảng đang xem</h3><p>Thử chọn chương trình khác.</p></div>}
       </section>
-      <section className="mag-activity-section" aria-labelledby="mag-activity-title"><div className="mag-section-head"><div><h2 id="mag-activity-title">Hoạt động nghệ sĩ</h2><p>Các tài liệu mới tiếp theo trong kỳ</p></div><Link to={`/artists${showQuery(showId, days)}`}>Xem nghệ sĩ <ArrowRight size={17} /></Link></div><div className="mag-story-row">{bundle.items.slice(4, 8).map((item) => <ArticleCard key={item.document_id} item={item} />)}{bundle.items.length > 0 && bundle.items.length < 5 && <p className="mag-small-empty">Chưa có thêm tin để hiển thị ở mục này.</p>}</div></section>
-      <section className="mag-digest"><div><h2>Chuyển động trong kỳ</h2><p>Trong {days} ngày qua, nguồn đã thu thập có <strong>{number(bundle.total)} tài liệu</strong> liên quan đến phạm vi nghệ sĩ đang xem{bundle.total > 0 ? (pressCount > 0 ? <>, trong đó có <Link to={`/feed?days=${days}${showId ? `&show_id=${encodeURIComponent(showId)}` : ''}&platform=web`}>{number(pressCount)} bài báo chí & trang tin</Link></> : ' (hiện chưa có bài báo chí trong khoảng ngày này)') : ''}. {bundle.top_artists[0] ? <><Link to={`/feed?days=${days}${showId ? `&show_id=${showId}` : ''}&artist_id=${bundle.top_artists[0].id}`}>{bundle.top_artists[0].name}</Link> xuất hiện trong {number(bundle.top_artists[0].documents)} tài liệu.</> : 'Chưa có nghệ sĩ được ghi nhận trong kỳ.'} Đây là số quan sát được trong tập nguồn, không phải kết luận về thị trường.</p></div><Link to={`/trends${showQuery(showId, days)}`}>Đọc xu hướng <ArrowRight size={18} /></Link></section>
-      <DataSection bundle={bundle} showId={showId} days={days} />
+      <Overview showId={showId}/>
       <section className="mag-discover"><h2>Đi sâu vào câu chuyện</h2><div><Link to="/explain">Vì sao liên quan? <ArrowUpRight size={19} /></Link><Link to="/ask">Hỏi đáp <ArrowUpRight size={19} /></Link><Link to="/network">Khám phá mạng âm nhạc <ArrowUpRight size={19} /></Link></div></section>
     </>}
   </div>
@@ -194,11 +251,14 @@ function FeedPagination({ page, total, onPage }: { page: number; total: number; 
 
 export function MagazineFeed() {
   const [params, setParams] = useSearchParams()
-  const [sourceInput, setSourceInput] = useState(params.get('source') || '')
-  const debouncedSource = useDebounced(sourceInput)
-  const sourceFilter = sourceInput ? debouncedSource : ''
+  const sourceInput=params.get('source')||''
+  const sourceFilter=useDebounced(sourceInput)
+  const [advanced,open]=useState(false)
+  const [custom,dates]=useState(params.has('date_from')||params.has('date_to'))
+  const [query,filter]=useState('')
+  const metric=params.get('metric')||''
   const [reload, setReload] = useState(0)
-  const days = [7, 30, 90].includes(Number(params.get('days'))) ? Number(params.get('days')) : 30
+  const days = [1, 7, 30, 90,365].includes(Number(params.get('days'))) ? Number(params.get('days')) : 30
   const showId = params.get('show_id') || ''
   const artistId = params.get('artist_id') || ''
   const activity = params.get('activity') || ''
@@ -207,16 +267,31 @@ export function MagazineFeed() {
   const dateTo = params.get('date_to') || ''
   const rawOffset = Number(params.get('offset'))
   const offset = Number.isSafeInteger(rawOffset) && rawOffset > 0 ? Math.floor(rawOffset / FEED_PAGE_SIZE) * FEED_PAGE_SIZE : 0
-  const state = useAsync(() => api.magazineArticles({ days, show_id: showId || undefined, artist_id: artistId || undefined, activity: activity || undefined, platform: platform || undefined, source: sourceFilter || undefined, date_from: dateFrom || undefined, date_to: dateTo || undefined, offset, limit: FEED_PAGE_SIZE }), [days, showId, artistId, activity, platform, sourceFilter, dateFrom, dateTo, offset, reload])
+  const state = useAsync(() => api.magazineArticles({ days, show_id: showId || undefined, metric, artist_id: artistId || undefined, activity: activity || undefined, platform: platform || undefined, source: sourceFilter || undefined, date_from: dateFrom || undefined, date_to: dateTo || undefined, offset, limit: FEED_PAGE_SIZE }), [days, showId, artistId, metric,activity, platform, sourceFilter, dateFrom, dateTo, offset, reload])
   const people = useAsync(() => api.magazineArtists(showId || undefined), [showId])
-  const update = (key: string, value: string) => { const next = new URLSearchParams(params); if (value) next.set(key, value); else next.delete(key); if (key !== 'offset') next.delete('offset'); setParams(next) }
+  const update = (key: string, value: string) => { const next = new URLSearchParams(params); if (value) next.set(key, value); else next.delete(key); if (key !== 'offset') next.delete('offset'); if(key==='show_id')next.delete('artist_id');if(key==='days'){next.delete('date_from');next.delete('date_to');dates(false)}setParams(next,{replace:key==="source"}) }
   const bundle = state.data
   return <div className="mag-page mag-feed"><div className="mag-page-heading"><h1>Tin & hoạt động</h1><p>Chọn show, nghệ sĩ và nguồn để theo dõi những tài liệu đã có nguồn.</p></div>
-    <div className="mag-filter-grid"><label>Show<select value={showId} onChange={(e) => update('show_id', e.target.value)}><option value="">Tất cả 9 show</option>{bundle?.shows.map((show) => <option value={show.id} key={show.id}>{show.name}</option>)}</select></label><label>Nghệ sĩ<select value={artistId} onChange={(e) => update('artist_id', e.target.value)}><option value="">Tất cả nghệ sĩ</option>{people.data?.map((artist) => <option value={artist.id} key={artist.id}>{artist.name}</option>)}</select></label><label>Loại nguồn<select value={platform} onChange={(e) => update('platform', e.target.value)}><option value="">Mọi loại nguồn</option><option value="web">Báo chí & trang tin</option><option value="youtube">YouTube</option><option value="spotify">Spotify</option></select></label><label>Khoảng xem<select value={days} onChange={(e) => update('days', e.target.value)}><option value={7}>7 ngày</option><option value={30}>30 ngày</option><option value={90}>90 ngày</option></select></label><label>Nguồn chứa tên<input value={sourceInput} onChange={(e) => setSourceInput(e.target.value)} placeholder="Báo hoặc kênh" /></label><label>Loại hoạt động<select value={activity} onChange={(e) => update('activity', e.target.value)}><option value="">Mọi hoạt động</option>{['Tác phẩm','Hợp tác','Biểu diễn','Chương trình','Tranh chấp','Thương hiệu','Hoạt động khác'].map((name) => <option key={name}>{name}</option>)}</select></label><label>Từ ngày<input type="date" value={dateFrom} onChange={(e) => update('date_from', e.target.value)} /></label><label>Đến ngày<input type="date" value={dateTo} onChange={(e) => update('date_to', e.target.value)} /></label>
-      <button type="button" className="mag-filter-reset" disabled={!params.size && !sourceInput} onClick={() => {
-        setSourceInput('')
-        setParams({})
-      }}><RotateCcw size={15} aria-hidden="true" />Đặt lại bộ lọc</button>
+    <div className="mag-filter-grid compact-feed">
+      <label>Chương trình<select value={showId} onChange={(e) => update('show_id', e.target.value)}><option value="">Tất cả 9 show</option>{bundle?.shows.map((show) => <option value={show.id} key={show.id}>{show.name}</option>)}</select></label>
+      <label>Nghệ sĩ<input list="roster-names" value={query||people.data?.find(p=>p.id===artistId)?.name||''} placeholder="Tìm nghệ sĩ" onChange={e=>{
+        const v=e.target.value
+        const match=people.data?.find(a=>fold(a.name)===fold(v))
+        filter(match?'':v)
+        if(match||artistId)update('artist_id',match?.id||'')
+      }}/><datalist id="roster-names">{people.data?.filter(a=>fold(a.name).includes(fold(query))).map(a=><option key={a.id} value={a.name} label={fold(a.name)}/>)}</datalist></label>
+      <label>Thời gian<select value={custom?'range':days} onChange={e=>e.target.value==='range'?dates(true):update('days',e.target.value)}>
+        {periods.map(([d,name])=><option key={d} value={d}>{name}</option>)}<option value={90}>90 ngày</option><option value="range">Tùy chọn</option></select></label>
+      <button className="more-filters" aria-expanded={advanced} onClick={()=>open(!advanced)}>Bộ lọc nâng cao · {[sourceFilter,platform,activity].filter(Boolean).length} ▾</button>
+      {custom&&<><label>Từ ngày<input type="date" value={dateFrom} onChange={(e) => update('date_from', e.target.value)} /></label><label>Đến ngày<input type="date" value={dateTo} onChange={(e) => update('date_to', e.target.value)} /></label>
+</>}
+      {advanced&&<div className="advanced-feed">
+        <label>Loại nguồn<select value={platform} onChange={(e) => update('platform', e.target.value)}><option value="">Mọi loại nguồn</option><option value="web">Báo chí & trang tin</option><option value="youtube">YouTube</option><option value="spotify">Spotify</option></select></label><label>Nguồn chứa tên<input value={sourceInput} onChange={(e) => update('source',e.target.value)} placeholder="Báo hoặc kênh" /></label><label>Loại hoạt động<select value={activity} onChange={(e) => update('activity', e.target.value)}><option value="">Mọi hoạt động</option>{['Tác phẩm','Hợp tác','Biểu diễn','Thí sinh','Giám khảo','Khách mời','Huấn luyện viên','Tranh chấp','Thương hiệu','Hoạt động khác'].map((name) => <option key={name}>{name}</option>)}</select></label>
+        <button onClick={()=>open(false)}>Xong</button>
+      </div>}
+    </div>
+    <div className="radar-chips">{Object.entries({show_id:bundle?.shows.find(s=>s.id===showId)?.name,artist_id:people.data?.find(a=>a.id===artistId)?.name,platform,source:sourceInput,activity,metric:({active:'Hoạt động',pairs:'Cặp hợp tác',songs:'Tác phẩm'} as Record<string,string>)[metric]}).map(([k,v])=>v&&<button key={k} onClick={()=>{update(k,'')}}>{v} ×</button>)}
+      <button disabled={!params.size&&!query&&!custom} onClick={()=>{filter('');dates(false);setParams({})}}>Xóa tất cả</button>
     </div>
     {state.loading && !bundle ? <Loading label="Đang lấy tin…" /> : state.error ? <ErrorBox error={state.error} onRetry={() => setReload((n) => n + 1)} /> : bundle && <><div className="mag-results-line"><strong>{number(bundle.total)} tài liệu</strong><span>{bundle.period.from} — {bundle.period.to}</span></div>{bundle.items.length ? <div className="mag-feed-list">{bundle.items.map((item) => <ArticleCard key={item.document_id} item={item} />)}</div> : <div className="mag-empty"><h2>Chưa có tin phù hợp</h2><p>Thử mở rộng ngày hoặc bỏ bớt bộ lọc.</p></div>}<FeedPagination
       page={Math.min(Math.floor(offset / FEED_PAGE_SIZE) + 1, Math.ceil(bundle.total / FEED_PAGE_SIZE))}
@@ -226,13 +301,8 @@ export function MagazineFeed() {
   </div>
 }
 
-export function MagazineTrends() {
-  const [params, setParams] = useSearchParams()
-  const days = [7, 30, 90].includes(Number(params.get('days'))) ? Number(params.get('days')) : 30
-  const showId = params.get('show_id') || ''
-  const state = useAsync(() => api.magazineArticles({ days, show_id: showId || undefined, limit: 1 }), [days, showId])
-  const update = (key: string, value: string) => { const next = new URLSearchParams(params); if (value) next.set(key, value); else next.delete(key); setParams(next) }
-  return <div className="mag-page mag-trends"><div className="mag-page-heading"><h1>Xu hướng qua tài liệu</h1><p>Nhịp xuất bản và hoạt động được ghi nhận trong các nguồn của dự án.</p></div>{state.data && <><ShowFilter shows={state.data.shows} value={showId} onChange={(value) => update('show_id', value)} /><PeriodFilter days={days} onChange={(value) => update('days', String(value))} /></>}{state.loading && !state.data ? <Loading /> : state.error ? <ErrorBox error={state.error} /> : state.data && <DataSection bundle={state.data} showId={showId} days={days} />}</div>
+export function MagazineTrends(){
+  return <Navigate replace to={'/'+location.search+'#am-nhac-qua-so-lieu'}/>
 }
 
 export function MagazineArticlePage() {
@@ -265,7 +335,15 @@ export function MagazineArtists() {
   const showId = params.get('show_id') || ''
   const shows = useAsync(api.magazineShows, [])
   const artists = useAsync(() => api.magazineArtists(showId || undefined), [showId])
-  return <div className="mag-page mag-artists"><div className="mag-page-heading"><h1>Nghệ sĩ từ các show</h1><p>Danh sách dựa trên quan hệ thí sinh trong đồ thị; trạng thái xác minh được hiển thị cho từng người.</p></div>{shows.data && <ShowFilter shows={shows.data} value={showId} onChange={(value) => { const next = new URLSearchParams(); if (value) next.set('show_id', value); setParams(next) }} />}{artists.loading ? <Loading /> : artists.error ? <ErrorBox error={artists.error} /> : <><p className="mag-results-line"><strong>{number(artists.data?.length || 0)} nghệ sĩ</strong></p><div className="mag-artist-list">{artists.data?.map((artist) => <Link key={artist.id} to={`/artists/${encodeURIComponent(artist.id)}`}><strong>{artist.name}</strong><span>{shows.data?.filter((show) => artist.shows.includes(show.id)).map((show) => show.name).join(' · ')}</span><small>{artist.verified_shows.length ? 'Có liên kết đã xác nhận' : 'Liên kết tham gia chờ kiểm tra'}</small><ArrowUpRight size={18} /></Link>)}</div></>}</div>
+  const [q,search]=useState('')
+  const [reverse,sort]=useState(false)
+  const people=(artists.data??[]).filter(a=>fold(a.name).includes(fold(q))).sort((a,b)=>a.name.localeCompare(b.name,'vi')*(reverse?-1:1))
+  return <div className="mag-page mag-artists"><div className="mag-page-heading"><h1>Nghệ sĩ</h1></div>
+    {shows.data&&<ShowFilter shows={shows.data} value={showId} onChange={v=>setParams(v?{show_id:v}:{})}/>}
+    <div className="radar-chips"><strong>{people.length} nghệ sĩ</strong><input placeholder="Tìm nghệ sĩ" value={q} onChange={e=>search(e.target.value)}/><button onClick={()=>sort(!reverse)}>{reverse?'Z – A':'A – Z'}</button></div>
+    {artists.loading?<Loading/>:artists.error?<ErrorBox error={artists.error}/>:<div className="portrait-grid">{people.map(a=><Link key={a.id} to={'/artists/'+a.id}>
+      <Cover tile photos={a.photos} id={a.id} name={a.name}/><strong>{a.name} ↗</strong><span>{shows.data?.filter(s=>a.shows.includes(s.id)).map(s=>s.name+(a.verified_shows.includes(s.id)?'':' · Chờ kiểm tra')).join(' · ')}</span>
+    </Link>)}</div>}</div>
 }
 
 const profileLabels = {
@@ -436,15 +514,15 @@ export function MagazineArtistPage() {
       ? <div className="mag-empty"><h1>Không tìm thấy nghệ sĩ</h1></div>
       : state.error ? <div role="alert"><ErrorBox error={state.error} /><button onClick={() => retry(attempt + 1)}>Thử lại</button></div>
         : profile && <>
-          <div className="mag-page-heading"><h1>{profile.name}</h1></div>
+          <Cover key={id} photos={profile.photos} id={id} name={profile.name}>{profile.shows.map(show=><Link key={show.id} to={'/entity/'+show.entity_id}>{show.name} ↗ </Link>)}</Cover>
           <div className="mag-profile-overview">
             <ul>
               {profile.verification_status && <li>Hồ sơ đồ thị · {profile.verification_status}</li>}{profile.shows.map((show) => <li key={show.id}>{show.name} · {profile.verified_shows.includes(show.id) ? 'Đã xác nhận' : 'Chờ kiểm tra'}</li>)}</ul>
-            <Link to={`/entity/${encodeURIComponent(id)}`}>Xem mạng quan hệ <ArrowRight size={16} /></Link>
+            <Link to={`/feed?artist_id=${id}`}>Xem tin tức <ArrowRight size={16}/></Link>
           </div>
           <nav className="mag-profile-tabs" aria-label="Nội dung hồ sơ">
-            {Object.entries({ profile: 'Hồ sơ', articles: 'Bài báo', videos: 'MV & video' }).map(([key, label]) =>
-              <Link key={key} to={key === 'profile' ? '?' : `?section=${key}`} aria-current={section === key ? 'page' : undefined}>{label}</Link>
+            {Object.entries({ profile: 'Hồ sơ', network:'Mạng quan hệ', articles: 'Bài báo', videos: 'MV & video' }).map(([key, label]) =>
+              <Link key={key} to={key==='network'?'/entity/'+id:key === 'profile' ? '?' : `?section=${key}`} aria-current={section === key ? 'page' : undefined}>{label}</Link>
             )}
           </nav>
           {section === 'profile' ? <>

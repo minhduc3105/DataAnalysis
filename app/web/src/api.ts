@@ -23,7 +23,21 @@ export interface Neighbor {
   community: number | null
 }
 
+export type Photo = { url: string; credit: string; license: string; source: string }
+const pending = new Map<string,Promise<Photo[]>>()
+export function resolveMedia(id:string):Promise<Photo[]> {
+  const existing=pending.get(id)
+  if(existing)return existing
+  const request=fetch('/api/media/'+encodeURIComponent(id),{method:'POST'}).then(async r=>{
+    if(!r.ok) throw new Error('Không tải được ảnh')
+    return await r.json() as Photo[]
+  }).finally(()=>pending.delete(id))
+  pending.set(id,request)
+  return request
+}
+
 export interface EntityDetail {
+  photos?: Photo[]
   id: string
   name: string
   type: string
@@ -62,8 +76,8 @@ export interface FeedItem {
   relations: { relation: string; relation_id: string; source: string; target: string; evidence: string }[]
 }
 
-export interface MagazineShow { id: string; name: string; year: string; source_status: string; artist_count: number; verified_artist_count: number }
-export interface MagazineArtist { id: string; name: string; shows: string[]; verified_shows: string[] }
+export interface MagazineShow { id: string; entity_id: string; name: string; year: string; source_status: string; artist_count: number; verified_artist_count: number }
+export interface MagazineArtist { photos?: Photo[]; id: string; name: string; shows: string[]; verified_shows: string[] }
 export interface MagazineArticle {
   thumbnail_url?: string | null
   content_tag?: string | null
@@ -245,12 +259,15 @@ async function get<T>(path: string, params: Record<string, string | number | str
 }
 
 export const api = {
+  map: (full:boolean)=>get<{nodes:(import('./components/EgoGraph').Vertex & {shows:string[]})[];edges:import('./components/EgoGraph').Line[];shows:MagazineShow[];generated_at:string}>('/network/graph',{full:Number(full)}),
+  leaders: ()=>get<{period:string;nodes:number;edges:number;leaders:{id:string;name:string;score:number}[]}[]>('/network/periods'),
+  magazineOverview: (params:Record<string,string|number>)=>get<MagazineBundle & {metrics:Record<string,number>;previous:Record<string,number>;ranking:MagazineBundle['top_artists'];previous_period:MagazineBundle['period']}>('/magazine/overview',params),
   magazineProfile: (id: string) => get<MagazineProfile>(`/magazine/artists/${encodeURIComponent(id)}`),
   magazineArchive: (id: string, section: 'articles' | 'videos', filters: Record<string, string | undefined>) =>
     get<MagazineArchive>(`/magazine/artists/${encodeURIComponent(id)}/${section}`, filters),
   magazineShows: () => get<MagazineShow[]>('/magazine/shows'),
   magazineArtists: (show_id?: string) => get<MagazineArtist[]>('/magazine/artists', { show_id }),
-  magazineArticles: (params: { days?: number; show_id?: string; artist_id?: string; source?: string; activity?: string; date_from?: string; date_to?: string; platform?: string; limit?: number; offset?: number } = {}) => get<MagazineBundle>('/magazine/articles', params),
+  magazineArticles: (params: { metric?: string; days?: number; show_id?: string; artist_id?: string; source?: string; activity?: string; date_from?: string; date_to?: string; platform?: string; limit?: number; offset?: number } = {}) => get<MagazineBundle>('/magazine/articles', params),
   magazineThumbnail: async (documentId: string): Promise<{ thumbnail_url: string | null }> => {
     const response = await fetch(`/api/magazine/articles/${encodeURIComponent(documentId)}/thumbnail`, { method: 'POST' })
     if (!response.ok) throw new Error(response.statusText)
@@ -262,7 +279,7 @@ export const api = {
   rankings: (measure: string, role?: string, limit = 30, graph_version?: string) => get<Row[]>('/rankings', { measure, role, limit, graph_version }),
   communities: (graph_version?: string) => get<Row[]>('/communities', { graph_version }),
   search: (q: string) => get<SearchHit[]>('/search', { q }),
-  entity: (id: string, limit = 60) => get<EntityDetail>(`/entity/${encodeURIComponent(id)}`, { limit }),
+  entity: (id: string, limit = 60, complete = false) => get<EntityDetail>(`/entity/${encodeURIComponent(id)}`, { limit, complete: complete ? 1 : undefined }),
   evidence: (relationId: string) => get<Evidence[]>(`/evidence/${encodeURIComponent(relationId)}`),
   path: (source: string, target: string, maxHops = 3) => get<PathResult>('/path', { source, target, max_hops: maxHops }),
   feed: (params: { entity_id?: string; source?: string; platform?: string; date_from?: string; date_to?: string; limit?: number; offset?: number }) => get<FeedItem[]>('/feed', params),
@@ -271,7 +288,7 @@ export const api = {
   overview: (days = 7, source?: string) => get<OverviewBundle>('/overview', { days, source }),
   classifications: (limit = 10, offset = 0) => get<ClassificationBundle>('/classifications', { limit, offset }),
   updateStatus: () => get<UpdateStatus>('/update-status'),
-  explain: (body: { source: string; target: string; max_hops: number; relation_types?: string[]; date_from?: string; date_to?: string }) =>
+  explain: (body: { source: string; target: string; max_hops?: number; relation_types?: string[]; date_from?: string; date_to?: string }) =>
     fetch('/api/explain', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).then(async (res) => {
       if (!res.ok) throw new ApiError((await res.json().catch(() => null))?.detail ?? res.statusText, res.status)
       return readSourceJson<PathResult>(res)

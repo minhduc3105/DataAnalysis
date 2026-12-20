@@ -11,7 +11,7 @@ const RELATIONS = Object.entries(RELATION_LABEL)
 export function ExplainPage() {
   const [a, setA] = useState<SearchHit | null>(null)
   const [b, setB] = useState<SearchHit | null>(null)
-  const [hops, setHops] = useState(3)
+
   const [dateFrom, setDateFrom] = useState('')
   const [dateTo, setDateTo] = useState('')
   const [relationTypes, setRelationTypes] = useState<string[]>([])
@@ -20,7 +20,7 @@ export function ExplainPage() {
   const run = () => {
     if (!a || !b) return
     setRes({ loading: true })
-    api.explain({ source: a.id, target: b.id, max_hops: hops, relation_types: relationTypes.length ? relationTypes : undefined, date_from: dateFrom || undefined, date_to: dateTo || undefined }).then((data) => setRes({ data }), (error) => setRes({ error }))
+    api.explain({ source: a.id, target: b.id, relation_types: relationTypes.length ? relationTypes : undefined, date_from: dateFrom || undefined, date_to: dateTo || undefined }).then((data) => setRes({ data }), (error) => setRes({ error }))
   }
 
   const path = res.data
@@ -29,7 +29,7 @@ export function ExplainPage() {
     <div className="space-y-6">
       <PageHeader title="Vì sao liên quan?" subtitle="Suy luận nhiều bước trên đồ thị: tìm chuỗi quan hệ ngắn nhất nối một thực thể trong tin với chủ đề bạn đang theo dõi, mỗi bước kèm câu bằng chứng." />
       <Card>
-        <div className="grid items-end gap-4 md:grid-cols-2 xl:grid-cols-[1fr_1fr_auto_auto_auto_auto]">
+        <div className="grid items-end gap-4 md:grid-cols-2 xl:grid-cols-[1fr_1fr_auto_auto_auto]">
           <label className="text-xs font-medium text-slate-500">
             Thực thể trong tin
             <div className="mt-1">
@@ -42,20 +42,11 @@ export function ExplainPage() {
               <EntitySearch onSelect={setB} placeholder="VD: HOÀNG DŨNG" />
             </div>
           </label>
-          <label className="text-xs font-medium text-slate-500">
-            Tối đa
-            <select value={hops} onChange={(e) => setHops(Number(e.target.value))} className="mt-1 block rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm">
-              {[1, 2, 3].map((h) => (
-                <option key={h} value={h}>
-                  {h} bước
-                </option>
-              ))}
-            </select>
-          </label>
+
           <label className="text-xs font-medium text-slate-500">Từ ngày<input type="date" value={dateFrom} onChange={(e) => setDateFrom(e.target.value)} className="mt-1 block w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm" /></label>
           <label className="text-xs font-medium text-slate-500">Đến ngày<input type="date" value={dateTo} onChange={(e) => setDateTo(e.target.value)} className="mt-1 block w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm" /></label>
           <button type="button" disabled={!a || !b} onClick={run} className="explain-search-button rounded-xl px-4 py-2 text-sm font-semibold">
-            Tìm đường nối
+            Tìm đường ngắn nhất
           </button>
         </div>
       </Card>
@@ -71,7 +62,7 @@ export function ExplainPage() {
 
       {res.loading && <Loading label="Đang suy luận trên đồ thị…" />}
       {res.error ? <ErrorBox error={res.error} /> : null}
-      {res.data && !res.data.found && <Card>Không tìm thấy đường nối trong {hops} bước.</Card>}
+      {res.data && !res.data.found && <Card>Không tìm thấy đường nối có bằng chứng phù hợp.</Card>}
       {res.data?.found && (
         <Card title={`Liên quan qua ${res.data.hops} bước`}>
           {path && <figure className="explain-path">
@@ -83,7 +74,7 @@ export function ExplainPage() {
               {path.nodes.map((node, index) => {
                 const edge = path.edges[index]
                 const label = edge && (RELATION_LABEL[edge.relation] ?? edge.relation)
-                const symmetric = edge?.relation === 'COLLABORATED_WITH'
+                const symmetric = edge?.relation === 'COLLABORATED_WITH' || edge?.relation === 'DISPUTED_WITH'
                 return (
                   <li key={node.id}>
                     <Link className="explain-path-node" to={`/entity/${node.id}`}>
